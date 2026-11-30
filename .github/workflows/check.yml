@@ -14,6 +14,8 @@ jobs:
       - run: bun run build:display
       - run: bun run build:buzzer
       - run: bun run build:resetter
+      - run: bun run build:nema8
+      - run: bunx tsci check shorts output/nema8.circuit.json
       - run: bun run check:physical
       - run: bun run build:panel3
       - run: bun run build:panel4
