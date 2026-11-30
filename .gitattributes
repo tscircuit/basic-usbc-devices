@@ -2,3 +2,9 @@
 *.map -whitespace
 *.mem -whitespace
 *.svg -whitespace
+output/camera.* linguist-generated=true
+output/audio.* linguist-generated=true
+output/media-panel.* linguist-generated=true
+output/camera-gerbers/* linguist-generated=true
+output/audio-gerbers/* linguist-generated=true
+output/media-panel-gerbers/* linguist-generated=true

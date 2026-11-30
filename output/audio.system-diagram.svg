@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title description">
+  <title id="title">USB audio system diagram</title>
+  <desc id="description">I²S capture, class-D playback, and board power</desc>
+  <defs>
+    <marker id="signal-end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#235fa5"/>
+    </marker>
+    <marker id="signal-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M8 0L0 4L8 8Z" fill="#235fa5"/>
+    </marker>
+    <marker id="power-end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#9b541b"/>
+    </marker>
+    <marker id="power-start" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M8 0L0 4L8 8Z" fill="#9b541b"/>
+    </marker></defs>
+  <style>
+    text { font-family: Inter, Arial, sans-serif; fill: #172d43; }
+    .subtitle, .detail { fill: #455970; }
+    .reference { fill: #52687d; font-size: 10.5px; font-weight: 700; letter-spacing: .35px; }
+    .block-title { font-size: 17px; font-weight: 700; }
+    .detail, .link-label { font-size: 12px; }
+    .link-label { text-anchor: middle; font-weight: 700; paint-order: stroke; stroke: #f4f7fa; stroke-width: 4px; }
+  </style>
+  <rect width="1200" height="600" fill="#f4f7fa"/>
+  <text x="48" y="63" font-size="38" font-weight="700">USB audio</text>
+  <text class="subtitle" x="50" y="95" font-size="17">I²S capture, class-D playback, and board power</text>
+  <g font-size="13" font-weight="700">
+    <path d="M910 58h32" stroke="#235fa5" stroke-width="2.5" marker-end="url(#signal-end)"/>
+    <text x="953" y="63">Signal</text>
+    <path d="M1028 58h32" stroke="#9b541b" stroke-width="2.5" marker-end="url(#power-end)"/>
+    <text x="1071" y="63">Power</text>
+  </g>
+  <path d="M48 116H1152" stroke="#d5e0e8"/>
+  
+    <path d="M273 197H341" fill="none" stroke="#235fa5" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#signal-end)" marker-start="url(#signal-start)"/>
+    <text class="link-label" x="307" y="183" fill="#235fa5">USB FS</text>
+  
+    <path d="M566 197H634" fill="none" stroke="#235fa5" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#signal-end)" />
+    <text class="link-label" x="600" y="183" fill="#235fa5">I²S</text>
+  
+    <path d="M859 197H927" fill="none" stroke="#235fa5" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#signal-end)" />
+    <text class="link-label" x="893" y="183" fill="#235fa5">SPK ±</text>
+  
+    <path d="M510 244V345H634" fill="none" stroke="#235fa5" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#signal-end)" />
+    <text class="link-label" x="574" y="331" fill="#235fa5">I²S clocks</text>
+  
+    <path d="M634 372H486V244" fill="none" stroke="#235fa5" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#signal-end)" />
+    <text class="link-label" x="566" y="387" fill="#235fa5">Mic data</text>
+  
+    <path d="M160 244V472" fill="none" stroke="#9b541b" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#power-end)" />
+    <text class="link-label" x="189" y="354" fill="#9b541b">VBUS</text>
+  
+    <path d="M273 520H341" fill="none" stroke="#9b541b" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#power-end)" />
+    <text class="link-label" x="307" y="506" fill="#9b541b">5 V</text>
+  
+    <path d="M423 472V244" fill="none" stroke="#9b541b" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#power-end)" />
+    <text class="link-label" x="391" y="414" fill="#9b541b">3.3 V</text>
+  
+    <path d="M566 521H742V403" fill="none" stroke="#9b541b" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#power-end)" />
+    <text class="link-label" x="649" y="507" fill="#9b541b">3.3 V</text>
+  <path d="M273 490H302V430H415Q423 411 431 430H734Q742 411 750 430H888V268H785V244" fill="none" stroke="#f4f7fa" stroke-width="9"/>
+    <path d="M273 490H302V430H415Q423 411 431 430H734Q742 411 750 430H888V268H785V244" fill="none" stroke="#9b541b" stroke-width="2.5" stroke-linejoin="round"
+    marker-end="url(#power-end)" />
+    <text class="link-label" x="817" y="415" fill="#9b541b">5 V amp supply</text>
+  <g transform="translate(48 150)">
+    <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
+    <text class="reference" x="15" y="24">J_USB · U_ESD</text>
+    <text class="block-title" x="15" y="47">USB-C host</text>
+    <text class="detail" x="15" y="70">USB data and VBUS</text>
+  </g>
+  <g transform="translate(341 150)">
+    <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
+    <text class="reference" x="15" y="24">U_MCU</text>
+    <text class="block-title" x="15" y="47">ESP32-S3</text>
+    <text class="detail" x="15" y="70">USB Audio target · I²S master</text>
+  </g>
+  <g transform="translate(634 150)">
+    <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
+    <text class="reference" x="15" y="24">U_AMP · MAX98357A</text>
+    <text class="block-title" x="15" y="47">Class-D amplifier</text>
+    <text class="detail" x="15" y="70">I²S playback and enable</text>
+  </g>
+  <g transform="translate(927 150)">
+    <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
+    <text class="reference" x="15" y="24">J_SPK</text>
+    <text class="block-title" x="15" y="47">8 Ω speaker</text>
+    <text class="detail" x="15" y="70">Floating speaker connection</text>
+  </g>
+  <g transform="translate(634 309)">
+    <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
+    <text class="reference" x="15" y="24">U_MIC · SPH0645</text>
+    <text class="block-title" x="15" y="47">Digital microphone</text>
+    <text class="detail" x="15" y="70">Left-slot data · bottom acoustic port</text>
+  </g>
+  <g transform="translate(48 472)">
+    <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
+    <text class="reference" x="15" y="24">U_USB_PWR</text>
+    <text class="block-title" x="15" y="47">USB power soft-start</text>
+    <text class="detail" x="15" y="70">Ramps the USB 5 V rail</text>
+  </g>
+  <g transform="translate(341 472)">
+    <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
+    <text class="reference" x="15" y="24">U_3V3</text>
+    <text class="block-title" x="15" y="47">3.3 V regulator</text>
+    <text class="detail" x="15" y="70">ESP32-S3 and microphone supply</text>
+  </g>
+</svg>

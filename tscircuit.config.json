@@ -15,7 +15,11 @@
     "output/display.circuit.json",
     "output/resetter.circuit.json",
     "output/buzzer.circuit.json",
-    "output/panel4.viewer.circuit.json"
+    "output/panel4.viewer.circuit.json",
+    "output/camera.circuit.json",
+    "output/audio.circuit.json",
+    "output/media-panel.viewer.circuit.json",
+    "output/media-panel.schematics.circuit.json"
   ],
   "ignoredFiles": [
     "references/hub/*.pdf",

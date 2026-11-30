@@ -1,0 +1,26 @@
+{
+  "name": "basic-usbc-media",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.tsx",
+    "check": "tsc --noEmit && bun verify.ts"
+  },
+  "dependencies": {
+    "@tscircuit/checks": "0.0.283",
+    "@tscircuit/circuit-json-util": "0.0.135",
+    "@tscircuit/core": "0.0.2495",
+    "circuit-json": "0.0.561",
+    "circuit-to-svg": "0.0.463",
+    "react": "19.3.1",
+    "tscircuit": "0.0.3303",
+    "circuit-json-to-gerber": "0.0.124",
+    "jscad-planner": "0.0.21"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "5.9.3",
+    "@types/node": "^22.0.0",
+    "@tscircuit/cli": "0.1.2491"
+  }
+}

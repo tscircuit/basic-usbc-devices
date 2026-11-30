@@ -19,3 +19,16 @@ jobs:
       - run: bun run build:panel4
       - run: bun run check
       - run: bun run test
+  media:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: media
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run check

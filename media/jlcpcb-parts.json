@@ -1,0 +1,354 @@
+{
+  "named": {
+    "ESP32-S3-WROOM-1U-N16R8": {
+      "manufacturerPartNumber": "ESP32-S3-WROOM-1U-N16R8",
+      "supplierNumber": "C3013946",
+      "asset": "C3013946.obj",
+      "rotation": 0,
+      "origin": {
+        "x": -0.0,
+        "y": -0.02827,
+        "z": 0.0
+      },
+      "stepAsset": "C3013946.step"
+    },
+    "FH19SC-24S-0.5SH(09)": {
+      "manufacturerPartNumber": "FH19SC-24S-0.5SH(09)",
+      "supplierNumber": "C6947608",
+      "asset": "C6947608.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 3.75518,
+        "y": 0.69883,
+        "z": 3.20254
+      }
+    },
+    "MAX98357AETE+T": {
+      "manufacturerPartNumber": "MAX98357AETE+T",
+      "supplierNumber": "C910544",
+      "asset": "C910544.obj",
+      "rotation": 270,
+      "origin": {
+        "x": 0.00044,
+        "y": 0.00095,
+        "z": -0.01
+      }
+    },
+    "SKRPACE010": {
+      "manufacturerPartNumber": "SKRPACE010",
+      "supplierNumber": "C139797",
+      "asset": "C139797.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 1.3e-05,
+        "y": 0.000127,
+        "z": -0.01
+      },
+      "stepAsset": "C139797.step"
+    },
+    "SM02B-SRSS-TB(LF)(SN)": {
+      "manufacturerPartNumber": "SM02B-SRSS-TB(LF)(SN)",
+      "supplierNumber": "C160402",
+      "asset": "C160402.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.5,
+        "y": 0.513513,
+        "z": -0.01
+      },
+      "stepAsset": "C160402.step"
+    },
+    "SN74AXC8T245PWR": {
+      "manufacturerPartNumber": "SN74AXC8T245PWR",
+      "supplierNumber": "C882718",
+      "asset": "C882718.obj",
+      "rotation": 0,
+      "origin": {
+        "x": -0.0,
+        "y": -8e-05,
+        "z": -0.0192
+      }
+    },
+    "SN74LVC125APWR": {
+      "manufacturerPartNumber": "SN74LVC125APWR",
+      "supplierNumber": "C7813",
+      "asset": "C7813.obj",
+      "rotation": 0,
+      "origin": {
+        "x": -1e-05,
+        "y": -0.0,
+        "z": -0.06908
+      }
+    },
+    "SPH0645LM4H-B-8": {
+      "manufacturerPartNumber": "SPH0645LM4H-B-8",
+      "supplierNumber": "C19190864",
+      "asset": "C19190864.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 1e-05,
+        "y": 0.00347,
+        "z": -0.02
+      }
+    },
+    "TLV75518PDBVR": {
+      "manufacturerPartNumber": "TLV75518PDBVR",
+      "supplierNumber": "C2877863",
+      "asset": "C2877863.obj",
+      "rotation": 270,
+      "origin": {
+        "x": -4e-05,
+        "y": 0.00755,
+        "z": -0.7
+      }
+    },
+    "TLV75528PDBVR": {
+      "manufacturerPartNumber": "TLV75528PDBVR",
+      "supplierNumber": "C2868951",
+      "asset": "C2877863.obj",
+      "rotation": 270,
+      "origin": {
+        "x": -4e-05,
+        "y": 0.00755,
+        "z": -0.7
+      }
+    },
+    "TLV75533PDBVR": {
+      "manufacturerPartNumber": "TLV75533PDBVR",
+      "supplierNumber": "C404027",
+      "asset": "C404027.obj",
+      "rotation": 0,
+      "origin": {
+        "x": -0.03252,
+        "y": -1e-05,
+        "z": -0.04908
+      }
+    },
+    "TPS22918DBVR": {
+      "manufacturerPartNumber": "TPS22918DBVR",
+      "supplierNumber": "C131941",
+      "asset": "C131941.obj",
+      "rotation": 180,
+      "origin": {
+        "x": 2.5e-05,
+        "y": -8.9e-05,
+        "z": -0.048939
+      },
+      "stepAsset": "C131941.step"
+    },
+    "TXS0102DCTR": {
+      "manufacturerPartNumber": "TXS0102DCTR",
+      "supplierNumber": "C324082",
+      "asset": "C324082.obj",
+      "rotation": 180,
+      "origin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    "USB4105-GF-A": {
+      "manufacturerPartNumber": "USB4105-GF-A",
+      "supplierNumber": "C3020560",
+      "asset": "C3020560.obj",
+      "rotation": 0,
+      "origin": {
+        "x": -2e-05,
+        "y": -0.0627,
+        "z": -0.0
+      }
+    },
+    "USBLC6-2SC6": {
+      "manufacturerPartNumber": "USBLC6-2SC6",
+      "supplierNumber": "C7519",
+      "asset": "C7519.obj",
+      "rotation": 0,
+      "origin": {
+        "x": -1e-05,
+        "y": 1e-05,
+        "z": -0.04894
+      }
+    }
+  },
+  "resistor": {
+    "0402:100k": {
+      "manufacturerPartNumber": "0402WGF1003TCE",
+      "supplierNumber": "C25741",
+      "asset": "C114765.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": -1e-05,
+        "z": 0.0
+      }
+    },
+    "0402:22": {
+      "manufacturerPartNumber": "RC0402FR-0722RL",
+      "supplierNumber": "C114765",
+      "asset": "C114765.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": -1e-05,
+        "z": 0.0
+      }
+    },
+    "0402:47k": {
+      "manufacturerPartNumber": "RC-02K4702FT",
+      "supplierNumber": "C324767",
+      "asset": "C114765.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": -1e-05,
+        "z": 0.0
+      }
+    },
+    "0603:100k": {
+      "manufacturerPartNumber": "RCA03100KFLF",
+      "supplierNumber": "C22369815",
+      "asset": "C105580.obj",
+      "rotation": 90,
+      "origin": {
+        "x": -0.005,
+        "y": 0.0,
+        "z": -0.01
+      }
+    },
+    "0603:10k": {
+      "manufacturerPartNumber": "0603WAF1002T5E",
+      "supplierNumber": "C25804",
+      "asset": "C105580.obj",
+      "rotation": 90,
+      "origin": {
+        "x": -0.005,
+        "y": 0.0,
+        "z": -0.01
+      }
+    },
+    "0603:33": {
+      "manufacturerPartNumber": "AC0603FR-0733RL",
+      "supplierNumber": "C144667",
+      "asset": "C105580.obj",
+      "rotation": 90,
+      "origin": {
+        "x": -0.005,
+        "y": 0.0,
+        "z": -0.01
+      }
+    },
+    "0603:5.1k": {
+      "manufacturerPartNumber": "RC0603FR-075K1L",
+      "supplierNumber": "C105580",
+      "asset": "C105580.obj",
+      "rotation": 90,
+      "origin": {
+        "x": -0.005,
+        "y": 0.0,
+        "z": -0.01
+      }
+    }
+  },
+  "capacitor": {
+    "0402:100nF": {
+      "manufacturerPartNumber": "CL05B104KO5NNNC",
+      "supplierNumber": "C1525",
+      "asset": "C2897300.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": -1e-05,
+        "z": -0.25
+      }
+    },
+    "0402:2.2uF": {
+      "manufacturerPartNumber": "CL05A225KQ5NNNC",
+      "supplierNumber": "C2897300",
+      "asset": "C2897300.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": -1e-05,
+        "z": -0.25
+      }
+    },
+    "0402:4.7nF": {
+      "manufacturerPartNumber": "0402B472K500NT",
+      "supplierNumber": "C1538",
+      "asset": "C1538.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0,
+        "y": 0,
+        "z": -0.25
+      },
+      "stepAsset": "C1538.step"
+    },
+    "0603:100nF": {
+      "manufacturerPartNumber": "CC0603KRX7R9BB104",
+      "supplierNumber": "C14663",
+      "asset": "C14663.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.4
+      }
+    },
+    "0603:1uF": {
+      "manufacturerPartNumber": "CSA0603X5R105K160JT",
+      "supplierNumber": "C3015156",
+      "asset": "C14663.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.4
+      }
+    },
+    "0603:2.2uF": {
+      "manufacturerPartNumber": "CL10A225KL8NNNC",
+      "supplierNumber": "C307463",
+      "asset": "C14663.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -0.4
+      }
+    },
+    "0805:10uF": {
+      "manufacturerPartNumber": "CL21A106KAYNNNE",
+      "supplierNumber": "C15850",
+      "asset": "C1779.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": -1e-05,
+        "z": -0.65
+      }
+    },
+    "0805:22uF": {
+      "manufacturerPartNumber": "CL21X226MOYNNWE",
+      "supplierNumber": "C3039691",
+      "asset": "C1779.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": -1e-05,
+        "z": -0.65
+      }
+    },
+    "0805:4.7uF": {
+      "manufacturerPartNumber": "CL21A475KAQNNNE",
+      "supplierNumber": "C1779",
+      "asset": "C1779.obj",
+      "rotation": 0,
+      "origin": {
+        "x": 0.0,
+        "y": -1e-05,
+        "z": -0.65
+      }
+    }
+  }
+}

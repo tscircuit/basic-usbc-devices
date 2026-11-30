@@ -15,6 +15,8 @@ Ten USB-C boards, including a computer-powered four-port USB 2.0 hub, designed i
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | Four-port hub | CH334F + four TUSB321AI USB-C controllers | One upstream + four downstream USB-C ports, USB 2.0, computer-powered |
 
+The [USB-C camera and audio modules](media/README.md) share a separate 104.2 × 56.2 mm four-layer panel. Each uses one USB-C cable for power, data, and firmware download. See the module guide for schematics, connected 3D views, and bring-up.
+
 The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm routing slots, tooling holes, and exposed 1 mm fiducials. Each board has four 2.2 mm non-plated M2 clearance holes, 2.5 mm in from each edge, with 4.6 mm diameter copper and placement keepouts for screw heads. All assembled parts are on the top side. The boards are independent USB devices; the panel is a manufacturing panel, not a USB hub.
 
 ## Enclosure interface
@@ -139,7 +141,7 @@ tsci check output/hub.circuit.json
 tsci build --site --use-cdn-javascript
 ```
 
-The default published preview uses the checked, routed `output/panel4.viewer.circuit.json`. All TSX design sources, firmware, host tools and generated manufacturing files are included. `tscircuit.config.json` lists each board and all four panels for the site viewer.
+The default published preview uses the checked, routed `output/panel4.viewer.circuit.json`. All TSX design sources, firmware, host tools and generated manufacturing files are included. `tscircuit.config.json` lists the available boards and panels for the site viewer.
 
 ## Hub-inclusive panel
 
