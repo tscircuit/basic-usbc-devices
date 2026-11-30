@@ -17,6 +17,14 @@ Ten USB-C boards, including a computer-powered four-port USB 2.0 hub, designed i
 
 The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm routing slots, tooling holes, and exposed 1 mm fiducials. Each board has four 2.2 mm non-plated M2 clearance holes, 2.5 mm in from each edge, with 4.6 mm diameter copper and placement keepouts for screw heads. All assembled parts are on the top side. The boards are independent USB devices; the panel is a manufacturing panel, not a USB hub.
 
+## Standalone NEMA8 stepper controller
+
+`nema8.circuit.tsx` adds [ShiboSoftwareDev/nema8-20mm-dual-usbc-stepper-controller v1.0.50](https://tscircuit.com/ShiboSoftwareDev/nema8-20mm-dual-usbc-stepper-controller/releases/97920231-4e6b-4639-860e-86932185f762). Its editable source, imported components, and saved routes are in `nema8/`.
+
+This 20 × 20 mm board uses four copper layers and double-sided assembly. It has dedicated USB-C PD and programming ports, a CH32X035 MCU, TMC2209 driver, top-side addressable RGB LED, TMP102 temperature sensor, and a populated MT6701 magnetic encoder centered on the bottom. The encoder requires a shaft magnet and confirmed mechanical alignment. The board is separate from the ten-board, two-layer manufacturing panel.
+
+Run `bun run build:nema8` (also included in `build:all`) to regenerate its snapshots: [PCB](output/nema8.pcb.png), [top PCB](output/nema8.top.pcb.png), [bottom PCB](output/nema8.bottom.pcb.png), [three-sheet schematic](output/nema8.schematic.svg), and [3D assembly](output/nema8.3d.png). Individual [power](output/nema8.power.schematic.svg), [control](output/nema8.control.schematic.svg), and [driver](output/nema8.driver.schematic.svg) sheets are also included. The board uses the shared `render.ts` and `render-3d.ts` scripts; `--default-camera` frames its motor assembly without the dial boards' raised-camera adjustment. Supplier lookups are disabled, and advisory findings remain visible in `output/nema8.checks.json`; electrical/layout errors fail its build. These checks do not confirm stock or hardware operation.
+
 ## Enclosure interface
 
 Version 0.0.8 corrects the pushbutton wiring. Pads 1 and 3 share ground, and pads 2 and 4 share the contact input. Earlier layouts grounded the input even with the button released.

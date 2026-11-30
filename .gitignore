@@ -6,6 +6,9 @@ references/hub/*.pdf
 references/hub/*.txt
 host/__pycache__/
 dist/
+.tscircuit/
+.tscircuit-build-history/
+checks/
 
 output/hub.unrouted.json
 output/hub.dsn.json

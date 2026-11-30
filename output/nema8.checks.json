@@ -1,0 +1,820 @@
+{
+  "render": [
+    {
+      "type": "source_refdes_convention_warning",
+      "source_refdes_convention_warning_id": "source_refdes_convention_warning_0",
+      "warning_type": "source_refdes_convention_warning",
+      "message": "The \"S\" prefix is being used with a <chip />, try using it with a <switch /> or <pushbutton />",
+      "source_component_id": "source_component_21",
+      "refdes": "SW_BOOT",
+      "source_component_ftype": "simple_chip",
+      "expected_prefixes": [
+        "U",
+        "IC"
+      ],
+      "actual_prefix": "SW"
+    },
+    {
+      "type": "source_refdes_convention_warning",
+      "source_refdes_convention_warning_id": "source_refdes_convention_warning_1",
+      "warning_type": "source_refdes_convention_warning",
+      "message": "The \"F\" prefix is being used with a <chip />, try using it with a <fuse />",
+      "source_component_id": "source_component_24",
+      "refdes": "F1",
+      "source_component_ftype": "simple_chip",
+      "expected_prefixes": [
+        "U",
+        "IC"
+      ],
+      "actual_prefix": "F"
+    },
+    {
+      "type": "source_no_ground_pin_defined_warning",
+      "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_0",
+      "warning_type": "source_no_ground_pin_defined_warning",
+      "message": "SW_BOOT has no pin with requires_ground=true",
+      "source_component_id": "source_component_21",
+      "source_port_ids": [
+        "source_port_139",
+        "source_port_140"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_component_pins_underspecified_warning",
+      "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_0",
+      "source_component_id": "source_component_21",
+      "source_port_ids": [
+        "source_port_139",
+        "source_port_140"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0",
+      "warning_type": "source_component_pins_underspecified_warning",
+      "message": "All pins on SW_BOOT are underspecified (no pinAttributes set)"
+    },
+    {
+      "type": "source_no_ground_pin_defined_warning",
+      "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_1",
+      "warning_type": "source_no_ground_pin_defined_warning",
+      "message": "F1 has no pin with requires_ground=true",
+      "source_component_id": "source_component_24",
+      "source_port_ids": [
+        "source_port_145",
+        "source_port_146"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_component_pins_underspecified_warning",
+      "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_1",
+      "source_component_id": "source_component_24",
+      "source_port_ids": [
+        "source_port_145",
+        "source_port_146"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0",
+      "warning_type": "source_component_pins_underspecified_warning",
+      "message": "All pins on F1 are underspecified (no pinAttributes set)"
+    },
+    {
+      "type": "source_no_power_pin_defined_warning",
+      "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_0",
+      "warning_type": "source_no_power_pin_defined_warning",
+      "message": "D_VM_TVS has no pin with requires_power=true",
+      "source_component_id": "source_component_26",
+      "source_port_ids": [
+        "source_port_149",
+        "source_port_150"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_no_ground_pin_defined_warning",
+      "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_2",
+      "warning_type": "source_no_ground_pin_defined_warning",
+      "message": "D_VM_TVS has no pin with requires_ground=true",
+      "source_component_id": "source_component_26",
+      "source_port_ids": [
+        "source_port_149",
+        "source_port_150"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_component_pins_underspecified_warning",
+      "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_2",
+      "source_component_id": "source_component_26",
+      "source_port_ids": [
+        "source_port_149",
+        "source_port_150"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0",
+      "warning_type": "source_component_pins_underspecified_warning",
+      "message": "All pins on D_VM_TVS are underspecified (no pinAttributes set)"
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_0",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.J_USB_PD > .VBUS2 to .F1 > .pin1] is routed thinner than requested (requested: 0.5mm, actual: 0.3mm).",
+      "center": {
+        "x": 2.099939889643817,
+        "y": -6.1312360662137095
+      },
+      "source_trace_id": "source_trace_1",
+      "pcb_trace_id": "saved_phase_null_1_57",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_27"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_7",
+        "pcb_port_145"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_1",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.D_BLOCK > .cathode to .D_VM_TVS > .cathode] is routed thinner than requested (requested: 0.56mm, actual: 0.3mm).",
+      "center": {
+        "x": -2.8277758440037575,
+        "y": 2.2324051513377174
+      },
+      "source_trace_id": "source_trace_3",
+      "pcb_trace_id": "saved_phase_null_1_46",
+      "pcb_component_ids": [
+        "pcb_component_28",
+        "pcb_component_29"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_147",
+        "pcb_port_149"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_2",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.D_LOGIC_PD > .anode to .R_VBUS_TOP > .pin1] is routed thinner than requested (requested: 0.56mm, actual: 0.15mm).",
+      "center": {
+        "x": 8.655787378534502,
+        "y": -1.9000000000000004
+      },
+      "source_trace_id": "source_trace_7",
+      "pcb_trace_id": "saved_phase_null_1_51",
+      "pcb_component_ids": [
+        "pcb_component_14",
+        "pcb_component_21"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_119",
+        "pcb_port_133"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_3",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.D_LOGIC_PD > .anode to .C_VM_HF1 > .pin1] is routed thinner than requested (requested: 0.56mm, actual: 0.28mm).",
+      "center": {
+        "x": 9.579858228511165,
+        "y": 0.31942097338341424
+      },
+      "source_trace_id": "source_trace_8",
+      "pcb_trace_id": "saved_phase_null_1_52",
+      "pcb_component_ids": [
+        "pcb_component_14",
+        "pcb_component_32"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_119",
+        "pcb_port_155"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_4",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_DRV > .VS1 to .U_DRV > .VS2] is routed thinner than requested (requested: 0.56mm, actual: 0.28mm).",
+      "center": {
+        "x": -2.286130131514333,
+        "y": -2.8875456755979787
+      },
+      "source_trace_id": "source_trace_10",
+      "pcb_trace_id": "saved_phase_null_1_48",
+      "pcb_component_ids": [
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_67",
+        "pcb_port_73"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_5",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.J_USB_DATA > .VBUS1 to .D_LOGIC_USB > .anode] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 1.1282545442124712,
+        "y": 4.875297925903245
+      },
+      "source_trace_id": "source_trace_12",
+      "pcb_trace_id": "saved_phase_null_1_44",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_15"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_22",
+        "pcb_port_121"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_6",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.D_LOGIC_USB > .cathode to .U_3V3 > .VIN] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": -5.95,
+        "y": 5.24
+      },
+      "source_trace_id": "source_trace_15",
+      "pcb_trace_id": "saved_phase_null_1_43",
+      "pcb_component_ids": [
+        "pcb_component_15",
+        "pcb_component_16"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_120",
+        "pcb_port_124"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_7",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.C_3V3_BULK > .pin1 to .U_MCU > .VDD] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 1.8419773102237444,
+        "y": 1.7284070871107025
+      },
+      "source_trace_id": "source_trace_18",
+      "pcb_trace_id": "saved_phase_null_1_38",
+      "pcb_component_ids": [
+        "pcb_component_8",
+        "pcb_component_18"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_83",
+        "pcb_port_127"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_8",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_MCU > .VDD to .C_MCU_HF > .pin1] is routed thinner than requested (requested: 0.25mm, actual: 0.2mm).",
+      "center": {
+        "x": 3.591559682767265,
+        "y": -1.3084403172327346
+      },
+      "source_trace_id": "source_trace_19",
+      "pcb_trace_id": "saved_phase_null_1_36",
+      "pcb_component_ids": [
+        "pcb_component_8",
+        "pcb_component_19"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_83",
+        "pcb_port_129"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_9",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.R_EN_PU > .pin1 to .U_DRV > .VCC_IO] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": -4.71,
+        "y": -2.4208419128919685
+      },
+      "source_trace_id": "source_trace_23",
+      "pcb_trace_id": "saved_phase_null_1_40",
+      "pcb_component_ids": [
+        "pcb_component_3",
+        "pcb_component_25"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_60",
+        "pcb_port_141"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_10",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_DRV > .VCC_IO to .U_USB_ESD > .VBUS] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 1.949542276951631,
+        "y": 1.8592238238408625
+      },
+      "source_trace_id": "source_trace_25",
+      "pcb_trace_id": "saved_phase_null_1_39",
+      "pcb_component_ids": [
+        "pcb_component_3",
+        "pcb_component_13"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_60",
+        "pcb_port_116"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_11",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.C_5V > .pin1 to .R_VREF_TOP > .pin1] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 2.76836899161414,
+        "y": -3.5
+      },
+      "source_trace_id": "source_trace_48",
+      "pcb_trace_id": "saved_phase_null_1_73",
+      "pcb_component_ids": [
+        "pcb_component_35",
+        "pcb_component_39"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_161",
+        "pcb_port_169"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_12",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_DRV > .VCP to .C_VCP > .pin1] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 1.4955505607687085,
+        "y": -3.85505056076887
+      },
+      "source_trace_id": "source_trace_54",
+      "pcb_trace_id": "saved_phase_null_1_6",
+      "pcb_component_ids": [
+        "pcb_component_3",
+        "pcb_component_34"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_51",
+        "pcb_port_159"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_13",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_DRV > .OA2 to .J_MOTOR > .pin1] is routed thinner than requested (requested: 0.45mm, actual: 0.28mm).",
+      "center": {
+        "x": -2.0992908615126016,
+        "y": 2.276595782236585
+      },
+      "source_trace_id": "source_trace_57",
+      "pcb_trace_id": "saved_phase_null_1_3",
+      "pcb_component_ids": [
+        "pcb_component_2",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_40",
+        "pcb_port_66"
+      ]
+    },
+    {
+      "type": "schematic_component_styling_warning",
+      "schematic_component_styling_warning_id": "schematic_component_styling_warning_0",
+      "warning_type": "schematic_component_styling_warning",
+      "styling_issue_type": "inverted_rails",
+      "message": "R_TEMP_SCL has its positive-supply pin facing down. Rotate R_TEMP_SCL by 180° so that pin faces up, preserving pin connections, and reroute attached traces.",
+      "schematic_component_id": "schematic_component_39",
+      "source_component_id": "source_component_40",
+      "schematic_sheet_id": "schematic_sheet_1",
+      "subcircuit_id": "subcircuit_source_group_0",
+      "schematic_port_ids": [
+        "schematic_port_163",
+        "schematic_port_164"
+      ]
+    },
+    {
+      "type": "schematic_component_styling_warning",
+      "schematic_component_styling_warning_id": "schematic_component_styling_warning_1",
+      "warning_type": "schematic_component_styling_warning",
+      "styling_issue_type": "inverted_rails",
+      "message": "R_TEMP_SDA has its positive-supply pin facing down. Rotate R_TEMP_SDA by 180° so that pin faces up, preserving pin connections, and reroute attached traces.",
+      "schematic_component_id": "schematic_component_40",
+      "source_component_id": "source_component_41",
+      "schematic_sheet_id": "schematic_sheet_1",
+      "subcircuit_id": "subcircuit_source_group_0",
+      "schematic_port_ids": [
+        "schematic_port_165",
+        "schematic_port_166"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "type": "schematic_component_styling_warning",
+      "schematic_component_styling_warning_id": "schematic_component_styling_warning_schematic_component_39_inverted_rails",
+      "warning_type": "schematic_component_styling_warning",
+      "styling_issue_type": "inverted_rails",
+      "message": "R_TEMP_SCL has its positive-supply pin facing down. Rotate R_TEMP_SCL by 180° so that pin faces up, preserving pin connections, and reroute attached traces.",
+      "schematic_component_id": "schematic_component_39",
+      "source_component_id": "source_component_40",
+      "schematic_sheet_id": "schematic_sheet_1",
+      "subcircuit_id": "subcircuit_source_group_0",
+      "schematic_port_ids": [
+        "schematic_port_163",
+        "schematic_port_164"
+      ]
+    },
+    {
+      "type": "schematic_component_styling_warning",
+      "schematic_component_styling_warning_id": "schematic_component_styling_warning_schematic_component_40_inverted_rails",
+      "warning_type": "schematic_component_styling_warning",
+      "styling_issue_type": "inverted_rails",
+      "message": "R_TEMP_SDA has its positive-supply pin facing down. Rotate R_TEMP_SDA by 180° so that pin faces up, preserving pin connections, and reroute attached traces.",
+      "schematic_component_id": "schematic_component_40",
+      "source_component_id": "source_component_41",
+      "schematic_sheet_id": "schematic_sheet_1",
+      "subcircuit_id": "subcircuit_source_group_0",
+      "schematic_port_ids": [
+        "schematic_port_165",
+        "schematic_port_166"
+      ]
+    },
+    {
+      "type": "source_component_pins_underspecified_warning",
+      "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_source_component_21",
+      "warning_type": "source_component_pins_underspecified_warning",
+      "message": "All pins on SW_BOOT are underspecified (no pinAttributes set)",
+      "source_component_id": "source_component_21",
+      "source_port_ids": [
+        "source_port_139",
+        "source_port_140"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_component_pins_underspecified_warning",
+      "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_source_component_24",
+      "warning_type": "source_component_pins_underspecified_warning",
+      "message": "All pins on F1 are underspecified (no pinAttributes set)",
+      "source_component_id": "source_component_24",
+      "source_port_ids": [
+        "source_port_145",
+        "source_port_146"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_component_pins_underspecified_warning",
+      "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_source_component_26",
+      "warning_type": "source_component_pins_underspecified_warning",
+      "message": "All pins on D_VM_TVS are underspecified (no pinAttributes set)",
+      "source_component_id": "source_component_26",
+      "source_port_ids": [
+        "source_port_149",
+        "source_port_150"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_no_power_pin_defined_warning",
+      "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_source_component_26",
+      "warning_type": "source_no_power_pin_defined_warning",
+      "message": "D_VM_TVS has no pin with requires_power=true",
+      "source_component_id": "source_component_26",
+      "source_port_ids": [
+        "source_port_149",
+        "source_port_150"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_no_ground_pin_defined_warning",
+      "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_source_component_21",
+      "warning_type": "source_no_ground_pin_defined_warning",
+      "message": "SW_BOOT has no pin with requires_ground=true",
+      "source_component_id": "source_component_21",
+      "source_port_ids": [
+        "source_port_139",
+        "source_port_140"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_no_ground_pin_defined_warning",
+      "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_source_component_24",
+      "warning_type": "source_no_ground_pin_defined_warning",
+      "message": "F1 has no pin with requires_ground=true",
+      "source_component_id": "source_component_24",
+      "source_port_ids": [
+        "source_port_145",
+        "source_port_146"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "source_no_ground_pin_defined_warning",
+      "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_source_component_26",
+      "warning_type": "source_no_ground_pin_defined_warning",
+      "message": "D_VM_TVS has no pin with requires_ground=true",
+      "source_component_id": "source_component_26",
+      "source_port_ids": [
+        "source_port_149",
+        "source_port_150"
+      ],
+      "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_1",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.J_USB_PD > .VBUS2 to .F1 > .pin1] is routed thinner than requested (requested: 0.5mm, actual: 0.3mm).",
+      "center": {
+        "x": 2.099939889643817,
+        "y": -6.1312360662137095
+      },
+      "source_trace_id": "source_trace_1",
+      "pcb_trace_id": "saved_phase_null_1_57",
+      "pcb_component_ids": [
+        "pcb_component_0",
+        "pcb_component_27"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_7",
+        "pcb_port_145"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_3",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.D_BLOCK > .cathode to .D_VM_TVS > .cathode] is routed thinner than requested (requested: 0.56mm, actual: 0.3mm).",
+      "center": {
+        "x": -2.8277758440037575,
+        "y": 2.2324051513377174
+      },
+      "source_trace_id": "source_trace_3",
+      "pcb_trace_id": "saved_phase_null_1_46",
+      "pcb_component_ids": [
+        "pcb_component_28",
+        "pcb_component_29"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_147",
+        "pcb_port_149"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_7",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.D_LOGIC_PD > .anode to .R_VBUS_TOP > .pin1] is routed thinner than requested (requested: 0.56mm, actual: 0.15mm).",
+      "center": {
+        "x": 8.655787378534502,
+        "y": -1.9000000000000004
+      },
+      "source_trace_id": "source_trace_7",
+      "pcb_trace_id": "saved_phase_null_1_51",
+      "pcb_component_ids": [
+        "pcb_component_14",
+        "pcb_component_21"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_119",
+        "pcb_port_133"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_8",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.D_LOGIC_PD > .anode to .C_VM_HF1 > .pin1] is routed thinner than requested (requested: 0.56mm, actual: 0.28mm).",
+      "center": {
+        "x": 9.579858228511165,
+        "y": 0.31942097338341424
+      },
+      "source_trace_id": "source_trace_8",
+      "pcb_trace_id": "saved_phase_null_1_52",
+      "pcb_component_ids": [
+        "pcb_component_14",
+        "pcb_component_32"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_119",
+        "pcb_port_155"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_10",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_DRV > .VS1 to .U_DRV > .VS2] is routed thinner than requested (requested: 0.56mm, actual: 0.28mm).",
+      "center": {
+        "x": -2.286130131514333,
+        "y": -2.8875456755979787
+      },
+      "source_trace_id": "source_trace_10",
+      "pcb_trace_id": "saved_phase_null_1_48",
+      "pcb_component_ids": [
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_67",
+        "pcb_port_73"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_12",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.J_USB_DATA > .VBUS1 to .D_LOGIC_USB > .anode] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 1.1282545442124712,
+        "y": 4.875297925903245
+      },
+      "source_trace_id": "source_trace_12",
+      "pcb_trace_id": "saved_phase_null_1_44",
+      "pcb_component_ids": [
+        "pcb_component_1",
+        "pcb_component_15"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_22",
+        "pcb_port_121"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_15",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.D_LOGIC_USB > .cathode to .U_3V3 > .VIN] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": -5.95,
+        "y": 5.24
+      },
+      "source_trace_id": "source_trace_15",
+      "pcb_trace_id": "saved_phase_null_1_43",
+      "pcb_component_ids": [
+        "pcb_component_15",
+        "pcb_component_16"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_120",
+        "pcb_port_124"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_18",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.C_3V3_BULK > .pin1 to .U_MCU > .VDD] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 1.8419773102237444,
+        "y": 1.7284070871107025
+      },
+      "source_trace_id": "source_trace_18",
+      "pcb_trace_id": "saved_phase_null_1_38",
+      "pcb_component_ids": [
+        "pcb_component_8",
+        "pcb_component_18"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_83",
+        "pcb_port_127"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_19",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_MCU > .VDD to .C_MCU_HF > .pin1] is routed thinner than requested (requested: 0.25mm, actual: 0.2mm).",
+      "center": {
+        "x": 3.591559682767265,
+        "y": -1.3084403172327346
+      },
+      "source_trace_id": "source_trace_19",
+      "pcb_trace_id": "saved_phase_null_1_36",
+      "pcb_component_ids": [
+        "pcb_component_8",
+        "pcb_component_19"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_83",
+        "pcb_port_129"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_23",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.R_EN_PU > .pin1 to .U_DRV > .VCC_IO] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": -4.71,
+        "y": -2.4208419128919685
+      },
+      "source_trace_id": "source_trace_23",
+      "pcb_trace_id": "saved_phase_null_1_40",
+      "pcb_component_ids": [
+        "pcb_component_3",
+        "pcb_component_25"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_60",
+        "pcb_port_141"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_25",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_DRV > .VCC_IO to .U_USB_ESD > .VBUS] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 1.949542276951631,
+        "y": 1.8592238238408625
+      },
+      "source_trace_id": "source_trace_25",
+      "pcb_trace_id": "saved_phase_null_1_39",
+      "pcb_component_ids": [
+        "pcb_component_3",
+        "pcb_component_13"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_60",
+        "pcb_port_116"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_48",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.C_5V > .pin1 to .R_VREF_TOP > .pin1] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 2.76836899161414,
+        "y": -3.5
+      },
+      "source_trace_id": "source_trace_48",
+      "pcb_trace_id": "saved_phase_null_1_73",
+      "pcb_component_ids": [
+        "pcb_component_35",
+        "pcb_component_39"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_161",
+        "pcb_port_169"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_54",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_DRV > .VCP to .C_VCP > .pin1] is routed thinner than requested (requested: 0.25mm, actual: 0.15mm).",
+      "center": {
+        "x": 1.4955505607687085,
+        "y": -3.85505056076887
+      },
+      "source_trace_id": "source_trace_54",
+      "pcb_trace_id": "saved_phase_null_1_6",
+      "pcb_component_ids": [
+        "pcb_component_3",
+        "pcb_component_34"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_51",
+        "pcb_port_159"
+      ]
+    },
+    {
+      "type": "pcb_trace_warning",
+      "pcb_trace_warning_id": "pcb_trace_warning_source_trace_57",
+      "warning_type": "pcb_trace_warning",
+      "message": "Trace [.U_DRV > .OA2 to .J_MOTOR > .pin1] is routed thinner than requested (requested: 0.45mm, actual: 0.28mm).",
+      "center": {
+        "x": -2.0992908615126016,
+        "y": 2.276595782236585
+      },
+      "source_trace_id": "source_trace_57",
+      "pcb_trace_id": "saved_phase_null_1_3",
+      "pcb_component_ids": [
+        "pcb_component_2",
+        "pcb_component_3"
+      ],
+      "pcb_port_ids": [
+        "pcb_port_40",
+        "pcb_port_66"
+      ]
+    }
+  ]
+}
