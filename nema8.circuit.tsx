@@ -1,1 +1,1 @@
-export { default } from "./nema8/index.circuit"
+export { default, default as Nema8Board } from "./nema8/index.circuit"

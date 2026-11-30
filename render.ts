@@ -1,6 +1,10 @@
 import { Resvg } from '@resvg/resvg-js'
-import { readFileSync,writeFileSync } from 'node:fs'
+import { existsSync,readFileSync,writeFileSync } from 'node:fs'
 for(const name of process.argv.slice(2)){
- const r=new Resvg(readFileSync(`output/${name}.pcb.svg`,'utf8'),{fitTo:{mode:'width',value:1400}})
- writeFileSync(`output/${name}.pcb.png`,r.render().asPng())
+ for(const view of ['pcb','top.pcb','bottom.pcb']){
+  const svgPath=`output/${name}.${view}.svg`
+  if(view!=='pcb'&&!existsSync(svgPath))continue
+  const r=new Resvg(readFileSync(svgPath,'utf8'),{fitTo:{mode:'width',value:1400}})
+  writeFileSync(`output/${name}.${view}.png`,r.render().asPng())
+ }
 }

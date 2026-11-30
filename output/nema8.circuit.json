@@ -1,5 +1,10 @@
 [
   {
+    "type": "source_project_metadata",
+    "source_project_metadata_id": "source_project_metadata_0",
+    "software_used_string": "@tscircuit/core@0.0.2464"
+  },
+  {
     "type": "schematic_sheet",
     "schematic_sheet_id": "schematic_sheet_0",
     "name": "power",
@@ -69598,9 +69603,5 @@
       "schematic_port_165",
       "schematic_port_166"
     ]
-  },
-  {
-    "type": "source_project_metadata",
-    "source_filesystem_md5_hash": "c30d543b2e55940980bef802b5069bc0"
   }
 ]
