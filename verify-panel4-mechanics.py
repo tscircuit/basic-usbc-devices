@@ -2,7 +2,7 @@
 import json
 from shapely.geometry import Point,Polygon,box
 from shapely.ops import unary_union
-j=json.load(open('output/panel4.circuit.json'))
+j=json.load(open('output/panel4-build/panel4.circuit.json'))
 b=next(e for e in j if e['type']=='pcb_board')
 material=box(-b['width']/2,-b['height']/2,b['width']/2,b['height']/2)
 cutouts=[Polygon([(p['x'],p['y']) for p in e['points']]) for e in j if e['type']=='pcb_cutout']

@@ -1,11 +1,7 @@
 import layout from './panel4-layout.json'
-import preview from './output/panel4.viewer.circuit.json'
-// Run bun run build:panel4 after changing the layout. The published entry uses
-// the checked composite, preserving all copper and one sheet per module.
 export const panelSize=layout.panelSize
 const moduleOrder=['limit','button','toggle','dial','position','distance','hub','display','resetter','buzzer','camera','audio']
 export const modules=[...layout.modules].sort((a,b)=>moduleOrder.indexOf(a.name)-moduleOrder.indexOf(b.name))
-export const circuitJson=preview
 export function PanelFrame(){const {width:w,height:h}=panelSize;return <board {...panelSize} layers={4} thickness={1.6}>
  <schematicsheet name="mechanical_frame"/>
  {modules.flatMap((b)=>{

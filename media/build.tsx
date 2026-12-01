@@ -5,7 +5,7 @@ import { RootCircuit } from "@tscircuit/core"
 import Camera from "./camera.circuit"
 import Audio from "./audio.circuit"
 
-const output = new URL("../output/", import.meta.url)
+const output = new URL("../output/panel4-build/", import.meta.url)
 const fabrication = new URL("../dist/media/", import.meta.url)
 
 async function render(element: React.ReactElement) {

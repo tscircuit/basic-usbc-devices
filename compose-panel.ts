@@ -6,8 +6,8 @@ import assert from 'node:assert/strict'
 export function composePanel(positions:{x:number,y:number,rotation?:number,name?:string}[]=Array.from({length:6},(_,i)=>({x:(i-2.5)*27,y:0}))){
  const raw:any[]=[]
  for(const [i,name] of positions.map((p,i)=>p.name??['limit','button','toggle','dial','position','distance'][i]).entries()){
-  const standalone:any[]=JSON.parse(readFileSync(`output/${name}.circuit.json`,'utf8'))
   const media=name==='audio'||name==='camera'
+  const standalone:any[]=JSON.parse(readFileSync(`output/${media?'panel4-build/':''}${name}.circuit.json`,'utf8'))
   const findings=standalone.filter(e=>e.type.endsWith('_error')||
    (e.type.endsWith('_warning')&&(!media||e.type==='pcb_connector_not_in_accessible_orientation_warning')))
   assert.deepEqual(findings,[],name)

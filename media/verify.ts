@@ -8,7 +8,7 @@ import { cameraSize } from "./camera.circuit"
 import { audioSize } from "./audio.circuit"
 import { viaLimits } from "./via-limits"
 
-const output = new URL("../output/", import.meta.url)
+const output = new URL("../output/panel4-build/", import.meta.url)
 const fabrication = new URL("../dist/media/", import.meta.url)
 const cli = fileURLToPath(new URL("./node_modules/@tscircuit/cli/dist/cli/main.js", import.meta.url))
 const expected = {

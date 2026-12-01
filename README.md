@@ -82,7 +82,9 @@ Run with Bun 1.4.0 or compatible:
 
 ```sh
 bun install
+bun install --cwd media --frozen-lockfile
 bun run build
+bun run build:panel4
 bun run check
 bun run test
 ```
@@ -138,10 +140,10 @@ bun run build:panel2
 bun run check
 bun run test
 tsci check output/hub.circuit.json
-tsci build --site --use-cdn-javascript
+tsci build --ci
 ```
 
-The default published preview uses the checked, routed `output/panel4.viewer.circuit.json`. All TSX design sources, firmware, host tools and generated manufacturing files are included. `tscircuit.config.json` lists each board and all four panels for the site viewer.
+The site build generates Panel4 before loading its default preview. `bun run build:panel4` writes the current preview, Gerbers, BOM, and placement files to `output/panel4-build/`. The workflow publishes the fabrication ZIP and Circuit JSON as its Panel4 artifact. `tscircuit.config.json` lists each board and all four panels for the site viewer.
 
 ## Hub-inclusive panel
 
@@ -164,7 +166,6 @@ bun run build:display
 bun run build:buzzer
 bun run build:resetter
 bun install --cwd media --frozen-lockfile
-bun run build:media
 bun run build:panel4
 bun run check
 bun run check:physical

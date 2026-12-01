@@ -9,7 +9,7 @@ from decimal import Decimal
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
-out = root / 'output'
+out = root / 'output/panel4-build'
 snapshot = json.loads((root / 'references/stock-2026-11-09.json').read_text())
 catalog = {part['lcsc']: part for part in json.loads((root / 'sourcing.json').read_text())['parts']}
 uploaded = json.loads((root / 'references/uploaded-order-audit.json').read_text())

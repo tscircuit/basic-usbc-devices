@@ -1,8 +1,9 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {runPanelChecks} from './check-panel'
-const read=(n:string)=>JSON.parse(readFileSync(`output/${n}`,'utf8'))
 const panelName=process.argv[2]??'panel'
+const output=panelName==='panel4'?'output/panel4-build':'output'
+const read=(n:string, directory=output)=>JSON.parse(readFileSync(`${directory}/${n}`,'utf8'))
 const native:any[]=read(`${panelName}.design.json`), fab:any[]=read(`${panelName}.circuit.json`)
 const sc=new Map(fab.filter(e=>e.type==='source_component').map(e=>[e.source_component_id,e]))
 const original=new Map(native.filter(e=>e.type==='source_component').map(e=>[e.source_component_id,e]))
@@ -23,7 +24,7 @@ const viewer=[...fab,...schematic]
 const checks=await runPanelChecks(viewer,read(`${panelName}.design.json`).filter((e:any)=>e.type==='pcb_board'))
 assert.equal(checks.length,0,JSON.stringify(checks,null,2))
 for(const name of ['limit','button','toggle','dial','position','distance',panelName]){
- const j=name===panelName?viewer:read(`${name}.circuit.json`)
+ const j=name===panelName?viewer:read(`${name}.circuit.json`,'output')
  const sheets=j.filter((e:any)=>e.type==='schematic_sheet')
  assert.equal(sheets.length,name===panelName?(panelName==='panel4'?12:panelName==='panel3'?7:6):1)
  const ids=new Set(sheets.map((e:any)=>e.schematic_sheet_id))
@@ -32,5 +33,5 @@ for(const name of ['limit','button','toggle','dial','position','distance',panelN
  for(const s of sheets)assert.ok(components.some((c:any)=>c.schematic_sheet_id===s.schematic_sheet_id),`${name}: empty sheet`)
  console.log(`${name}: ${sheets.length} populated sheet(s), ${components.length} components assigned`)
 }
-writeFileSync(`output/${panelName}.viewer.circuit.json`,JSON.stringify(viewer,null,2))
-writeFileSync(`output/${panelName}.viewer.checks.json`,JSON.stringify({render:[],checks},null,2))
+writeFileSync(`${output}/${panelName}.viewer.circuit.json`,JSON.stringify(viewer,null,2))
+writeFileSync(`${output}/${panelName}.viewer.checks.json`,JSON.stringify({render:[],checks},null,2))

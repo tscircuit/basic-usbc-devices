@@ -2,7 +2,8 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {runPanelChecks,checkPanelConnectorOrientation} from './check-panel'
 import {modules,panelSize} from './panel4'
-const read=(n:string)=>JSON.parse(readFileSync(`output/${n}`,'utf8'))
+const output='output/panel4-build'
+const read=(n:string,directory=output)=>JSON.parse(readFileSync(`${directory}/${n}`,'utf8'))
 const j=read('panel4.viewer.circuit.json'), of=(type:string)=>j.filter((e:any)=>e.type===type)
 const moduleBoards=read('panel4.design.json').filter((e:any)=>e.type==='pcb_board')
 assert.deepEqual(await runPanelChecks(j,moduleBoards),[])
@@ -24,7 +25,7 @@ for(const v of of('pcb_via')){
 }
 for(const t of of('pcb_trace'))for(const p of t.route)if(p.route_type==='wire')assert.ok(p.width>=.1-1e-6)
 for(const b of modules){
- const original=read(`${b.name}.circuit.json`),angle=b.rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
+ const original=read(`${b.name}.circuit.json`,['audio','camera'].includes(b.name)?output:'output'),angle=b.rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
  assert.equal(original.find((e:any)=>e.type==='pcb_board').thickness,1.6)
  const point=(p:any,q:any)=>{assert.ok(Math.abs(q.x-(c*p.x-s*p.y+b.x))<1e-8);assert.ok(Math.abs(q.y-(s*p.x+c*p.y+b.y))<1e-8)}
  for(const t of original.filter((e:any)=>e.type==='pcb_trace')){
@@ -52,6 +53,6 @@ for(const name of ['camera','audio']){
  assert.deepEqual(panelPours.map((e:any)=>[e.pcb_copper_pour_id,e.layer]),original.map((e:any)=>[`${name}_${e.pcb_copper_pour_id}`,e.layer]))
 }
 for(const layer of ['F_Cu','In1_Cu','In2_Cu','B_Cu'])
- assert.ok(readFileSync(`output/panel4-gerbers/${layer}.gbr`,'utf8').includes('%FSLAX'),layer)
+ assert.ok(readFileSync(`${output}/panel4-gerbers/${layer}.gbr`,'utf8').includes('%FSLAX'),layer)
 const report={panel:'panel4',...panelSize,boards:modules.length,schematicSheets:modules.length,mountingHoles:48,traces:of('pcb_trace').length,vias:of('pcb_via').length,errors:0,warnings:0,layers:4,thicknessMm:1.6,viaDrillMm:.3,mediaViaPadMm:.45,legacyViaPadMm:.6,hardwareTested:false}
-writeFileSync('output/panel4.validation.json',JSON.stringify(report,null,2)+'\n');console.log(report)
+writeFileSync(`${output}/panel4.validation.json`,JSON.stringify(report,null,2)+'\n');console.log(report)

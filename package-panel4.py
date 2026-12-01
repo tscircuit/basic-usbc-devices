@@ -11,11 +11,13 @@ import zipfile
 
 root = Path(__file__).resolve().parent
 out = root / 'output'
+panel_output = out / 'panel4-build'
 destination = Path(sys.argv[1])
 destination.mkdir(parents=True, exist_ok=True)
 for name in ['limit', 'button', 'toggle', 'dial', 'position', 'distance',
              'hub', 'display', 'resetter', 'buzzer', 'panel4', 'panel4.viewer']:
-    checks = json.loads((out / f'{name}.checks.json').read_text())
+    directory = panel_output if name.startswith('panel4') else out
+    checks = json.loads((directory / f'{name}.checks.json').read_text())
     assert not checks['render'] and not checks['checks'], name
 for name in ['limit', 'button', 'toggle', 'dial', 'position', 'distance',
              'hub', 'display', 'resetter', 'buzzer']:
@@ -26,14 +28,15 @@ assert len(json.loads((out / 'branding.validation.json').read_text())) == 10
 
 gerber = io.BytesIO()
 with zipfile.ZipFile(gerber, 'w', zipfile.ZIP_DEFLATED) as archive:
-    for path in sorted((out / 'panel4-gerbers').iterdir()):
+    for path in sorted((panel_output / 'panel4-gerbers').iterdir()):
         archive.writestr(path.name, path.read_bytes())
 (destination / 'panel4-gerbers.zip').write_bytes(gerber.getvalue())
 files = {'panel4-gerbers.zip': gerber.getvalue()}
 for name in ['panel4-bom.csv', 'panel4-cpl.csv', 'panel4.validation.json',
              'status-leds.validation.json', 'branding.validation.json', 'panel4.pcb.png',
              'panel4.pcb.svg', 'branding-front.png', 'branding-back.png']:
-    files[name] = (out / name).read_bytes()
+    directory = panel_output if name.startswith('panel4') else out
+    files[name] = (directory / name).read_bytes()
 for name in ['STATUS-LEDS.md', 'branding/README.md', 'firmware/USB-OUTPUTS.md',
              'firmware/hub/ch334f-status.bin', 'firmware/hub/build-eeprom.py',
              'firmware/resetter/main.py', 'firmware/build/dial.ino.hex',
