@@ -35,7 +35,7 @@
   
     <path d="M273 197H341" fill="none" stroke="#235fa5" stroke-width="2.5" stroke-linejoin="round"
     marker-end="url(#signal-end)" marker-start="url(#signal-start)"/>
-    <text class="link-label" x="307" y="183" fill="#235fa5">USB FS</text>
+    <text class="link-label" x="307" y="183" fill="#235fa5">USB 2.0</text>
   
     <path d="M566 197H634" fill="none" stroke="#235fa5" stroke-width="2.5" stroke-linejoin="round"
     marker-end="url(#signal-end)" marker-start="url(#signal-start)"/>
@@ -73,8 +73,8 @@
   <g transform="translate(341 150)">
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
     <text class="reference" x="15" y="24">U_MCU</text>
-    <text class="block-title" x="15" y="47">ESP32-S3</text>
-    <text class="detail" x="15" y="70">UVC target · USB boot recovery</text>
+    <text class="block-title" x="15" y="47">CH32V317WCU6</text>
+    <text class="detail" x="15" y="70">GPIO and DMA capture</text>
   </g>
   <g transform="translate(634 150)">
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
@@ -98,7 +98,7 @@
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
     <text class="reference" x="15" y="24">U_3V3</text>
     <text class="block-title" x="15" y="47">3.3 V regulator</text>
-    <text class="detail" x="15" y="70">ESP32-S3 and camera rails</text>
+    <text class="detail" x="15" y="70">Controller and camera rails</text>
   </g>
   <g transform="translate(634 336)">
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>

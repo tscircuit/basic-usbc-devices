@@ -5,14 +5,42 @@
     "warning_type": "schematic_sheet_styling_warning",
     "styling_issue_type": "non_default_sheet_size",
     "schematic_sheet_id": "schematic_sheet_0",
-    "message": "Schematic sheet \"USB Audio\" uses a non-default size (760 × 450 mm). Prefer the default A4 sheet size (297 × 210 mm) for consistent schematic styling."
+    "message": "Schematic sheet \"USB Audio\" uses a non-default size (1020 × 750 mm). Prefer the default A4 sheet size (297 × 210 mm) for consistent schematic styling."
   },
   {
     "type": "source_refdes_convention_warning",
     "source_refdes_convention_warning_id": "source_refdes_convention_warning_0",
     "warning_type": "source_refdes_convention_warning",
+    "message": "The \"L\" prefix is being used with a <chip />, try using it with an <inductor />",
+    "source_component_id": "source_component_14",
+    "refdes": "L_CORE",
+    "source_component_ftype": "simple_chip",
+    "expected_prefixes": [
+      "U",
+      "IC"
+    ],
+    "actual_prefix": "L"
+  },
+  {
+    "type": "source_refdes_convention_warning",
+    "source_refdes_convention_warning_id": "source_refdes_convention_warning_1",
+    "warning_type": "source_refdes_convention_warning",
+    "message": "The \"Y\" prefix is being used with a <chip />, try using it with a <crystal />",
+    "source_component_id": "source_component_19",
+    "refdes": "Y_MCU",
+    "source_component_ftype": "simple_chip",
+    "expected_prefixes": [
+      "U",
+      "IC"
+    ],
+    "actual_prefix": "Y"
+  },
+  {
+    "type": "source_refdes_convention_warning",
+    "source_refdes_convention_warning_id": "source_refdes_convention_warning_2",
+    "warning_type": "source_refdes_convention_warning",
     "message": "The \"J\" prefix is being used with a <chip />, try using it with a <connector /> or <jumper />",
-    "source_component_id": "source_component_27",
+    "source_component_id": "source_component_45",
     "refdes": "J_SPK",
     "source_component_ftype": "simple_chip",
     "expected_prefixes": [
@@ -20,15 +48,6 @@
       "IC"
     ],
     "actual_prefix": "J"
-  },
-  {
-    "type": "source_property_ignored_warning",
-    "source_property_ignored_warning_id": "source_property_ignored_warning_0",
-    "source_component_id": "",
-    "subcircuit_id": "subcircuit_source_group_0",
-    "property_name": "autorouter.traceClearance",
-    "error_type": "source_property_ignored_warning",
-    "message": "autorouter.traceClearance on <board> is deprecated. Set minTraceToPadEdgeClearance on <board> or <autoroutingphase> instead."
   },
   {
     "type": "source_no_power_pin_defined_warning",
@@ -218,7 +237,27 @@
       "source_port_90",
       "source_port_91",
       "source_port_92",
-      "source_port_93"
+      "source_port_93",
+      "source_port_94",
+      "source_port_95",
+      "source_port_96",
+      "source_port_97",
+      "source_port_98",
+      "source_port_99",
+      "source_port_100",
+      "source_port_101",
+      "source_port_102",
+      "source_port_103",
+      "source_port_104",
+      "source_port_105",
+      "source_port_106",
+      "source_port_107",
+      "source_port_108",
+      "source_port_109",
+      "source_port_110",
+      "source_port_111",
+      "source_port_112",
+      "source_port_113"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -269,7 +308,27 @@
       "source_port_90",
       "source_port_91",
       "source_port_92",
-      "source_port_93"
+      "source_port_93",
+      "source_port_94",
+      "source_port_95",
+      "source_port_96",
+      "source_port_97",
+      "source_port_98",
+      "source_port_99",
+      "source_port_100",
+      "source_port_101",
+      "source_port_102",
+      "source_port_103",
+      "source_port_104",
+      "source_port_105",
+      "source_port_106",
+      "source_port_107",
+      "source_port_108",
+      "source_port_109",
+      "source_port_110",
+      "source_port_111",
+      "source_port_112",
+      "source_port_113"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -318,7 +377,27 @@
       "source_port_90",
       "source_port_91",
       "source_port_92",
-      "source_port_93"
+      "source_port_93",
+      "source_port_94",
+      "source_port_95",
+      "source_port_96",
+      "source_port_97",
+      "source_port_98",
+      "source_port_99",
+      "source_port_100",
+      "source_port_101",
+      "source_port_102",
+      "source_port_103",
+      "source_port_104",
+      "source_port_105",
+      "source_port_106",
+      "source_port_107",
+      "source_port_108",
+      "source_port_109",
+      "source_port_110",
+      "source_port_111",
+      "source_port_112",
+      "source_port_113"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
     "warning_type": "source_component_pins_underspecified_warning",
@@ -328,18 +407,11 @@
     "type": "source_no_power_pin_defined_warning",
     "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_4",
     "warning_type": "source_no_power_pin_defined_warning",
-    "message": "U_MIC has no pin with requires_power=true",
-    "source_component_id": "source_component_19",
+    "message": "L_CORE has no pin with requires_power=true",
+    "source_component_id": "source_component_14",
     "source_port_ids": [
-      "source_port_104",
-      "source_port_105",
-      "source_port_106",
-      "source_port_107",
-      "source_port_108",
-      "source_port_109",
-      "source_port_110",
-      "source_port_111",
-      "source_port_112"
+      "source_port_114",
+      "source_port_115"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -347,64 +419,37 @@
     "type": "source_no_ground_pin_defined_warning",
     "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_4",
     "warning_type": "source_no_ground_pin_defined_warning",
-    "message": "U_MIC has no pin with requires_ground=true",
-    "source_component_id": "source_component_19",
+    "message": "L_CORE has no pin with requires_ground=true",
+    "source_component_id": "source_component_14",
     "source_port_ids": [
-      "source_port_104",
-      "source_port_105",
-      "source_port_106",
-      "source_port_107",
-      "source_port_108",
-      "source_port_109",
-      "source_port_110",
-      "source_port_111",
-      "source_port_112"
+      "source_port_114",
+      "source_port_115"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "source_component_pins_underspecified_warning",
     "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_4",
-    "source_component_id": "source_component_19",
+    "source_component_id": "source_component_14",
     "source_port_ids": [
-      "source_port_104",
-      "source_port_105",
-      "source_port_106",
-      "source_port_107",
-      "source_port_108",
-      "source_port_109",
-      "source_port_110",
-      "source_port_111",
-      "source_port_112"
+      "source_port_114",
+      "source_port_115"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
     "warning_type": "source_component_pins_underspecified_warning",
-    "message": "All pins on U_MIC are underspecified (no pinAttributes set)"
+    "message": "All pins on L_CORE are underspecified (no pinAttributes set)"
   },
   {
     "type": "source_no_power_pin_defined_warning",
     "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_5",
     "warning_type": "source_no_power_pin_defined_warning",
-    "message": "U_AMP has no pin with requires_power=true",
-    "source_component_id": "source_component_22",
+    "message": "Y_MCU has no pin with requires_power=true",
+    "source_component_id": "source_component_19",
     "source_port_ids": [
-      "source_port_117",
-      "source_port_118",
-      "source_port_119",
-      "source_port_120",
-      "source_port_121",
-      "source_port_122",
-      "source_port_123",
       "source_port_124",
       "source_port_125",
       "source_port_126",
-      "source_port_127",
-      "source_port_128",
-      "source_port_129",
-      "source_port_130",
-      "source_port_131",
-      "source_port_132",
-      "source_port_133"
+      "source_port_127"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -412,67 +457,46 @@
     "type": "source_no_ground_pin_defined_warning",
     "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_5",
     "warning_type": "source_no_ground_pin_defined_warning",
-    "message": "U_AMP has no pin with requires_ground=true",
-    "source_component_id": "source_component_22",
+    "message": "Y_MCU has no pin with requires_ground=true",
+    "source_component_id": "source_component_19",
     "source_port_ids": [
-      "source_port_117",
-      "source_port_118",
-      "source_port_119",
-      "source_port_120",
-      "source_port_121",
-      "source_port_122",
-      "source_port_123",
       "source_port_124",
       "source_port_125",
       "source_port_126",
-      "source_port_127",
-      "source_port_128",
-      "source_port_129",
-      "source_port_130",
-      "source_port_131",
-      "source_port_132",
-      "source_port_133"
+      "source_port_127"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "source_component_pins_underspecified_warning",
     "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_5",
-    "source_component_id": "source_component_22",
+    "source_component_id": "source_component_19",
     "source_port_ids": [
-      "source_port_117",
-      "source_port_118",
-      "source_port_119",
-      "source_port_120",
-      "source_port_121",
-      "source_port_122",
-      "source_port_123",
       "source_port_124",
       "source_port_125",
       "source_port_126",
-      "source_port_127",
-      "source_port_128",
-      "source_port_129",
-      "source_port_130",
-      "source_port_131",
-      "source_port_132",
-      "source_port_133"
+      "source_port_127"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
     "warning_type": "source_component_pins_underspecified_warning",
-    "message": "All pins on U_AMP are underspecified (no pinAttributes set)"
+    "message": "All pins on Y_MCU are underspecified (no pinAttributes set)"
   },
   {
     "type": "source_no_power_pin_defined_warning",
     "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_6",
     "warning_type": "source_no_power_pin_defined_warning",
-    "message": "J_SPK has no pin with requires_power=true",
-    "source_component_id": "source_component_27",
+    "message": "U_MIC has no pin with requires_power=true",
+    "source_component_id": "source_component_37",
     "source_port_ids": [
-      "source_port_142",
-      "source_port_143",
-      "source_port_144",
-      "source_port_145"
+      "source_port_162",
+      "source_port_163",
+      "source_port_164",
+      "source_port_165",
+      "source_port_166",
+      "source_port_167",
+      "source_port_168",
+      "source_port_169",
+      "source_port_170"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
@@ -480,25 +504,158 @@
     "type": "source_no_ground_pin_defined_warning",
     "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_6",
     "warning_type": "source_no_ground_pin_defined_warning",
-    "message": "J_SPK has no pin with requires_ground=true",
-    "source_component_id": "source_component_27",
+    "message": "U_MIC has no pin with requires_ground=true",
+    "source_component_id": "source_component_37",
     "source_port_ids": [
-      "source_port_142",
-      "source_port_143",
-      "source_port_144",
-      "source_port_145"
+      "source_port_162",
+      "source_port_163",
+      "source_port_164",
+      "source_port_165",
+      "source_port_166",
+      "source_port_167",
+      "source_port_168",
+      "source_port_169",
+      "source_port_170"
     ],
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "source_component_pins_underspecified_warning",
     "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_6",
-    "source_component_id": "source_component_27",
+    "source_component_id": "source_component_37",
     "source_port_ids": [
-      "source_port_142",
-      "source_port_143",
-      "source_port_144",
-      "source_port_145"
+      "source_port_162",
+      "source_port_163",
+      "source_port_164",
+      "source_port_165",
+      "source_port_166",
+      "source_port_167",
+      "source_port_168",
+      "source_port_169",
+      "source_port_170"
+    ],
+    "subcircuit_id": "subcircuit_source_group_0",
+    "warning_type": "source_component_pins_underspecified_warning",
+    "message": "All pins on U_MIC are underspecified (no pinAttributes set)"
+  },
+  {
+    "type": "source_no_power_pin_defined_warning",
+    "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_7",
+    "warning_type": "source_no_power_pin_defined_warning",
+    "message": "U_AMP has no pin with requires_power=true",
+    "source_component_id": "source_component_40",
+    "source_port_ids": [
+      "source_port_175",
+      "source_port_176",
+      "source_port_177",
+      "source_port_178",
+      "source_port_179",
+      "source_port_180",
+      "source_port_181",
+      "source_port_182",
+      "source_port_183",
+      "source_port_184",
+      "source_port_185",
+      "source_port_186",
+      "source_port_187",
+      "source_port_188",
+      "source_port_189",
+      "source_port_190",
+      "source_port_191"
+    ],
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "source_no_ground_pin_defined_warning",
+    "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_7",
+    "warning_type": "source_no_ground_pin_defined_warning",
+    "message": "U_AMP has no pin with requires_ground=true",
+    "source_component_id": "source_component_40",
+    "source_port_ids": [
+      "source_port_175",
+      "source_port_176",
+      "source_port_177",
+      "source_port_178",
+      "source_port_179",
+      "source_port_180",
+      "source_port_181",
+      "source_port_182",
+      "source_port_183",
+      "source_port_184",
+      "source_port_185",
+      "source_port_186",
+      "source_port_187",
+      "source_port_188",
+      "source_port_189",
+      "source_port_190",
+      "source_port_191"
+    ],
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "source_component_pins_underspecified_warning",
+    "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_7",
+    "source_component_id": "source_component_40",
+    "source_port_ids": [
+      "source_port_175",
+      "source_port_176",
+      "source_port_177",
+      "source_port_178",
+      "source_port_179",
+      "source_port_180",
+      "source_port_181",
+      "source_port_182",
+      "source_port_183",
+      "source_port_184",
+      "source_port_185",
+      "source_port_186",
+      "source_port_187",
+      "source_port_188",
+      "source_port_189",
+      "source_port_190",
+      "source_port_191"
+    ],
+    "subcircuit_id": "subcircuit_source_group_0",
+    "warning_type": "source_component_pins_underspecified_warning",
+    "message": "All pins on U_AMP are underspecified (no pinAttributes set)"
+  },
+  {
+    "type": "source_no_power_pin_defined_warning",
+    "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_8",
+    "warning_type": "source_no_power_pin_defined_warning",
+    "message": "J_SPK has no pin with requires_power=true",
+    "source_component_id": "source_component_45",
+    "source_port_ids": [
+      "source_port_200",
+      "source_port_201",
+      "source_port_202",
+      "source_port_203"
+    ],
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "source_no_ground_pin_defined_warning",
+    "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_8",
+    "warning_type": "source_no_ground_pin_defined_warning",
+    "message": "J_SPK has no pin with requires_ground=true",
+    "source_component_id": "source_component_45",
+    "source_port_ids": [
+      "source_port_200",
+      "source_port_201",
+      "source_port_202",
+      "source_port_203"
+    ],
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "source_component_pins_underspecified_warning",
+    "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_8",
+    "source_component_id": "source_component_45",
+    "source_port_ids": [
+      "source_port_200",
+      "source_port_201",
+      "source_port_202",
+      "source_port_203"
     ],
     "subcircuit_id": "subcircuit_source_group_0",
     "warning_type": "source_component_pins_underspecified_warning",
@@ -562,27 +719,198 @@
     "type": "pcb_component_missing_courtyard_warning",
     "pcb_component_missing_courtyard_warning_id": "pcb_component_missing_courtyard_warning_6",
     "warning_type": "pcb_component_missing_courtyard_warning",
-    "message": "U_MIC has no courtyard",
-    "pcb_component_id": "pcb_component_19",
-    "source_component_id": "source_component_19",
+    "message": "L_CORE has no courtyard",
+    "pcb_component_id": "pcb_component_14",
+    "source_component_id": "source_component_14",
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "pcb_component_missing_courtyard_warning",
     "pcb_component_missing_courtyard_warning_id": "pcb_component_missing_courtyard_warning_7",
     "warning_type": "pcb_component_missing_courtyard_warning",
-    "message": "U_AMP has no courtyard",
-    "pcb_component_id": "pcb_component_22",
-    "source_component_id": "source_component_22",
+    "message": "Y_MCU has no courtyard",
+    "pcb_component_id": "pcb_component_19",
+    "source_component_id": "source_component_19",
     "subcircuit_id": "subcircuit_source_group_0"
   },
   {
     "type": "pcb_component_missing_courtyard_warning",
     "pcb_component_missing_courtyard_warning_id": "pcb_component_missing_courtyard_warning_8",
     "warning_type": "pcb_component_missing_courtyard_warning",
-    "message": "J_SPK has no courtyard",
-    "pcb_component_id": "pcb_component_27",
-    "source_component_id": "source_component_27",
+    "message": "U_MIC has no courtyard",
+    "pcb_component_id": "pcb_component_37",
+    "source_component_id": "source_component_37",
     "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_component_missing_courtyard_warning",
+    "pcb_component_missing_courtyard_warning_id": "pcb_component_missing_courtyard_warning_9",
+    "warning_type": "pcb_component_missing_courtyard_warning",
+    "message": "U_AMP has no courtyard",
+    "pcb_component_id": "pcb_component_40",
+    "source_component_id": "source_component_40",
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_component_missing_courtyard_warning",
+    "pcb_component_missing_courtyard_warning_id": "pcb_component_missing_courtyard_warning_10",
+    "warning_type": "pcb_component_missing_courtyard_warning",
+    "message": "J_SPK has no courtyard",
+    "pcb_component_id": "pcb_component_45",
+    "source_component_id": "source_component_45",
+    "subcircuit_id": "subcircuit_source_group_0"
+  },
+  {
+    "type": "pcb_trace_style_warning",
+    "pcb_trace_style_warning_id": "pcb_trace_style_warning_0",
+    "warning_type": "pcb_trace_style_warning",
+    "styling_issue_type": "long_segment_at_odd_angle",
+    "pcb_trace_id": "source_net_17_0",
+    "source_trace_id": "source_trace_51",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "layer": "bottom",
+    "start_route_index": 4,
+    "end_route_index": 5,
+    "segment_start": {
+      "x": -6.72736628342766,
+      "y": -0.6172342906731855
+    },
+    "segment_end": {
+      "x": 0.2728570765684406,
+      "y": 0.19207251434327066
+    },
+    "center": {
+      "x": -3.2272546034296097,
+      "y": -0.2125808881649574
+    },
+    "segment_length": 7.0468506862626965,
+    "minimum_segment_length": 5,
+    "angle_degrees": 6.594776951006679,
+    "nearest_allowed_angle_degrees": 0,
+    "angle_deviation_degrees": 6.594776951006679,
+    "angle_tolerance_degrees": 4,
+    "message": ".U_MCU > .pin9 to net.AMP_DIN has a 7.05 mm segment on bottom at 6.59°, 6.59° from the nearest allowed direction (0°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°)."
+  },
+  {
+    "type": "pcb_trace_style_warning",
+    "pcb_trace_style_warning_id": "pcb_trace_style_warning_1",
+    "warning_type": "pcb_trace_style_warning",
+    "styling_issue_type": "long_segment_at_odd_angle",
+    "pcb_trace_id": "source_net_16_mst1_0",
+    "source_trace_id": "source_trace_50",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "layer": "inner2",
+    "start_route_index": 4,
+    "end_route_index": 5,
+    "segment_start": {
+      "x": -4.723870783813521,
+      "y": -1.1015494392211522
+    },
+    "segment_end": {
+      "x": 0.42285707656843863,
+      "y": -0.2543060312774634
+    },
+    "center": {
+      "x": -2.1505068536225416,
+      "y": -0.6779277352493078
+    },
+    "segment_length": 5.2159974176695965,
+    "minimum_segment_length": 5,
+    "angle_degrees": 9.3480699570772,
+    "nearest_allowed_angle_degrees": 0,
+    "angle_deviation_degrees": 9.3480699570772,
+    "angle_tolerance_degrees": 4,
+    "message": ".U_MCU > .pin8 to net.I2S_WS has a 5.22 mm segment on inner2 at 9.35°, 9.35° from the nearest allowed direction (0°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°)."
+  },
+  {
+    "type": "pcb_trace_style_warning",
+    "pcb_trace_style_warning_id": "pcb_trace_style_warning_2",
+    "warning_type": "pcb_trace_style_warning",
+    "styling_issue_type": "long_segment_at_odd_angle",
+    "pcb_trace_id": "source_net_6_mst33_0",
+    "source_trace_id": "source_trace_79",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "layer": "inner2",
+    "start_route_index": 6,
+    "end_route_index": 7,
+    "segment_start": {
+      "x": -12.811634475245048,
+      "y": -4.461732527296914
+    },
+    "segment_end": {
+      "x": -6.711634475245049,
+      "y": -5.661732527296914
+    },
+    "center": {
+      "x": -9.76163447524505,
+      "y": -5.061732527296915
+    },
+    "segment_length": 6.216912416947821,
+    "minimum_segment_length": 5,
+    "angle_degrees": 348.8708107103888,
+    "nearest_allowed_angle_degrees": 0,
+    "angle_deviation_degrees": 11.12918928961119,
+    "angle_tolerance_degrees": 4,
+    "message": ".C_REG_IN > .pin2 to net.GND has a 6.22 mm segment on inner2 at 348.87°, 11.13° from the nearest allowed direction (0°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°)."
+  },
+  {
+    "type": "pcb_trace_style_warning",
+    "pcb_trace_style_warning_id": "pcb_trace_style_warning_3",
+    "warning_type": "pcb_trace_style_warning",
+    "styling_issue_type": "long_segment_at_odd_angle",
+    "pcb_trace_id": "source_net_2_mst24_0",
+    "source_trace_id": "source_trace_106",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "layer": "inner1",
+    "start_route_index": 3,
+    "end_route_index": 4,
+    "segment_start": {
+      "x": -5.0322134592621985,
+      "y": 4.783863939942168
+    },
+    "segment_end": {
+      "x": 0.42285707656843863,
+      "y": 6.350645887449885
+    },
+    "center": {
+      "x": -2.30467819134688,
+      "y": 5.5672549136960265
+    },
+    "segment_length": 5.675614523725482,
+    "minimum_segment_length": 5,
+    "angle_degrees": 16.02489702817087,
+    "nearest_allowed_angle_degrees": 0,
+    "angle_deviation_degrees": 16.02489702817087,
+    "angle_tolerance_degrees": 4,
+    "message": ".C_VIO4 > .pin1 to net.V3V3 has a 5.68 mm segment on inner1 at 16.02°, 16.02° from the nearest allowed direction (0°). Prefer a multiple of 45° for segments longer than 5 mm (tolerance 4°)."
+  },
+  {
+    "type": "schematic_component_styling_warning",
+    "schematic_component_styling_warning_id": "schematic_component_styling_warning_0",
+    "warning_type": "schematic_component_styling_warning",
+    "styling_issue_type": "schematic_box_too_wide",
+    "message": "J_USB has excessive horizontal space inside its schematic box. Reduce schWidth to 1.7710000000000063, preserving pin connections and rerouting attached traces.",
+    "schematic_component_id": "schematic_component_0",
+    "source_component_id": "source_component_0",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "subcircuit_id": "subcircuit_source_group_0",
+    "schematic_port_ids": [
+      "schematic_port_0",
+      "schematic_port_1",
+      "schematic_port_2",
+      "schematic_port_3",
+      "schematic_port_4",
+      "schematic_port_5",
+      "schematic_port_6",
+      "schematic_port_7",
+      "schematic_port_8",
+      "schematic_port_9",
+      "schematic_port_10",
+      "schematic_port_11",
+      "schematic_port_12",
+      "schematic_port_13",
+      "schematic_port_14",
+      "schematic_port_15"
+    ]
   }
 ]

@@ -27,4 +27,20 @@ def solve(mask):
 best=sorted(solve(1023).items(),key=lambda a:((a[0][0]+16)*(a[0][1]+16),abs(a[0][0]-a[0][1])))
 for (w,h),p in best[:5]:print(w+16,h+16,(w+16)*(h+16),p)
 (w,h),p=best[0]
-json.dump({'panelSize':{'width':w+16,'height':h+16},'modules':[dict(name=names[i],x=x+bw/2-w/2,y=y+bh/2-h/2,w=bw,h=bh,rotation=r) for i,x,y,bw,bh,r in p],'method':'Exhaustive Pareto-pruned guillotine packing with 90-degree rotations, 3 mm channels, 8 mm outer margins; minimal area in this search class.'},open('panel4-layout.json','w'),indent=2)
+media = [('camera',49,43),('audio',40,40)]
+row_width = sum(width for _,width,_ in media) + 3
+row_height = max(height for _,_,height in media)
+assert row_width <= w
+# Each row has a 3 mm routing slot. Leave 3 mm of solid handling rail between them.
+row_gap = 9
+module_height = h + row_gap + row_height
+modules = [dict(name=names[i],x=x+bw/2-w/2,y=y+bh/2-module_height/2,w=bw,h=bh,rotation=r)
+           for i,x,y,bw,bh,r in p]
+left = -row_width/2
+for name,width,height in media:
+    modules.append(dict(name=name,x=left+width/2,y=h+row_gap+height/2-module_height/2,w=width,h=height,rotation=0))
+    left += width+3
+with open('panel4-layout.json','w') as f:
+    json.dump({'panelSize':{'width':w+16,'height':module_height+16},'modules':modules,
+               'method':'Preserve the packed ten-device group. Add a media row with 3 mm routing channels, a 3 mm solid rail between the groups, and 8 mm board-to-outline margins.'},f,indent=2)
+    f.write('\n')

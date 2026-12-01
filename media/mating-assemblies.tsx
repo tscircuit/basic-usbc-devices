@@ -47,45 +47,6 @@ function Accessory({ name, at, shapes }: { name: string; at: MateAt; shapes: Sha
   }} />
 }
 
-// Local -Y points out of each header. Depth and height here come from
-// the housing drawings and the mating opening in the board's catalog mesh.
-type JstFit = {
-  mouth: number
-  tip: number
-  width: number
-  length: number
-  height: number
-  centerZ: number
-  tongueWidth: number
-  tongueHeight: number
-  pinZ: number
-  pitch: number
-  pinClearance: number
-}
-
-const speakerJstFit: JstFit = {
-  mouth: -2.68, tip: 0.1, width: 3, length: 5, height: 2.8,
-  centerZ: 1.53, tongueWidth: 2.1, tongueHeight: 1.75, pinZ: 1.83, pitch: 1, pinClearance: 0.38,
-}
-
-function jstLead(fit: JstFit, colors: Color[], cableEnd: number, wireRadius: number): Shape[] {
-  const { mouth, tip, width, length, height, centerZ, tongueWidth, tongueHeight, pinZ, pitch, pinClearance } = fit
-  const back = tip - length
-  const body = box([width, mouth - back + 0.02, height], [0, (mouth + back) / 2 + 0.01, centerZ], 0.18)
-  const tongue = box([tongueWidth, tip - mouth, tongueHeight], [0, (mouth + tip) / 2, centerZ], 0.12)
-  const pinCenters = colors.map((_, i) => (i - (colors.length - 1) / 2) * pitch)
-  const channels = pinCenters.map(x => box([pinClearance, length + 0.1, pinClearance], [x, (back + tip) / 2, pinZ]))
-  const housing: Shape = { type: "subtract", shapes: [{ type: "union", shapes: [body, tongue] }, ...channels] }
-  const leads = colors.map((color, i) => {
-    const x = pinCenters[i]
-    return wire(wireRadius, color, [
-      [x, back - 0.02, pinZ], [x, back - 3, pinZ],
-      [x - 0.55, (back + cableEnd) / 2, pinZ - 0.45], [x - 0.55, cableEnd, pinZ - 0.65],
-    ])
-  })
-  return [paint(ivory, housing), ...leads]
-}
-
 export function UsbPlug({ at }: { at: MateAt }) {
   // USB-IF Type-C plug interface. The overmold and lead are example cable geometry.
   const shellHeight = 2.4
@@ -124,13 +85,40 @@ export function CameraFlex({ at }: { at: MateAt }) {
 }
 
 export function SpeakerLead({ at }: { at: MateAt }) {
-  // Same Sky CMS-2853-28L152 reference speaker, reterminated in the JST SH housing.
-  return <Accessory name="J_SPK_SHR_02V_S_and_8_Ohm_Speaker" at={at} shapes={[
-    ...jstLead(speakerJstFit, [red, black], -27.3, 0.29),
-    paint(silver, cylinder(14, 1.65, [0, -39, 3.675])),
-    paint(black, cylinder(12.7, 0.55, [0, -39, 4.5])),
-    paint([0.22, 0.23, 0.24], cylinder(4.65, 0.75, [0, -39, 4.6])),
-    paint(silver, cylinder(8, 4.08, [0, -39, 1.42])),
-    paint(black, box([3.4, 3.3, 2.6], [0, -26.6, 1.7], 0.2)),
+  // Local -Y is the insertion side. The 51021 shoulder seats at the lip of the
+  // C189700 mesh. The speaker and 120 mm lead use the Same Sky drawing.
+  const shoulder = box([4.25, 1.06, 3.2], [0, -3.72, 1.6], 0.10)
+  const tongue = box([2.95, 2.97, 1.50], [0, -1.73, 1.33], 0.08)
+  const pinOffsets = [-0.625, 0.625]
+  const channels = pinOffsets.map(x => box([0.45, 4.1, 0.62], [x, -2.25, 1.42]))
+  const housing: Shape = {
+    type: "subtract", shapes: [{ type: "union", shapes: [shoulder, tongue] }, ...channels],
+  }
+
+  const cable: Point[] = [
+    [0, -4.25, 1.42], [0, -9, 1.42], [7, -14, 1.42], [22, -19, 1.42],
+    [25, -25, 1.42], [19, -32, 1.42], [3, -36, 1.42], [-15, -37, 1.42],
+    [-22, -43, 1.42], [-18, -48, 1.42], [-6, -52, 1.42], [0, -58, 2.30], [0, -62, 3.20],
+  ]
+  const wires = pinOffsets.map((offset, i) => wire(0.28, i === 0 ? red : black,
+    cable.map(([x, y, z], j) => {
+      const before = cable[Math.max(0, j - 1)]
+      const after = cable[Math.min(cable.length - 1, j + 1)]
+      const dx = after[0] - before[0]
+      const dy = after[1] - before[1]
+      const length = Math.hypot(dx, dy)
+      return [x - offset * dy / length, y + offset * dx / length, z]
+    }),
+  ))
+  return <Accessory name="J_SPK_Same_Sky_CES_30207_158L120_67" at={at} shapes={[
+    paint(ivory, housing),
+    ...wires,
+    paint(black, { type: "hull", shapes: [
+      cylinder(10, 6.5, [0, -72, 3.45]), cylinder(10, 6.5, [0, -82, 3.45]),
+    ] }),
+    paint([0.22, 0.23, 0.24], { type: "hull", shapes: [
+      cylinder(8.7, 0.35, [0, -72, 6.7]), cylinder(8.7, 0.35, [0, -82, 6.7]),
+    ] }),
+    paint(black, cylinder(5.1, 0.55, [0, -77, 6.75])),
   ]} />
 }

@@ -16,6 +16,8 @@ jobs:
       - run: bun run build:resetter
       - run: bun run check:physical
       - run: bun run build:panel3
+      - run: bun install --cwd media --frozen-lockfile
+      - run: bun run build:media
       - run: bun run build:panel4
       - run: bun run check
       - run: bun run test

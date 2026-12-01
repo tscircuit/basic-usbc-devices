@@ -9,6 +9,7 @@ cutouts=[Polygon([(p['x'],p['y']) for p in e['points']]) for e in j if e['type']
 cutouts += [Point(e['x'],e['y']).buffer(e['hole_diameter']/2) for e in j if e['type']=='pcb_hole']
 material=material.difference(unary_union(cutouts))
 assert material.is_valid and material.geom_type=='Polygon', 'Unattached board or rail island'
-for e in json.load(open('panel4-layout.json'))['modules']:
+modules=json.load(open('panel4-layout.json'))['modules']
+for e in modules:
  assert material.contains(Point(e['x'],e['y'])), e['name']
-print('Panel4: all ten board centers attached to one continuous manufacturing panel')
+print(f'Panel4: all {len(modules)} board centers attached to one continuous manufacturing panel')

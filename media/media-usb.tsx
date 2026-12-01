@@ -14,8 +14,8 @@ const usbPowerPinLabels = {
   1: ["VIN"], 2: ["GND"], 3: ["ON"], 4: ["CT"], 5: ["QOD"], 6: ["VOUT"],
 }
 
-export function MediaUsb({ usbX, bottom, supplyX, supplyY, bootX, bootY }: {
-  usbX: number; bottom: number; supplyX: number; supplyY: number; bootX: number; bootY: number
+export function MediaUsb({ usbX, bottom, supplyX, supplyY, bootX, bootY, highSpeed = false }: {
+  usbX: number; bottom: number; supplyX: number; supplyY: number; bootX: number; bootY: number; highSpeed?: boolean
 }) {
   const powerX = usbX + 7.9
   const powerY = bottom + 5.85
@@ -28,9 +28,12 @@ export function MediaUsb({ usbX, bottom, supplyX, supplyY, bootX, bootY }: {
     <R name="R_CC1" value="5.1k" a="CC1" b="GND" x={usbX - 4.1} y={bottom + 10.2} />
     <R name="R_CC2" value="5.1k" a="CC2" b="GND" x={usbX + 4.1} y={bottom + 8.65} />
     <Part name="U_ESD" mpn="USBLC6-2SC6" land={lands.sot23_6}
-      x={usbX} y={bottom + 9.8} nets={{ 1: "USB_DP", 2: "GND", 3: "USB_DM", 4: "USB_DM", 5: "USB_VBUS", 6: "USB_DP" }} />
-    <R name="R_DP" value="22" a="USB_DP" b="MCU_DP" x={usbX - 0.85} y={bottom + 12.8} rotation={90} footprint="0402" />
-    <R name="R_DM" value="22" a="USB_DM" b="MCU_DM" x={usbX + 0.85} y={bottom + 12.8} rotation={90} footprint="0402" />
+      x={usbX} y={bottom + (highSpeed ? 10.5 : 9.8)} rotation={highSpeed ? 270 : 0}
+      nets={{ 1: "USB_DP", 2: "GND", 3: "USB_DM", 4: "USB_DM", 5: "USB_VBUS", 6: "USB_DP" }} />
+    {!highSpeed && <>
+      <R name="R_DP" value="27" a="USB_DP" b="MCU_DP" x={usbX + 0.85} y={bottom + 12.05} rotation={90} footprint="0402" />
+      <R name="R_DM" value="27" a="USB_DM" b="MCU_DM" x={usbX - 0.85} y={bottom + 12.05} rotation={90} footprint="0402" />
+    </>}
 
     {/* Keep the bulk capacitance behind the controlled VBUS turn-on. */}
     <C name="C_USB_IN" value="1uF" a="USB_VBUS" b="GND" x={powerX - 0.25} y={powerY - 2.65} />
@@ -48,7 +51,7 @@ export function MediaUsb({ usbX, bottom, supplyX, supplyY, bootX, bootY }: {
       {...catalogProps("named", "SKRPACE010")}
       pinLabels={{ pin1: ["pin1"], pin2: ["pin2"], pin3: ["pin3"], pin4: ["pin4"] }}
       internallyConnectedPins={[[1, 2], [3, 4]]}
-      connections={{ pin1: "net.GND", pin3: "net.BOOT_N" }}
+      connections={{ pin1: highSpeed ? "net.V3V3" : "net.GND", pin3: "net.BOOT_SEL" }}
       footprint={<footprint insertionDirection="from_above">
         <smtpad portHints={["pin1"]} pcbX={-2.1001} pcbY={1.0749} width={1.05} height={0.7} shape="rect" />
         <smtpad portHints={["pin2"]} pcbX={2.1001} pcbY={1.0749} width={1.05} height={0.7} shape="rect" />
@@ -56,15 +59,5 @@ export function MediaUsb({ usbX, bottom, supplyX, supplyY, bootX, bootY }: {
         <smtpad portHints={["pin4"]} pcbX={2.1001} pcbY={-1.0749} width={1.05} height={0.7} shape="rect" />
       </footprint>} />
     <Mark text="BOOT" x={bootX + 4.4} y={bootY} size={0.75} />
-  </>
-}
-
-export function McuSupport({ x, y }: { x: number; y: number }) {
-  return <>
-    <C name="C_MCU_BULK" value="22uF" a="V3V3" b="GND" x={x} y={y} footprint="0805" />
-    <C name="C_MCU_BYPASS" value="100nF" a="V3V3" b="GND" x={x} y={y - 2} />
-    <R name="R_EN" value="10k" a="V3V3" b="MCU_EN" x={x} y={y - 4} />
-    <C name="C_EN" value="1uF" a="MCU_EN" b="GND" x={x} y={y - 6} />
-    <R name="R_BOOT" value="10k" a="V3V3" b="BOOT_N" x={x} y={y - 8} />
   </>
 }

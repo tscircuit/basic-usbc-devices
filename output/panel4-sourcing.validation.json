@@ -1,14 +1,39 @@
 {
-  "checkedOn": "2026-11-09",
+  "snapshotDates": [
+    "2026-11-09",
+    "2026-12-01"
+  ],
   "panels": 5,
-  "assemblyPositionsPerPanel": 252,
-  "uniqueSupplierParts": 55,
+  "assemblyPositionsPerPanel": 353,
+  "uniqueSupplierParts": 87,
   "allPartsHaveSupplierIds": true,
-  "allPartsHaveSufficientAvailableQuantity": true,
+  "allPartsHaveSufficientAvailableQuantity": false,
+  "stockShortfalls": [
+    {
+      "part": "C3020560",
+      "available": 0,
+      "required": 10
+    },
+    {
+      "part": "C2868951",
+      "available": 0,
+      "required": 5
+    },
+    {
+      "part": "C19190864",
+      "available": 0,
+      "required": 5
+    },
+    {
+      "part": "C189700",
+      "available": 0,
+      "required": 5
+    }
+  ],
   "stockReserved": false,
-  "estimatedComponentsUSD": "165.7012",
-  "estimatedComponentsPerPanelUSD": "33.14024",
-  "highestUnitPriceUSD": "2.5481",
+  "estimatedComponentsUSD": "258.6867",
+  "estimatedComponentsPerPanelUSD": "51.73734",
+  "highestUnitPriceUSD": "3.1658",
   "standardOnlyParts": [
     "C91199"
   ],

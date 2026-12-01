@@ -13,14 +13,14 @@
     "circuit-json": "0.0.561",
     "circuit-to-svg": "0.0.463",
     "react": "19.3.1",
-    "tscircuit": "0.0.3303",
-    "circuit-json-to-gerber": "0.0.124",
+    "tscircuit": "0.0.3306",
+    "circuit-json-to-gerber": "0.0.126",
     "jscad-planner": "0.0.21"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "typescript": "5.9.3",
     "@types/node": "^22.0.0",
-    "@tscircuit/cli": "0.1.2491"
+    "@tscircuit/cli": "0.1.2492"
   }
 }

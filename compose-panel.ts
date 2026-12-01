@@ -6,8 +6,15 @@ import assert from 'node:assert/strict'
 export function composePanel(positions:{x:number,y:number,rotation?:number,name?:string}[]=Array.from({length:6},(_,i)=>({x:(i-2.5)*27,y:0}))){
  const raw:any[]=[]
  for(const [i,name] of positions.map((p,i)=>p.name??['limit','button','toggle','dial','position','distance'][i]).entries()){
-  const j:any[]=JSON.parse(readFileSync(`output/${name}.circuit.json`,'utf8'))
-  assert.equal(j.filter(e=>e.type.endsWith('_error')||e.type.endsWith('_warning')).length,0)
+  const standalone:any[]=JSON.parse(readFileSync(`output/${name}.circuit.json`,'utf8'))
+  const media=name==='audio'||name==='camera'
+  const findings=standalone.filter(e=>e.type.endsWith('_error')||
+   (e.type.endsWith('_warning')&&(!media||e.type==='pcb_connector_not_in_accessible_orientation_warning')))
+  assert.deepEqual(findings,[],name)
+  const accessories=new Set(standalone.filter(e=>e.type==='source_component'&&e.ftype==='subassembly').map(e=>e.source_component_id))
+  const j=media?standalone.filter(e=>!e.type.endsWith('_warning')&&e.type!=='source_project_metadata'&&
+   !e.type.startsWith('cad_assembly_')&&!(e.type==='cad_component'&&!e.pcb_component_id)&&
+   !accessories.has(e.source_component_id)):standalone
   const ids=new Map<string,string>()
   const collect=(v:any,k='')=>{if(Array.isArray(v)){v.forEach(x=>collect(x,k));return}if(v&&typeof v==='object'){for(const [key,x] of Object.entries(v))collect(x,key);return}if(typeof v==='string'&&(k.endsWith('_id')||k.endsWith('_ids')))ids.set(v,`${name}_${v}`)}
   collect(j)

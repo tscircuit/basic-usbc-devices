@@ -81,8 +81,8 @@
   <g transform="translate(341 150)">
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
     <text class="reference" x="15" y="24">U_MCU</text>
-    <text class="block-title" x="15" y="47">ESP32-S3</text>
-    <text class="detail" x="15" y="70">USB Audio target · I²S master</text>
+    <text class="block-title" x="15" y="47">RP2354A</text>
+    <text class="detail" x="15" y="70">USB Audio target · PIO I²S</text>
   </g>
   <g transform="translate(634 150)">
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
@@ -94,7 +94,7 @@
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
     <text class="reference" x="15" y="24">J_SPK</text>
     <text class="block-title" x="15" y="47">8 Ω speaker</text>
-    <text class="detail" x="15" y="70">Floating speaker connection</text>
+    <text class="detail" x="15" y="70">1.25 mm PicoBlade</text>
   </g>
   <g transform="translate(634 309)">
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
@@ -112,6 +112,6 @@
     <rect width="225" height="94" rx="8" fill="#fff" stroke="#becbd4" stroke-width="1.4"/>
     <text class="reference" x="15" y="24">U_3V3</text>
     <text class="block-title" x="15" y="47">3.3 V regulator</text>
-    <text class="detail" x="15" y="70">ESP32-S3 and microphone supply</text>
+    <text class="detail" x="15" y="70">RP2354A and microphone supply</text>
   </g>
 </svg>

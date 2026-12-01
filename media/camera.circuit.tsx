@@ -1,21 +1,20 @@
 import { assembly } from "@tscircuit/core"
 import { CameraFlex, UsbPlug } from "./mating-assemblies"
+import { CameraUsbRouting } from "./camera-usb-routing"
+import { routeCamera } from "./fabrication-router"
 import { viaLimits } from "./via-limits"
 import { BoardSchematicSheet, schematicProps } from "./schematic-sheets"
 import { BoardSystemDiagram } from "./system-diagrams"
-import { C, EspModule, BoardEdgeKeepout, LabelNet, Ldo, Mark, MountingHoles, Part, R, lands, type At, type Pad } from "./parts"
-import { McuSupport, MediaUsb, usbFootprintOffset } from "./media-usb"
+import { CameraController } from "./controllers"
+import { C, BoardEdgeKeepout, boardEdgeCopperMargin, LabelNet, Ldo, Mark, MountingHoles, Part, R, lands, type At, type Pad } from "./parts"
+import { MediaUsb, usbFootprintOffset } from "./media-usb"
 
 export const cameraSize = { width: 49, height: 43 }
 const usbPort = { x: -13, y: -cameraSize.height / 2 + usbFootprintOffset }
 const cameraPort = { x: 10.5, y: 17.5, rotation: 180 }
-export const cameraGpio = {
-  GPIO4: "CAM_SDA", GPIO5: "CAM_SCL",
-  GPIO9: "CAM_D0", GPIO10: "CAM_D1", GPIO11: "CAM_D2", GPIO12: "CAM_D3",
-  GPIO13: "CAM_D4", GPIO14: "CAM_D5", GPIO21: "CAM_D6", GPIO47: "CAM_D7",
-  GPIO48: "CAM_PCLK", GPIO38: "CAM_HREF", GPIO39: "CAM_VSYNC",
-  GPIO40: "CAM_XCLK", GPIO41: "CAM_PWDN", GPIO42: "CAM_RESET",
-} as const
+const dataTranslator = { x: 12.4, y: 8.3, rotation: 90 }
+const dataBypass = { x: 9.15, y: 3.75, rotation: 90 }
+const [, translatorPinX, translatorPinY] = lands.tssop24[0]
 
 // Hirose FH19SC-24S-0.5SH(09) with the retainer pads opposite the signal row.
 // Rotate the footprint so the flex enters from the board edge.
@@ -39,17 +38,26 @@ function InputTranslator({ name, signals, x, y, rotation }: At & { name: string;
 }
 
 export function CameraBoard({ pcbX, pcbY, routing = true }: { pcbX?: number; pcbY?: number; routing?: boolean }) {
+  const bypassRouter = routeCamera([
+    { x: (pcbX ?? 0) + dataTranslator.x - translatorPinY, y: (pcbY ?? 0) + dataTranslator.y + translatorPinX },
+    { x: (pcbX ?? 0) + dataBypass.x, y: (pcbY ?? 0) + dataBypass.y - 0.51 },
+  ])
   return <board name="USB_CAMERA" title="USB Camera" {...cameraSize} {...schematicProps("camera")} pcbX={pcbX} pcbY={pcbY} layers={4}
-    thickness={1.6} {...viaLimits} solderMaskColor="blue" routeRemaining={routing} autorouter={routing ? { preset: "auto-local", traceClearance: 0.22 } : undefined} routingDisabled={!routing}>
+    thickness={1.6} {...viaLimits} solderMaskColor="blue"
+    minViaHoleEdgeToViaHoleEdgeClearance={0.275} minViaEdgeToPadEdgeClearance={0.14}
+    minTraceToPadEdgeClearance={0.14} minTraceToHoleEdgeClearance={0.20}
+    routeRemaining={routing} autorouter={routing ? { local: true, algorithmFn: bypassRouter } : undefined} routingDisabled={!routing}>
     <BoardSchematicSheet board="camera" />
     <BoardSystemDiagram board="camera" />
-    <copperpour name="Ground reference" layer="inner1" connectsTo="net.GND" boardEdgeMargin={0.45} clearance={0.18} />
+    <copperpour name="Ground reference" layer="inner1" connectsTo="net.GND" boardEdgeMargin={boardEdgeCopperMargin} clearance={0.25} />
     <BoardEdgeKeepout {...cameraSize} />
     <MountingHoles {...cameraSize} />
-    <Mark text="USB CAMERA  /  REV D" x={-8} y={19.7} size={1.15}/>
-    <MediaUsb usbX={usbPort.x} bottom={-cameraSize.height / 2} supplyX={-1} supplyY={-12} bootX={-9} bootY={15.75} />
-    <EspModule x={-9.5} y={3.5} gpio={cameraGpio} />
-    <McuSupport x={-21.7} y={11.0} />
+    {/* Keep the bottom VBUS route clear of the left USB4105 locating drill. */}
+    <keepout shape="circle" radius={0.53} pcbX={usbPort.x - 2.89} pcbY={usbPort.y + 2.605} layers={["bottom"]} />
+    <Mark text="USB CAMERA  /  REV G" x={-8} y={19.7} size={1.15}/>
+    <MediaUsb usbX={usbPort.x} bottom={-cameraSize.height / 2} supplyX={-1} supplyY={-12} bootX={-19.0} bootY={-9.2} highSpeed />
+    <CameraController />
+    {routing && <CameraUsbRouting x={pcbX ?? 0} y={pcbY ?? 0} />}
     <LabelNet name="CAM_1V8" width={0.25} />
     <LabelNet name="CAM_2V8" width={0.28} />
 
@@ -76,9 +84,9 @@ export function CameraBoard({ pcbX, pcbY, routing = true }: { pcbX?: number; pcb
     <C name="C_AVDD_DELAY" value="1uF" a="AVDD_DELAY" b="GND" x={18.05} y={6.2} />
 
     <InputTranslator name="U_DATA" signals={["D7", "D6", "D5", "D4", "D0", "D3", "D1", "D2"]}
-      x={12.4} y={8.3} rotation={90} />
+      {...dataTranslator} />
     <InputTranslator name="U_SYNC" signals={["VSYNC", "HREF", "PCLK"]} x={13.2} y={-1.3} rotation={90} />
-    <C name="C_DATA_3V3" value="100nF" a="V3V3" b="GND" x={9.15} y={3.75} rotation={90} footprint="0402" />
+    <C name="C_DATA_3V3" value="100nF" a="V3V3" b="GND" {...dataBypass} footprint="0402" />
     <C name="C_DATA_1V8" value="100nF" a="CAM_1V8" b="GND" x={17.7} y={12.55} footprint="0402" />
     <C name="C_SYNC_3V3" value="100nF" a="V3V3" b="GND" x={17.85} y={-6.4} footprint="0402" />
     <C name="C_SYNC_1V8" value="100nF" a="CAM_1V8" b="GND" x={18.5} y={2.6} footprint="0402" />
