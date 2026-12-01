@@ -14,8 +14,8 @@ Twelve USB-C boards, including a computer-powered four-port USB 2.0 hub, designe
 | USB resetter | RP2040 + TPS22918, adapted from seveibar/usb-reseter | Host switches downstream USB power, passthrough data |
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | Four-port hub | CH334F + four TUSB321AI USB-C controllers | One upstream + four downstream USB-C ports, USB 2.0, computer-powered |
-
-Panel4 includes the [USB-C camera and audio modules](media/README.md). The camera uses a CH32V317WCU6 and an OV5640 flex. Audio uses an RP2354A, a digital microphone, and the Same Sky speaker on a PicoBlade connector. Each module has one USB-C port for power, data, and firmware download.
+| USB camera | CH32V317WCU6 + Seeed OV5640 flex | USB Video Class after firmware bring-up |
+| USB audio | RP2354A + onboard I²S microphone + PicoBlade speaker output | USB Audio after firmware bring-up |
 
 The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm routing slots, tooling holes, and exposed 1 mm fiducials. Each board has four 2.2 mm non-plated M2 clearance holes, 2.5 mm in from each edge, with 4.6 mm diameter copper and placement keepouts for screw heads. All assembled parts are on the top side. The boards are independent USB devices; the panel is a manufacturing panel, not a USB hub.
 
@@ -29,7 +29,7 @@ The maintained toggle uses [C496154](https://jlcpcb.com/partdetail/C496154), a p
 
 The dial uses [C470754](https://jlcpcb.com/partdetail/C470754), an ALPS EC11E15244B2 continuous encoder, centered at (0, 6.5) mm. It has 30 detents, 15 pulses per revolution, a push switch, and a 6 mm D-shaft with 4.5 mm flat dimension. ALPS specifies 20 mm shaft length from the case datum; shaft tip is approximately 24.5 mm above PCB top. `mechanical/dial-knob.scad` and `.stl` provide an 18 mm printed knob with an 8 mm-deep D socket and adjustable 0.25 mm clearance. Print a fit coupon first. Leave at least 1.5 mm axial travel plus tolerance if using the push function. The PCB footprint was corrected to the ALPS drawing 3 (2.5 mm contact pitch, 11 mm anchor-center spacing, A/B/C at −7.5 mm and D/E at +7 mm from the anchor centerline).
 
-The twelve-device stock and cost audit combines the November legacy catalog snapshot with the December media lookup. Use the revised BOM and CPL with the four-layer Gerbers. [Sourcing audit](SOURCING-AUDIT.md)
+The November 9 [stock and cost audit](SOURCING-AUDIT.md) covers the original ten boards. Use the current Panel4 BOM and CPL with the four-layer Gerbers.
 
 The absolute-position dial uses [C470399](https://jlcpcb.com/partdetail/ALPSALPINE-RK09K1130D62/C470399), an ALPS RK09K1130D62 10 kΩ linear potentiometer with 300° ±5° mechanical travel and a 20 mm-high, 6 mm-diameter knurled plastic shaft. The shaft center is (0, 6.5) mm. `mechanical/position-knob.stl` has a 6 mm round friction-fit socket for its 7 mm knurled section; adjust `shaft_style="round"` and `round_diameter` in `dial-knob.scad` to suit printing tolerances. This potentiometer has no push switch. It retains physical position without power.
 
@@ -89,7 +89,7 @@ bun run test
 
 `compose-panel.ts` translates each checked board, preserving all copper, drills, component attributes and schematic sheets without rerouting. `export.tsx` converts the selected six-, seven-, or twelve-board design into one physical fabrication-panel outline, merges touching routing slots, and assigns unique references and net names. It preserves routed copper. This normalization is needed because the standalone checks API applies the first board outline to the entire input; running it directly on unrelated board envelopes produces false edge-clearance findings. Individual boards run the full `runAllChecks` suite. The fabrication panel runs the same suite with connector orientation evaluated against each retained module outline: connectors are used after depanelization, and the upstream rule otherwise compares them to the outer manufacturing rails. A reversed-connector regression verifies that this scoped check still catches real orientation errors. Individual schematics are checked before the manufacturing export removes schematic drawing records.
 
-The build also verifies power and USB pin connectivity, distinct CC resistors and USB data nets, switch polarity connections, two layers, minimum trace widths, exact via sizes, unique references, and JLCPCB part coverage. Python tests cover debounce, polarity, invalid readings and distance hysteresis. These are CAD/software checks: no physical boards have been fabricated or tested, and no JLCPCB order-specific DFM review has been run. Review the assembler's component orientation preview, especially the USB connectors, switch, crystal, and optical sensor.
+The build also verifies power and USB pin connectivity, distinct CC resistors and USB data nets, switch polarity connections, layer counts, minimum trace widths, exact via sizes, unique references, and JLCPCB part coverage. Python tests cover debounce, polarity, invalid readings and distance hysteresis. These are CAD/software checks: no physical boards have been fabricated or tested, and no JLCPCB order-specific DFM review has been run. Review the assembler's component orientation preview, especially the USB connectors, switch, crystal, and optical sensor.
 
 ## Computer connection
 
@@ -141,7 +141,7 @@ tsci check output/hub.circuit.json
 tsci build --site --use-cdn-javascript
 ```
 
-The default published preview uses the checked, routed `output/panel4.viewer.circuit.json`. All TSX design sources, firmware, host tools and generated manufacturing files are included. `tscircuit.config.json` lists the available boards and panels for the site viewer.
+The default published preview uses the checked, routed `output/panel4.viewer.circuit.json`. All TSX design sources, firmware, host tools and generated manufacturing files are included. `tscircuit.config.json` lists each board and all four panels for the site viewer.
 
 ## Hub-inclusive panel
 
@@ -151,7 +151,7 @@ Run `bun run build:panel3` after building the individual boards. The exported pa
 
 ## Panel4 with twelve boards
 
-`panel4.tsx` places twelve boards on a **112 × 192 mm, four-layer** fabrication panel with 3 mm routed channels and mouse-bite tabs. The camera and audio boards share a row above the original ten-board group, with a 3 mm solid rail between them. Depanelize before connecting the modules. The hub has four downstream ports.
+`panel4.tsx` packs twelve boards into a **112 × 192 mm, four-layer** fabrication panel with 3 mm routed channels and breakaway mouse-bite tabs. The camera and audio boards share the top row. Depanelize and connect the modules separately. The hub has four downstream ports.
 
 The display adapter uses the 8-bit ILI9488 interface from [abse/gameboy-advance@0.0.45](https://tscircuit.com/abse/gameboy-advance). Its **32 × 42 mm** PCB retains the common four-hole M2 pattern. The actual 3.5-inch LCD is larger and mounts separately. Order the **BuyDisplay ER-TFT035IPS-6 non-touch LCD** separately; it is not a JLCPCB component. The adapter supports host-controlled images through USB CDC, not an operating-system monitor interface. The 100 Ω backlight resistor intentionally limits brightness to fit the low-power budget. See [display provenance](references/display/README.md) and [firmware and host instructions](firmware/USB-OUTPUTS.md).
 
@@ -163,6 +163,8 @@ The **24 × 30 mm buzzer** has the common four M2 holes and a 5 V active 2.8 kHz
 bun run build:display
 bun run build:buzzer
 bun run build:resetter
+bun install --cwd media --frozen-lockfile
+bun run build:media
 bun run build:panel4
 bun run check
 bun run check:physical
@@ -172,12 +174,12 @@ tsci check output/buzzer.circuit.json
 tsci check output/resetter.circuit.json
 ```
 
-Panel4 validation checks twelve populated schematic sheets, 48 mounting holes, the individual copper transformations, and both via land sizes. All vias have 0.30 mm drills. The camera and audio via pads are 0.45 mm, and the inherited designs use 0.60 mm pads. The display and buzzer firmware compile with CH55xDuino 0.0.26; host/parser regression tests exercise the actual C frame parser. Firmware has not been tested on hardware. JLCPCB eligibility is recorded in `references/new-parts-jlcpcb.json`: every newly added PCB part is Economic-compatible, but the existing distance sensor still requires Standard assembly. The display glass is an external purchase.
+Panel4 validation checks twelve populated schematic sheets, 48 mounting holes, and exact copper transformations including pad and slot rotation. The 0.30 mm via drills use 0.45 mm lands on the camera and audio boards and 0.60 mm lands on the original boards. The display and buzzer firmware compile with CH55xDuino 0.0.26; host/parser regression tests exercise the actual C frame parser. Firmware has not been tested on hardware. JLCPCB eligibility for the original boards is recorded in `references/new-parts-jlcpcb.json`. The distance sensor requires Standard assembly. The display glass is an external purchase.
 
 ## Computer-controlled status LEDs
 
-The ten original boards support computer-controlled status indication. The eight boards with the common 19 × 25 mm mounting pattern place their LED 3.5 mm inward from the lower-left mounting hole, at the same coordinates and orientation. The hub and resetter use documented exceptions. See [LED controls, enclosure coordinates, firmware, and hub EEPROM programming](STATUS-LEDS.md). Program the supplied hub EEPROM image before assembly; a blank EEPROM does not enable its host-controlled indicator.
+All ten boards now support computer-controlled status indication. The eight boards with the common 19 × 25 mm mounting pattern place their LED 3.5 mm inward from the lower-left mounting hole, at the same coordinates and orientation. The hub and resetter use documented exceptions. Board and panel dimensions are unchanged. See [LED controls, enclosure coordinates, firmware, and hub EEPROM programming](STATUS-LEDS.md). Program the supplied hub EEPROM image before assembly; a blank EEPROM does not enable its host-controlled indicator.
 
 ## Board silkscreen
 
-The ten original devices have the official tscircuit TS logo and “Made by AI with tscircuit” on the back, plus a smaller TS logo on the front. The rear attribution uses two lines. See [artwork provenance and placement](branding/README.md) and the Gerber-derived `output/*.back-silkscreen.png` previews. Version 0.0.7 changes silkscreen only; the checked electrical layout and mounting pattern are unchanged.
+All ten devices have the official tscircuit TS logo and “Made by AI with tscircuit” on the back, plus a smaller TS logo on the front. The rear attribution uses two lines. See [artwork provenance and placement](branding/README.md) and the Gerber-derived `output/*.back-silkscreen.png` previews. Version 0.0.7 changes silkscreen only; the checked electrical layout and mounting pattern are unchanged.

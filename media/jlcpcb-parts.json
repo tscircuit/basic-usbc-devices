@@ -230,17 +230,6 @@
         "z": 0.0
       }
     },
-    "0402:22": {
-      "manufacturerPartNumber": "RC0402FR-0722RL",
-      "supplierNumber": "C114765",
-      "asset": "C114765.obj",
-      "rotation": 0,
-      "origin": {
-        "x": 0.0,
-        "y": -1e-05,
-        "z": 0.0
-      }
-    },
     "0402:47k": {
       "manufacturerPartNumber": "RC-02K4702FT",
       "supplierNumber": "C324767",
@@ -354,17 +343,6 @@
       },
       "stepAsset": "C1538.step"
     },
-    "0603:100nF": {
-      "manufacturerPartNumber": "CC0603KRX7R9BB104",
-      "supplierNumber": "C14663",
-      "asset": "C14663.obj",
-      "rotation": 0,
-      "origin": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": -0.4
-      }
-    },
     "0603:1uF": {
       "manufacturerPartNumber": "CSA0603X5R105K160JT",
       "supplierNumber": "C3015156",
@@ -390,17 +368,6 @@
     "0805:10uF": {
       "manufacturerPartNumber": "CL21A106KAYNNNE",
       "supplierNumber": "C15850",
-      "asset": "C1779.obj",
-      "rotation": 0,
-      "origin": {
-        "x": 0.0,
-        "y": -1e-05,
-        "z": -0.65
-      }
-    },
-    "0805:22uF": {
-      "manufacturerPartNumber": "CL21X226MOYNNWE",
-      "supplierNumber": "C3039691",
       "asset": "C1779.obj",
       "rotation": 0,
       "origin": {

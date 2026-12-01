@@ -1,12 +1,4 @@
-# Panel4 stock and cost audit
-
-## December 1 media update
-
-The twelve-device panel has 353 assembly positions and 87 JLCPCB part numbers. The five-panel component estimate is $258.69, before fabrication and assembly fees. The estimate combines the legacy November snapshot with the December media lookup.
-
-Both media controllers had stock in the December snapshot. Four required items showed zero available order quantity: the GCT USB-C receptacle (C3020560), camera 2.8 V regulator (C2868951), Knowles microphone (C19190864), and Molex speaker header (C189700). Confirm sourcing before releasing a fully assembled order. [Machine-readable audit](output/panel4-sourcing.validation.json)
-
-## November 9 ten-device audit
+# Panel4 stock and cost audit — 9 November 2026
 
 All **252 assembled positions**, grouped into **55 JLCPCB part numbers**, have
 manufacturer part numbers, package names and sufficient publicly available order

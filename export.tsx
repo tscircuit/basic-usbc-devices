@@ -4,7 +4,7 @@ import { Circuit } from 'tscircuit'
 import { convertCircuitJsonToGerberFiles } from 'circuit-json-to-gerber'
 import { convertCircuitJsonToPcbSvg } from 'circuit-to-svg'
 import {runPanelChecks} from './check-panel'
-import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import * as rowPanel from './panel.circuit'
 import * as gridPanel from './panel2'
 import * as hubPanel from './panel3'
@@ -66,7 +66,7 @@ for(const name of panelName!=='panel'?[panelName]:['limit','button','toggle','di
  const files=convertCircuitJsonToGerberFiles(cj)
  const directory=`output/${name}-gerbers`
  await mkdir(directory,{recursive:true})
- for(const file of await readdir(directory)) if(/\.(gbr|drl)$/.test(file)&&!Object.hasOwn(files,file)) await unlink(`${directory}/${file}`)
+ if(name==='panel4') await rm(`${directory}/drill-L1-L2.drl`,{force:true})
  for(const [file,content] of Object.entries(files)) await writeFile(`${directory}/${file}`,content)
  console.log(name,Object.keys(files))
  const {bom,cpl}=assemblyFiles(cj)

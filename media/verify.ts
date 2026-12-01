@@ -9,6 +9,7 @@ import { audioSize } from "./audio.circuit"
 import { viaLimits } from "./via-limits"
 
 const output = new URL("../output/", import.meta.url)
+const fabrication = new URL("../dist/media/", import.meta.url)
 const cli = fileURLToPath(new URL("./node_modules/@tscircuit/cli/dist/cli/main.js", import.meta.url))
 const expected = {
   camera: { ...cameraSize, sheet: "USB Camera", accessory: "J_CAMERA" },
@@ -29,7 +30,7 @@ async function checkLayout(name: string, file: string, elements: AnyCircuitEleme
     assert.equal(via.outer_diameter, viaLimits.minViaPadDiameter, via.pcb_via_id)
   }
   for (const gerber of ["F_Cu.gbr", "In1_Cu.gbr", "In2_Cu.gbr", "B_Cu.gbr", "Edge_Cuts.gbr"]) {
-    const content = await readFile(new URL(`${name}-gerbers/${gerber}`, output), "utf8")
+    const content = await readFile(new URL(`${name}-gerbers/${gerber}`, fabrication), "utf8")
     assert.ok(content.includes("M02*"), `${name}/${gerber} is incomplete`)
     if (gerber.endsWith("_Cu.gbr")) {
       const pads = [...content.matchAll(/ViaPad\*%\s*\n%ADD\d+C,([\d.]+)/g)]
@@ -37,7 +38,7 @@ async function checkLayout(name: string, file: string, elements: AnyCircuitEleme
     }
   }
   for (const drill of ["drill-L1-L4.drl", "drill_npth.drl"]) {
-    const content = await readFile(new URL(`${name}-gerbers/${drill}`, output), "utf8")
+    const content = await readFile(new URL(`${name}-gerbers/${drill}`, fabrication), "utf8")
     assert.ok(content.includes("M30"), `${name}/${drill} is incomplete`)
     if (drill === "drill-L1-L4.drl") {
       const tools = [...content.matchAll(/ViaDrill\s*\nT\d+C([\d.]+)/g)]
@@ -73,17 +74,3 @@ for (const [name, { width, height, sheet, accessory }] of Object.entries(expecte
   assert.deepEqual(errors, [], name)
   await checkLayout(name, file, elements)
 }
-
-const panelFile = "media-panel.viewer.circuit.json"
-const panel = await readCircuit(panelFile)
-const frames = panel.filter(({ type }) => type === "pcb_panel")
-assert.equal(frames.length, 1)
-assert.deepEqual([frames[0].width, frames[0].height].map(size => Number(size?.toFixed(1))), [104.2, 56.2])
-assert.equal(panel.filter(({ type }) => type === "pcb_board").length, 2)
-assert.equal(panel.filter(({ type }) => type === "pcb_cutout").length, 16)
-assert.equal(panel.filter(element => element.type === "pcb_hole" && element.pcb_hole_id.startsWith("panel_mouse_bite_")).length, 40)
-assert.deepEqual(panel.filter(({ type }) => type === "system_block_page").map(page => page.name).sort(), ["audio", "camera"])
-assert.ok(panel.filter(({ type }) => type === "cad_component").every(model => model.pcb_component_id))
-const sheets = await readCircuit("media-panel.schematics.circuit.json")
-assert.deepEqual(sheets.filter(({ type }) => type === "schematic_sheet").map(sheet => sheet.name).sort(), ["USB Audio", "USB Camera"])
-await checkLayout("media-panel", panelFile, panel)

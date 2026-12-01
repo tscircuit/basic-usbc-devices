@@ -11,7 +11,6 @@
     "@tscircuit/circuit-json-util": "0.0.135",
     "@tscircuit/core": "0.0.2495",
     "circuit-json": "0.0.561",
-    "circuit-to-svg": "0.0.463",
     "react": "19.3.1",
     "tscircuit": "0.0.3306",
     "circuit-json-to-gerber": "0.0.126",
