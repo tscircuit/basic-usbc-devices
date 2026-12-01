@@ -20,8 +20,8 @@ export function assemblyFiles(cj: any[]) {
     const group = groups.get(id) ?? {mpn: source.mpn, footprint: source.package, refs: []}
     group.refs.push(part.name)
     groups.set(id, group)
-    // Custom hub capacitor footprint has positive on +X; supplier footprint has it on -X.
-    const offset = id === 'C7469982' ? 180 : 0
+    // The hub capacitor and side-entry PicoBlade both rotate their supplier lands 180°.
+    const offset = id === 'C7469982' || id === 'C189700' ? 180 : 0
     cpl.push([part.name, `${pcb.center.x.toFixed(4)}mm`, `${pcb.center.y.toFixed(4)}mm`,
       pcb.layer === 'bottom' ? 'Bottom' : 'Top', ((pcb.rotation ?? 0) + offset + 360) % 360])
   }

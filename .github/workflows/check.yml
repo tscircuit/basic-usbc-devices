@@ -14,8 +14,18 @@ jobs:
       - run: bun run build:display
       - run: bun run build:buzzer
       - run: bun run build:resetter
-      - run: bun run check:physical
       - run: bun run build:panel3
+      - run: bun install --cwd media --frozen-lockfile
       - run: bun run build:panel4
+      - run: bun run check:media
+      - run: bun run check:physical
       - run: bun run check
       - run: bun run test
+      - run: python3 package-panel4.py dist/panel4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panel4
+          if-no-files-found: error
+          path: |
+            dist/panel4/panel4-fabrication.zip
+            output/panel4-build/*.circuit.json

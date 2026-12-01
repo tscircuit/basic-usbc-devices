@@ -6,6 +6,7 @@ references/hub/*.pdf
 references/hub/*.txt
 host/__pycache__/
 dist/
+output/panel4-build/
 
 output/hub.unrouted.json
 output/hub.dsn.json

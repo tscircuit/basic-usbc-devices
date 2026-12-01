@@ -42,10 +42,10 @@ for name in names:
 Path('output/branding.validation.json').write_text(json.dumps(rows,indent=2)+'\n')
 print('All ten back attributions/logos and front logos clear pads, holes, component bodies and existing legends; rear artwork mirrored.')
 
-panel=json.load(open('output/panel4.circuit.json'))
+panel=json.load(open('output/panel4-build/panel4.circuit.json'))
 for module in json.load(open('panel4-layout.json'))['modules']:
  name=module['name'];angle=math.radians(module['rotation']);c,s=math.cos(angle),math.sin(angle)
- source=json.load(open('output/'+name+'.circuit.json'))
+ source=json.load(open(('output/panel4-build/' if name in ('camera','audio') else 'output/')+name+'.circuit.json'))
  for e in source:
   if not is_brand(e):continue
   key=next(k for k in e if k==e['type']+'_id')

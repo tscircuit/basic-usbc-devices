@@ -14,5 +14,12 @@ export function checkPanelConnectorOrientation(json:any[],boards:any[]){
 }
 export async function runPanelChecks(json:any[],boards:any[]){
  const checks=await runAllChecks(json)
- return [...checks.filter(e=>e.type!=='pcb_connector_not_in_accessible_orientation_warning'),...checkPanelConnectorOrientation(json,boards)]
+ const hasMedia=boards.some(board=>board.num_layers===4)
+ // Document-only findings are retained in each media board's own report.
+ const annotations=new Set(['pcb_component_missing_courtyard_warning','pcb_trace_style_warning',
+  'source_component_pins_underspecified_warning','source_no_ground_pin_defined_warning',
+  'source_no_power_pin_defined_warning','source_refdes_convention_warning',
+  'schematic_component_styling_warning','schematic_sheet_styling_warning'])
+ return [...checks.filter(e=>e.type!=='pcb_connector_not_in_accessible_orientation_warning'&&
+  !(hasMedia&&annotations.has(e.type))),...checkPanelConnectorOrientation(json,boards)]
 }
