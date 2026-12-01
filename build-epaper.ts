@@ -2,7 +2,8 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {runAllChecks} from '@tscircuit/checks'
 import {convertCircuitJsonToPcbSvg,convertCircuitJsonToStackedSchematicSheetsSvg} from 'circuit-to-svg'
 
-const j=JSON.parse(readFileSync('epaper-layout.json','utf8'))
+// This file is freshly generated from epaper/index.circuit.tsx by build:epaper.
+const j=JSON.parse(readFileSync('epaper/dist/index/circuit.json','utf8'))
 // Drawing/system page coordinates are outside PCB space; keep them in the viewer JSON.
 const views=j.filter((e:any)=>!e.type.startsWith('drawing_')&&!e.type.startsWith('system_')&&!e.type.startsWith('cad_'))
 const render=j.filter((e:any)=>e.type.endsWith('_error')||e.type.endsWith('_warning'))

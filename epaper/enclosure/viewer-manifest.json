@@ -1,0 +1,364 @@
+{
+  "units": "mm",
+  "case_to_pcb_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      39.95
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      -29.3
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      8.55
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "parts": [
+    {
+      "name": "BEZEL",
+      "label": "Front bezel",
+      "file": "bezel.glb",
+      "printed": true,
+      "color": "#263238",
+      "bounds_mm": [
+        [
+          -51.149998,
+          -94.899998,
+          -9.45
+        ],
+        [
+          131.049998,
+          42.299998,
+          1.850489
+        ]
+      ],
+      "sha256": "797d02b2e4c8acda351921aeca32109cff5cde6fa1ee0436beebc3268198d321"
+    },
+    {
+      "name": "CARRIER",
+      "label": "Panel and PCB carrier",
+      "file": "carrier.glb",
+      "printed": true,
+      "color": "#647d7d",
+      "bounds_mm": [
+        [
+          -47.999997,
+          -88.399998,
+          -3.3
+        ],
+        [
+          127.049998,
+          29.799998,
+          -0.8
+        ]
+      ],
+      "sha256": "4e1891ae43e636ca54535c8e5baf8f319a12adf7a7c08c99793082f8f7f04ed0"
+    },
+    {
+      "name": "REAR",
+      "label": "Rear cover",
+      "file": "rear.glb",
+      "printed": true,
+      "color": "#455a64",
+      "bounds_mm": [
+        [
+          -51.149998,
+          -94.899998,
+          -1.8
+        ],
+        [
+          131.049998,
+          42.299998,
+          8.55
+        ]
+      ],
+      "sha256": "8da99ed54452cb5f8c93ef658aea4c2c0b2fb11f9b25b67f3b2e3ef0843ae720"
+    },
+    {
+      "name": "STAND",
+      "label": "15 degree desk cradle",
+      "file": "stand.glb",
+      "printed": true,
+      "color": "#455a64",
+      "bounds_mm": [
+        [
+          -15.05,
+          15.545082,
+          -32.963309
+        ],
+        [
+          94.95,
+          56.188296,
+          34.651499
+        ]
+      ],
+      "sha256": "3b216defde20b01a3fa9925c8652e8e0ddaa8bb4a5396c598cf8d75988be7569"
+    },
+    {
+      "name": "PANEL",
+      "label": "GDEY075T7 raw 7.5-inch panel",
+      "file": "panel.glb",
+      "printed": false,
+      "color": null,
+      "bounds_mm": [
+        [
+          -45.15,
+          -84.9,
+          -6.55
+        ],
+        [
+          125.05,
+          26.3,
+          -5.3
+        ]
+      ],
+      "sha256": "05bf0ca209d659e36e3a46229472c6483f735a992414d293529bbfe098bf5fb8"
+    },
+    {
+      "name": "FLEX",
+      "label": "24-contact panel flex return",
+      "file": "flex.glb",
+      "printed": false,
+      "color": "#c58f32",
+      "bounds_mm": [
+        [
+          32.65,
+          20.9,
+          -5.375
+        ],
+        [
+          45.15,
+          33.225,
+          2.075
+        ]
+      ],
+      "sha256": "87c3fc93cd0ac9b70fd911a37da6e383560bb3cd305d4d8c460c3031ef03e2cb"
+    },
+    {
+      "name": "FRONT_FOAM",
+      "label": "0.5 mm front perimeter gasket",
+      "file": "front_foam.glb",
+      "printed": false,
+      "color": "#333333",
+      "bounds_mm": [
+        [
+          -45.15,
+          -84.9,
+          -7.05
+        ],
+        [
+          125.05,
+          26.3,
+          -6.55
+        ]
+      ],
+      "sha256": "6225c3e64e3debe7da4d2cf8a0506417e5e7518582ec8ee4d52c145ae6b1399b"
+    },
+    {
+      "name": "REAR_FOAM",
+      "label": "2 mm rear perimeter support",
+      "file": "rear_foam.glb",
+      "printed": false,
+      "color": "#333333",
+      "bounds_mm": [
+        [
+          -45.15,
+          -84.9,
+          -5.3
+        ],
+        [
+          125.05,
+          26.3,
+          -3.3
+        ]
+      ],
+      "sha256": "6ca218592f60792d0409bd01a741ad47de9de80047d8a45df9fc58fde3ce767e"
+    },
+    {
+      "name": "CASE_SCREW_1",
+      "label": "M3 x 14 case screw",
+      "file": "case_screw_1.glb",
+      "printed": false,
+      "color": "#a4adb8",
+      "bounds_mm": [
+        [
+          -40.85,
+          33.7,
+          -5.45
+        ],
+        [
+          -35.25,
+          39.3,
+          10.15
+        ]
+      ],
+      "sha256": "e1ce93f02a43cca5098ec00e903009dec6b3586aec98704f651907fa782c227a"
+    },
+    {
+      "name": "CASE_SCREW_2",
+      "label": "M3 x 14 case screw",
+      "file": "case_screw_2.glb",
+      "printed": false,
+      "color": "#a4adb8",
+      "bounds_mm": [
+        [
+          -40.85,
+          -91.8,
+          -5.45
+        ],
+        [
+          -35.25,
+          -86.2,
+          10.15
+        ]
+      ],
+      "sha256": "14b72b25aa8238b7e8ea748265661a5001f8febecb700f41eee096a613f5aa0a"
+    },
+    {
+      "name": "CASE_SCREW_3",
+      "label": "M3 x 14 case screw",
+      "file": "case_screw_3.glb",
+      "printed": false,
+      "color": "#a4adb8",
+      "bounds_mm": [
+        [
+          115.15,
+          33.7,
+          -5.45
+        ],
+        [
+          120.75,
+          39.3,
+          10.15
+        ]
+      ],
+      "sha256": "fe6cd819c82df4ee9bd520b9241000254fc4571881908e5e476e0ba64e97c69f"
+    },
+    {
+      "name": "CASE_SCREW_4",
+      "label": "M3 x 14 case screw",
+      "file": "case_screw_4.glb",
+      "printed": false,
+      "color": "#a4adb8",
+      "bounds_mm": [
+        [
+          115.15,
+          -91.8,
+          -5.45
+        ],
+        [
+          120.75,
+          -86.2,
+          10.15
+        ]
+      ],
+      "sha256": "f327cc9a7f2b6f8824a6ad19a1b4f5da37d7ea01fe306c2f2df20ab8b3539c60"
+    },
+    {
+      "name": "PCB_SCREW_1",
+      "label": "M3 x 4 PCB screw",
+      "file": "pcb_screw_1.glb",
+      "printed": false,
+      "color": "#a4adb8",
+      "bounds_mm": [
+        [
+          -47.8,
+          -27.8,
+          -3.2
+        ],
+        [
+          -42.2,
+          -22.2,
+          2.4
+        ]
+      ],
+      "sha256": "270bd1c5257bdadb11824b69d54bd030a942047fab1ff30cc053847b369068ad"
+    },
+    {
+      "name": "PCB_SCREW_2",
+      "label": "M3 x 4 PCB screw",
+      "file": "pcb_screw_2.glb",
+      "printed": false,
+      "color": "#a4adb8",
+      "bounds_mm": [
+        [
+          -47.8,
+          22.2,
+          -3.2
+        ],
+        [
+          -42.2,
+          27.8,
+          2.4
+        ]
+      ],
+      "sha256": "4d536321224d427f8e6a5c85e93d74cf1e2fe9c8aa006e24ea7cecdd712eb684"
+    },
+    {
+      "name": "PCB_SCREW_3",
+      "label": "M3 x 4 PCB screw",
+      "file": "pcb_screw_3.glb",
+      "printed": false,
+      "color": "#a4adb8",
+      "bounds_mm": [
+        [
+          42.2,
+          -27.8,
+          -3.2
+        ],
+        [
+          47.8,
+          -22.2,
+          2.4
+        ]
+      ],
+      "sha256": "e57055e5ac02cd7a6e7bc40e5e2b6a3adff5713d448b9014afcb430560e95ae0"
+    },
+    {
+      "name": "PCB_SCREW_4",
+      "label": "M3 x 4 PCB screw",
+      "file": "pcb_screw_4.glb",
+      "printed": false,
+      "color": "#a4adb8",
+      "bounds_mm": [
+        [
+          20.2,
+          22.2,
+          -3.2
+        ],
+        [
+          25.8,
+          27.8,
+          2.4
+        ]
+      ],
+      "sha256": "0f3d0f8e182a2c34e25fc961a163f8cc5bf7d1bba9744cfe1ab9a053b49e57fc"
+    }
+  ],
+  "source_stl_sha256": {
+    "front-bezel.stl": "c0897b276065c6e028b221cba767f411f9050fac80ef61182bd891e54bbdeedf",
+    "panel-carrier.stl": "2ee085e433f8e4ec776a7167b56d693b2745f6574a68b477389558caeffca5c7",
+    "rear-cover.stl": "ecad07faad2536ae9262ac78106a85f2fd38ef13916a33b1122513af4f94496d",
+    "desk-stand.stl": "4ec83803c78f4e8d870a18061ca0e04a1d53eba3a1805658347b4c153754889c",
+    "pcb-reference-assembly.stl": "c299124d066fc3ef40bb808e3eca5567ca34016039409d65afc8e8f335f4f7e4"
+  },
+  "notes": [
+    "Viewer meshes derive from the existing print files; PCB copper coordinates are unchanged.",
+    "The cradle is placed using the inverse of the existing 15-degree case pose.",
+    "Fasteners are nominal envelopes; the panel face shows the included example image.",
+    "Physical print, FPC insertion and USB plug fit remain untested."
+  ]
+}
