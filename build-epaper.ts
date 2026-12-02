@@ -10,7 +10,12 @@ const render=j.filter((e:any)=>e.type.endsWith('_error')||e.type.endsWith('_warn
 const checks=await runAllChecks(j)
 writeFileSync('output/epaper.circuit.json',JSON.stringify(j))
 writeFileSync('output/epaper.checks.json',JSON.stringify({render,checks},null,2))
-writeFileSync('output/epaper.pcb.svg',convertCircuitJsonToPcbSvg(views,{layer:'top',showSolderMask:true}))
+writeFileSync('output/epaper.pcb.svg',convertCircuitJsonToPcbSvg(views,{
+  layer:'top',showSolderMask:true,backgroundColor:'#15181b',
+  colorOverrides:{copper:{top:'#c6a66b'},drill:'#15181b',substrate:'#1c2023',
+    soldermask:{top:'#24282b'},soldermaskWithCopperUnderneath:{top:'#303639'},
+    soldermaskOverCopper:{top:'#303639'},silkscreen:{top:'#efece1'}},
+}))
 writeFileSync('output/epaper.schematic.svg',convertCircuitJsonToStackedSchematicSheetsSvg(views))
 console.log('epaper',render.length,'render findings',checks.length,'check findings')
 if(render.length||checks.length)process.exitCode=1
