@@ -1,6 +1,6 @@
 # Basic USB-C devices
 
-Ten USB-C boards, including a computer-powered four-port USB 2.0 hub, designed in tscircuit. The six original input modules and the buzzer are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
+Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, plus a standalone 7.5-inch e-paper controller, designed in tscircuit. The six original input modules and the buzzer are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
 
 | Board | Interface | Host reading |
 |---|---|---|
@@ -11,11 +11,22 @@ Ten USB-C boards, including a computer-powered four-port USB 2.0 hub, designed i
 | Absolute-position dial | CH552E + ALPS RK09K1130D62 10 kΩ linear potentiometer | Absolute 0–255 reading / calibrated 0–100% |
 | Distance | CH341T + VL53L0CXV0DH/1 | millimeters and threshold state; target 30–300 mm |
 | Display adapter | CH552T + ILI9488 50-pin parallel LCD interface | Host sends RGB565 pixels and commands over USB CDC |
+| E-paper display | RP2354B + GDEY075T7 7.5-inch raw 800 × 480 panel | Host sends monochrome images and partial-refresh commands over USB CDC |
 | USB resetter | RP2040 + TPS22918, adapted from seveibar/usb-reseter | Host switches downstream USB power, passthrough data |
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | Four-port hub | CH334F + four TUSB321AI USB-C controllers | One upstream + four downstream USB-C ports, USB 2.0, computer-powered |
 
 The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm routing slots, tooling holes, and exposed 1 mm fiducials. Each board has four 2.2 mm non-plated M2 clearance holes, 2.5 mm in from each edge, with 4.6 mm diameter copper and placement keepouts for screw heads. All assembled parts are on the top side. The boards are independent USB devices; the panel is a manufacturing panel, not a USB hub.
+
+## Standalone 7.5-inch e-paper display
+
+`epaper/index.circuit.tsx` defines [rushabhcodes/usb-c-e-paper-display Rev D](https://github.com/rushabhcodes/usb-c-e-paper-display/releases/tag/v1.4.0): an RP2354B controller with internal flash and onboard power circuitry for the separately purchased **Good Display GDEY075T7, 7.5-inch, 800 × 480 monochrome raw panel**. The **100 × 60 mm, four-layer, 1.6 mm** board has top-side assembly, four 3.2 mm mounting holes and controlled-rise USB power. It is separate from the ten-board two-layer panels.
+
+The editable board, local trace/via paths and component imports are in `epaper/product/` and `epaper/imports/`. Run `bun run build:epaper` to install its frozen dependencies, refresh supplier inventory and route the TSX with the built-in tscircuit router, then regenerate the [PCB](output/epaper.pcb.png), [five-sheet schematic](output/epaper.schematic.svg) and viewer JSON. No generated layout JSON is used as a routing input. The board's existing Core patch is kept local to this subproject for inner-layer via ports and routed-net attribution. `bun run check:epaper` typechecks these sources and is also called by `bun run check`.
+
+Select `output/epaper.circuit.json` in the site's board picker for the assembly, system and drawing views. The four JSON files in `epaper/enclosure/` are required model/geometry inputs for those views; other CAD exports and release archives remain in the [original project](https://github.com/rushabhcodes/usb-c-e-paper-display/tree/5415f4516c3fe090b96c1311866773837579bb01).
+
+The [USB firmware and Python image sender](https://github.com/rushabhcodes/usb-c-e-paper-display/blob/v1.4.0/firmware/README.md), [18 mm enclosure and drawings](https://github.com/rushabhcodes/usb-c-e-paper-display/blob/v1.4.0/enclosure/README.md), and [JLCPCB files and ordering guide](https://github.com/rushabhcodes/usb-c-e-paper-display/tree/v1.4.0/manufacturing) remain in that project. Use a direct computer USB data port initially; the hub's 100 mA-per-port budget is unverified for this device. CAD checks passed; USB/display operation and enclosure fit await physical validation. The imported design retains its [MIT license](references/epaper/LICENSE).
 
 ## Enclosure interface
 
