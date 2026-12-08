@@ -649,6 +649,198 @@
       "class": "Extended Part",
       "available_order_quantity": 5744,
       "stock_checked_at": "2026-11-09T01:10:57.010333+00:00"
+    },
+    {
+      "lcsc": "C105580",
+      "mpn": "RC0603FR-075K1L",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C105580"
+    },
+    {
+      "lcsc": "C106235",
+      "mpn": "RC0402FR-071KL",
+      "package": "0402",
+      "url": "https://jlcpcb.com/partdetail/C106235"
+    },
+    {
+      "lcsc": "C139797",
+      "mpn": "SKRPACE010",
+      "package": "SMD-4P,4.2x3.2mm",
+      "url": "https://jlcpcb.com/partdetail/C139797"
+    },
+    {
+      "lcsc": "C144667",
+      "mpn": "AC0603FR-0733RL",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C144667"
+    },
+    {
+      "lcsc": "C1538",
+      "mpn": "0402B472K500NT",
+      "package": "0402",
+      "url": "https://jlcpcb.com/partdetail/C1538"
+    },
+    {
+      "lcsc": "C1548",
+      "mpn": "0402CG150J500NT",
+      "package": "0402",
+      "url": "https://jlcpcb.com/partdetail/C1548"
+    },
+    {
+      "lcsc": "C1549",
+      "mpn": "0402CG180J500NT",
+      "package": "0402",
+      "url": "https://jlcpcb.com/partdetail/C1549"
+    },
+    {
+      "lcsc": "C15850",
+      "mpn": "CL21A106KAYNNNE",
+      "package": "0805",
+      "url": "https://jlcpcb.com/partdetail/C15850"
+    },
+    {
+      "lcsc": "C1779",
+      "mpn": "CL21A475KAQNNNE",
+      "package": "0805",
+      "url": "https://jlcpcb.com/partdetail/C1779"
+    },
+    {
+      "lcsc": "C189700",
+      "mpn": "532610271",
+      "package": "SMD,P=1.25mm,Surface Mount\uff0cRight Angle",
+      "url": "https://jlcpcb.com/partdetail/C189700"
+    },
+    {
+      "lcsc": "C19190864",
+      "mpn": "SPH0645LM4H-B-8",
+      "package": "SMD",
+      "url": "https://jlcpcb.com/partdetail/C19190864"
+    },
+    {
+      "lcsc": "C20625731",
+      "mpn": "ABM8-272-T3",
+      "package": "SMD3225-4P",
+      "url": "https://jlcpcb.com/partdetail/C20625731"
+    },
+    {
+      "lcsc": "C22369815",
+      "mpn": "RCA03100KFLF",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C22369815"
+    },
+    {
+      "lcsc": "C23733",
+      "mpn": "CL05A475MP5NRNC",
+      "package": "0402",
+      "url": "https://jlcpcb.com/partdetail/C23733"
+    },
+    {
+      "lcsc": "C25100",
+      "mpn": "0402WGF270JTCE",
+      "package": "0402",
+      "url": "https://jlcpcb.com/partdetail/C25100"
+    },
+    {
+      "lcsc": "C2682775",
+      "mpn": "X32258MOB4SI",
+      "package": "SMD3225-4P",
+      "url": "https://jlcpcb.com/partdetail/C2682775"
+    },
+    {
+      "lcsc": "C2868951",
+      "mpn": "TLV75528PDBVR",
+      "package": "SOT-23-5",
+      "url": "https://jlcpcb.com/partdetail/C2868951"
+    },
+    {
+      "lcsc": "C2877863",
+      "mpn": "TLV75518PDBVR",
+      "package": "SOT-23-5",
+      "url": "https://jlcpcb.com/partdetail/C2877863"
+    },
+    {
+      "lcsc": "C2897300",
+      "mpn": "CL05A225KQ5NNNC",
+      "package": "0402",
+      "url": "https://jlcpcb.com/partdetail/C2897300"
+    },
+    {
+      "lcsc": "C3015156",
+      "mpn": "CSA0603X5R105K160JT",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C3015156"
+    },
+    {
+      "lcsc": "C3020560",
+      "mpn": "USB4105-GF-A",
+      "package": "SMD",
+      "url": "https://jlcpcb.com/partdetail/C3020560"
+    },
+    {
+      "lcsc": "C307463",
+      "mpn": "CL10A225KL8NNNC",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C307463"
+    },
+    {
+      "lcsc": "C324082",
+      "mpn": "TXS0102DCTR",
+      "package": "SSOP-8",
+      "url": "https://jlcpcb.com/partdetail/C324082"
+    },
+    {
+      "lcsc": "C324767",
+      "mpn": "RC-02K4702FT",
+      "package": "0402",
+      "url": "https://jlcpcb.com/partdetail/C324767"
+    },
+    {
+      "lcsc": "C404027",
+      "mpn": "TLV75533PDBVR",
+      "package": "SOT-23-5",
+      "url": "https://jlcpcb.com/partdetail/C404027"
+    },
+    {
+      "lcsc": "C41378174",
+      "mpn": "RP2354A",
+      "package": "QFN-60(7x7)",
+      "url": "https://jlcpcb.com/partdetail/C41378174"
+    },
+    {
+      "lcsc": "C42411119",
+      "mpn": "AOTA-B201610S3R3-101-T",
+      "package": "0806",
+      "url": "https://jlcpcb.com/partdetail/C42411119"
+    },
+    {
+      "lcsc": "C49188393",
+      "mpn": "CH32V317WCU6",
+      "package": "QFN-68(8x8)mm",
+      "url": "https://jlcpcb.com/partdetail/C49188393"
+    },
+    {
+      "lcsc": "C6947608",
+      "mpn": "FH19SC-24S-0.5SH(09)",
+      "package": "SMD,P=0.5mm,Surface Mount\uff0cRight Angle",
+      "url": "https://jlcpcb.com/partdetail/C6947608"
+    },
+    {
+      "lcsc": "C7813",
+      "mpn": "SN74LVC125APWR",
+      "package": "TSSOP-14",
+      "url": "https://jlcpcb.com/partdetail/C7813"
+    },
+    {
+      "lcsc": "C882718",
+      "mpn": "SN74AXC8T245PWR",
+      "package": "TSSOP-24",
+      "url": "https://jlcpcb.com/partdetail/C882718"
+    },
+    {
+      "lcsc": "C910544",
+      "mpn": "MAX98357AETE+T",
+      "package": "TQFN-16-EP(3x3)",
+      "url": "https://jlcpcb.com/partdetail/C910544"
     }
   ],
   "external_items": [

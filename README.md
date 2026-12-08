@@ -1,6 +1,6 @@
 # Basic USB-C devices
 
-Ten USB-C boards, including a computer-powered four-port USB 2.0 hub, designed in tscircuit. The six original input modules and the buzzer are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
+Twelve USB-C boards, including a computer-powered four-port USB 2.0 hub, designed in tscircuit. The six original input modules and the buzzer are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
 
 | Board | Interface | Host reading |
 |---|---|---|
@@ -14,6 +14,8 @@ Ten USB-C boards, including a computer-powered four-port USB 2.0 hub, designed i
 | USB resetter | RP2040 + TPS22918, adapted from seveibar/usb-reseter | Host switches downstream USB power, passthrough data |
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | Four-port hub | CH334F + four TUSB321AI USB-C controllers | One upstream + four downstream USB-C ports, USB 2.0, computer-powered |
+| USB camera | CH32V317WCU6 + Seeed OV5640 5 MP autofocus flex | USB Video Class planned. Capture and streaming need hardware validation. |
+| USB audio | RP2354A + onboard I²S microphone + [8 Ω, 1.5 W PicoBlade speaker](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CES-30207-158L120-67/12424502) | USB Audio after firmware bring-up |
 
 The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm routing slots, tooling holes, and exposed 1 mm fiducials. Each board has four 2.2 mm non-plated M2 clearance holes, 2.5 mm in from each edge, with 4.6 mm diameter copper and placement keepouts for screw heads. All assembled parts are on the top side. The boards are independent USB devices; the panel is a manufacturing panel, not a USB hub.
 
@@ -27,7 +29,7 @@ The maintained toggle uses [C496154](https://jlcpcb.com/partdetail/C496154), a p
 
 The dial uses [C470754](https://jlcpcb.com/partdetail/C470754), an ALPS EC11E15244B2 continuous encoder, centered at (0, 6.5) mm. It has 30 detents, 15 pulses per revolution, a push switch, and a 6 mm D-shaft with 4.5 mm flat dimension. ALPS specifies 20 mm shaft length from the case datum; shaft tip is approximately 24.5 mm above PCB top. `mechanical/dial-knob.scad` and `.stl` provide an 18 mm printed knob with an 8 mm-deep D socket and adjustable 0.25 mm clearance. Print a fit coupon first. Leave at least 1.5 mm axial travel plus tolerance if using the push function. The PCB footprint was corrected to the ALPS drawing 3 (2.5 mm contact pitch, 11 mm anchor-center spacing, A/B/C at −7.5 mm and D/E at +7 mm from the anchor centerline).
 
-The v0.0.5 stock/cost audit and revised BOM are documented in [SOURCING-AUDIT.md](SOURCING-AUDIT.md). All 55 selected PCB part numbers had sufficient available quantity for five panels on 2026-11-09. Estimated component cost is $33.14 per panel, before assembly and other services. Use the revised BOM and CPL with the revised Gerbers.
+The November 9 [stock and cost audit](SOURCING-AUDIT.md) covers the original ten boards. Use the current Panel4 BOM and CPL with the four-layer Gerbers.
 
 The absolute-position dial uses [C470399](https://jlcpcb.com/partdetail/ALPSALPINE-RK09K1130D62/C470399), an ALPS RK09K1130D62 10 kΩ linear potentiometer with 300° ±5° mechanical travel and a 20 mm-high, 6 mm-diameter knurled plastic shaft. The shaft center is (0, 6.5) mm. `mechanical/position-knob.stl` has a 6 mm round friction-fit socket for its 7 mm knurled section; adjust `shaft_style="round"` and `round_diameter` in `dial-knob.scad` to suit printing tolerances. This potentiometer has no push switch. It retains physical position without power.
 
@@ -64,7 +66,7 @@ The absolute-position board uses a VCC-referenced 8-bit ADC, a 220 Ω / 100 nF w
 
 ## Schematics
 
-Each board has exactly one populated schematic sheet (A4, or A2 for the wider inherited resetter diagram). All components and wiring are children of that sheet, so they render in the interactive viewer. The panel4 viewer contains ten sheets, one per independent board, with references matching the fabrication panel. `make-viewer.ts` combines those schematic drawings with the unchanged manufacturing geometry and verifies sheet membership and CAD checks.
+Each board has exactly one populated schematic sheet (A4, or A2 for the wider inherited resetter diagram). All components and wiring are children of that sheet, so they render in the interactive viewer. The panel4 viewer contains twelve sheets, one per independent board, with references matching the fabrication panel. `make-viewer.ts` combines those schematic drawings with the unchanged manufacturing geometry and verifies sheet membership and CAD checks.
 
 ## Files and reproducibility
 
@@ -80,14 +82,16 @@ Run with Bun 1.4.0 or compatible:
 
 ```sh
 bun install
+bun install --cwd media --frozen-lockfile
 bun run build
+bun run build:panel4
 bun run check
 bun run test
 ```
 
-`compose-panel.ts` translates each checked board, preserving all copper, drills, component attributes and schematic sheets without rerouting. `export.tsx` converts the selected six-, seven-, or ten-board design into one physical fabrication-panel outline, merges touching routing slots, and assigns unique references and net names. It preserves routed copper. This normalization is needed because the standalone checks API applies the first board outline to the entire input; running it directly on unrelated board envelopes produces false edge-clearance findings. Individual boards run the full `runAllChecks` suite. The fabrication panel runs the same suite with connector orientation evaluated against each retained module outline: connectors are used after depanelization, and the upstream rule otherwise compares them to the outer manufacturing rails. A reversed-connector regression verifies that this scoped check still catches real orientation errors. Individual schematics are checked before the manufacturing export removes schematic drawing records.
+`compose-panel.ts` translates each checked board, preserving all copper, drills, component attributes and schematic sheets without rerouting. `export.tsx` converts the selected six-, seven-, or twelve-board design into one physical fabrication-panel outline, merges touching routing slots, and assigns unique references and net names. It preserves routed copper. This normalization is needed because the standalone checks API applies the first board outline to the entire input; running it directly on unrelated board envelopes produces false edge-clearance findings. Individual boards run the full `runAllChecks` suite. The fabrication panel runs the same suite with connector orientation evaluated against each retained module outline: connectors are used after depanelization, and the upstream rule otherwise compares them to the outer manufacturing rails. A reversed-connector regression verifies that this scoped check still catches real orientation errors. Individual schematics are checked before the manufacturing export removes schematic drawing records.
 
-The build also verifies power and USB pin connectivity, distinct CC resistors and USB data nets, switch polarity connections, two layers, minimum trace widths, exact via sizes, unique references, and JLCPCB part coverage. Python tests cover debounce, polarity, invalid readings and distance hysteresis. These are CAD/software checks: no physical boards have been fabricated or tested, and no JLCPCB order-specific DFM review has been run. Review the assembler's component orientation preview, especially the USB connectors, switch, crystal, and optical sensor.
+The build also verifies power and USB pin connectivity, distinct CC resistors and USB data nets, switch polarity connections, layer counts, minimum trace widths, exact via sizes, unique references, and JLCPCB part coverage. Python tests cover debounce, polarity, invalid readings and distance hysteresis. These are CAD/software checks: no physical boards have been fabricated or tested, and no JLCPCB order-specific DFM review has been run. Review the assembler's component orientation preview, especially the USB connectors, switch, crystal, and optical sensor.
 
 ## Computer connection
 
@@ -136,10 +140,10 @@ bun run build:panel2
 bun run check
 bun run test
 tsci check output/hub.circuit.json
-tsci build --site --use-cdn-javascript
+tsci build --ci
 ```
 
-The default published preview uses the checked, routed `output/panel4.viewer.circuit.json`. All TSX design sources, firmware, host tools and generated manufacturing files are included. `tscircuit.config.json` lists each board and all four panels for the site viewer.
+The site build generates Panel4 before loading its default preview. `bun run build:panel4` writes the current preview, Gerbers, BOM, and placement files to `output/panel4-build/`. The workflow publishes the fabrication ZIP and Circuit JSON as its Panel4 artifact. `tscircuit.config.json` lists each board and all four panels for the site viewer.
 
 ## Hub-inclusive panel
 
@@ -147,9 +151,9 @@ The default published preview uses the checked, routed `output/panel4.viewer.cir
 
 Run `bun run build:panel3` after building the individual boards. The exported panel preserves every checked route, includes breakaway tabs and tooling features, and provides seven schematic sheets (one per board). The hub schematic uses explicit functional sections; validation rejects overlapping schematic symbols as well as electrical and PCB errors.
 
-## Panel4: ten boards
+## Panel4 with twelve boards
 
-`panel4.tsx` packs all ten boards into **112 × 140 mm**, with 3 mm routed channels, breakaway mouse-bite tabs and 5 mm solid handling rails. `pack-panel4.py` exhaustively searches guillotine arrangements with quarter-turn rotations; this is the minimum area within that search class. It is a fabrication panel: depanelize and connect modules separately. The four-port hub connects up to four devices at once, not all nine peripherals.
+`panel4.tsx` packs twelve boards into a **112 × 188 mm, four-layer** fabrication panel with 3 mm routed channels and breakaway mouse-bite tabs. The **44 × 39 mm** camera and **32 × 32 mm** audio boards share the top row. Depanelize and connect the modules separately. The hub has four downstream ports.
 
 The display adapter uses the 8-bit ILI9488 interface from [abse/gameboy-advance@0.0.45](https://tscircuit.com/abse/gameboy-advance). Its **32 × 42 mm** PCB retains the common four-hole M2 pattern. The actual 3.5-inch LCD is larger and mounts separately. Order the **BuyDisplay ER-TFT035IPS-6 non-touch LCD** separately; it is not a JLCPCB component. The adapter supports host-controlled images through USB CDC, not an operating-system monitor interface. The 100 Ω backlight resistor intentionally limits brightness to fit the low-power budget. See [display provenance](references/display/README.md) and [firmware and host instructions](firmware/USB-OUTPUTS.md).
 
@@ -161,6 +165,7 @@ The **24 × 30 mm buzzer** has the common four M2 holes and a 5 V active 2.8 kHz
 bun run build:display
 bun run build:buzzer
 bun run build:resetter
+bun install --cwd media --frozen-lockfile
 bun run build:panel4
 bun run check
 bun run check:physical
@@ -170,7 +175,7 @@ tsci check output/buzzer.circuit.json
 tsci check output/resetter.circuit.json
 ```
 
-Panel4 validation checks all ten populated schematic sheets, 40 mounting holes, routing continuity, exact copper transformations including pad/slot rotation, and 0.30/0.60 mm vias. The display and buzzer firmware compile with CH55xDuino 0.0.26; host/parser regression tests exercise the actual C frame parser. Firmware has not been tested on hardware. JLCPCB eligibility is recorded in `references/new-parts-jlcpcb.json`: every newly added PCB part is Economic-compatible, but the existing distance sensor still requires Standard assembly. The display glass is an external purchase.
+Panel4 validation checks twelve populated schematic sheets, 48 mounting holes, and exact copper transformations including pad and slot rotation. The 0.30 mm via drills use 0.45 mm lands on the camera and audio boards and 0.60 mm lands on the original boards. The display and buzzer firmware compile with CH55xDuino 0.0.26; host/parser regression tests exercise the actual C frame parser. Firmware has not been tested on hardware. JLCPCB eligibility for the original boards is recorded in `references/new-parts-jlcpcb.json`. The distance sensor requires Standard assembly. The display glass is an external purchase.
 
 ## Computer-controlled status LEDs
 

@@ -1,18 +1,16 @@
 import layout from './panel4-layout.json'
-import preview from './output/panel4.viewer.circuit.json'
-// Run bun run build:panel4 after changing the layout. The published entry uses
-// the checked composite, preserving all copper and one sheet per module.
 export const panelSize=layout.panelSize
-export const modules=[...layout.modules].sort((a,b)=>['limit','button','toggle','dial','position','distance','hub','display','resetter','buzzer'].indexOf(a.name)-['limit','button','toggle','dial','position','distance','hub','display','resetter','buzzer'].indexOf(b.name))
-export const circuitJson=preview
-export function PanelFrame(){const {width:w,height:h}=panelSize;return <board {...panelSize} layers={2} thickness={1.6}>
+const moduleOrder=['limit','button','toggle','dial','position','distance','hub','display','resetter','buzzer','camera','audio']
+export const modules=[...layout.modules].sort((a,b)=>moduleOrder.indexOf(a.name)-moduleOrder.indexOf(b.name))
+export function PanelFrame(){const {width:w,height:h}=panelSize;return <board {...panelSize} layers={4} thickness={1.6}>
  <schematicsheet name="mechanical_frame"/>
- {modules.flatMap((b,i)=>{
+ {modules.flatMap((b)=>{
   // Breakaway tabs follow each board's original side edges, so rotating a
   // board never puts perforations through its USB or display connector.
   const quarter=Math.abs(b.rotation/90)%2===1
   const ow=quarter?b.h:b.w,oh=quarter?b.w:b.h
-  const tabs=b.name==='hub'?[-11,11]:b.name==='display'?[-10,10]:b.name==='resetter'?[-16,10]:[-7,7]
+  const tabs=b.name==='hub'?[-11,11]:b.name==='display'?[-10,10]:b.name==='resetter'?[-16,10]:
+   b.name==='audio'?[-8.5,10.5]:b.name==='camera'?[-12.5,11.5]:[-7,7]
   const angle=b.rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
   const p=(x:number,y:number)=>({pcbX:b.x+c*x-s*y,pcbY:b.y+s*x+c*y})
   const rect=(x:number,y:number,w:number,h:number)=><cutout shape="rect" {...p(x,y)} width={quarter?h:w} height={quarter?w:h}/>

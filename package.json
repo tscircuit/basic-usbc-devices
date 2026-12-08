@@ -14,7 +14,9 @@
     "build:display": "bun build.tsx display && bun export-module.ts display && bun render.ts display",
     "build:buzzer": "bun build.tsx buzzer && bun export-module.ts buzzer && bun render.ts buzzer",
     "build:resetter": "bun build-resetter.ts && bun export-module.ts resetter && bun render.ts resetter",
-    "build:panel4": "bun export.tsx panel4 && bun make-viewer.ts panel4 && bun verify-panel4.ts && bun render.ts panel4",
+    "build:panel4": "bun run build:media && bun export.tsx panel4 && bun make-viewer.ts panel4 && bun verify-panel4.ts && bun render.ts panel4",
+    "build:media": "bun run --cwd media build",
+    "check:media": "bun run --cwd media check",
     "check:sourcing": "python3 audit-bom.py",
     "brand": "bun refresh-branding.ts"
   },
@@ -23,7 +25,7 @@
     "@tscircuit/circuit-json-util": "0.0.128",
     "@tscircuit/checks": "0.0.268",
     "circuit-to-svg": "0.0.455",
-    "circuit-json-to-gerber": "0.0.120",
+    "circuit-json-to-gerber": "0.0.126",
     "react": "19.2.6",
     "polygon-clipping": "0.15.7",
     "@resvg/resvg-js": "2.6.2",
@@ -39,7 +41,7 @@
     "typescript": "5.9.3"
   },
   "version": "0.0.8",
-  "description": "Ten compact USB-C devices and a packed ten-board manufacturing panel",
+  "description": "Twelve USB-C devices on a four-layer manufacturing panel",
   "repository": {
     "type": "git",
     "url": "https://github.com/tscircuit/basic-usbc-devices.git"

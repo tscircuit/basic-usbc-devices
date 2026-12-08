@@ -1,13 +1,13 @@
 {
   "panelSize": {
     "width": 112,
-    "height": 140
+    "height": 188
   },
   "modules": [
     {
       "name": "hub",
       "x": -27.0,
-      "y": -40.0,
+      "y": -64.0,
       "w": 42,
       "h": 44,
       "rotation": 90
@@ -15,7 +15,7 @@
     {
       "name": "display",
       "x": -27.0,
-      "y": 1.0,
+      "y": -23.0,
       "w": 42,
       "h": 32,
       "rotation": 90
@@ -23,7 +23,7 @@
     {
       "name": "resetter",
       "x": -27.0,
-      "y": 41.0,
+      "y": 17.0,
       "w": 42,
       "h": 42,
       "rotation": 90
@@ -31,7 +31,7 @@
     {
       "name": "toggle",
       "x": 9.0,
-      "y": -47.0,
+      "y": -71.0,
       "w": 24,
       "h": 30,
       "rotation": 0
@@ -39,7 +39,7 @@
     {
       "name": "dial",
       "x": 9.0,
-      "y": -14.0,
+      "y": -38.0,
       "w": 24,
       "h": 30,
       "rotation": 0
@@ -47,7 +47,7 @@
     {
       "name": "button",
       "x": 36.0,
-      "y": -47.0,
+      "y": -71.0,
       "w": 24,
       "h": 30,
       "rotation": 0
@@ -55,7 +55,7 @@
     {
       "name": "position",
       "x": 36.0,
-      "y": -14.0,
+      "y": -38.0,
       "w": 24,
       "h": 30,
       "rotation": 0
@@ -63,7 +63,7 @@
     {
       "name": "limit",
       "x": 9.0,
-      "y": 19.0,
+      "y": -5.0,
       "w": 24,
       "h": 30,
       "rotation": 0
@@ -71,7 +71,7 @@
     {
       "name": "distance",
       "x": 36.0,
-      "y": 19.0,
+      "y": -5.0,
       "w": 24,
       "h": 30,
       "rotation": 0
@@ -79,11 +79,27 @@
     {
       "name": "buzzer",
       "x": 12.0,
-      "y": 49.0,
+      "y": 25.0,
       "w": 30,
       "h": 24,
       "rotation": 90
+    },
+    {
+      "name": "camera",
+      "x": -17.5,
+      "y": 66.5,
+      "w": 44,
+      "h": 39,
+      "rotation": 0
+    },
+    {
+      "name": "audio",
+      "x": 23.5,
+      "y": 63.0,
+      "w": 32,
+      "h": 32,
+      "rotation": 0
     }
   ],
-  "method": "Exhaustive Pareto-pruned guillotine packing with 90-degree rotations, 3 mm channels, 8 mm outer margins; minimal area in this search class."
+  "method": "Preserve the packed ten-device group. Add a media row with 3 mm routing channels, a 3 mm solid rail between the groups, and 8 mm board-to-outline margins."
 }

@@ -1,6 +1,7 @@
 {
-  "mainEntrypoint": "output/panel4.viewer.circuit.json",
-  "siteDefaultComponentPath": "output/panel4.viewer.circuit.json",
+  "prebuildCommand": "bun install --cwd media --frozen-lockfile && bun run build:panel4",
+  "mainEntrypoint": "output/panel4-build/panel4.viewer.circuit.json",
+  "siteDefaultComponentPath": "output/panel4-build/panel4.viewer.circuit.json",
   "includeBoardFiles": [
     "output/limit.circuit.json",
     "output/button.circuit.json",
@@ -15,7 +16,9 @@
     "output/display.circuit.json",
     "output/resetter.circuit.json",
     "output/buzzer.circuit.json",
-    "output/panel4.viewer.circuit.json"
+    "output/panel4-build/panel4.viewer.circuit.json",
+    "output/panel4-build/camera.circuit.json",
+    "output/panel4-build/audio.circuit.json"
   ],
   "ignoredFiles": [
     "references/hub/*.pdf",
