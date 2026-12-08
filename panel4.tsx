@@ -10,7 +10,7 @@ export function PanelFrame(){const {width:w,height:h}=panelSize;return <board {.
   const quarter=Math.abs(b.rotation/90)%2===1
   const ow=quarter?b.h:b.w,oh=quarter?b.w:b.h
   const tabs=b.name==='hub'?[-11,11]:b.name==='display'?[-10,10]:b.name==='resetter'?[-16,10]:
-   b.name==='audio'?[-11,13]:b.name==='camera'?[-12.5,11.5]:[-7,7]
+   b.name==='audio'?[-8.5,10.5]:b.name==='camera'?[-12.5,11.5]:[-7,7]
   const angle=b.rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle)
   const p=(x:number,y:number)=>({pcbX:b.x+c*x-s*y,pcbY:b.y+s*x+c*y})
   const rect=(x:number,y:number,w:number,h:number)=><cutout shape="rect" {...p(x,y)} width={quarter?h:w} height={quarter?w:h}/>

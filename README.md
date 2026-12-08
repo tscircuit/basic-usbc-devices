@@ -14,8 +14,8 @@ Twelve USB-C boards, including a computer-powered four-port USB 2.0 hub, designe
 | USB resetter | RP2040 + TPS22918, adapted from seveibar/usb-reseter | Host switches downstream USB power, passthrough data |
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | Four-port hub | CH334F + four TUSB321AI USB-C controllers | One upstream + four downstream USB-C ports, USB 2.0, computer-powered |
-| USB camera | CH32V317WCU6 + Seeed OV5640 flex | USB Video Class after firmware bring-up |
-| USB audio | RP2354A + onboard I²S microphone + PicoBlade speaker output | USB Audio after firmware bring-up |
+| USB camera | CH32V317WCU6 + Seeed OV5640 5 MP autofocus flex | USB Video Class planned. Capture and streaming need hardware validation. |
+| USB audio | RP2354A + onboard I²S microphone + [8 Ω, 1.5 W PicoBlade speaker](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CES-30207-158L120-67/12424502) | USB Audio after firmware bring-up |
 
 The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm routing slots, tooling holes, and exposed 1 mm fiducials. Each board has four 2.2 mm non-plated M2 clearance holes, 2.5 mm in from each edge, with 4.6 mm diameter copper and placement keepouts for screw heads. All assembled parts are on the top side. The boards are independent USB devices; the panel is a manufacturing panel, not a USB hub.
 
@@ -153,7 +153,7 @@ Run `bun run build:panel3` after building the individual boards. The exported pa
 
 ## Panel4 with twelve boards
 
-`panel4.tsx` packs twelve boards into a **112 × 192 mm, four-layer** fabrication panel with 3 mm routed channels and breakaway mouse-bite tabs. The camera and audio boards share the top row. Depanelize and connect the modules separately. The hub has four downstream ports.
+`panel4.tsx` packs twelve boards into a **112 × 188 mm, four-layer** fabrication panel with 3 mm routed channels and breakaway mouse-bite tabs. The **44 × 39 mm** camera and **32 × 32 mm** audio boards share the top row. Depanelize and connect the modules separately. The hub has four downstream ports.
 
 The display adapter uses the 8-bit ILI9488 interface from [abse/gameboy-advance@0.0.45](https://tscircuit.com/abse/gameboy-advance). Its **32 × 42 mm** PCB retains the common four-hole M2 pattern. The actual 3.5-inch LCD is larger and mounts separately. Order the **BuyDisplay ER-TFT035IPS-6 non-touch LCD** separately; it is not a JLCPCB component. The adapter supports host-controlled images through USB CDC, not an operating-system monitor interface. The 100 Ω backlight resistor intentionally limits brightness to fit the low-power budget. See [display provenance](references/display/README.md) and [firmware and host instructions](firmware/USB-OUTPUTS.md).
 

@@ -29,7 +29,7 @@ const diagrams: Record<"camera" | "audio", Diagram> = {
       { name: "usb", pcbComponentNames: ["J_USB", "U_ESD"],
         title: "USB-C host", detail: "USB data and VBUS" },
       { name: "mcu", pcbComponentNames: ["U_MCU", "SW_BOOT"],
-        title: "CH32V317WCU6", detail: "GPIO and DMA capture" },
+        title: "CH32V317WCU6", detail: "Planned timer-triggered GPIO capture" },
       { name: "translation", pcbComponentNames: ["U_DATA", "U_SYNC", "U_CTRL", "U_SCCB"],
         title: "Level translation", detail: "Pixels, sync, clock and control" },
       { name: "camera-flex", pcbComponentNames: ["J_CAMERA"],

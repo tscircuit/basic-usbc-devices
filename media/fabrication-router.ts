@@ -5,11 +5,12 @@ type Trace = ReturnType<InstanceType<typeof SOLVERS.AutoroutingPipelineSolver9_P
 
 type RoutingInput = ConstructorParameters<typeof SOLVERS.AutoroutingPipelineSolver9_PreloadedTraceGraph>[0]
 type RoutePoint = { x: number; y: number }
-export const routeCamera = (bypassPads: readonly [RoutePoint, RoutePoint]) =>
-  (input: RoutingInput) => routeMedia(input, 0.48, bypassPads)
-export const routeAudio = (input: RoutingInput) => routeMedia(input, viaLimits.minViaPadDiameter)
+type TraceWidthLimit = { pads: readonly [RoutePoint, RoutePoint?]; maxWidth: number }
+export const routeCamera = (traceWidthLimits: readonly TraceWidthLimit[]) =>
+  (input: RoutingInput) => routeMedia(input, 0.48, traceWidthLimits)
+export const routeAudio = (input: RoutingInput) => routeMedia(input, 0.50)
 
-async function routeMedia(input: RoutingInput, viaKeepoutDiameter: number, bypassPads?: readonly [RoutePoint, RoutePoint]) {
+async function routeMedia(input: RoutingInput, viaKeepoutDiameter: number, traceWidthLimits: readonly TraceWidthLimit[] = []) {
   // Treat the authored, top-layer USB pair as occupied copper in the remaining phase.
   const locked = (input.traces ?? []).flatMap(trace => trace.route.flatMap((a, index) => {
     const b = trace.route[index + 1]
@@ -27,22 +28,22 @@ async function routeMedia(input: RoutingInput, viaKeepoutDiameter: number, bypas
   }, { effort: 1 })
   await solver.solveAsync()
   if (solver.failed) throw new Error(solver.error || "Media routing failed")
-  // The camera translator bypass branch only carries capacitor current. Keep its
-  // escape at signal width through the gap beside the control buffer's ground trace.
+  // Match the authored width limits to the copper lands at each branch endpoint.
   const atPad = (point: Trace["route"][number] | undefined, pad: RoutePoint) =>
     point?.route_type === "wire" && point.layer === "top" && Math.hypot(point.x - pad.x, point.y - pad.y) < 0.025
   // Reserve extra routing space before writing the specified fabrication apertures.
   const traces = solver.getOutputSimplifiedPcbTraces().map(trace => {
     const start = trace.route[0]
     const end = trace.route.at(-1)
-    const isBypass = bypassPads && (atPad(start, bypassPads[0]) && atPad(end, bypassPads[1]) ||
-      atPad(start, bypassPads[1]) && atPad(end, bypassPads[0]))
+    const limit = traceWidthLimits.find(({ pads: [first, second] }) =>
+      (atPad(start, first) && (!second || atPad(end, second))) ||
+      (atPad(end, first) && (!second || atPad(start, second))))
     return {
       ...trace, route: trace.route.map(point => {
         if (point.route_type === "via") return {
           ...point, via_diameter: viaLimits.minViaPadDiameter, via_hole_diameter: viaLimits.minViaHoleDiameter,
         }
-        if (isBypass && point.route_type === "wire") return { ...point, width: 0.15 }
+        if (limit && point.route_type === "wire" && point.width > limit.maxWidth) return { ...point, width: limit.maxWidth }
         return point
       }),
     }

@@ -27,7 +27,7 @@ def solve(mask):
 best=sorted(solve(1023).items(),key=lambda a:((a[0][0]+16)*(a[0][1]+16),abs(a[0][0]-a[0][1])))
 for (w,h),p in best[:5]:print(w+16,h+16,(w+16)*(h+16),p)
 (w,h),p=best[0]
-media = [('camera',49,43),('audio',40,40)]
+media = [('camera',44,39),('audio',32,32)]
 row_width = sum(width for _,width,_ in media) + 3
 row_height = max(height for _,_,height in media)
 assert row_width <= w

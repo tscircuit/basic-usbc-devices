@@ -47,7 +47,7 @@ export const cameraGpio = {
 export function AudioController() {
   return <>
     <LabelNet name="VCORE_1V1" width={0.26} />
-    <Part name="U_MCU" mpn="RP2354A" x={-9.4} y={-0.8} rotation={180} land={audioLand} footprint={audioFootprint}
+    <Part name="U_MCU" mpn="RP2354A" x={-4.9} y={1.7} rotation={180} land={audioLand} footprint={audioFootprint}
       nets={{
         1: "V3V3", 6: "VCORE_1V1", 7: audioGpio.GP4, 8: audioGpio.GP5, 9: audioGpio.GP6,
         10: audioGpio.GP7, 11: "V3V3", 12: audioGpio.GP8, 20: "V3V3", 21: "OSC_IN", 22: "OSC_DRIVE",
@@ -63,38 +63,38 @@ export function AudioController() {
         50: ["VREG_FB"], 51: ["USB_DM"], 52: ["USB_DP"], 53: ["USB_OTP_VDD"],
         54: ["QSPI_IOVDD"], 60: ["QSPI_SS"], 61: ["GND_EP"],
       }} />
-    <Part name="L_CORE" mpn="AOTA-B201610S3R3-101-T" land={lands["AOTA-B201610S3R3-101-T"]} x={-13.1} y={-6.8} rotation={180}
+    <Part name="L_CORE" mpn="AOTA-B201610S3R3-101-T" land={lands["AOTA-B201610S3R3-101-T"]} x={-8.48} y={-4.18} rotation={180}
       nets={{ 1: "VREG_LX", 2: "VCORE_1V1" }} />
-    <Mark text="•" x={-11.65} y={-7.6} size={0.8} />
-    <C name="C_REG_IN" value="4.7uF" a="V3V3" b="GND" x={-11.0} y={-5.80} rotation={90} footprint="0402" />
-    <C name="C_REG_OUT" value="4.7uF" a="VCORE_1V1" b="GND" x={-14.8} y={-8.3} footprint="0402" />
-    <R name="R_REG_AVDD" value="33" a="V3V3" b="VREG_AVDD" x={-14.9} y={-4.15} />
-    <C name="C_REG_AVDD" value="4.7uF" a="VREG_AVDD" b="GND" x={-17.1} y={-5.8} rotation={90} footprint="0402" />
-    <Part name="Y_MCU" mpn="ABM8-272-T3" land={lands["ABM8-272-T3"]} x={-9.0} y={7.5}
+    <Mark text="•" x={-7.15} y={-5.1} size={0.8} />
+    <C name="C_REG_IN" value="4.7uF" a="V3V3" b="GND" x={-6.45} y={-3.20} rotation={90} footprint="0402" />
+    <C name="C_REG_OUT" value="4.7uF" a="VCORE_1V1" b="GND" x={-10.8} y={-5.9} footprint="0402" />
+    <R name="R_REG_AVDD" value="33" a="V3V3" b="VREG_AVDD" x={-10.4} y={-1.65} />
+    <C name="C_REG_AVDD" value="4.7uF" a="VREG_AVDD" b="GND" x={-12.6} y={-3.3} rotation={90} footprint="0402" />
+    <Part name="Y_MCU" mpn="ABM8-272-T3" land={lands["ABM8-272-T3"]} x={-4.5} y={10}
       nets={{ 1: "OSC_IN", 2: "GND", 3: "OSC_OUT", 4: "GND" }} />
-    <R name="R_XOUT" value="1k" a="OSC_DRIVE" b="OSC_OUT" x={-7.15} y={5.4} footprint="0402" />
-    <C name="C_XIN" value="15pF" a="OSC_IN" b="GND" x={-11.4} y={6.45} rotation={90} footprint="0402" />
-    <C name="C_XOUT" value="15pF" a="OSC_OUT" b="GND" x={-6.3} y={8.15} footprint="0402" />
-    <R name="R_RUN" value="10k" a="V3V3" b="MCU_RUN" x={-14.3} y={5.6} />
-    <R name="R_BOOT" value="1k" a="QSPI_SS" b="BOOT_SEL" x={-4.5} y={-5.45} footprint="0402" />
-    <C name="C_VIO1" value="100nF" a="V3V3" b="GND" x={-14.35} y={-2.0} footprint="0402" />
-    <C name="C_VIO2" value="100nF" a="V3V3" b="GND" x={-14.9} y={0.9} footprint="0402" />
-    <C name="C_VIO3" value="100nF" a="V3V3" b="GND" x={-11.8} y={4.25} footprint="0402" />
-    <C name="C_VIO4" value="100nF" a="V3V3" b="GND" x={-5.15} y={4.0} footprint="0402" />
-    <C name="C_VIO5" value="100nF" a="V3V3" b="GND" x={-4.15} y={0.05} footprint="0402" />
-    <C name="C_VIO6" value="100nF" a="V3V3" b="GND" x={-4.1} y={-3.0} footprint="0402" />
-    <C name="C_VQSPI" value="100nF" a="V3V3" b="GND" x={-6.9} y={-7.3} footprint="0402" />
-    <C name="C_VUSB" value="100nF" a="V3V3" b="GND" x={-7.9} y={-5.65} footprint="0402" />
-    <C name="C_ADC" value="100nF" a="V3V3" b="GND" x={-16.6} y={-2.7} footprint="0402" />
-    <C name="C_DV1" value="100nF" a="VCORE_1V1" b="GND" x={-14.6} y={2.45} footprint="0402" />
-    <C name="C_DV2" value="100nF" a="VCORE_1V1" b="GND" x={-8.8} y={4.0} footprint="0402" />
-    <C name="C_DV3" value="100nF" a="VCORE_1V1" b="GND" x={-4.35} y={1.95} footprint="0402" />
+    <R name="R_XOUT" value="1k" a="OSC_DRIVE" b="OSC_OUT" x={-2.65} y={7.9} footprint="0402" />
+    <C name="C_XIN" value="15pF" a="OSC_IN" b="GND" x={-6.9} y={8.95} rotation={90} footprint="0402" />
+    <C name="C_XOUT" value="15pF" a="OSC_OUT" b="GND" x={-1.8} y={10.65} footprint="0402" />
+    <R name="R_RUN" value="10k" a="V3V3" b="MCU_RUN" x={-9.8} y={8.1} />
+    <R name="R_BOOT" value="1k" a="QSPI_SS" b="BOOT_SEL" x={0} y={-2.95} footprint="0402" />
+    <C name="C_VIO1" value="100nF" a="V3V3" b="GND" x={-9.85} y={0.5} footprint="0402" />
+    <C name="C_VIO2" value="100nF" a="V3V3" b="GND" x={-10.4} y={3.4} footprint="0402" />
+    <C name="C_VIO3" value="100nF" a="V3V3" b="GND" x={-7.3} y={6.75} footprint="0402" />
+    <C name="C_VIO4" value="100nF" a="V3V3" b="GND" x={-0.65} y={6.5} footprint="0402" />
+    <C name="C_VIO5" value="100nF" a="V3V3" b="GND" x={0.35} y={2.55} footprint="0402" />
+    <C name="C_VIO6" value="100nF" a="V3V3" b="GND" x={0.4} y={-0.5} footprint="0402" />
+    <C name="C_VQSPI" value="100nF" a="V3V3" b="GND" x={0.55} y={-4.75} footprint="0402" />
+    <C name="C_VUSB" value="100nF" a="V3V3" b="GND" x={-1.69} y={-3.32} rotation={90} footprint="0402" />
+    <C name="C_ADC" value="100nF" a="V3V3" b="GND" x={-12.1} y={-0.2} footprint="0402" />
+    <C name="C_DV1" value="100nF" a="VCORE_1V1" b="GND" x={-10.1} y={4.95} footprint="0402" />
+    <C name="C_DV2" value="100nF" a="VCORE_1V1" b="GND" x={-4.3} y={6.5} footprint="0402" />
+    <C name="C_DV3" value="100nF" a="VCORE_1V1" b="GND" x={0.15} y={4.45} footprint="0402" />
   </>
 }
 
 export function CameraController() {
   return <>
-    <Part name="U_MCU" mpn="CH32V317WCU6" x={-13.6} y={0} rotation={180} land={cameraLand} footprint={cameraFootprint}
+    <Part name="U_MCU" mpn="CH32V317WCU6" x={-11.6} y={2} rotation={180} land={cameraLand} footprint={cameraFootprint}
       nets={{
         1: "V3V3", 5: "OSC_IN", 6: "OSC_OUT", 7: "MCU_RST", 8: cameraGpio.PC0, 9: cameraGpio.PC1,
         12: "GND", 13: "V3V3", 14: cameraGpio.PA0, 15: cameraGpio.PA1, 16: cameraGpio.PA2, 17: cameraGpio.PA3,
@@ -111,23 +111,23 @@ export function CameraController() {
         49: ["VSS2"], 50: ["VDD2"], 51: ["VIO2"], 61: ["USBHS_DM"], 62: ["USBHS_DP"],
         63: ["BOOT0"], 64: ["PB8_T4CH3"], 67: ["VIO3"], 68: ["VDD3"], 69: ["GND_EP"],
       }} />
-    <Part name="Y_MCU" mpn="X32258MOB4SI" land={lands.X32258MOB4SI} x={-6.45} y={-1.35}
+    <Part name="Y_MCU" mpn="X32258MOB4SI" land={lands.X32258MOB4SI} x={-4.45} y={0.65}
       nets={{ 1: "OSC_IN", 2: "GND", 3: "OSC_OUT", 4: "GND" }} />
-    <C name="C_XIN" value="18pF" a="OSC_IN" b="GND" x={-7.5} y={-4.0} footprint="0402" />
-    <C name="C_XOUT" value="18pF" a="OSC_OUT" b="GND" x={-3.55} y={-1.25} rotation={90} footprint="0402" />
-    <R name="R_BOOT0" value="10k" a="BOOT_SEL" b="GND" x={-8.0} y={-6.65} footprint="0603" />
-    <R name="R_BOOT1" value="10k" a="BOOT1" b="GND" x={-13.5} y={5.5} footprint="0603" />
-    <R name="R_RST" value="10k" a="V3V3" b="MCU_RST" x={-3.9} y={2.4} />
-    <C name="C_RST" value="100nF" a="MCU_RST" b="GND" x={-1.4} y={2.6} footprint="0402" />
-    <C name="C_KERN" value="1uF" a="VDDK" b="GND" x={-16.2} y={5.85} rotation={90} />
-    <C name="C_VBAT" value="100nF" a="V3V3" b="GND" x={-9.05} y={-5.05} footprint="0402" />
-    <C name="C_VDDA" value="100nF" a="V3V3" b="GND" x={-7.1} y={2.7} footprint="0402" />
-    <C name="C_VIO4" value="100nF" a="V3V3" b="GND" x={-8.25} y={4.0} footprint="0402" />
-    <C name="C_VPHY" value="1uF" a="V3V3" b="GND" x={-18.9} y={3.7} rotation={90} />
-    <C name="C_VIO1" value="100nF" a="V3V3" b="GND" x={-19.45} y={1.7} footprint="0402" />
-    <C name="C_VDD2" value="100nF" a="V3V3" b="GND" x={-19.1} y={-2.0} footprint="0402" />
-    <C name="C_VIO2" value="100nF" a="V3V3" b="GND" x={-19.55} y={-3.55} footprint="0402" />
-    <C name="C_VIO3" value="100nF" a="V3V3" b="GND" x={-11.5} y={-5.9} footprint="0402" />
-    <C name="C_VDD3" value="100nF" a="V3V3" b="GND" x={-10.55} y={-7.7} footprint="0402" />
+    <C name="C_XIN" value="18pF" a="OSC_IN" b="GND" x={-5.5} y={-2} footprint="0402" />
+    <C name="C_XOUT" value="18pF" a="OSC_OUT" b="GND" x={-1.05} y={0.5} rotation={90} footprint="0402" />
+    <R name="R_BOOT0" value="10k" a="BOOT_SEL" b="GND" x={-6} y={-4.65} footprint="0603" />
+    <R name="R_BOOT1" value="10k" a="BOOT1" b="GND" x={-11.5} y={7.5} footprint="0603" />
+    <R name="R_RST" value="10k" a="V3V3" b="MCU_RST" x={-1.85} y={6.9} />
+    <C name="C_RST" value="100nF" a="MCU_RST" b="GND" x={0.9} y={6.9} footprint="0402" />
+    <C name="C_KERN" value="1uF" a="VDDK" b="GND" x={-14.2} y={7.85} rotation={90} />
+    <C name="C_VBAT" value="100nF" a="V3V3" b="GND" x={-7.05} y={-3.05} footprint="0402" />
+    <C name="C_VDDA" value="100nF" a="V3V3" b="GND" x={-5.1} y={4.7} footprint="0402" />
+    <C name="C_VIO4" value="100nF" a="V3V3" b="GND" x={-6.25} y={6} footprint="0402" />
+    <C name="C_VPHY" value="1uF" a="V3V3" b="GND" x={-16.9} y={5.7} rotation={90} />
+    <C name="C_VIO1" value="100nF" a="V3V3" b="GND" x={-17.45} y={3.7} footprint="0402" />
+    <C name="C_VDD2" value="100nF" a="V3V3" b="GND" x={-17.1} y={0} footprint="0402" />
+    <C name="C_VIO2" value="100nF" a="V3V3" b="GND" x={-17.55} y={-1.55} footprint="0402" />
+    <C name="C_VIO3" value="100nF" a="V3V3" b="GND" x={-9.5} y={-3.9} footprint="0402" />
+    <C name="C_VDD3" value="100nF" a="V3V3" b="GND" x={-8.55} y={-5.7} footprint="0402" />
   </>
 }
