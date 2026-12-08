@@ -44,8 +44,9 @@ for name in ['STATUS-LEDS.md', 'branding/README.md', 'firmware/USB-OUTPUTS.md',
              'firmware/build-display/display.ino.hex',
              'firmware/build-buzzer/buzzer.ino.hex']:
     files[name] = (root / name).read_bytes()
-files['README.txt'] = b'''Panel4 with twelve USB-C devices including camera and audio
-112 x 192 mm, 4 layers, nominal 1.6 mm FR-4.
+panel = json.loads((panel_output / 'panel4.validation.json').read_text())
+files['README.txt'] = f'''Panel4 with twelve USB-C devices including camera and audio
+{panel['width']:g} x {panel['height']:g} mm, 4 layers, nominal 1.6 mm FR-4.
 The 0.30 mm via drills use 0.45 mm camera and audio lands or 0.60 mm legacy lands.
 Upload panel4-gerbers.zip for fabrication and use the BOM and CPL for assembly.
 Use this BOM/CPL only with these revised Gerbers. Map JLCPCB Part # explicitly.
@@ -66,7 +67,7 @@ Through-hole controls need the corresponding soldering service.
 
 CAD, connectivity and software checks pass. Hardware and USB high-speed
 compliance have not been tested. No order-specific JLCPCB DFM has been run.
-'''
+'''.encode('utf-8')
 files['SHA256SUMS.txt'] = ''.join(
     f'{hashlib.sha256(data).hexdigest()}  {name}\n'
     for name, data in sorted(files.items())
