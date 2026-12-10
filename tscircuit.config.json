@@ -15,7 +15,8 @@
     "output/display.circuit.json",
     "output/resetter.circuit.json",
     "output/buzzer.circuit.json",
-    "output/panel4.viewer.circuit.json"
+    "output/panel4.viewer.circuit.json",
+    "output/epaper.circuit.json"
   ],
   "ignoredFiles": [
     "references/hub/*.pdf",
@@ -34,6 +35,7 @@
     "output/limit.unrouted.json",
     "output/limit.net-map.json",
     "output/dial.unrouted.json",
-    "output/dial.net-map.json"
+    "output/dial.net-map.json",
+    "epaper/dist/**"
   ]
 }
