@@ -1,0 +1,22 @@
+name: USB-C Panel5 review build
+on: [push, pull_request]
+jobs:
+  panel5:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: python3 -m pip install -r requirements-routing.txt
+      - run: bun run build:panel5
+      - run: python3 -m unittest host.test_panel_solder_paste -v
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panel5-review-not-for-production
+          if-no-files-found: error
+          path: |
+            PANEL5-REVIEW.md
+            panel5-layout.json
+            output/panel5-build/

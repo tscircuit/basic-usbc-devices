@@ -1,0 +1,108 @@
+{
+  "panelSize": {
+    "width": 218,
+    "height": 129
+  },
+  "modules": [
+    {
+      "name": "epaper",
+      "file": "output/epaper.circuit.json",
+      "x": -51,
+      "y": 26.5,
+      "w": 100,
+      "h": 60,
+      "rotation": 0,
+      "tabs": [
+        -19,
+        19
+      ],
+      "leftEdge": -48,
+      "rightEdge": 50,
+      "revision": "ad93bb319d6de9f6cf834164c2aea207e4d932ae"
+    },
+    {
+      "name": "video-player",
+      "file": "dist/p4-display/video-player.circuit.json",
+      "x": 38,
+      "y": 26.5,
+      "w": 56,
+      "h": 48,
+      "rotation": 0,
+      "tabs": [
+        -14,
+        14
+      ],
+      "revision": "853e41495df7af9c014100bea1bbd3759e2bd62a"
+    },
+    {
+      "name": "buzzer",
+      "file": "dist/new-devices/variable-buzzer.circuit.json",
+      "x": 89,
+      "y": 26.5,
+      "w": 24,
+      "h": 30,
+      "rotation": 0,
+      "tabs": [
+        -7,
+        7
+      ],
+      "revision": "75229778fca96a2b8e10d0d4f50644fd4f4b12d1"
+    },
+    {
+      "name": "display",
+      "file": "output/display.circuit.json",
+      "x": -65.5,
+      "y": -35.5,
+      "w": 32,
+      "h": 42,
+      "rotation": 0,
+      "tabs": [
+        -10,
+        10
+      ],
+      "revision": "a3901777a801c9c946256614d073c5145be916f0"
+    },
+    {
+      "name": "small-ips",
+      "file": "dist/new-devices/small-ips.circuit.json",
+      "x": -20.5,
+      "y": -35.5,
+      "w": 36,
+      "h": 38,
+      "rotation": 0,
+      "tabs": [
+        -10,
+        10
+      ],
+      "revision": "853e41495df7af9c014100bea1bbd3759e2bd62a"
+    },
+    {
+      "name": "speaker",
+      "file": "dist/new-devices/speaker.circuit.json",
+      "x": 21.5,
+      "y": -35.5,
+      "w": 26,
+      "h": 30,
+      "rotation": 0,
+      "tabs": [
+        -7,
+        7
+      ],
+      "revision": "853e41495df7af9c014100bea1bbd3759e2bd62a"
+    },
+    {
+      "name": "compact-resetter",
+      "file": "dist/new-devices/compact-resetter.circuit.json",
+      "x": 63.5,
+      "y": -35.5,
+      "w": 36,
+      "h": 30,
+      "rotation": 0,
+      "tabs": [
+        -10,
+        10
+      ],
+      "revision": "853e41495df7af9c014100bea1bbd3759e2bd62a"
+    }
+  ]
+}

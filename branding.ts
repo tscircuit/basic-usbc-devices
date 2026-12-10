@@ -4,8 +4,8 @@ import placements from './branding/placements.json'
 export const brandedBoards=Object.keys(placements)
 const signedArea=(points:{x:number,y:number}[])=>points.reduce((s,p,i)=>{const q=points[(i+1)%points.length];return s+p.x*q.y-q.x*p.y},0)/2
 /** Apply manufacturing artwork after routing, without changing electrical geometry. */
-export function addBoardBranding(input:any[],name:string):any[]{
- const config=(placements as Record<string,any>)[name]
+export function addBoardBranding(input:any[],name:string,placementOverride?: (typeof placements)[keyof typeof placements]):any[]{
+ const config=placementOverride??(placements as Record<string,any>)[name]
  if(!config)throw new Error(`No branding placement for ${name}`)
  const j=input.filter(e=>!Object.entries(e).some(([k,v])=>k.endsWith('_id')&&typeof v==='string'&&v.startsWith('branding_')))
  const board=j.find(e=>e.type==='pcb_board'),subcircuit_id=board.subcircuit_id
