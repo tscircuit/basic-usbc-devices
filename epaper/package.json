@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "build": "tsci build index.circuit.tsx --autorouter-threads 1",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && bun run test",
+    "test": "bun test product/route-angle-cleanup.test.ts",
     "refresh:stock": "bun refresh-stock.ts"
   },
   "devDependencies": {
