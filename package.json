@@ -16,14 +16,15 @@
     "build:resetter": "bun build-resetter.ts && bun export-module.ts resetter && bun render.ts resetter",
     "build:panel4": "bun export.tsx panel4 && bun make-viewer.ts panel4 && bun verify-panel4.ts && bun render.ts panel4",
     "check:sourcing": "python3 audit-bom.py",
-    "brand": "bun refresh-branding.ts"
+    "brand": "bun refresh-branding.ts",
+    "build:panel5": "bash build-panel5.sh"
   },
   "dependencies": {
     "tscircuit": "0.0.3288",
     "@tscircuit/circuit-json-util": "0.0.128",
     "@tscircuit/checks": "0.0.268",
     "circuit-to-svg": "0.0.455",
-    "circuit-json-to-gerber": "0.0.120",
+    "circuit-json-to-gerber": "0.0.126",
     "react": "19.2.6",
     "polygon-clipping": "0.15.7",
     "@resvg/resvg-js": "2.6.2",

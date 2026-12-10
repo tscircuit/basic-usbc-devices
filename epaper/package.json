@@ -1,0 +1,22 @@
+{
+  "name": "basic-usbc-epaper",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsci build index.circuit.tsx --autorouter-threads 1",
+    "check": "tsc --noEmit",
+    "refresh:stock": "bun refresh-stock.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.0",
+    "tscircuit": "0.0.3285",
+    "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "@tscircuit/capacity-autorouter": "0.0.1159"
+  },
+  "patchedDependencies": {
+    "@tscircuit/core@0.0.2462": "patches/@tscircuit%2Fcore@0.0.2462.patch"
+  }
+}

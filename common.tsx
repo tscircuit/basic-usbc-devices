@@ -12,6 +12,7 @@ export const boardRules = {
 const resistors={
  '5.1k':['C23186','0603WAF5101T5E'],
  '10k':['C25804','0603WAF1002T5E'],
+ '100':['C22775','0603WAF1000T5E'],
  '220':['C22962','0603WAF2200T5E'],
  '2k':['C22975','0603WAF2001T5E'],
 } as const
@@ -25,9 +26,9 @@ export function R({name,value,x,y,a,b,rotation=0,schX,schY}:{schX?:number,schY?:
  const [id,mpn]=resistors[value]
  return <resistor name={name} resistance={value} footprint="0603" pcbX={x} pcbY={y} pcbRotation={rotation} schX={schX} schY={schY} supplierPartNumbers={{jlcpcb:[id]}} manufacturerPartNumber={mpn} connections={{pin1:a,pin2:b}} />
 }
-export function C({name,value,x,y,a,b='net.GND',rotation=0,schX,schY}:{schX?:number,schY?:number,name:string,value:keyof typeof capacitors,x:number,y:number,a:string,b?:string,rotation?:number}){
+export function C({name,value,x,y,a,b='net.GND',rotation=0,schX,schY,layer}:{layer?:'top'|'bottom',schX?:number,schY?:number,name:string,value:keyof typeof capacitors,x:number,y:number,a:string,b?:string,rotation?:number}){
  const [id,mpn]=capacitors[value]
- return <capacitor name={name} capacitance={value} footprint="0603" pcbX={x} pcbY={y} pcbRotation={rotation} schX={schX} schY={schY} supplierPartNumbers={{jlcpcb:[id]}} manufacturerPartNumber={mpn} connections={{pin1:a,pin2:b}} />
+ return <capacitor name={name} layer={layer} capacitance={value} footprint="0603" pcbX={x} pcbY={y} pcbRotation={rotation} schX={schX} schY={schY} supplierPartNumbers={{jlcpcb:[id]}} manufacturerPartNumber={mpn} connections={{pin1:a,pin2:b}} />
 }
 export function Wiring({nets}:{nets:Record<string,string[]>}){
  return <>{Object.entries(nets).flatMap(([net,pins])=>pins.map(pin=><trace name={`${net}_${pin.replace(/[^a-zA-Z0-9]/g,'')}`} key={pin} from={pin} to={`net.${net}`} />))}</>
