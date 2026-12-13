@@ -72,6 +72,8 @@ uint16_t getLineCodingHandler() {
 void setControlLineStateHandler() {
   controlLineState = Ep0Buffer[2];
 
+#ifndef USB_RELAY
+  // Relay firmware uses the physical boot pads only.
   // We check DTR state to determine if host port is open (bit 0 of lineState).
   if (((controlLineState & 0x01) == 0) &&
       (*((__xdata uint32_t *)LineCoding) ==
@@ -102,6 +104,7 @@ void setControlLineStateHandler() {
     // todo: not working well, CH549 doesn't support direct jump
 #endif
   }
+#endif
 }
 
 uint8_t USBSerial_wait_UpPoint2BusyFlag_clear() {

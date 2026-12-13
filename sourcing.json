@@ -649,6 +649,33 @@
       "class": "Extended Part",
       "available_order_quantity": 5744,
       "stock_checked_at": "2026-11-09T01:10:57.010333+00:00"
+    },
+    {
+      "lcsc": "C2687116",
+      "url": "https://jlcpcb.com/partdetail/C2687116",
+      "mpn": "USBLC6-2SC6",
+      "package": "SOT-23-6",
+      "assembly": "Economic and Standard",
+      "class": "Extended Part",
+      "note": "See references/relay/stock.json for the relay BOM inventory check."
+    },
+    {
+      "lcsc": "C399483",
+      "url": "https://jlcpcb.com/partdetail/C399483",
+      "mpn": "HFD23/005-1ZS",
+      "package": "DIP,12.5x7.5mm",
+      "assembly": "Economic and Standard",
+      "class": "Extended Part",
+      "note": "See references/relay/stock.json for the relay BOM inventory check."
+    },
+    {
+      "lcsc": "C474893",
+      "url": "https://jlcpcb.com/partdetail/C474893",
+      "mpn": "KF350-3.5-3P",
+      "package": "Plugin,P=3.5mm",
+      "assembly": "Economic and Standard",
+      "class": "Extended Part",
+      "note": "See references/relay/stock.json for the relay BOM inventory check."
     }
   ],
   "external_items": [

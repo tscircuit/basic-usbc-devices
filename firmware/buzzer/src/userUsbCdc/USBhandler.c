@@ -6,6 +6,10 @@
 
 #include "USBconstant.h"
 
+#ifdef USB_RELAY
+void relayUsbStop(void);
+#endif
+
 // CDC functions:
 void resetCDCParameters();
 void setLineCodingHandler();
@@ -138,6 +142,9 @@ void USB_EP0_SETUP() {
         break;
       case USB_SET_CONFIGURATION:
         UsbConfig = UsbSetupBuf->wValueL;
+#ifdef USB_RELAY
+        relayUsbStop();
+#endif
         break;
       case USB_GET_INTERFACE:
         break;
@@ -467,6 +474,9 @@ void USBInterrupt(void) { // inline not really working in multiple files in SDCC
     UIF_BUS_RST = 0; // Clear interrupt flag
 
     UsbConfig = 0;
+#ifdef USB_RELAY
+    relayUsbStop();
+#endif
 
     resetCDCParameters();
   }
@@ -475,6 +485,9 @@ void USBInterrupt(void) { // inline not really working in multiple files in SDCC
   if (UIF_SUSPEND) {
     UIF_SUSPEND = 0;
     if (USB_MIS_ST & bUMS_SUSPEND) { // Suspend
+#ifdef USB_RELAY
+      relayUsbStop();
+#endif
 
       // while ( XBUS_AUX & bUART0_TX );                    // Wait for Tx
       // SAFE_MOD = 0x55;

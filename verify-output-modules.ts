@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {runAllChecks} from '@tscircuit/checks'
-for(const name of ['display','buzzer','resetter']){
+for(const name of ['display','buzzer','resetter','relay']){
  const j:any[]=JSON.parse(readFileSync(`output/${name}.circuit.json`,'utf8'))
  assert.deepEqual(await runAllChecks(j),[])
  const of=(t:string)=>j.filter(e=>e.type===t),b=of('pcb_board')[0]
@@ -16,7 +16,7 @@ for(const name of ['display','buzzer','resetter']){
  assert.equal(of('pcb_hole').filter(e=>e.hole_diameter===(name==='resetter'?3.2:2.2)).length,4)
  for(const v of of('pcb_via')){assert.equal(v.hole_diameter,.3);assert.equal(v.outer_diameter,.6)}
  for(const c of of('source_component').filter(e=>!e.do_not_place&&e.ftype!=='simple_test_point'))assert.ok(c.supplier_part_numbers?.jlcpcb?.length,`${name}/${c.name} has no JLCPCB part`)
- if(name==='display'||name==='buzzer'){
+ if(name!=='resetter'){
   const pts=of('pcb_hole').filter(e=>e.hole_diameter===2.2).map(e=>[e.x,e.y]).sort()
   assert.deepEqual(pts,[[-9.5,-12.5],[-9.5,12.5],[9.5,-12.5],[9.5,12.5]].sort())
  }
