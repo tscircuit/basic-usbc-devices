@@ -6,7 +6,7 @@ const pinLabels = {
   pin3: ["D"]
 } as const
 
-export const AO3400A = (props: ChipProps) => {
+export const AO3400A = ({ labelX = 0.03, ...props }: ChipProps & { labelX?: number }) => {
   return (
     <chip
       pinLabels={pinLabels}
@@ -26,7 +26,7 @@ export const AO3400A = (props: ChipProps) => {
           <port name="pin3" pinNumber={3} aliases={["D"]} direction="up" schX={0.2} schY={0.4} schStemLength={0.2} />
           <port name="pin1" pinNumber={1} aliases={["G"]} direction="left" schX={-0.4} schY={0} schStemLength={0.2} />
           <port name="pin2" pinNumber={2} aliases={["S"]} direction="down" schX={0.2} schY={-0.4} schStemLength={0.2} />
-          <schematictext schX={0.03} schY={0.62} text="{NAME}" fontSize={0.2} anchor="bottom_center" />
+          <schematictext schX={labelX} schY={0.62} text="{NAME}" fontSize={0.2} anchor="bottom_center" />
         </symbol>
       }
       supplierPartNumbers={{

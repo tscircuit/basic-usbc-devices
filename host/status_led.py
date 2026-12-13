@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Control a panel4 status LED without changing its primary function.
+"""Control a module status LED without changing its primary function.
 Examples: status_led.py digital /dev/ttyUSB0 on
           status_led.py distance 3 on
           status_led.py hub 1:2 on
@@ -37,7 +37,7 @@ def dial_led(port,on,kind):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('module',choices=['digital','limit','button','toggle','dial','position','distance','display','buzzer','hub','resetter'])
+    p.add_argument('module',choices=['digital','limit','button','toggle','dial','position','distance','display','buzzer','relay','hub','resetter'])
     p.add_argument('target');p.add_argument('state',choices=['on','off','auto']);a=p.parse_args()
     if a.state=='auto' and a.module not in ['hub','resetter']:p.error('auto is supported only by hub and resetter')
     on=a.state=='on'
@@ -64,7 +64,7 @@ def main():
                     while True:time.sleep(1)
                 except KeyboardInterrupt:return
             time.sleep(.3);port.reset_input_buffer()
-            if a.module in ['display','buzzer']:Module(port).command(0x20,bytes([on]))
+            if a.module in ['display','buzzer','relay']:Module(port).command(0x20,bytes([on]))
             elif a.module in ['dial','position']:dial_led(port,on,a.module)
             else:
                 port.write(('led '+a.state+'\n').encode())
