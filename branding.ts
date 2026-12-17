@@ -8,6 +8,13 @@ export function addBoardBranding(input:any[],name:string):any[]{
  const config=(placements as Record<string,any>)[name]
  if(!config)throw new Error(`No branding placement for ${name}`)
  const j=input.filter(e=>!Object.entries(e).some(([k,v])=>k.endsWith('_id')&&typeof v==='string'&&v.startsWith('branding_')))
+ // On the 24 mm contact boards these automatic reference labels land on
+ // pads, other legends or the board edge. Keep the boot-pad labels visible.
+ if (['button','toggle','limit'].includes(name)) {
+  const omit = new Set(['LED_STATUS','R_STATUS','R1','R4','R5','SW1'])
+  for(let i=j.length-1;i>=0;i--)
+   if(j[i].type==='pcb_silkscreen_text' && omit.has(j[i].text)) j.splice(i,1)
+ }
  const board=j.find(e=>e.type==='pcb_board'),subcircuit_id=board.subcircuit_id
  for(const [layer,position]of [['bottom',config.back.logo],['top',config.front]] as const){
   if(!position)continue

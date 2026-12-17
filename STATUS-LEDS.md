@@ -39,7 +39,10 @@ python host/status_led.py hub 1:2 on
 python host/status_led.py resetter /dev/ttyACM4 auto
 ```
 
-`limit`, `button`, and `toggle` use CH340C DTR# as an active-low sink. The LED
+On the CH552E switch boards P1.5 follows the debounced input whenever powered.
+The [contact firmware](firmware/contact/README.md) accepts temporary LED overrides.
+
+Legacy `limit`, `button`, and `toggle` boards use CH340C DTR# as an active-low sink. The LED
 control process holds the serial port open; closing a port can change DTR on
 some operating systems. Use the reader's `--led on|off|follow` option to read
 the input and control the LED in the same process. Other applications opening

@@ -42,7 +42,16 @@ void USBInit() {
   UEP2_T_LEN = 0;
 }
 
+#ifdef CONTACT_KIND
+volatile __xdata uint8_t contactReset;
+#endif
 void resetCDCParameters() {
+#ifdef CONTACT_KIND
+  contactReset = 1;
+  controlLineState = usbWritePointer = 0;
+  UEP2_T_LEN = 0;
+  UEP2_CTRL = (UEP2_CTRL & ~(MASK_UEP_R_RES | MASK_UEP_T_RES)) | UEP_R_RES_ACK | UEP_T_RES_NAK;
+#endif
 
   USBByteCountEP2 = 0; // Bytes of received data on USB endpoint
   UpPoint2BusyFlag = 0;
@@ -71,6 +80,9 @@ uint16_t getLineCodingHandler() {
 
 void setControlLineStateHandler() {
   controlLineState = Ep0Buffer[2];
+#ifdef CONTACT_KIND
+  if (!(controlLineState & 1)) resetCDCParameters();
+#endif
 
 #ifndef USB_RELAY
   // Relay firmware uses the physical boot pads only.

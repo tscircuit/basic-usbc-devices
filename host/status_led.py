@@ -7,6 +7,7 @@ The hub target is explicit USB bus:address; the distance target is an I2C bus.
 """
 import argparse,json,time
 from module_transport import Module
+from digital import legacy_port, identify, set_led
 
 def distance_led(bus,on):
     # TCA9536 address 0x41: preload output before enabling IO0 to avoid a flash.
@@ -39,7 +40,20 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('module',choices=['digital','limit','button','toggle','dial','position','distance','display','buzzer','relay','hub','resetter'])
     p.add_argument('target');p.add_argument('state',choices=['on','off','auto']);a=p.parse_args()
-    if a.state=='auto' and a.module not in ['hub','resetter']:p.error('auto is supported only by hub and resetter')
+    if a.module in ('limit','button','toggle') and not legacy_port(a.target):
+        import serial
+        with serial.Serial(a.target,115200,timeout=.25,write_timeout=2) as port:
+            port.dtr=True
+            _, _, uid=identify(port,a.module)
+            set_led(port,a.state)
+            print(a.module, uid, 'LED', a.state, 'acknowledged')
+            if a.state!='auto':
+                print('Keep this process open for manual mode. Ctrl-C resumes tracking.')
+                try:
+                    while True: port.readline()
+                except KeyboardInterrupt: pass
+        return
+    if a.state=='auto' and a.module not in ['hub','resetter']:p.error('auto is unavailable for this device')
     on=a.state=='on'
     if a.module=='distance':
         from smbus2 import SMBus

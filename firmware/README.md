@@ -1,6 +1,8 @@
-# USB rotary dial firmware
+# USB device firmware
 
-Both dial boards require programming, using separate firmware builds. The other four boards use fixed-function USB bridge chips.
+See [CH552E contact inputs](contact/README.md) for the toggle, pushbutton and limit switch. Each uses a separate image.
+
+## Rotary dial
 
 `dial/dial.ino` targets CH552E with CH55xDuino 0.0.26, 24 MHz internal oscillator, USB CDC, P3.6 bootloader entry. The compiled `build/dial.ino.hex` is included. Build with:
 

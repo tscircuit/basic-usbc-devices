@@ -4,9 +4,9 @@ Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, pl
 
 | Board | Interface | Host reading |
 |---|---|---|
-| Limit switch | CH340C + JL010 roller-lever SPDT switch, NC contact | `triggered` / `not_triggered` |
-| Pushbutton | CH340C + K2-1102SP-Q4SC-04 normally open button, 12 mm tall actuator | `pressed` / `released` |
-| Maintained toggle | CH340C + Dailywell 1MS1T1B1M1QES-5 SPDT lever | `on` / `off` |
+| Limit switch | CH552E + JL010 roller-lever SPDT switch, NC contact | `triggered` / `not_triggered` |
+| Pushbutton | CH552E + K2-1102SP-Q4SC-04 normally open button, 12 mm tall actuator | `pressed` / `released` |
+| Maintained toggle | CH552E + Dailywell 1MS1T1B1M1QES-5 SPDT lever | `on` / `off` |
 | Rotary dial | CH552E + ALPS EC11E15244B2, 20 mm D-shaft, push switch | Relative detent count and push state |
 | Absolute-position dial | CH552E + ALPS RK09K1130D62 10 kΩ linear potentiometer | Absolute 0–255 reading / calibrated 0–100% |
 | Distance | CH341T + VL53L0CXV0DH/1 | millimeters and threshold state; target 30–300 mm |
@@ -47,7 +47,7 @@ The maintained toggle uses [C496154](https://jlcpcb.com/partdetail/C496154), a p
 
 The dial uses [C470754](https://jlcpcb.com/partdetail/C470754), an ALPS EC11E15244B2 continuous encoder, centered at (0, 6.5) mm. It has 30 detents, 15 pulses per revolution, a push switch, and a 6 mm D-shaft with 4.5 mm flat dimension. ALPS specifies 20 mm shaft length from the case datum; shaft tip is approximately 24.5 mm above PCB top. `mechanical/dial-knob.scad` and `.stl` provide an 18 mm printed knob with an 8 mm-deep D socket and adjustable 0.25 mm clearance. Print a fit coupon first. Leave at least 1.5 mm axial travel plus tolerance if using the push function. The PCB footprint was corrected to the ALPS drawing 3 (2.5 mm contact pitch, 11 mm anchor-center spacing, A/B/C at −7.5 mm and D/E at +7 mm from the anchor centerline).
 
-The v0.0.5 stock/cost audit and revised BOM are documented in [SOURCING-AUDIT.md](SOURCING-AUDIT.md). All 55 selected PCB part numbers had sufficient available quantity for five panels on 2026-11-09. Estimated component cost is $33.14 per panel, before assembly and other services. Use the revised BOM and CPL with the revised Gerbers.
+The stock/cost audit and revised BOM are documented in [SOURCING-AUDIT.md](SOURCING-AUDIT.md). All 54 selected PCB part numbers had sufficient available quantity for five panels on 2026-11-09. Estimated component cost is $32.79 per panel, before assembly and other services. Use the revised BOM and CPL with the revised Gerbers.
 
 The absolute-position dial uses [C470399](https://jlcpcb.com/partdetail/ALPSALPINE-RK09K1130D62/C470399), an ALPS RK09K1130D62 10 kΩ linear potentiometer with 300° ±5° mechanical travel and a 20 mm-high, 6 mm-diameter knurled plastic shaft. The shaft center is (0, 6.5) mm. `mechanical/position-knob.stl` has a 6 mm round friction-fit socket for its 7 mm knurled section; adjust `shaft_style="round"` and `round_diameter` in `dial-knob.scad` to suit printing tolerances. This potentiometer has no push switch. It retains physical position without power.
 
@@ -72,7 +72,7 @@ Both CC pins have independent 5.1 kΩ pull-downs for USB-C device operation. D+/
 
 ## Electrical behavior
 
-The CH340C CTS# input has a 10 kΩ pull-up, 220 Ω contact resistor, and 100 nF filter. Firmware is not needed. The host debounces for 20 ms. A released NC limit switch asserts CTS; triggering opens the contact. An open switch path therefore reports triggered. The button has the opposite polarity. The toggle reports on when its selected throw closes to common. USB disconnection is reported separately, never treated as a released switch.
+The CH552E on each switch needs its [matching firmware](firmware/contact/README.md). P1.4 has a 10 kΩ pull-up, 220 Ω contact resistor and 100 nF filter. Firmware debounces for 20 ms and drives the LED locally, even on a USB charger. An open NC limit path reports triggered. The button and toggle are active when closed. The firmware reports type and a stable chip ID over CDC. Disconnects remain distinct from switch state.
 
 The distance board powers both CH341T and VL53L0X from 3.3 V through XC6206P332MR-G. CH341T V3 and both VCC pins are tied to 3.3 V, and both GND pins are grounded. A 2 kΩ ACT# pull-down selects the I²C USB personality at startup without holding SDA low. The 12 MHz crystal has 33 pF load capacitors. The host initializes and calibrates the sensor using the Adafruit VL53L0X driver; there is no MCU to flash. I²C address is 0x29 (7-bit).
 
@@ -114,6 +114,7 @@ The build also verifies power and USB pin connectivity, distinct CC resistors an
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r host/requirements.txt
+.venv/bin/python host/digital.py auto /dev/ttyACM0
 .venv/bin/python host/digital.py limit /dev/serial/by-path/YOUR_USB_PORT
 .venv/bin/python host/digital.py button /dev/serial/by-path/BUTTON_PORT
 .venv/bin/python host/digital.py toggle /dev/serial/by-path/TOGGLE_PORT
@@ -121,7 +122,7 @@ python3 -m venv .venv
 .venv/bin/python host/position.py /dev/serial/by-path/POSITION_PORT --minimum 0 --maximum 255
 ```
 
-On Windows use `COM3`, etc. and install the WCH CH340 driver if needed. CH340C does not provide a programmed unique serial number in this design: identify multiple boards by their USB port path, not an assumed stable ttyUSB number. The reader emits JSON on changes and a heartbeat every 250 ms; consumers should reject stale data.
+On Windows use `COM3`, etc. For legacy CH340C boards specify the mechanism explicitly and install the WCH CH340 driver if needed. CH340C does not provide a programmed unique serial number in this design: identify multiple boards by their USB port path, not an assumed stable ttyUSB number. The reader emits JSON on changes and a heartbeat every 250 ms; consumers should reject stale data.
 
 For the distance reader on Linux, install the [CH341 I²C driver](https://github.com/gschorcht/i2c-ch341-usb), enable `i2c-dev`, and locate its bus using `i2cdetect -l`. Grant the user access to that specific adapter. It uses the CH341 parallel driver, not the CH340 serial driver. The reader's register transfers fit within the driver's 26-byte transfer limit.
 

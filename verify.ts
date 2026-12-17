@@ -79,8 +79,13 @@ for(const name of ['limit','button','toggle','dial','position','distance',panelN
     const pp=j.find((e:any)=>e.type==='pcb_port'&&e.source_port_id===sp.source_port_id);assert.ok(Math.abs(pp.x-x)<1e-6&&Math.abs(pp.y-y)<1e-6,'ALPS drawing 3 footprint mismatch')
    }
   }else{
-   eq('J1',8,'U1',5);eq('J1',7,'U1',6);eq('J1',15,'U1',16)
-   eq('U1',9,'R4',1);eq('SW1',name==='button'?2:3,'R4',2);eq('SW1',name==='toggle'?2:1,'J1',13)
+   assert.equal(parts.find((p:any)=>p.name==='U1').manufacturer_part_number,'CH552E')
+   eq('J1',8,'U1',6);eq('J1',7,'U1',7);eq('J1',15,'U1',9);eq('J1',13,'U1',8)
+   eq('C2',1,'U1',9);eq('C3',1,'U1',10);eq('C3',2,'U1',8)
+   eq('R5',1,'U1',9);eq('R5',2,'TP1',1);eq('TP2',1,'U1',6)
+   eq('U1',2,'LED_STATUS',2);eq('U1',1,'R3',2);eq('U1',1,'C4',1)
+   assert.equal(new Set([1,2,6,7,8,9,10].map(k=>pin('U1',k)).concat(pin('TP1',1),pin('R4',2))).size,9)
+   eq('U1',1,'R4',1);eq('SW1',name==='button'?2:3,'R4',2);eq('SW1',name==='toggle'?2:1,'J1',13)
    if(name==='button'){eq('SW1',1,'SW1',3);eq('SW1',2,'SW1',4)}
   }
  }

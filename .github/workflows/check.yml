@@ -10,6 +10,8 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - run: python3 -m pip install -r requirements-routing.txt
+      - run: python3 firmware/contact/check.py
+      - run: bun build.tsx toggle button limit
       - run: bun build.tsx hub
       - run: bun run build:display
       - run: bun run build:buzzer

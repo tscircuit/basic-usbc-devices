@@ -50,7 +50,10 @@ def search(art,obs,board):
 if __name__=='__main__':
  report={}
  for n in names:
-  j=json.load(open('output/'+n+'.circuit.json'));j=[e for e in j if not any(k.endswith('_id')and isinstance(v,str)and v.startswith('branding_')for k,v in e.items())];b=next(e for e in j if e['type']=='pcb_board');board=box(-b['width']/2+.5,-b['height']/2+.5,b['width']/2-.5,b['height']/2-.5);back=obstacles(j,'bottom');front=obstacles(j,'top');result={}
+  j=json.load(open('output/'+n+'.circuit.json'));j=[e for e in j if not any(k.endswith('_id')and isinstance(v,str)and v.startswith('branding_')for k,v in e.items())];b=next(e for e in j if e['type']=='pcb_board')
+  # Reserve rounding space at the 0.5 mm margin on the contact boards.
+  m=.53 if n in ('limit','button','toggle') else .5
+  board=box(-b['width']/2+m,-b['height']/2+m,b['width']/2-m,b['height']/2-m);back=obstacles(j,'bottom');front=obstacles(j,'top');result={}
   for size in [5,4.5,4]:
    variants=[{'logo':[-8.8,0],'text':[[2.8,1.1],[2.8,-1.1]]},{'logo':[0,3],'text':[[0,-1.3],[0,-3.5]]}]
    for v in variants:

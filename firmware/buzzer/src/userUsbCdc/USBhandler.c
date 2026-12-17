@@ -32,7 +32,13 @@ __data uint16_t SetupLen;
 __data uint8_t SetupReq;
 volatile __xdata uint8_t UsbConfig;
 
+#ifdef CONTACT_KIND
+extern volatile __xdata uint8_t contactReset;
+// The factory-derived serial descriptor lives in RAM, the rest in flash.
+const uint8_t *__data pDescr;
+#else
 __code uint8_t *__data pDescr;
+#endif
 
 inline void NOP_Process(void) {}
 
@@ -104,7 +110,11 @@ void USB_EP0_SETUP() {
           } else if (UsbSetupBuf->wValueL == 2) {
             pDescr = (__code uint8_t *)ProductDescriptor;
           } else if (UsbSetupBuf->wValueL == 3) {
+#ifdef CONTACT_KIND
+            pDescr = (__xdata uint8_t *)SerialDescriptor;
+#else
             pDescr = (__code uint8_t *)SerialDescriptor;
+#endif
           } else if (UsbSetupBuf->wValueL == 4) {
             pDescr = (__code uint8_t *)CDCDescriptor;
           } else {
@@ -142,6 +152,9 @@ void USB_EP0_SETUP() {
         break;
       case USB_SET_CONFIGURATION:
         UsbConfig = UsbSetupBuf->wValueL;
+#ifdef CONTACT_KIND
+        resetCDCParameters();
+#endif
 #ifdef USB_RELAY
         relayUsbStop();
 #endif
@@ -485,6 +498,11 @@ void USBInterrupt(void) { // inline not really working in multiple files in SDCC
   if (UIF_SUSPEND) {
     UIF_SUSPEND = 0;
     if (USB_MIS_ST & bUMS_SUSPEND) { // Suspend
+#ifdef CONTACT_KIND
+      // Resume can keep the same open CDC port without reasserting DTR.
+      // Reset the manual mode and parser, preserving endpoint state.
+      contactReset = 1;
+#endif
 #ifdef USB_RELAY
       relayUsbStop();
 #endif

@@ -150,6 +150,21 @@ __code USB_Descriptor_Configuration_t ConfigurationDescriptor = {
 // String Descriptors
 __code uint8_t LanguageDescriptor[] = {0x04, 0x03, 0x09,
                                        0x04}; // Language Descriptor
+#ifdef CONTACT_KIND
+__xdata uint16_t SerialDescriptor[9];
+__code uint16_t ManufacturerDescriptor[] = {
+    ((3 << 8) | 20), 't', 's', 'c', 'i', 'r', 'c', 'u', 'i', 't'};
+#if CONTACT_KIND == 1
+__code uint16_t ProductDescriptor[] = {
+    ((3 << 8) | 48), 't', 's', 'c', 'i', 'r', 'c', 'u', 'i', 't', ' ', 'T', 'o', 'g', 'g', 'l', 'e', ' ', 'S', 'w', 'i', 't', 'c', 'h'};
+#elif CONTACT_KIND == 2
+__code uint16_t ProductDescriptor[] = {
+    ((3 << 8) | 34), 't', 's', 'c', 'i', 'r', 'c', 'u', 'i', 't', ' ', 'B', 'u', 't', 't', 'o', 'n'};
+#elif CONTACT_KIND == 3
+__code uint16_t ProductDescriptor[] = {
+    ((3 << 8) | 46), 't', 's', 'c', 'i', 'r', 'c', 'u', 'i', 't', ' ', 'L', 'i', 'm', 'i', 't', ' ', 'S', 'w', 'i', 't', 'c', 'h'};
+#endif
+#else
 __code uint16_t SerialDescriptor[] = {
     // Serial String Descriptor
     (((5 + 1) * 2) | (DTYPE_String << 8)), 'C', 'H', '5', '5', 'x',
@@ -169,6 +184,12 @@ __code uint16_t ProductDescriptor[] = {
     'o',
 };
 
+__code uint16_t ManufacturerDescriptor[] = {
+    // SDCC is little endian
+    (((6 + 1) * 2) | (DTYPE_String << 8)), 'D', 'e', 'q', 'i', 'n', 'g',
+};
+
+#endif
 __code uint16_t CDCDescriptor[] = {
     (((10 + 1) * 2) | (DTYPE_String << 8)),
     'C',
@@ -181,9 +202,4 @@ __code uint16_t CDCDescriptor[] = {
     'i',
     'a',
     'l',
-};
-
-__code uint16_t ManufacturerDescriptor[] = {
-    // SDCC is little endian
-    (((6 + 1) * 2) | (DTYPE_String << 8)), 'D', 'e', 'q', 'i', 'n', 'g',
 };

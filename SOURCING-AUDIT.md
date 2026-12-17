@@ -1,12 +1,11 @@
 # Panel4 stock and cost audit — 9 November 2026
 
-All **252 assembled positions**, grouped into **55 JLCPCB part numbers**, have
+All **255 assembled positions**, grouped into **54 JLCPCB part numbers**, have
 manufacturer part numbers, package names and sufficient publicly available order
 quantity for **five panels**, including the estimated assembly allowance. This is
 a dated stock check, not a reservation or purchase.
 
-Use `output/panel4-bom.csv` and `output/panel4-cpl.csv` together with the **v0.0.7
-Gerbers**. The potentiometer footprint and nearby routing changed. Do not use the
+Use `output/panel4-bom.csv` and `output/panel4-cpl.csv` together with the **CH552E switch Gerbers from the same build**. The switch footprints and routing changed. Do not use the
 new BOM with earlier Gerbers. Map **JLCPCB Part #** explicitly on import; do not
 accept a different automatically selected part number. Quantity is **per panel**;
 select five assembled panels in the order, without multiplying BOM quantities.
@@ -18,7 +17,7 @@ select five assembled panels in the order, without multiplying BOM quantities.
 | Four hub output capacitors | C1972424, unavailable | [C7469982 / FOSAN FVH010ADA221M0654](https://jlcpcb.com/partdetail/C7469982), 220 µF / 10 V | 5,744 | $0.0360 |
 | Absolute-position potentiometer | C209779, zero available order quantity | [C470399 / ALPS RK09K1130D62](https://jlcpcb.com/partdetail/C470399), 10 kΩ linear | 1,497 | $0.9519 |
 | Distance status LED controller | C14674 / PCA9536DP,118, $2.2275 | [C3194610 / TI TCA9536DGKR](https://jlcpcb.com/partdetail/C3194610) | 777 | $1.1596 |
-| Three CH340C bridges | Uploaded order selected C7464026, zero available order quantity | Retain design's [C84681 / WCH CH340C](https://jlcpcb.com/partdetail/C84681) | 99,047 | $0.5447 |
+| Three switch controllers | CH340C bridge | [C967938 / WCH CH552E](https://jlcpcb.com/partdetail/C967938) | 9,244 | $0.3893 |
 
 The FOSAN capacitor retains the 6.3 mm can diameter and is 5.4 mm high. Its
 manufacturer land pattern is 3.5 × 1.6 mm with a 1.9 mm gap; the hub now uses that
@@ -43,7 +42,7 @@ Capacitor dimensional and land-pattern evidence comes from the
 
 ## Cost review
 
-Estimated components: **$165.7012 for five panels**, approximately **$33.14 per
+Estimated components: **$163.9432 for five panels**, approximately **$32.79 per
 ten-device panel**. This uses the applicable public quantity-price tier, not a
 full-reel or high-volume headline price. Assembly allowances use the uploaded
 order quantities where present, otherwise the catalog loss/minimum-patch figures.
@@ -63,7 +62,7 @@ higher-cost items were reviewed:
 | Maintained toggle | $1.1563 | Required projecting lever and maintained switch action |
 | RP2040 | $1.0860 | Existing resetter controller |
 
-There are **25 Basic and 30 Extended part types**. The estimate excludes PCB
+There are **25 Basic and 29 Extended part types**. The estimate excludes PCB
 fabrication, assembly/setup/extended-part charges, X-ray, through-hole soldering,
 programming, shipping, tax and the separately purchased LCD. These service costs
 can be material on a small order; this is not a final checkout total.
@@ -80,12 +79,12 @@ comparison against the new estimate.
 
 The [VL53L0X C91199](https://jlcpcb.com/partdetail/C91199) has 20,257 available units,
 but requires **Standard assembly and X-ray inspection**. Therefore the complete
-panel is **not Economic-PCBA-only**. The other 54 selected part types list Economic
+panel is **not Economic-PCBA-only**. The other 53 selected part types list Economic
 and Standard eligibility; through-hole controls need the corresponding soldering
 service. The external BuyDisplay LCD is outside this PCB assembly BOM.
 
 All ten boards and panel4 pass the circuit checks. Physical copper connectivity
-is verified, all 468 panel vias have 0.30 mm drills, and the panel remains two
+is verified, all 479 panel vias have 0.30 mm drills, and the panel remains two
 layers, 112 × 140 mm, with four mounting holes per device. Hardware remains untested.
 
 Detailed per-part stock, prices, quantities, timestamps and source links are in
