@@ -48,7 +48,8 @@ int main(void){
   controlLineState=0;loop();assert(!P1_5);
   controlLineState=1;
   request("led off\n","OK led=off\n");USB_MIS_ST=4;loop();assert(!P1_5);
-  USB_MIS_ST=0;UpPoint2BusyFlag=1;
+  USB_MIS_ST=0;pos=0;loop();assert(!strcmp(tx,"STATE 1\n"));
+  UpPoint2BusyFlag=1;
   P1_4=rest;clockMs=UINT32_MAX-9;loop();clockMs=10;loop();assert(P1_5);
   UpPoint2BusyFlag=0;
   request("led on\n","OK led=on\n");loop();assert(!P1_5);

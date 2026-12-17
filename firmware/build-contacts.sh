@@ -15,5 +15,5 @@ for board in toggle button limit; do
     --build-property "compiler.c.extra_flags=-DCONTACT_KIND=$kind" \
     --build-property "compiler.cpp.extra_flags=-DCONTACT_KIND=$kind" \
     --output-dir "$stage/$board-out" "$stage/$board"
-  cp "$stage/$board-out/$board.ino.hex" "firmware/build-contacts/$board-1.0.0.hex"
+  tr -d '\r' < "$stage/$board-out/$board.ino.hex" > "firmware/build-contacts/$board-1.0.0.hex"
 done
