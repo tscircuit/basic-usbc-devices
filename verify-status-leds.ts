@@ -30,8 +30,7 @@ for(const name of [...common,'hub','resetter']){
  assert.ok(Math.hypot(pcb.center.x-expected.x,pcb.center.y-expected.y)<1e-3,`${name}: LED datum`)
  eq('LED_STATUS',1,'R_STATUS',2)
  assert.notEqual(pin('LED_STATUS',1),pin('LED_STATUS',2))
- if(['limit','button','toggle'].includes(name))eq('LED_STATUS',2,'U1',13)
- if(['dial','position','buzzer'].includes(name))eq('LED_STATUS',2,'U1',2)
+ if(['limit','button','toggle','dial','position','buzzer'].includes(name))eq('LED_STATUS',2,'U1',2)
  if(name==='display')eq('LED_STATUS',2,'U1',13)
  if(name==='distance'){
   eq('LED_STATUS',2,'U4',1);eq('U4',7,'U1',15);eq('U4',6,'U1',16)

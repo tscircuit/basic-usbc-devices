@@ -19,7 +19,7 @@ design = json.loads((out / 'panel4.circuit.json').read_text())
 parts = {p['name']: p for p in design if p['type'] == 'source_component'
          and not (p.get('ftype') == 'simple_test_point' and p.get('footprint_variant') == 'pad')}
 refs = [ref for row in bom for ref in row['Designator'].split(',')]
-assert len(refs) == len(set(refs)) == len(parts) == len(cpl) == 252
+assert len(refs) == len(set(refs)) == len(parts) == len(cpl) == 255
 assert set(refs) == set(parts) == {p['Designator'] for p in cpl}
 assert len({r['JLCPCB Part #'] for r in bom}) == len(bom)
 report = []

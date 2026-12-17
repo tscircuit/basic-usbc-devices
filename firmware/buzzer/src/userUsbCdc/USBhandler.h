@@ -17,7 +17,11 @@ extern __xdata __at (EP2_ADDR) uint8_t Ep2Buffer[];
 extern __data uint16_t SetupLen;
 extern __data uint8_t SetupReq;
 volatile extern __xdata uint8_t UsbConfig;
+#ifdef CONTACT_KIND
+extern const uint8_t *__data pDescr;
+#else
 extern const __code uint8_t *__data pDescr;
+#endif
 
 #define UsbSetupBuf ((PUSB_SETUP_REQ)Ep0Buffer)
 
