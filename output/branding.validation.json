@@ -6,8 +6,8 @@
     "backTextStrokeMm": 0.153,
     "frontLogo": true,
     "backLogo": true,
-    "topClearanceBeyondExclusionMm": 0.01,
-    "bottomClearanceBeyondExclusionMm": 0.1085
+    "topClearanceBeyondExclusionMm": 0.38,
+    "bottomClearanceBeyondExclusionMm": 0.0671
   },
   {
     "backTextAlignment": "left",
@@ -16,8 +16,8 @@
     "backTextStrokeMm": 0.153,
     "frontLogo": true,
     "backLogo": true,
-    "topClearanceBeyondExclusionMm": 0.0929,
-    "bottomClearanceBeyondExclusionMm": 0.0723
+    "topClearanceBeyondExclusionMm": 0.245,
+    "bottomClearanceBeyondExclusionMm": 0.0811
   },
   {
     "backTextAlignment": "left",
@@ -26,8 +26,8 @@
     "backTextStrokeMm": 0.153,
     "frontLogo": true,
     "backLogo": true,
-    "topClearanceBeyondExclusionMm": 0.0929,
-    "bottomClearanceBeyondExclusionMm": 0.0401
+    "topClearanceBeyondExclusionMm": 0.1875,
+    "bottomClearanceBeyondExclusionMm": 0.0125
   },
   {
     "backTextAlignment": "left",

@@ -1,13 +1,13 @@
 {
   "checkedOn": "2026-11-09",
   "panels": 5,
-  "assemblyPositionsPerPanel": 252,
-  "uniqueSupplierParts": 55,
+  "assemblyPositionsPerPanel": 255,
+  "uniqueSupplierParts": 54,
   "allPartsHaveSupplierIds": true,
   "allPartsHaveSufficientAvailableQuantity": true,
   "stockReserved": false,
-  "estimatedComponentsUSD": "165.7012",
-  "estimatedComponentsPerPanelUSD": "33.14024",
+  "estimatedComponentsUSD": "163.9432",
+  "estimatedComponentsPerPanelUSD": "32.78864",
   "highestUnitPriceUSD": "2.5481",
   "standardOnlyParts": [
     "C91199"
