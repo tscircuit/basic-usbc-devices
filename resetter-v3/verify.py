@@ -188,16 +188,21 @@ assert len(elements("pcb_via")) == 138
 assert len(elements("pcb_plated_hole")) == 12 and len(elements("pcb_hole")) == 10
 assert len(elements("pcb_solder_paste")) == 189
 assert all(p["layer"] == "top" for p in elements("pcb_solder_paste"))
-assert (
-    len(
-        [
-            p
-            for p in source_components.values()
-            if p.get("manufacturer_part_number") == "GT-USB-7010AN"
-        ]
-    )
-    == 3
-)
+by_ref = {p["name"]: p for p in source_components.values()}
+for ref, mpn, sku in [
+    ("J1", "GT-USB-7010AN", "C963370"),
+    ("J2", "GT-USB-7010AN", "C963370"),
+    ("J3", "GT-USB-7010ASV", "C2988369"),
+    ("D1", "TVS2200DRVR", "C523793"),
+    ("U6", "USBLC6-4SC6Y-ES", "C19170931"),
+    ("Q2", "AO3400", "C20634976"),
+]:
+    assert by_ref[ref]["manufacturer_part_number"] == mpn
+    assert by_ref[ref]["supplier_part_numbers"]["jlcpcb"] == [sku]
+for ref in ("R6", "R7"):
+    assert by_ref[ref]["resistance"] == 22000
+for ref in ("C5", "C27", "C28"):
+    assert abs(by_ref[ref]["capacitance"] - 2.2e-9) < 1e-15
 
 
 def assert_pins(ref, expected):

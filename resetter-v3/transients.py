@@ -14,7 +14,7 @@ def run(net):
         s = subprocess.check_output(
             ["ngspice", "-b", str(p)], cwd=d, text=True, stderr=subprocess.STDOUT
         )
-        return float(re.search(r"^result\s+=\s+([.e0-9+-]+)", s, re.M)[1])
+        return float(re.search(r"^result\s+=\s+([.e0-9+-]+)", s, re.MULTILINE)[1])
 
 
 res = {"bleed_seconds_to_550mV": {}, "unclamped_peak_V": {}}
@@ -23,7 +23,7 @@ for c in [10, 100, 220, 470, 1000, 2200]:
 Cload out 0 {c}u ic=20
 C8 out 0 2.2u ic=20
 R13 out b 680
-Rfet b 0 0.048
+Rfet b 0 0.051
 R2 out adc 18k
 R3 adc 0 2.2k
 C2 adc 0 10n ic=2.178218

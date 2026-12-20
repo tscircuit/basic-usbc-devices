@@ -1,25 +1,25 @@
 import { labels, patterns, PatternPads, type Pattern } from "./patterns"
 
 export const packages: Record<string, Pattern> = {
-  "0402B102K500NT": "0402",
   "0402WGF1001TCE": "0402",
-  "0402WGF1002TCE": "0402",
   "0402WGF1802TCE": "0402",
   "0402WGF2201TCE": "0402",
   "0402WGF2202TCE": "0402",
   "0402WGF5101TCE": "0402",
   "0603WAF5600T5E": "0603",
-  "25121WF6800T4E": "2512",
+  "FRC2512F6800TS": "2512",
+  "AO3400": "SOT23",
   "AO3400A": "SOT23",
-  "CC0402KRX7R9BB152": "0402",
+  "0402B222K500NT": "0402",
   "CH552T": "TSSOP20",
   "CL05A105KA5NQNC": "0402",
   "CL05B103KB5NNNC": "0402",
   "CL05B104KO5NNNC": "0402",
   "CL31B225KBHNNNE": "1206",
   "GT-USB-7010AN": "USBC",
+  "GT-USB-7010ASV": "USBC",
   "KT-0603R": "LED0603",
-  "RT0603BRD0710KL": "0603",
+  "ARG03BTC1002": "0603",
   "RT0603BRD07174KL": "0603",
   "SS54": "SMA",
   "TMUX1072DGSR": "VSSOP10",
@@ -27,31 +27,31 @@ export const packages: Record<string, Pattern> = {
   "TPS259474LRPWR": "RPW10",
   "TS-1088-AR02016": "TACT_2P",
   "TVS2200DRVR": "DRV0006A",
-  "USBLC6-2SC6": "ESD_SOT23_6",
+  "USBLC6-4SC6Y-ES": "ESD_SOT23_6",
   "XC6206P332MR-G": "LDO_SOT23",
   "XL-1608UGC-04": "LED0603"
 }
 
 export const supplier: Record<string, string> = {
-  "0402B102K500NT": "C1523",
   "0402WGF1001TCE": "C11702",
-  "0402WGF1002TCE": "C25744",
   "0402WGF1802TCE": "C25762",
   "0402WGF2201TCE": "C25879",
   "0402WGF2202TCE": "C25768",
   "0402WGF5101TCE": "C25905",
   "0603WAF5600T5E": "C23204",
-  "25121WF6800T4E": "C56080",
+  "FRC2512F6800TS": "C2999607",
+  "AO3400": "C20634976",
   "AO3400A": "C20917",
-  "CC0402KRX7R9BB152": "C107022",
+  "0402B222K500NT": "C1531",
   "CH552T": "C111367",
   "CL05A105KA5NQNC": "C52923",
   "CL05B103KB5NNNC": "C15195",
   "CL05B104KO5NNNC": "C1525",
   "CL31B225KBHNNNE": "C50254",
   "GT-USB-7010AN": "C963370",
+  "GT-USB-7010ASV": "C2988369",
   "KT-0603R": "C2286",
-  "RT0603BRD0710KL": "C95204",
+  "ARG03BTC1002": "C309083",
   "RT0603BRD07174KL": "C861163",
   "SS54": "C22452",
   "TMUX1072DGSR": "C2673257",
@@ -59,7 +59,7 @@ export const supplier: Record<string, string> = {
   "TPS259474LRPWR": "C2864845",
   "TS-1088-AR02016": "C720477",
   "TVS2200DRVR": "C523793",
-  "USBLC6-2SC6": "C7519",
+  "USBLC6-4SC6Y-ES": "C19170931",
   "XC6206P332MR-G": "C5446",
   "XL-1608UGC-04": "C965804"
 }
@@ -79,6 +79,13 @@ interface Component extends Position {
   pins: (string | null)[]
   resistance?: string
   capacitance?: string
+}
+
+// Economic assembly charges per extended feeder. Reuse J1/J2 and a basic
+// bleed FET for small runs. Neither substitution changes a land or a net.
+export const smallRunParts: Record<string, string> = {
+  J3: "GT-USB-7010AN",
+  Q2: "AO3400A",
 }
 
 // Pins are ordered by package number. A null entry is intentionally open.
@@ -135,7 +142,7 @@ export function Components() {
     <Part schSectionName="ports" name="U2" pcbX={0.65} pcbY={-1.63} schX={-7.08} schY={12.036}
       mpn="TMUX1574PWR" pins={["LINK", "CC_DST_TEST", "CC_JOIN", "CC_DST", null, "DM_IN", "DM_OUT", "GND", "DP_OUT", "DP_IN", null, "CC_SRC", "CC_JOIN", "CC_SRC_TEST", "SW_OFF", "CTRL_3V3"]} />
     <Part schSectionName="ports" name="R6" pcbX={5.55} pcbY={0.35} pcbRotation={270} schX={-0.708} schY={13.452}
-      mpn="0402WGF1002TCE" resistance="10k" pins={["CTRL_3V3", "SW_OFF"]} />
+      mpn="0402WGF2202TCE" resistance="22k" pins={["CTRL_3V3", "SW_OFF"]} />
     <Part schSectionName="ports" name="C3" pcbX={3.3} pcbY={1.81} schX={-0.708} schY={10.62}
       mpn="CL05B104KO5NNNC" capacitance="100nF" pins={["CTRL_3V3", "GND"]} />
 
@@ -151,33 +158,33 @@ export function Components() {
     <Part schSectionName="orientation" name="R27" pcbX={8.35} pcbY={8.7} schX={20.532} schY={13.452}
       mpn="0402WGF2202TCE" resistance="22k" pins={["CC_SRC_ADC", "GND"]} />
     <Part schSectionName="orientation" name="C27" pcbX={8.35} pcbY={7.7} schX={24.78} schY={13.452}
-      mpn="0402B102K500NT" capacitance="1nF" pins={["CC_SRC_ADC", "GND"]} />
+      mpn="0402B222K500NT" capacitance="2.2nF" pins={["CC_SRC_ADC", "GND"]} />
     <Part schSectionName="orientation" name="R28" pcbX={-6.28} pcbY={0.2} schX={16.284} schY={10.62}
       mpn="0402WGF2202TCE" resistance="22k" pins={["CC_DST_TEST", "CC_DST_ADC"]} />
     <Part schSectionName="orientation" name="R29" pcbX={-4.28} pcbY={0.2} schX={20.532} schY={10.62}
       mpn="0402WGF2202TCE" resistance="22k" pins={["CC_DST_ADC", "GND"]} />
     <Part schSectionName="orientation" name="C28" pcbX={-4.28} pcbY={-0.8} schX={24.78} schY={10.62}
-      mpn="0402B102K500NT" capacitance="1nF" pins={["CC_DST_ADC", "GND"]} />
+      mpn="0402B222K500NT" capacitance="2.2nF" pins={["CC_DST_ADC", "GND"]} />
 
     <schematicsection name="power" displayName="VBUS protection and discharge" sectionTitleFontSize={0.38} />
     <Part schSectionName="power" name="U1" pcbX={0} pcbY={-9.8} pcbRotation={180} schX={-24.072} schY={1.416}
       mpn="TPS259474LRPWR" pins={["POWER_EN", "OV", "PG", "POWER_EN", "VBUS_IN", "VBUS_OUT", "RAMP", "GND", "ILIM", null]} />
     <Part schSectionName="power" name="R7" pcbX={-3.65} pcbY={1.6} schX={-16.992} schY={3.54}
-      mpn="0402WGF1002TCE" resistance="10k" pins={["PG", "CTRL_3V3"]} />
+      mpn="0402WGF2202TCE" resistance="22k" pins={["PG", "CTRL_3V3"]} />
     <Part schSectionName="power" name="R8" pcbX={3.94} pcbY={-8.65} schX={-12.036} schY={3.54}
       mpn="0402WGF2201TCE" resistance="2.2k" pins={["POWER_EN", "GND"]} />
     <Part schSectionName="power" name="R9" pcbX={3.35} pcbY={-10} schX={-7.08} schY={3.54}
       mpn="RT0603BRD07174KL" resistance="174k" pins={["OV", "VBUS_IN"]} />
     <Part schSectionName="power" name="R10" pcbX={3.35} pcbY={-11.45} schX={-2.124} schY={3.54}
-      mpn="RT0603BRD0710KL" resistance="10k" pins={["OV", "GND"]} />
+      mpn="ARG03BTC1002" resistance="10k" pins={["OV", "GND"]} />
     <Part schSectionName="power" name="C5" pcbX={-2.9} pcbY={-8.9} schX={-16.992} schY={0.708}
-      mpn="CC0402KRX7R9BB152" capacitance="1.5nF" pins={["GND", "RAMP"]} />
+      mpn="0402B222K500NT" capacitance="2.2nF" pins={["GND", "RAMP"]} />
     <Part schSectionName="power" name="R11" pcbX={-3.35} pcbY={-10.2} schX={-12.036} schY={0.708}
       mpn="0603WAF5600T5E" resistance="560" pins={["GND", "ILIM"]} />
     <Part schSectionName="power" name="R12" pcbX={-9.1} pcbY={-6.65} schX={-7.08} schY={0.708}
       mpn="0402WGF2201TCE" resistance="2.2k" pins={["BLEED", "GND"]} />
     <Part schSectionName="power" name="Q2" pcbX={-10.1} pcbY={-9.1} schX={-2.124} schY={0}
-      mpn="AO3400A" pins={["BLEED", "GND", "BLEED_N"]} />
+      mpn="AO3400" pins={["BLEED", "GND", "BLEED_N"]} />
     <Part schSectionName="power" name="C6" pcbX={4.25} pcbY={-6.85} schX={-16.992} schY={-2.124}
       mpn="CL31B225KBHNNNE" capacitance="2.2uF" pins={["VBUS_IN", "GND"]} />
     <Part schSectionName="power" name="C7" pcbX={3.1} pcbY={-13.4} schX={-12.036} schY={-2.124}
@@ -185,7 +192,7 @@ export function Components() {
     <Part schSectionName="power" name="C8" pcbX={-3.1} pcbY={-13.4} schX={-7.08} schY={-2.124}
       mpn="CL31B225KBHNNNE" capacitance="2.2uF" pins={["GND", "VBUS_OUT"]} />
     <Part schSectionName="power" name="R13" pcbX={-9.45} pcbY={-12.95} schX={-2.124} schY={-3.54}
-      mpn="25121WF6800T4E" resistance="680" pins={["BLEED_N", "VBUS_OUT"]} />
+      mpn="FRC2512F6800TS" resistance="680" pins={["BLEED_N", "VBUS_OUT"]} />
     <Part schSectionName="power" name="D1" pcbX={8} pcbY={-8.25} schX={-24.072} schY={-4.248}
       mpn="TVS2200DRVR" pins={["GND", "GND", "GND", "VBUS_IN", "VBUS_IN", "VBUS_IN", "GND"]} />
     <Part schSectionName="power" name="D3" pcbX={-5.1} pcbY={-7} schX={-16.992} schY={-4.956}
@@ -213,9 +220,9 @@ export function Components() {
 
     <schematicsection name="control" displayName="Control port and 3.3 V supply" sectionTitleFontSize={0.38} />
     <Part schSectionName="control" name="J3" pcbX={0} pcbY={11.325} pcbRotation={180} schX={-24.072} schY={-14.868}
-      mpn="GT-USB-7010AN" pins={["GND", "CTRL_5V", "CTRL_CC1", "USB_P", "USB_N", null, "CTRL_5V", "GND", "CTRL_CC2", "USB_P", "USB_N", null, "GND", "GND", "GND", "GND"]} />
+      mpn="GT-USB-7010ASV" pins={["GND", "CTRL_5V", "CTRL_CC1", "USB_P", "USB_N", null, "CTRL_5V", "GND", "CTRL_CC2", "USB_P", "USB_N", null, "GND", "GND", "GND", "GND"]} />
     <Part schSectionName="control" name="U6" pcbX={0} pcbY={3.82} pcbRotation={90} schX={-15.576} schY={-12.744}
-      mpn="USBLC6-2SC6" pins={["USB_N", "GND", "USB_P", "USB_P", "CTRL_5V", "USB_N"]} />
+      mpn="USBLC6-4SC6Y-ES" pins={["USB_N", "GND", "USB_P", "USB_P", "CTRL_5V", "USB_N"]} />
     <Part schSectionName="control" name="U5" pcbX={7.94} pcbY={11.5} schX={-7.788} schY={-12.744}
       mpn="XC6206P332MR-G" pins={["GND", "CTRL_5V", "CTRL_3V3"]} />
     <Part schSectionName="control" name="R17" pcbX={2.5} pcbY={4.62} pcbRotation={270} schX={-16.284} schY={-16.992}
