@@ -1,65 +1,42 @@
 import { Fragment } from "react"
 
-// Artwork measured from the upper-left corner of the 46 mm outline.
+// Measured from the upper-left corner, in millimeters.
 const legends: [text: string, x: number, y: number, size: number][] = [
-  ["tscircuit", 41.8, 13.8, 0.78],
-  ["PD RESET", 41.8, 16, 0.79],
-  ["V3C  EVT", 41.8, 17.7, 0.61],
-  ["20V  5A", 41.8, 19.3, 0.75],
-  ["SOURCE", 41.6, 22.44, 0.86],
-  ["LOAD", 2.85, 22.45, 0.86],
-  ["USB CTRL", 33.64, 1.23, 0.8],
-  ["RESET", 8.25, 5.97, 0.7],
-  ["BOOT", 14.9, 5.97, 0.7],
-  ["FLT", 32, 9.64, 0.6],
-  ["ON", 35.65, 9.64, 0.6],
-  ["WAIT", 39.3, 9.64, 0.6],
-  ["IN", 36.3, 35.45, 0.66],
-  ["G", 39, 35.45, 0.66],
-  ["EN", 33.5, 37.15, 0.66],
-  ["PG", 36.3, 41.65, 0.66],
-  ["CC", 33.5, 43.15, 0.66],
-  ["OUT", 16.5, 44.5, 0.66],
-  ["CC", 8.2, 23.42, 0.69],
-  ["SPR ONLY", 23.5, 43, 0.82],
+  ["tscircuit", 30.0, 1.0, 0.75],
+  ["PD RESET", 30.7, 2.05, 0.69],
+  ["V3D EVT", 3.0, 1.05, 0.72],
+  ["SOURCE", 32.45, 23.05, 0.65],
+  ["LOAD", 3, 23.05, 0.65],
+  ["CTRL", 24.65, 1.04, 0.68],
+  ["BOOT", 9, 5, 0.59],
+  ["3V3", 31.59, 8.15, 0.55],
+  ["IN", 29.84, 26, 0.56],
+  ["G", 29.84, 28.15, 0.56],
+  ["EN", 25.95, 27.8, 0.56],
+  ["PG", 25.95, 25.7, 0.56],
+  ["OUT", 11.98, 25, 0.54],
+  ["SPR ONLY", 32.9, 29.1, 0.61],
 ]
 const firstPins = [
-  [23.62, 36.17],
-  [23.35, 29.93],
-  [28.86, 32.5],
-  [5.5, 12.75],
-  [6.19, 7.51],
-  [6.14, 33.65],
-  [18.54, 14.66],
-  [16.09, 11.68],
-  [32.02, 2.99],
-  [22.06, 12.13],
-  [18.05, 22.91],
-  [10.45, 23.23],
+  [19.65, 25.55], [14.58, 14.10], [4.9, 6.84], [15.9, 12.3],
+  [22.18, 10], [24.36, 23.12], [5.84, 23.15]
 ]
 const bars = [
-  [38.8, 14.9, 44.8, 14.9],
-  [11.95, 30.95, 16.65, 30.95],
-  [11.95, 30.95, 11.95, 31.8],
-  [6.74, 11.03, 6.74, 11.99],
-  ...[32, 35.65, 39.3].map((x) => [x - 1.43, 7.7, x - 1.43, 8.6]),
+  [9.67, 22.23, 9.67, 22.9],
+  [0.38, 9.30, 0.95, 9.30],
+  [2.91, 9.30, 3.48, 9.30],
 ]
 export function Artwork() {
   return (
     <>
       {legends.map(([text, x, y, size], i) => (
         <Fragment key={i}>
-          <silkscreentext text={text} pcbX={x - 23} pcbY={23 - y} fontSize={size} />
-        </Fragment>
-      ))}
-      {["CK", "IO", "RST", "3V3", "1V1", "G"].map((name, i) => (
-        <Fragment key={name}>
-          <silkscreentext text={name} pcbX={2.3 + i * 1.93} pcbY={-4.3} fontSize={0.53} />
+          <silkscreentext text={text} pcbX={x - 18} pcbY={15 - y} fontSize={size} />
         </Fragment>
       ))}
       {firstPins.map(([x, y], i) => (
         <Fragment key={i}>
-          <silkscreencircle pcbX={x - 23} pcbY={23 - y} radius={0.13} isFilled />
+          <silkscreencircle pcbX={x - 18} pcbY={15 - y} radius={0.13} isFilled />
         </Fragment>
       ))}
       {bars.map(([x, y, u, v], i) => (
@@ -67,18 +44,18 @@ export function Artwork() {
           <silkscreenpath
             strokeWidth={0.15}
             route={[
-              { x: x - 23, y: 23 - y },
-              { x: u - 23, y: 23 - v },
+              { x: x - 18, y: 15 - y },
+              { x: u - 18, y: 15 - v },
             ]}
           />
         </Fragment>
       ))}
-      <silkscreentext layer="bottom" text="tscircuit" pcbY={13} fontSize={2.5} />
-      <silkscreentext layer="bottom" text="USB-C PD RESETTER   V3C" pcbY={9} fontSize={1.32} />
-      <silkscreentext layer="bottom" text="BENCH PROTOTYPE   /   SPR ONLY" pcbY={3} fontSize={1.0} />
-      <silkscreentext layer="bottom" text="USE TWO VERIFIED 5A CABLES" pcbY={0.5} fontSize={1.04} />
-      <silkscreentext layer="bottom" text="CONTROL 5V ONLY" pcbY={-16.5} fontSize={1.0} />
-      <silkscreentext layer="bottom" text="devices.tscircuit.com" pcbY={-19} fontSize={0.95} />
+      <silkscreentext layer="bottom" text="tscircuit" pcbY={11} fontSize={1.6} />
+      <silkscreentext layer="bottom" text="USB-C PD RESETTER   V3D" pcbY={5.92} fontSize={1.1} />
+      <silkscreentext layer="bottom" text="BENCH PROTOTYPE   /   SPR ONLY" pcbY={3} fontSize={0.82} />
+      <silkscreentext layer="bottom" text="USE TWO VERIFIED 5A CABLES" pcbY={0.5} fontSize={0.85} />
+      <silkscreentext layer="bottom" text="CONTROL 5V ONLY" pcbY={-9} fontSize={0.82} />
+      <silkscreentext layer="bottom" text="devices.tscircuit.com" pcbY={-11} fontSize={0.95} />
     </>
   )
 }

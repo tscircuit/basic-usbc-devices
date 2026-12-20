@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 json_path = ROOT / "output/resetter-v3.circuit.json"
 circuit = json.loads(json_path.read_text())
 layers = ("top", "inner1", "inner2", "bottom")
-rules = {"clearance_mm": 0.12, "edge_mm": 0.25, "min_drill_mm": 0.20}
+rules = {"clearance_mm": 0.12, "edge_mm": 0.25, "min_drill_mm": 0.30}
 
 
 def elements(kind):
@@ -40,8 +40,8 @@ parent = []
 pads = {}
 findings = []
 drills = []
-extent = 23 - rules["edge_mm"]
-interior = box(-extent, -extent, extent, extent)
+edge = rules["edge_mm"]
+interior = box(-18 + edge, -15 + edge, 18 - edge, 15 - edge)
 
 
 def add(label, net, geometry, faces):
@@ -71,6 +71,9 @@ for e in elements("pcb_smtpad") + elements("pcb_plated_hole"):
     assert label not in pads
     net = net_at_port.get(source_id, "NC_" + label)
     pads[label] = net
+    if e["shape"] == "polygon":
+        add(label, net, Polygon([(p["x"], p["y"]) for p in e["points"]]), [e["layer"]])
+        continue
     x, y = e["x"], e["y"]
     if e["type"] == "pcb_plated_hole":
         assert e["shape"] == "pill"
@@ -89,7 +92,12 @@ for e in elements("pcb_via"):
     assert e["outer_diameter"] - e["hole_diameter"] >= 0.19999
     center = Point(e["x"], e["y"])
     drills.append((e["pcb_via_id"], center.buffer(e["hole_diameter"] / 2)))
-    add(e["pcb_via_id"], source_nets[e["source_net_id"]], center.buffer(e["outer_diameter"] / 2), layers)
+    add(
+        e["pcb_via_id"],
+        source_nets[e["source_net_id"]],
+        center.buffer(e["outer_diameter"] / 2),
+        layers,
+    )
 
 for e in elements("pcb_hole"):
     drill = Point(e["x"], e["y"]).buffer(e["hole_diameter"] / 2)
@@ -133,7 +141,11 @@ for i, (left, n1, a, faces) in enumerate(metal):
         if i >= k or not faces.intersection(other):
             continue
         distance = a.distance(b)
-        if left in pads and right.startswith("pcb_via_") and distance < rules["clearance_mm"] - 1e-5:
+        if (
+            left in pads
+            and right.startswith("pcb_via_")
+            and distance < rules["clearance_mm"] - 1e-5
+        ):
             findings.append(f"{right} too close to solderable land {left}")
         if n1 == n2:
             if distance < 1e-6:
@@ -147,27 +159,43 @@ tree = STRtree([d[1] for d in drills])
 for i, (name, a) in enumerate(drills):
     for k in tree.query(a, predicate="dwithin", distance=0.24999):
         if k > i:
-            findings.append(f"{name} to {drills[k][0]} drill gap {a.distance(drills[k][1]):.3f}")
+            findings.append(
+                f"{name} to {drills[k][0]} drill gap {a.distance(drills[k][1]):.3f}"
+            )
 
 islands = defaultdict(lambda: defaultdict(list))
 for i, (label, net, geometry, faces) in enumerate(metal):
     islands[net][root(i)].append(label)
 for net, groups in islands.items():
     if len(groups) != 1:
-        findings.append(f"{net} has disconnected islands " + str([g[:6] for g in groups.values()]))
-print(len(pads), "lands,", len(source_nets), "nets, minimum unrelated copper gap", round(minimum, 4))
+        findings.append(
+            f"{net} has disconnected islands " + str([g[:6] for g in groups.values()])
+        )
+print(
+    len(pads),
+    "lands,",
+    len(source_nets),
+    "nets, minimum unrelated copper gap",
+    round(minimum, 4),
+)
 for issue in findings:
     print(issue)
 assert not findings, f"{len(findings)} physical findings"
 
 # Check the port roles, the two independent CC paths and the firmware board file.
-assert len(pads) == 324 and len(source_nets) == 61
-assert len(elements("pcb_via")) == 180
+assert len(pads) == 207 and len(source_nets) == 43
+assert len(elements("pcb_via")) == 138
 assert len(elements("pcb_plated_hole")) == 12 and len(elements("pcb_hole")) == 10
-assert len(elements("pcb_solder_paste")) == 303
+assert len(elements("pcb_solder_paste")) == 189
 assert all(p["layer"] == "top" for p in elements("pcb_solder_paste"))
 assert (
-    len([p for p in source_components.values() if p.get("manufacturer_part_number") == "USB4105-30-A"])
+    len(
+        [
+            p
+            for p in source_components.values()
+            if p.get("manufacturer_part_number") == "GT-USB-7010AN"
+        ]
+    )
     == 3
 )
 
@@ -183,47 +211,53 @@ for ref, bus, cc1, cc2, dp, dm in [
     ("J2", "VBUS_OUT", "CC1_OUT", "CC2_OUT", "DP_OUT", "DM_OUT"),
     ("J3", "CTRL_5V", "CTRL_CC1", "CTRL_CC2", "USB_P", "USB_N"),
 ]:
-    assert_pins(ref, f"GND {bus} {cc1} {dp} {dm} - {bus} GND {cc2} {dp} {dm} - GND GND GND GND")
-assert_pins("U1", "POWER_EN OV PG GND VBUS_IN VBUS_OUT RAMP GND ILIM - VBUS_OUT VBUS_IN")
-assert_pins("U2", "DP_IN DM_IN - - GND DATA_OFF DM_OUT DP_OUT GND CTRL_3V3")
-assert_pins("U7", "SEL_SRC CC2_IN GND CC2_OUT SEL_DST CC_DST CC1_OUT CTRL_3V3 CC1_IN CC_SRC")
-assert_pins("K1", "CTRL_5V CC_SRC_TEST CC_SRC CC_JOIN CC_JOIN CC_DST CC_DST_TEST COIL_N")
-assert_pins("R30", "CC_DST_TEST PROBE")
-assert_pins("Q1", "LINK GND COIL_N")
+    assert_pins(
+        ref, f"GND {bus} {cc1} {dp} {dm} - {bus} GND {cc2} {dp} {dm} - GND GND GND GND"
+    )
+assert_pins("U1", "POWER_EN OV PG POWER_EN VBUS_IN VBUS_OUT RAMP GND ILIM -")
+assert_pins(
+    "U2",
+    "LINK CC_DST_TEST CC_JOIN CC_DST - DM_IN DM_OUT GND DP_OUT DP_IN - CC_SRC CC_JOIN CC_SRC_TEST SW_OFF CTRL_3V3",
+)
+assert_pins(
+    "U3",
+    "SENSE_IN CC_SRC_ADC CC_DST_ADC PROBE BLEED - POWER_EN SENSE_OUT LED_RED LED_GREEN LINK SW_OFF PG USB_P USB_N SEL_DST SEL_SRC GND CTRL_3V3 CTRL_3V3",
+)
+assert_pins("U5", "GND CTRL_5V CTRL_3V3")
+assert_pins("U6", "USB_N GND USB_P USB_P CTRL_5V USB_N")
+assert_pins(
+    "U7", "SEL_SRC CC2_IN GND CC2_OUT SEL_DST CC_DST CC1_OUT CTRL_3V3 CC1_IN CC_SRC"
+)
+assert_pins("R30", "PROBE CC_DST_TEST")
 assert_pins("Q2", "BLEED GND BLEED_N")
-assert_pins("D2", "CTRL_5V COIL_N")
+assert_pins("D1", "GND GND GND VBUS_IN VBUS_IN VBUS_IN GND")
 assert_pins("D3", "VBUS_OUT GND")
-for net in ["XIN", "XTAL_OUT"]:
-    tracks = [e for e in elements("pcb_trace") if source_nets[e["source_trace_id"]] == net]
-    length = 0.0
-    for track in tracks:
-        path = track["route"]
-        assert all(p["route_type"] == "wire" and p["layer"] == "top" for p in path)
-        length += LineString([(p["x"], p["y"]) for p in path]).length
-    assert 0 < length <= 10
+assert_pins("R8", "POWER_EN GND")
+assert_pins("R6", "CTRL_3V3 SW_OFF")
+assert_pins("R12", "BLEED GND")
+assert_pins("R13", "BLEED_N VBUS_OUT")
+assert_pins("SW1", "CTRL_3V3 BOOT")
+assert_pins("R19", "BOOT USB_P")
 
-header = (ROOT / "firmware/resetter-v3/resetter_v3c.h").read_text()
-defines = dict(re.findall(r"^#define RESET_(\w+) (\d+)$", header, re.MULTILINE))
-gp_pins = [*range(2, 10), *range(11, 19), *range(27, 33), *range(34, 42)]
-signals = {
-    "SEL_SRC": "SEL_SRC",
-    "SEL_DST": "SEL_DST",
-    "PROBE": "PROBE",
-    "LINK": "LINK",
-    "EN": "POWER_EN",
-    "PG": "PG",
-    "DATA_OFF": "DATA_OFF",
-    "BLEED": "BLEED",
-    "RED": "LED_RED",
-    "GREEN": "LED_GREEN",
-    "YELLOW": "LED_YELLOW",
-    "ADC_VIN": "SENSE_IN",
-    "ADC_VOUT": "SENSE_OUT",
-    "ADC_SRC_CC": "CC_SRC_ADC",
-    "ADC_DST_CC": "CC_DST_ADC",
-}
-for define, net in signals.items():
-    gpio = int(defines[define]) + (26 if define.startswith("ADC_") else 0)
-    assert pads[f"U3.{gp_pins[gpio]}"] == net, define
+[board] = elements("pcb_board")
+assert (board["width"], board["height"], board["num_layers"], board["thickness"]) == (
+    36,
+    30,
+    4,
+    0.8,
+)
+parts = [c for c in source_components.values() if c["ftype"] != "simple_test_point"]
+assert len(parts) == 50
+assert all(c.get("supplier_part_numbers", {}).get("jlcpcb") for c in parts)
 assert not [e for e in circuit if e["type"].endswith("_error")]
-print("PASS  CC, power, data, crystal and RP2040 firmware pin checks")
+print("PASS  Power, CC, data and assembly checks")
+
+# CH552T TSSOP20, digital pin numbering used by CH55xDuino
+header = (ROOT / "firmware/resetter-v3/pins.h").read_text()
+defines = dict(re.findall(r"^#define PIN_(\w+) (\d+)$", header, re.MULTILINE))
+gpio = [32, 14, 15, 16, 17, None, 10, 11, 31, 30, 33, 34, 35, 36, 37, 13, 12]
+for k, pin in enumerate(gpio, 1):
+    if pin not in [None, 36, 37]:
+        net = pads[f"U3.{k}"]
+        assert int(defines[net]) == pin, net
+print("PASS  CH552T firmware GPIO and ADC mapping")

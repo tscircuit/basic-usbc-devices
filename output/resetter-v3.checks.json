@@ -6,40 +6,22 @@
       "warning_type": "schematic_sheet_styling_warning",
       "styling_issue_type": "non_default_sheet_size",
       "schematic_sheet_id": "schematic_sheet_0",
-      "message": "Schematic sheet \"USB-C resetter V3C    /    20 V   5 A    /    Engineering prototype\" uses a non-default size (594 × 420 mm). Prefer the default A4 sheet size (297 × 210 mm) for consistent schematic styling."
-    },
-    {
-      "type": "source_no_ground_pin_defined_warning",
-      "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_0",
-      "warning_type": "source_no_ground_pin_defined_warning",
-      "message": "K1 has no pin with requires_ground=true",
-      "source_component_id": "source_component_6",
-      "source_port_ids": [
-        "source_port_56",
-        "source_port_57",
-        "source_port_58",
-        "source_port_59",
-        "source_port_60",
-        "source_port_61",
-        "source_port_62",
-        "source_port_63"
-      ],
-      "subcircuit_id": "subcircuit_source_group_0"
+      "message": "Schematic sheet \"USB-C resetter V3D    /    20 V   5 A    /    Engineering prototype\" uses a non-default size (594 × 420 mm). Prefer the default A4 sheet size (297 × 210 mm) for consistent schematic styling."
     },
     {
       "type": "source_no_power_pin_defined_warning",
       "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_0",
       "warning_type": "source_no_power_pin_defined_warning",
       "message": "D1 has no pin with requires_power=true",
-      "source_component_id": "source_component_20",
+      "source_component_id": "source_component_27",
       "source_port_ids": [
-        "source_port_101",
-        "source_port_102",
-        "source_port_103",
-        "source_port_104",
-        "source_port_105",
-        "source_port_106",
-        "source_port_107"
+        "source_port_113",
+        "source_port_114",
+        "source_port_115",
+        "source_port_116",
+        "source_port_117",
+        "source_port_118",
+        "source_port_119"
       ],
       "subcircuit_id": "subcircuit_source_group_0"
     }
@@ -47,36 +29,18 @@
   "checks": [
     {
       "type": "source_no_power_pin_defined_warning",
-      "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_source_component_20",
+      "source_no_power_pin_defined_warning_id": "source_no_power_pin_defined_warning_source_component_27",
       "warning_type": "source_no_power_pin_defined_warning",
       "message": "D1 has no pin with requires_power=true",
-      "source_component_id": "source_component_20",
+      "source_component_id": "source_component_27",
       "source_port_ids": [
-        "source_port_101",
-        "source_port_102",
-        "source_port_103",
-        "source_port_104",
-        "source_port_105",
-        "source_port_106",
-        "source_port_107"
-      ],
-      "subcircuit_id": "subcircuit_source_group_0"
-    },
-    {
-      "type": "source_no_ground_pin_defined_warning",
-      "source_no_ground_pin_defined_warning_id": "source_no_ground_pin_defined_warning_source_component_6",
-      "warning_type": "source_no_ground_pin_defined_warning",
-      "message": "K1 has no pin with requires_ground=true",
-      "source_component_id": "source_component_6",
-      "source_port_ids": [
-        "source_port_56",
-        "source_port_57",
-        "source_port_58",
-        "source_port_59",
-        "source_port_60",
-        "source_port_61",
-        "source_port_62",
-        "source_port_63"
+        "source_port_113",
+        "source_port_114",
+        "source_port_115",
+        "source_port_116",
+        "source_port_117",
+        "source_port_118",
+        "source_port_119"
       ],
       "subcircuit_id": "subcircuit_source_group_0"
     }

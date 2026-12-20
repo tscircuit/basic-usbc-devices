@@ -14,62 +14,42 @@ function Planes() {
         layer="inner1"
         connectsTo="net.GND"
         {...fill}
-        outline={polygon([-22.7, 22.7], [22.7, 22.7], [22.7, -22.7], [-22.7, -22.7])}
+        outline={polygon([-17.7, 14.7], [17.7, 14.7], [17.7, -14.7], [-17.7, -14.7])}
       />
       <copperpour
         name="Logic"
         layer="inner2"
         connectsTo="net.CTRL_3V3"
         {...fill}
-        outline={polygon([-22.7, 22.7], [22.7, 22.7], [22.7, 12.65], [13.6, 12.65], [13.6, -0.5], [-22.7, -0.5])}
+        outline={polygon([-17.7, 14.7], [17.7, 14.7], [17.7, 0.5], [-17.7, 0.5])}
       />
       <copperpour
         name="Supply"
         layer="inner2"
         connectsTo="net.VBUS_IN"
         {...fill}
-        outline={polygon(
-          [14, 12.35],
-          [22.7, 12.35],
-          [22.7, -22.7],
-          [-0.86, -22.7],
-          [-0.86, -2.35],
-          [17.3, -2.35],
-          [17.3, 9.7],
-          [14, 9.7],
-        )}
+        outline={polygon([0.15, 0.2], [17.7, 0.2], [17.7, -14.7], [0.15, -14.7])}
       />
       <copperpour
         name="Load"
         layer="inner2"
         connectsTo="net.VBUS_OUT"
         {...fill}
-        outline={polygon(
-          [-22.7, -0.78],
-          [13.95, -0.78],
-          [13.95, 9.32],
-          [16.9, 9.32],
-          [16.9, -2.03],
-          [-1.14, -2.03],
-          [-1.14, -22.7],
-          [-22.7, -22.7],
-        )}
+        outline={polygon([-17.7, 0.2], [-0.15, 0.2], [-0.15, -14.7], [-17.7, -14.7])}
       />
       <copperpour
         name="SupplyBack"
         layer="bottom"
         connectsTo="net.VBUS_IN"
         {...fill}
-        clearance={0.22}
-        outline={polygon([-0.86, -1], [22.64, -1], [22.64, -22.65], [-0.86, -22.65])}
+        outline={polygon([0.15, 0.2], [17.7, 0.2], [17.7, -14.7], [0.15, -14.7])}
       />
       <copperpour
         name="LoadBack"
         layer="bottom"
         connectsTo="net.VBUS_OUT"
         {...fill}
-        clearance={0.22}
-        outline={polygon([-22.64, -1], [-1.14, -1], [-1.14, -22.65], [-22.64, -22.65])}
+        outline={polygon([-17.7, 0.2], [-0.15, 0.2], [-0.15, -14.7], [-17.7, -14.7])}
       />
     </>
   )
@@ -79,17 +59,17 @@ export function ResetterV3Board() {
   return (
     <board
       name="resetter_v3"
-      width={46}
-      height={46}
+      width={36}
+      height={30}
       layers={4}
-      thickness={1.6}
+      thickness={0.8}
       defaultSolderPasteMargin={0}
       minTraceWidth={0.15}
       minPadEdgeToPadEdgeClearance={0.12}
       minTraceToPadEdgeClearance={0.12}
       minViaEdgeToPadEdgeClearance={0.12}
-      minViaHoleDiameter={0.2}
-      minViaPadDiameter={0.4}
+      minViaHoleDiameter={0.3}
+      minViaPadDiameter={0.6}
       minViaHoleEdgeToViaHoleEdgeClearance={0.25}
       minBoardEdgeClearance={0.25}
       autorouter={{ local: true, algorithmFn: createRouter() }}
@@ -104,7 +84,7 @@ export function ResetterV3Board() {
     >
       <schematicsheet
         name="resetter_v3_sheet"
-        displayName="USB-C resetter V3C    /    20 V   5 A    /    Engineering prototype"
+        displayName="USB-C resetter V3D    /    20 V   5 A    /    Engineering prototype"
         sheetWidth={594}
         sheetHeight={420}
       >
@@ -132,10 +112,10 @@ export function ResetterV3Board() {
         )}
         <Planes />
         <Artwork />
-        {[-20, 20].flatMap((x) =>
-          [-20, 20].map((y) => (
+        {[-15, 15].flatMap((x) =>
+          [-10, 10].map((y) => (
             <Fragment key={x + "," + y}>
-              <hole name={"mount_" + (x + 20) + "_" + (y + 20)} pcbX={x} pcbY={y} diameter={2.3} />
+              <hole name={"mount_" + (x + 15) + "_" + (y + 10)} pcbX={x} pcbY={y} diameter={2.3} />
             </Fragment>
           )),
         )}

@@ -13,7 +13,7 @@ Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, pl
 | Display adapter | CH552T + ILI9488 50-pin parallel LCD interface | Host sends RGB565 pixels and commands over USB CDC |
 | E-paper display | RP2040 + 2 MB QSPI flash + GDEY075T7 7.5-inch raw 800 × 480 panel | Host sends monochrome images and partial-refresh commands over USB CDC |
 | USB resetter | RP2040 + TPS22918, adapted from seveibar/usb-reseter | Host switches downstream USB power, passthrough data |
-| [USB-C PD resetter V3C](resetter-v3/README.md) | Three receptacles, RP2040 and TPS259482L | Bench prototype for SPR passthrough and detach/reattach up to 20 V, 5 A. Requires two verified 5 A cables. |
+| [USB-C PD resetter V3D](resetter-v3/README.md) | Three receptacles, CH552T and TPS259474L | Bench prototype for SPR passthrough and detach/reattach up to 20 V, 5 A. Requires two verified 5 A cables. |
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | [USB-C relay](references/relay/README.md) | CH552E + Hongfa HFD23/005-1ZS SPDT dry contacts | On, off or timed pulse over USB CDC, up to 24 V DC at 1 A resistive |
 | Four-port hub | CH334F + four TUSB321AI USB-C controllers | One upstream + four downstream USB-C ports, USB 2.0, computer-powered |
@@ -176,7 +176,7 @@ The display adapter uses the 8-bit ILI9488 interface from [abse/gameboy-advance@
 
 The **42 × 42 mm resetter** adapts [seveibar/usb-reseter@1.1.4](https://tscircuit.com/seveibar/usb-reseter), preserving its RP2040 control circuit and three USB ports. Its four M3 holes use a **35 × 21 mm** pattern. The source's two-hole outline was extended, routing vias changed to 0.30/0.60 mm, affected copper repaired, and all components assigned to one schematic sheet. Original editable blocks and MicroPython firmware are in `references/resetter/`. The checked `resetter-layout.json` is the manufacturing source of truth; `build-resetter.ts` validates and exports it. Use the updated `firmware/resetter/main.py` with `on`, `off`, `cycle`, `status`, and `led on|off|auto` commands on the control port. Confirm the installed MicroPython USB power descriptor before connecting its control port through the 100 mA-per-port hub; a direct computer connection avoids that unverified descriptor dependency. Its separate passthrough input supplies the switched output load.
 
-The [**46 × 46 mm USB-C PD resetter V3C**](resetter-v3/README.md) is a standalone engineering prototype. All three USB-C ports are receptacles. The device and power supply negotiate directly. Its separate control port powers a bare RP2040. The existing resetter stays at 5 V. V3C is separate from the manufacturing panels. Build it with `bun run build:resetter-v3` and test with `bun run check:resetter-v3`.
+The [**36 × 30 mm USB-C PD resetter V3D**](resetter-v3/README.md) is a standalone engineering prototype. All three USB-C ports are receptacles. The device and power supply negotiate directly. Its separate control port powers a CH552T. The existing resetter stays at 5 V. V3D is separate from the manufacturing panels. Build it with `bun run build:resetter-v3` and test with `bun run check:resetter-v3`.
 
 The **24 × 30 mm buzzer** has the common four M2 holes and a 5 V active 2.8 kHz buzzer driven by a MOSFET with a flyback diode. Its firmware accepts bounded timed beeps and switches off on USB reset, disconnect or suspend. The speaker module was omitted as requested.
 

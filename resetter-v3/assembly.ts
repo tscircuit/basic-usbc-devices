@@ -18,7 +18,7 @@ function component(name: string, mpn: string) {
   const [width, height] = bodies[key]
   const silver = "url(#metal)"
   const black = "#1a2027"
-  if (key === "USB4105") {
+  if (key === "USBC") {
     let shell =
       rect(0, 0, width, height, silver, 0.19) +
       rect(0, 3.37, 8.6, 0.12, "#8a939a") +
@@ -30,29 +30,14 @@ function component(name: string, mpn: string) {
       }
       shell += rect(sign * 4.2, 0, 0.12, 6.0, "#969da3")
     }
-    return shell + text(0, 0, 0.94, "GCT", "#69747c")
+    return shell + text(0, 0, 0.94, "USB-C", "#69747c")
   }
-  if (name === "K1")
-    return (
-      rect(0, 0, 8.8, 10, "#edece4", 0.32) +
-      rect(0, -4.3, 7.95, 0.42, "#969991", 0.12) +
-      text(0, -1.75, 1, "OMRON", "#4f5b62") +
-      text(0, -0.35, 0.86, "G6K-2F-Y", "#383b40") +
-      text(0, 1.25, 0.69, "DC 5V", "#4f5b62") +
-      text(0, 3.64, 0.62, "K1", "#737c82")
-    )
   if (key === "TACT_2P")
     return (
       rect(0, 0, width, height, silver, 0.26) +
       dot(0, 0, 1.4, "#41474b") +
       dot(0, 0, 1.15, black) +
       dot(0, 0.1, 0.95, "#373e44")
-    )
-  if (key === "ABM8_3225")
-    return (
-      rect(0, 0, width, height, "#4a4d54", 0.29) +
-      rect(0, 0, 2.96, 2.21, silver, 0.43) +
-      text(0, 0, 0.66, "12.0", "#515c60")
     )
   if (name.startsWith("C") || name.startsWith("R") || key === "LED0603") {
     const fill = name.startsWith("C") ? "#af8a61" : key === "LED0603" ? "#dfdacc" : "#303134"
@@ -64,14 +49,14 @@ function component(name: string, mpn: string) {
   }
   const w = key === "VSSOP10" ? 3 : key === "SOT23" ? 1.45 : width
   const body = rect(0, 0, w, height, black, 0.1) + rect(0, 0, w - 0.12, height - 0.12, "#2d3238", 0.05)
-  if (key === "SOD323" || key === "SMB") return body + rect(-w * 0.32, 0, w * 0.15, height - 0.05, "#c4c4b7")
+  if (key === "SMA") return body + rect(-w * 0.32, 0, w * 0.15, height - 0.05, "#c4c4b7")
   const [pinX, pinY] = patterns[key][0]
   const r = w > 4 ? 0.22 : 0.11
   return (
     body +
     dot(Math.sign(pinX) * (w / 2 - 2 * r), -Math.sign(pinY) * (height / 2 - 2 * r), r, "#929294") +
     (name === "U3"
-      ? text(0, -0.42, 1.08, "RP2040", "#cbcecf") + text(0, 0.92, 0.63, "U3", "#999fa1")
+      ? text(0, -0.42, 0.84, "CH552T", "#cbcecf") + text(0, 0.92, 0.63, "U3", "#999fa1")
       : text(0, 0, Math.min(w * 0.3, 0.65), name, "#b1b9ba"))
   )
 }
@@ -79,16 +64,16 @@ function component(name: string, mpn: string) {
 export async function drawAssembly(circuit: AnyCircuitElement[], prefix: string) {
   const source = new Map(circuit.filter((e) => e.type === "source_component").map((e) => [e.source_component_id, e]))
   const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1560" viewBox="-26 -26 52 52">
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1326" viewBox="-20 -17 40 34">
     <defs>
     <linearGradient id="metal"><stop stop-color="#909aa2"/><stop offset=".14" stop-color="#f4f7fa"/>
       <stop offset=".55" stop-color="#bfc7ca"/><stop offset=".83" stop-color="#e2e7e7"/><stop offset="1" stop-color="#939ca3"/></linearGradient>
     <linearGradient id="mask" x2=".84" y2="1"><stop stop-color="#155559"/><stop offset="1" stop-color="#0a353b"/></linearGradient>
     </defs><g font-family="Arial, sans-serif" font-weight="bold">`,
-    rect(0, 0, 52, 52, "#e7edec"),
-    rect(0.2, 0.36, 46, 46, "#b7c8c7"),
-    rect(0.06, 0.13, 46, 46, "#947e4c"),
-    rect(0, 0, 46, 46, "url(#mask)"),
+    rect(0, 0, 40, 34, "#e7edec"),
+    rect(0.2, 0.36, 36, 30, "#b7c8c7"),
+    rect(0.06, 0.13, 36, 30, "#947e4c"),
+    rect(0, 0, 36, 30, "url(#mask)"),
   ]
   for (const e of circuit) {
     if (e.type === "pcb_trace") {

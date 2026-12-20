@@ -1,4 +1,4 @@
-"""Component-level sanity checks. No USB PHY, eFuse, relay, TVS or silicon model."""
+"""Component-level sanity checks. No USB PHY, eFuse, TVS or silicon model."""
 
 import json
 import re
@@ -19,16 +19,15 @@ def run(net):
 
 res = {"bleed_seconds_to_550mV": {}, "unclamped_peak_V": {}}
 for c in [10, 100, 220, 470, 1000, 2200]:
-    t = run(f"""Discharge from 20 V through 2 x 680 ohm and drain FET plus divider
+    t = run(f"""Discharge from 20 V through 680 ohm and drain FET plus divider
 Cload out 0 {c}u ic=20
 C8 out 0 2.2u ic=20
 R13 out b 680
-R14 out b 680
 Rfet b 0 0.048
-R4 out adc 100k
-R5 adc 0 12k
-C4 adc 0 10n ic=2.142857
-.tran 0.1m 4 uic
+R2 out adc 18k
+R3 adc 0 2.2k
+C2 adc 0 10n ic=2.178218
+.tran 0.1m 7 uic
 .measure tran result WHEN v(out)=0.55 FALL=1
 .end
 """)
