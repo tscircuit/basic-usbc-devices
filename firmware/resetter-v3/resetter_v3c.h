@@ -1,0 +1,28 @@
+#ifndef RESETTER_V3C_BOARD_H
+#define RESETTER_V3C_BOARD_H
+// Module-free V3C. RP2040, 12 MHz ABM8 crystal, W25Q16JVUXIQ on QSPI.
+pico_board_cmake_set(PICO_PLATFORM, rp2040)
+#define TSCIRCUIT_RESETTER_V3C 1
+#define PICO_BOOT_STAGE2_CHOOSE_W25Q080 1
+#define PICO_FLASH_SPI_CLKDIV 4
+pico_board_cmake_set_default(PICO_FLASH_SIZE_BYTES, (2 * 1024 * 1024))
+#ifndef PICO_FLASH_SIZE_BYTES
+#define PICO_FLASH_SIZE_BYTES (2 * 1024 * 1024)
+#endif
+#define PICO_RP2040_B0_SUPPORTED 1
+#define RESET_SEL_SRC 0
+#define RESET_SEL_DST 1
+#define RESET_PROBE 2
+#define RESET_ADC_SRC_CC 2
+#define RESET_ADC_DST_CC 3
+#define RESET_LINK 6
+#define RESET_BLEED 9
+#define RESET_EN 18
+#define RESET_DATA_OFF 19
+#define RESET_PG 20
+#define RESET_RED 21
+#define RESET_GREEN 22
+#define RESET_YELLOW 23
+#define RESET_ADC_VIN 1
+#define RESET_ADC_VOUT 0
+#endif

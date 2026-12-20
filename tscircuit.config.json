@@ -14,6 +14,7 @@
     "output/panel3.viewer.circuit.json",
     "output/display.circuit.json",
     "output/resetter.circuit.json",
+    "output/resetter-v3.circuit.json",
     "output/buzzer.circuit.json",
     "output/relay.circuit.json",
     "output/panel4.viewer.circuit.json",

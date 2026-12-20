@@ -15,6 +15,7 @@ jobs:
       - run: bun run build:buzzer
       - run: bun run build:relay
       - run: bun run build:resetter
+      - run: bun run build:resetter-v3
       - run: bun run check:physical
       - run: bun run build:panel3
       - run: bun run build:panel4
