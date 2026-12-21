@@ -23,6 +23,9 @@ def estimate(path, quantity):
         str(quantity),
         "--assembled",
         str(quantity),
+        # JLCPCB requires Standard assembly for the 0.8 mm build.
+        "--pcba",
+        "standard",
         "--finish",
         "hasl_lead_free",
         "--json",

@@ -1,10 +1,10 @@
-# USB-C PD resetter V3D
+# USB-C PD resetter V3D R2
 
 **36 × 30 mm · 3 USB-C receptacles · 20 V, 5 A SPR design target · bench prototype**
 
 V3D opens CC, USB 2.0 data and VBUS so a host can power-cycle a USB-powered device and force fresh negotiation. The charger and sink negotiate directly. The CH552T runs from the separate control port, so it stays online during a reset. All 50 components mount directly on a single four-layer PCB.
 
-[Board TSX](../resetter-v3.circuit.tsx) · [Components](components.tsx) · [Schematic](../output/resetter-v3.schematic.svg) · [PCB](../output/resetter-v3.pcb.svg) · [Volume BOM](../output/resetter-v3-bom.csv) · [Small-run BOM](../output/resetter-v3-small-bom.csv) · [Placements](../output/resetter-v3-cpl.csv) · [Firmware](../firmware/resetter-v3) · [Cost estimates](cost.md)
+[Board TSX](../resetter-v3.circuit.tsx) · [Components](components.tsx) · [Schematic](../output/resetter-v3.schematic.svg) · [PCB](../output/resetter-v3.pcb.svg) · [Volume BOM](../output/resetter-v3-bom.csv) · [Small-run BOM](../output/resetter-v3-small-bom.csv) · [JLCPCB placements](../output/resetter-v3-jlc-cpl.csv) · [Stock check](supplier-prices.csv) · [Firmware](../firmware/resetter-v3) · [Cost estimates](cost.md)
 
 <img src="../output/resetter-v3.assembly.png" width="640" alt="Top view of V3D with control at the top, load on the left and source on the right">
 
@@ -51,16 +51,20 @@ Build with [CH55xDuino](https://github.com/DeqingSun/ch55xduino) 0.0.26 and Ardu
 
 ## Assembly choice
 
-Use the [cost comparison](cost.md) to choose the BOM. Both versions use the same PCB, placements and firmware. The volume version changes J3 and Q2 to reduce parts cost. For smaller batches, repeating the J1/J2 connector on J3 and using a basic MOSFET avoids two feeder charges. Do not use the control-only connector on either PD port.
+Use the [small-run BOM](../output/resetter-v3-small-bom.csv) for 5 assemblies and the [volume BOM](../output/resetter-v3-bom.csv) for 50 or 100 at the [estimated Standard rates](cost.md). They share one layout, firmware and placement file. Only J3 and Q2 differ. Keep the 5 A receptacles on SOURCE and LOAD.
 
-**Sourcing hold for D1.** The TI TVS2200DRVR had zero available at JLCPCB in the December 20 check. Retain input protection. The separate cost study of a similar part requires electrical and assembly review.
+**Use R2 Gerbers, BOM and [JLCPCB CPL](../output/resetter-v3-jlc-cpl.csv) together.** The top silk reads V3D R2. The [native CPL](../output/resetter-v3-cpl.csv) uses TSX rotation origins. The JLCPCB export changes the angles for D1, U2, U3, U5, U6, U7 and Q2 to match the library. Inspect the vendor's placement preview before release.
+
+R2 replaces the unavailable input suppressor with [ElecSuper ESTVS2200DRVR, C42400188](https://jlcpcb.com/partdetail/ElecSuper-ESTVS2200DRVR/C42400188). Both BOMs require D1. The revised lands follow [ElecSuper rev 1.1, pp. 2, 7–8](https://datasheet.lcsc.com/datasheet/pdf/67d17f513677eb5b8ac1f0871ecbdb05.pdf). The pitch is 0.65 mm, row centers are 2.10 mm apart, each terminal land is 0.30 × 0.35 mm, and the center land is 1.10 × 1.65 mm. Looking at the board with CTRL at the top, pin 1 sits at the upper left. Pads 1–3 and exposed pad 7 go to ground. Pads 4–6 face SOURCE and connect to VBUS_IN. Confirm the dot, row orientation, center paste and solder joints on the first article.
 
 ## Power path and layout
 
 - Use **0.8 mm FR4** per the [GT-USB-7010AN drawing](https://datasheet.lcsc.com/datasheet/pdf/a2e08323d292c505cc293bc01a6cb7d5.pdf). J1 and J2 retain the 24 V, 5 A parts with both combined VBUS lands and both ground lands. The volume BOM uses a [GT-USB-7010ASV](https://datasheet.lcsc.com/datasheet/pdf/a1d5a66cf718dd88763ab794dba802b2.pdf) rated 3 A only on the 5 V CTRL port. Four M2 holes sit on a 30 × 20 mm grid. Support the thin board against cable loads. Inspect the plated slots, locating holes, shell soldering and edge position.
 - L2 is the ground reference. L3 has separate control, input and output regions. The bottom adds input and output copper. All 138 vias use 0.30 mm drills and 0.60 mm pads. The [DC sheet model](../output/resetter-v3-resistance.json) estimates 9.60–9.65 mΩ for the copper loop with 35 µm outer copper, 17.5 µm inner copper and 20 µm barrel plating at 20 °C. At 5 A that is about 48 mV and 0.24 W, excluding contacts, solder and U1.
 - [TPS259474L](https://www.ti.com/lit/ds/symlink/tps25947.pdf) is a reverse-blocking, latching circuit breaker with a 23 V input operating limit and 28 V absolute maximum. R9/R10 set nominal OVLO at 22.08 V. R11 sets a nominal 5.95 A trip, **above the 5 A operating target**. ITIMER is open. PGTH follows enable, so firmware also checks VOUT. At 5 A the switch alone dissipates approximately 0.71 W at 28.2 mΩ and 1.13 W at 45 mΩ. Validate heat spreading on the actual stack. The four L-shaped corner lands use slightly wider vertical legs than TI's example. Review paste and mask webs against RPW0010A.
-- C5 is 2.2 nF, 50 V. Equation 4 in the U1 datasheet gives about 0.91 V/ms nominal startup slew. Check the ramp at cold start and under load within the 80 ms firmware window. [TVS2200](https://www.ti.com/lit/ds/symlink/tvs2200.pdf) protects the input and D3 clamps negative load excursions. The [ngspice sweep](../output/resetter-v3-transients.json) intentionally omits the TVS in the cable model and reaches 30.8 V in the worst case. This exceeds U1's absolute maximum. Measure the clamped peak at U1 before increasing current.
+- C5 is 2.2 nF, 50 V. Equation 4 in the U1 datasheet gives about 0.91 V/ms nominal startup slew. Check the ramp at cold start and under load within the 80 ms firmware window. D3 clamps negative load excursions.
+- D1 has a 22 V stand-off. [ElecSuper table 3](https://datasheet.lcsc.com/datasheet/pdf/67d17f513677eb5b8ac1f0871ecbdb05.pdf) gives maximum clamps of 26.6 V at 10 A and 27.5 V at 20 A for an 8/20 µs pulse at 25 °C. The 40 A limit reaches 28 V and the 70 A limit reaches 28.6 V. These test points cannot guarantee U1 stays under 28 V during a cable transient. The 5 A load current is distinct from peak surge current.
+- [The cable model](../output/resetter-v3-transients.json) interrupts 5 A in 100 ns with a 21 V source and 50 mΩ lead resistance. It omits the TVS. At 4 µH it reaches 26.31 V with 3.3 µF effective input capacitance and 30.80 V at 1 µF. Use 3.3 µF combined at bias and temperature as a prototype screening threshold for C6/C7 (4.4 µF nominal). [TI equation 24](https://www.ti.com/lit/ds/symlink/tps25947.pdf) gives about 26.5 V at that threshold without damping. Measure effective capacitance and scope U1 directly during attach, disconnect and faults before raising current. Require margin below the absolute limits over cable, load, temperature and tolerance variations.
 - R2/R3 and R4/R5 divide 20 V to about 2.18 V. The nominal 8-bit scale is 119 mV per VBUS count. Validate ADC reference, leakage and noise at the restart and CC thresholds. R13 initially dissipates 0.59 W at 20 V. The modeled 100 µF load takes 0.24 s to reach 0.55 V, 1 mF takes 2.37 s and 2.2 mF exceeds the 3 s timeout.
 - R6 and R7 now share the 22 kΩ part. Check switch disable and PG levels with CTRL ramping and with leakage at temperature. C27 and C28 share the 2.2 nF part with C5. A 22 kΩ nominal source resistance gives a 48 µs time constant on each sense input. The orientation scan waits 4 ms before sampling. Verify actual waveforms and ADC thresholds.
 - U6 is an [ElecSuper USBLC6-4SC6Y-ES](https://datasheet.lcsc.com/datasheet/pdf/d2e9e41fe31a50f1c45efe2d8f5c718e.pdf). Pads 1/6 share D− and 3/4 share D+ on CTRL. Each line sees two channels, about 1.2 pF typical in total. Verify enumeration, ESD behavior and eye margin. The [Fosan AO3400](https://datasheet.lcsc.com/datasheet/pdf/6ac6b246833b181013e1104fbc35a098.pdf) on Q2 only switches the bleeder. The discharge model uses 51 mΩ at 2.5 V gate drive.
@@ -72,6 +76,7 @@ bun install --frozen-lockfile
 python3 -m pip install -r requirements-routing.txt
 bun run build:resetter-v3
 bun run check:resetter-v3
+python3 resetter-v3/stock.py --live
 python3 resetter-v3/quote.py 100
 python3 resetter-v3/quote.py 5 --small-run
 ```

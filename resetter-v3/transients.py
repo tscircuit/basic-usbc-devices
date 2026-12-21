@@ -34,7 +34,7 @@ C2 adc 0 10n ic=2.178218
     res["bleed_seconds_to_550mV"][c] = t
 for L in [0.5, 1, 2, 4]:
     res["unclamped_peak_V"][L] = {}
-    for c in [1, 2.2, 4.4]:
+    for c in [1, 2.2, 3.3, 4.4]:
         v = run(f"""Cable interruption sensitivity, VIN 21 V, 5 A load removed in 100 ns, TVS deliberately omitted
 Vpd source 0 21
 Rlead source u 0.05
@@ -46,5 +46,9 @@ Iload in 0 PWL(0 5 1u 5 1.1u 0)
 .end
 """)
         res["unclamped_peak_V"][L][c] = v
+# Review threshold for cable-only overshoot. Check effective C6 + C7 at
+# DC bias and temperature in hardware before assuming this case applies.
+assert res["unclamped_peak_V"][4][3.3] < 27
+assert res["unclamped_peak_V"][4][1] > 28
 Path("output/resetter-v3-transients.json").write_text(json.dumps(res, indent=2) + "\n")
 print(res)

@@ -26,7 +26,7 @@ export const packages: Record<string, Pattern> = {
   "TMUX1574PWR": "TSSOP16",
   "TPS259474LRPWR": "RPW10",
   "TS-1088-AR02016": "TACT_2P",
-  "TVS2200DRVR": "DRV0006A",
+  "ESTVS2200DRVR": "DFN2020-6L",
   "USBLC6-4SC6Y-ES": "ESD_SOT23_6",
   "XC6206P332MR-G": "LDO_SOT23",
   "XL-1608UGC-04": "LED0603"
@@ -58,7 +58,7 @@ export const supplier: Record<string, string> = {
   "TMUX1574PWR": "C2673443",
   "TPS259474LRPWR": "C2864845",
   "TS-1088-AR02016": "C720477",
-  "TVS2200DRVR": "C523793",
+  "ESTVS2200DRVR": "C42400188",
   "USBLC6-4SC6Y-ES": "C19170931",
   "XC6206P332MR-G": "C5446",
   "XL-1608UGC-04": "C965804"
@@ -81,7 +81,7 @@ interface Component extends Position {
   capacitance?: string
 }
 
-// Economic assembly charges per extended feeder. Reuse J1/J2 and a basic
+// Assembly setup can include a fee per extended feeder. Reuse J1/J2 and a basic
 // bleed FET for small runs. Neither substitution changes a land or a net.
 export const smallRunParts: Record<string, string> = {
   J3: "GT-USB-7010AN",
@@ -194,7 +194,7 @@ export function Components() {
     <Part schSectionName="power" name="R13" pcbX={-9.45} pcbY={-12.95} schX={-2.124} schY={-3.54}
       mpn="FRC2512F6800TS" resistance="680" pins={["BLEED_N", "VBUS_OUT"]} />
     <Part schSectionName="power" name="D1" pcbX={8} pcbY={-8.25} schX={-24.072} schY={-4.248}
-      mpn="TVS2200DRVR" pins={["GND", "GND", "GND", "VBUS_IN", "VBUS_IN", "VBUS_IN", "GND"]} />
+      mpn="ESTVS2200DRVR" pins={["GND", "GND", "GND", "VBUS_IN", "VBUS_IN", "VBUS_IN", "GND"]} />
     <Part schSectionName="power" name="D3" pcbX={-5.1} pcbY={-7} schX={-16.992} schY={-4.956}
       mpn="SS54" pins={["VBUS_OUT", "GND"]} />
 

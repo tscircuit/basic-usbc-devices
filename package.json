@@ -21,7 +21,7 @@
     "build:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper refresh:stock && bun run --cwd epaper build && bun build-epaper.ts && bun render.ts epaper",
     "check:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper check",
     "build:resetter-v3": "bun build-resetter-v3.tsx && bun render.ts resetter-v3 && python3 resetter-v3/resistance.py",
-    "check:resetter-v3": "python3 resetter-v3/verify.py && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_control.c -o output/resetter-v3-test && output/resetter-v3-test && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_io.c -o output/resetter-v3-io-test && output/resetter-v3-io-test"
+    "check:resetter-v3": "python3 resetter-v3/verify.py && python3 resetter-v3/stock.py && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_control.c -o output/resetter-v3-test && output/resetter-v3-test && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_io.c -o output/resetter-v3-io-test && output/resetter-v3-io-test"
   },
   "dependencies": {
     "tscircuit": "0.0.3288",

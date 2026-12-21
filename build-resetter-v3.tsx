@@ -18,6 +18,20 @@ type Bom = Map<string, { value: string; refs: string[] }>
 const volume: Bom = new Map()
 const small: Bom = new Map()
 const placements: unknown[][] = [["Designator", "Mid X", "Mid Y", "Layer", "Rotation"]]
+// JLCPCB measures rotation relative to its component library. Our TSX
+// patterns start with pin 1 at top left for each of these packages.
+// BL = pin 1 at bottom left in the library, BR = bottom right.
+const jlcOffsets: Record<string, number> = {
+  ESTVS2200DRVR: 270, // BL, C42400188
+  TMUX1574PWR: 270, // BL
+  TMUX1072DGSR: 270, // BL
+  CH552T: 270, // BL
+  "XC6206P332MR-G": 180, // BR
+  "USBLC6-4SC6Y-ES": 180, // BR
+  AO3400: 180, // BR
+  AO3400A: 180, // BR
+}
+const jlcPlacements = [placements[0]]
 const populated = new Set<string>()
 for (const part of parts) {
   if (part.type !== "source_component") continue
@@ -43,7 +57,14 @@ for (const part of parts) {
   populated.add(pcb.pcb_component_id)
   // For an edge connector the land-pattern bounding box is offset from the body.
   const { x, y } = pcb.footprint_origin ?? pcb.center
-  placements.push([part.name, x.toFixed(4) + "mm", y.toFixed(4) + "mm", "Top", pcb.rotation ?? 0])
+  const center = [part.name, x.toFixed(4) + "mm", y.toFixed(4) + "mm", "Top"]
+  const angle = pcb.rotation ?? 0
+  placements.push([...center, angle])
+  const offset = jlcOffsets[mpn] ?? 0
+  if (offset !== (jlcOffsets[smallRunParts[part.name] ?? mpn] ?? 0)) {
+    throw new Error("BOMs require different JLCPCB rotations for " + part.name)
+  }
+  jlcPlacements.push([...center, (angle + offset + 360) % 360])
 }
 if (populated.size !== 50) throw new Error("Check population for V3")
 for (const [suffix, bom] of [["-bom", volume], ["-small-bom", small]] as const) {
@@ -52,6 +73,7 @@ for (const [suffix, bom] of [["-bom", volume], ["-small-bom", small]] as const) 
   await Bun.write(prefix + suffix + ".csv", csv([["MPN", "Package", "Value", "Designators", "Quantity", "LCSC"], ...rows]))
 }
 await Bun.write(prefix + "-cpl.csv", csv(placements))
+await Bun.write(prefix + "-jlc-cpl.csv", csv(jlcPlacements))
 
 // The pinned exporter otherwise requests an inner solder mask film for a
 // buried plane. Keep surface paste off probe pads and solder shell tabs by hand.

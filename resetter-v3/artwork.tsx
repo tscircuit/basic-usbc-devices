@@ -4,7 +4,7 @@ import { Fragment } from "react"
 const legends: [text: string, x: number, y: number, size: number][] = [
   ["tscircuit", 30.0, 1.0, 0.75],
   ["PD RESET", 30.7, 2.05, 0.69],
-  ["V3D EVT", 3.0, 1.05, 0.72],
+  ["V3D R2", 3.0, 1.05, 0.72],
   ["SOURCE", 32.45, 23.05, 0.65],
   ["LOAD", 3, 23.05, 0.65],
   ["CTRL", 24.65, 1.04, 0.68],
@@ -19,7 +19,7 @@ const legends: [text: string, x: number, y: number, size: number][] = [
 ]
 const firstPins = [
   [19.65, 25.55], [14.58, 14.10], [4.9, 6.84], [15.9, 12.3],
-  [22.18, 10], [24.36, 23.12], [5.84, 23.15]
+  [22.18, 10], [24.65, 22.10], [5.84, 23.15]
 ]
 const bars = [
   [9.67, 22.23, 9.67, 22.9],

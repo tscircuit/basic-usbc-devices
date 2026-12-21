@@ -1,5 +1,6 @@
 """Check actual connectivity and clearance on all four rendered copper layers."""
 
+import csv
 import json
 import math
 import re
@@ -193,7 +194,7 @@ for ref, mpn, sku in [
     ("J1", "GT-USB-7010AN", "C963370"),
     ("J2", "GT-USB-7010AN", "C963370"),
     ("J3", "GT-USB-7010ASV", "C2988369"),
-    ("D1", "TVS2200DRVR", "C523793"),
+    ("D1", "ESTVS2200DRVR", "C42400188"),
     ("U6", "USBLC6-4SC6Y-ES", "C19170931"),
     ("Q2", "AO3400", "C20634976"),
 ]:
@@ -256,6 +257,50 @@ assert len(parts) == 50
 assert all(c.get("supplier_part_numbers", {}).get("jlcpcb") for c in parts)
 assert not [e for e in circuit if e["type"].endswith("_error")]
 print("PASS  Power, CC, data and assembly checks")
+
+# Confirm JLCPCB rotations against the physical pin-1 quadrant. The catalog
+# origin differs from the TSX pattern for several ICs. The catalog view is
+# top-down, with positive angles counterclockwise and positive Y toward CTRL.
+with (ROOT / "output/resetter-v3-jlc-cpl.csv").open() as f:
+    placements = list(csv.DictReader(f))
+assert len(placements) == len(parts)
+assert {r["Designator"] for r in placements} == {p["name"] for p in parts}
+lands = {label: shape for label, _, shape, _ in metal if label in pads}
+library_corner = {
+    "D1": (-1, -1),
+    "U1": (-1, 1),
+    "U2": (-1, -1),
+    "U3": (-1, -1),
+    "U5": (1, -1),
+    "U6": (1, -1),
+    "U7": (-1, -1),
+    "Q2": (1, -1),
+}
+for row in placements:
+    ref = row["Designator"]
+    assert row["Layer"] == "Top"
+    if ref not in library_corner:
+        continue
+    x, y = library_corner[ref]
+    turns, remainder = divmod(int(row["Rotation"]), 90)
+    assert remainder == 0 and 0 <= turns < 4
+    for _ in range(turns):
+        x, y = -y, x
+    center = lands[ref + ".1"].centroid
+    assert x * (center.x - float(row["Mid X"].removesuffix("mm"))) > 0, ref
+    assert y * (center.y - float(row["Mid Y"].removesuffix("mm"))) > 0, ref
+
+# ElecSuper rev 1.1 page 8, rotated with the VBUS row on the right.
+for k in range(1, 8):
+    shape = lands[f"D1.{k}"]
+    x0, y0, x1, y1 = shape.bounds
+    size = (0.30, 0.35) if k < 7 else (1.10, 1.65)
+    assert (round(x1 - x0, 3), round(y1 - y0, 3)) == size
+    if k < 7:
+        assert round(shape.centroid.x - lands["D1.7"].centroid.x, 3) == (
+            -1.05 if k <= 3 else 1.05
+        )
+print("PASS  JLCPCB IC rotations and D1 land dimensions")
 
 # CH552T TSSOP20, digital pin numbering used by CH55xDuino
 header = (ROOT / "firmware/resetter-v3/pins.h").read_text()

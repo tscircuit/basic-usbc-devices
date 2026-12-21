@@ -122,14 +122,16 @@ export const patterns = {
     [-1.5, 0, 1.2, 1.8],
     [1.5, 0, 1.2, 1.8],
   ],
-  "DRV0006A": [
-    [-0.975, 0.65, 0.45, 0.3],
-    [-0.975, 0, 0.45, 0.3],
-    [-0.975, -0.65, 0.45, 0.3],
-    [0.975, -0.65, 0.45, 0.3],
-    [0.975, 0, 0.45, 0.3],
-    [0.975, 0.65, 0.45, 0.3],
-    [0, 0, 1, 1.6],
+  // ElecSuper ESTVS2200DRVR rev 1.1, p. 8. Rotate the recommended
+  // horizontal rows clockwise so the ground row is on the left.
+  "DFN2020-6L": [
+    [-1.05, 0.65, 0.30, 0.35],
+    [-1.05, 0, 0.30, 0.35],
+    [-1.05, -0.65, 0.30, 0.35],
+    [1.05, -0.65, 0.30, 0.35],
+    [1.05, 0, 0.30, 0.35],
+    [1.05, 0.65, 0.30, 0.35],
+    [0, 0, 1.10, 1.65],
   ],
   "SMA": [
     [-2.1, 0, 1.7, 1.85],
@@ -157,7 +159,7 @@ export const labels: Partial<Record<Pattern, string[]>> = {
   "TSSOP16": ["SEL", "S1A", "S1B", "D1", "S2A", "S2B", "D2", "GND", "D3", "S3B", "S3A", "D4", "S4B", "S4A", "EN_N", "VDD"],
   "VSSOP10": ["SEL1", "NO1", "GND", "NO2", "SEL2", "COM2", "NC2", "VCC", "NC1", "COM1"],
   "RPW10": ["EN_UVLO", "OVLO", "PG", "PGTH", "IN", "OUT", "DVDT", "GND", "ILM", "ITIMER"],
-  "DRV0006A": ["GND1", "GND2", "GND3", "IN4", "IN5", "IN6", "EP"],
+  "DFN2020-6L": ["GND1", "GND2", "GND3", "IN4", "IN5", "IN6", "EP"],
   "SMA": ["K", "A"],
   "SOT23": ["G", "S", "D"],
 }
@@ -211,7 +213,7 @@ export const bodies: Record<Pattern, [number, number]> = {
     3.2,
     1.6
   ],
-  "DRV0006A": [
+  "DFN2020-6L": [
     2,
     2
   ],
