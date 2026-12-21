@@ -290,6 +290,45 @@ for row in placements:
     assert x * (center.x - float(row["Mid X"].removesuffix("mm"))) > 0, ref
     assert y * (center.y - float(row["Mid Y"].removesuffix("mm"))) > 0, ref
 
+# Transform the library's two shell-slot rows and signal row back onto
+# the Gerber lands. J3 uses C2988369 for volume and C963370 for small runs.
+with (ROOT / "output/resetter-v3-small-jlc-cpl.csv").open() as f:
+    small_placements = list(csv.DictReader(f))
+assert len(small_placements) == len(placements)
+for volume, small in zip(placements, small_placements):
+    ref = volume["Designator"]
+    assert small["Designator"] == ref
+    if ref != "J3":
+        assert small == volume
+    if ref not in {"J1", "J2", "J3"}:
+        continue
+    for row in (volume, small):
+        asv = ref == "J3" and row is volume
+        rear, front, contact = (
+            (1.780, -2.400, 2.400) if asv else (1.8075, -2.3725, 2.3725)
+        )
+        angle = math.radians(float(row["Rotation"]))
+        dx = float(row["Mid X"].removesuffix("mm"))
+        dy = float(row["Mid Y"].removesuffix("mm"))
+        for pin, x, y in [
+            (1, -3.2, contact),
+            (8, 3.2, contact),
+            (13, 4.32, rear),
+            (14, 4.32, front),
+            (15, -4.32, rear),
+            (16, -4.32, front),
+        ]:
+            expected = Point(
+                dx + x * math.cos(angle) - y * math.sin(angle),
+                dy + x * math.sin(angle) + y * math.cos(angle),
+            )
+            target = lands[f"{ref}.{pin}"].centroid
+            assert expected.distance(target) < (0.05 if pin <= 12 else 0.001), (
+                ref,
+                pin,
+            )
+print("PASS  Both JLCPCB connector placement files align with the shell slots and pads")
+
 # ElecSuper rev 1.1 page 8, rotated with the VBUS row on the right.
 for k in range(1, 8):
     shape = lands[f"D1.{k}"]

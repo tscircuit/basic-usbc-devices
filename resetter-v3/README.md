@@ -4,7 +4,7 @@
 
 V3D opens CC, USB 2.0 data and VBUS so a host can power-cycle a USB-powered device and force fresh negotiation. The charger and sink negotiate directly. The CH552T runs from the separate control port, so it stays online during a reset. All 50 components mount directly on a single four-layer PCB.
 
-[Board TSX](../resetter-v3.circuit.tsx) · [Components](components.tsx) · [Schematic](../output/resetter-v3.schematic.svg) · [PCB](../output/resetter-v3.pcb.svg) · [Volume BOM](../output/resetter-v3-bom.csv) · [Small-run BOM](../output/resetter-v3-small-bom.csv) · [JLCPCB placements](../output/resetter-v3-jlc-cpl.csv) · [Stock check](supplier-prices.csv) · [Firmware](../firmware/resetter-v3) · [Cost estimates](cost.md)
+[Board TSX](../resetter-v3.circuit.tsx) · [Components](components.tsx) · [Schematic](../output/resetter-v3.schematic.svg) · [PCB](../output/resetter-v3.pcb.svg) · [Volume BOM](../output/resetter-v3-bom.csv) · [Small-run BOM](../output/resetter-v3-small-bom.csv) · [Volume CPL](../output/resetter-v3-jlc-cpl.csv) · [Small-run CPL](../output/resetter-v3-small-jlc-cpl.csv) · [Stock check](supplier-prices.csv) · [Firmware](../firmware/resetter-v3) · [Cost estimates](cost.md)
 
 <img src="../output/resetter-v3.assembly.png" width="640" alt="Top view of V3D with control at the top, load on the left and source on the right">
 
@@ -51,9 +51,9 @@ Build with [CH55xDuino](https://github.com/DeqingSun/ch55xduino) 0.0.26 and Ardu
 
 ## Assembly choice
 
-Use the [small-run BOM](../output/resetter-v3-small-bom.csv) for 5 assemblies and the [volume BOM](../output/resetter-v3-bom.csv) for 50 or 100 at the [estimated Standard rates](cost.md). They share one layout, firmware and placement file. Only J3 and Q2 differ. Keep the 5 A receptacles on SOURCE and LOAD.
+Use the [small-run BOM](../output/resetter-v3-small-bom.csv) for 5 assemblies and the [volume BOM](../output/resetter-v3-bom.csv) for 50 or 100 at the [estimated Standard rates](cost.md). They share one layout and firmware. J3 and Q2 differ. Use the corresponding placement file for J3. Keep the 5 A receptacles on SOURCE and LOAD.
 
-**Use R2 Gerbers, BOM and [JLCPCB CPL](../output/resetter-v3-jlc-cpl.csv) together.** The top silk reads V3D R2. The [native CPL](../output/resetter-v3-cpl.csv) uses TSX rotation origins. The JLCPCB export changes the angles for D1, U2, U3, U5, U6, U7 and Q2 to match the library. Inspect the vendor's placement preview before release.
+**Pair the R2 Gerbers and BOM with the matching [volume CPL](../output/resetter-v3-jlc-cpl.csv) or [small-run CPL](../output/resetter-v3-small-jlc-cpl.csv).** The top silk reads V3D R2. The [native CPL](../output/resetter-v3-cpl.csv) uses TSX coordinates. The JLCPCB files compensate for the offset between each TSX connector body center and the supplier footprint origin. This moves the placement reference inward 1.2975 mm for C963370 and 1.325 mm for C2988369. The board artwork stays fixed. Verify the contact rows, molded positioning pegs and all four shell slots on each connector. The JLCPCB export changes the angles for D1, U2, U3, U5, U6, U7 and Q2 to match the library. Inspect the vendor's placement preview before release.
 
 R2 replaces the unavailable input suppressor with [ElecSuper ESTVS2200DRVR, C42400188](https://jlcpcb.com/partdetail/ElecSuper-ESTVS2200DRVR/C42400188). Both BOMs require D1. The revised lands follow [ElecSuper rev 1.1, pp. 2, 7–8](https://datasheet.lcsc.com/datasheet/pdf/67d17f513677eb5b8ac1f0871ecbdb05.pdf). The pitch is 0.65 mm, row centers are 2.10 mm apart, each terminal land is 0.30 × 0.35 mm, and the center land is 1.10 × 1.65 mm. Looking at the board with CTRL at the top, pin 1 sits at the upper left. Pads 1–3 and exposed pad 7 go to ground. Pads 4–6 face SOURCE and connect to VBUS_IN. Confirm the dot, row orientation, center paste and solder joints on the first article.
 
