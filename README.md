@@ -24,7 +24,7 @@ The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm ro
 
 The [24 × 44 mm board](electromagnet.circuit.tsx) carries a 5 V Adafruit 3872 electromagnet. One USB-C cable supplies power and controls 20 ms to 10 s pulses. Use a **500 mA-capable USB host**. The project's 100 mA-per-port hub cannot power it. The magnet and M4 screw are separate purchases. Hardware validation is pending.
 
-[3D assembly](output/electromagnet.3d.png) · [PCB](output/electromagnet.pcb.svg) · [Schematic](output/electromagnet.schematic.svg) · [Assembly, firmware and host commands](references/electromagnet/README.md)
+[Interactive viewer](https://usb-c-electromagnet.seveibar.chatgpt.site/) · [Parts and cost](https://usb-c-electromagnet.seveibar.chatgpt.site/?view=parts) · [3D assembly](output/electromagnet.3d.png) · [PCB](output/electromagnet.pcb.svg) · [Schematic](output/electromagnet.schematic.svg) · [Assembly, firmware and host commands](references/electromagnet/README.md)
 
 Run `bun run build:electromagnet` to build the standalone board. The manufacturing panels are unchanged.
 

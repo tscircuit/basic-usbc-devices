@@ -2,9 +2,24 @@
 
 <img src="../../output/electromagnet.3d.png" width="440" alt="P20/15 electromagnet bolted to the board with its short leads soldered beside the USB-C controller">
 
-[TSX](../../electromagnet.circuit.tsx) · [PCB](../../output/electromagnet.pcb.svg) · [Schematic](../../output/electromagnet.schematic.svg) · [Gerbers and drills](../../output/electromagnet-gerbers) · [Assembly BOM](../../output/electromagnet-bom.csv) · [Placements](../../output/electromagnet-cpl.csv)
+[Interactive assembly](https://usb-c-electromagnet.seveibar.chatgpt.site/) · [tscircuit viewer](https://usb-c-electromagnet.seveibar.chatgpt.site/viewer.html) · [TSX](../../electromagnet.circuit.tsx) · [PCB](../../output/electromagnet.pcb.svg) · [Schematic](../../output/electromagnet.schematic.svg) · [Gerbers and drills](../../output/electromagnet-gerbers) · [Assembly BOM](../../output/electromagnet-bom.csv) · [Placements](../../output/electromagnet-cpl.csv)
 
 A computer supplies power and commands over one USB-C data cable. Use a USB host that can grant **500 mA at 5 V**. The project's bus-powered hub has a 100 mA budget per port and cannot power this module. No external supply or USB Power Delivery is needed.
+
+## Parts and cost
+
+All 16 PCB placements use JLCPCB parts. On 22 December 2026 all 13 distinct codes were in stock and eligible for Economic and Standard assembly. The [price snapshot](parts.json) records JLCPCB listing URLs, orderable quantities, minimums and spares. The [interactive parts list](https://usb-c-electromagnet.seveibar.chatgpt.site/?view=parts) links each placement to its supplier.
+
+| Item | USD per device |
+|---|---:|
+| Installed PCB components at first-tier JLCPCB prices | $0.9293 |
+| [Adafruit 3872](https://www.adafruit.com/product/3872) | $7.50 |
+| [JLCMC EDLA-J2-M4-L8](https://jlcmc.com/product/s/E02/EDLA/hex-socket-screw-full-partial-thread-standard-type-din-912-gb-t-70-1) | $0.0111 |
+| **Parts estimate** | **$8.44** |
+
+The JLCPCB catalog search did not turn up a verified 5 V, 220 mA P20/15 holding magnet. Order it separately. Adafruit lists $6.75 each for 10–99 and $6.00 each for 100+. Reuse a suitable M4 screw when possible. JLCMC sells the screw separately from PCB assembly.
+
+For five boards, each JLCPCB order quantity is the greater of the minimum patch quantity or five times the placement count plus the loss allowance. The resulting electronic parts cost is $5.94 total. With five magnets and screws the estimate is **$43.49** using unrounded prices. This excludes fabrication, assembly, setup, shipping and taxes. Prices and stock can change.
 
 ## Assemble
 
@@ -55,6 +70,7 @@ Use the repository's Bun and Python dependencies, plus Arduino CLI with [CH55xDu
 ```sh
 bun install --frozen-lockfile
 bun run build:electromagnet
+bun run tsci build output/electromagnet.circuit.json --site --assembly-svgs --schematic-svgs --pcb-svgs --glbs
 bun render-3d.ts electromagnet
 firmware/build-relay.sh electromagnet
 bun verify-output-modules.ts
