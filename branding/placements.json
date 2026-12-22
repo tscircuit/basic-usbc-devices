@@ -306,5 +306,33 @@
       "y": 3.1,
       "size": 4
     }
+  },
+  "electromagnet": {
+    "back": {
+      "logo": {
+        "x": 8.6554,
+        "y": 1,
+        "size": 5
+      },
+      "text": [
+        {
+          "text": "Made by AI",
+          "x": -0.5410725780502195,
+          "y": 2.1,
+          "fontSize": 1.7
+        },
+        {
+          "text": "with tscircuit",
+          "x": -2.9446,
+          "y": -0.1,
+          "fontSize": 1.7
+        }
+      ]
+    },
+    "front": {
+      "x": -9.1,
+      "y": -3.8,
+      "size": 4
+    }
   }
 }
