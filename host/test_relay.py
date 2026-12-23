@@ -7,9 +7,12 @@ import unittest
 
 from module_transport import frame
 from relay import request
+from electromagnet import request as magnet_request
 
 
-class RelayTests(unittest.TestCase):
+class CoilFirmware(unittest.TestCase):
+    flags = []
+
     @classmethod
     def setUpClass(cls):
         with tempfile.TemporaryDirectory() as tmp:
@@ -49,7 +52,7 @@ void suspend(void) { USB_MIS_ST = bUMS_SUSPEND; loop(); USB_MIS_ST = 0; loop(); 
 void disconnect(void) { UsbConfig = 0; loop(); UsbConfig = 1; loop(); }
 """)
             lib = Path(tmp) / 'relay.so'
-            subprocess.run(['cc', '-shared', '-fPIC', '-O2', '-I', tmp,
+            subprocess.run(['cc', '-shared', '-fPIC', '-O2', *cls.flags, '-I', tmp,
                             '-I', str(root/'firmware/shared'), '-I', str(root/'firmware/relay'),
                             str(source), '-o', str(lib)], check=True)
             cls.board = ctypes.CDLL(str(lib))
@@ -64,6 +67,8 @@ void disconnect(void) { UsbConfig = 0; loop(); UsbConfig = 1; loop(); }
         results = [self.board.feed(b) for b in data]
         self.assertEqual(results, [0] * (len(data)-1) + [ack])
 
+
+class RelayTests(CoilFirmware):
     def command(self, action, ms=None):
         opcode, data = request(action, ms)
         self.feed(frame(opcode, 7, data))
@@ -118,6 +123,59 @@ void disconnect(void) { UsbConfig = 0; loop(); UsbConfig = 1; loop(); }
                          (0x30, b''), (0x31, b'\x80'), (0x10, b'\x01\x00')]:
             self.feed(frame(op, 7, data), 0xac0704)
         bad = bytearray(frame(0x30, 7, b'\x01'))
+        bad[-1] ^= 1
+        self.feed(bad, 0xac0702)
+        self.assertFalse(self.board.coil())
+
+
+class ElectromagnetTests(CoilFirmware):
+    flags = ['-DUSB_RELAY', '-DUSB_ELECTROMAGNET']
+
+    def command(self, action, ms=None, ack=0xac0700):
+        opcode, data = magnet_request(action, ms)
+        self.feed(frame(opcode, 7, data), ack)
+
+    def test_deadline_with_wrap_and_unread_ack(self):
+        for ms in (20, 250, 10000):
+            self.board.tick(0xfffffff8)
+            self.command('pulse', ms)
+            self.board.tick(ms-9)
+            self.assertTrue(self.board.coil())
+            self.board.tick(ms-8)
+            self.assertFalse(self.board.coil())
+
+    def test_no_extension_and_early_release(self):
+        self.command('pulse', 500)
+        self.board.tick(400)
+        self.command('pulse', 500, ack=0xac0704)
+        self.feed(frame(0x20, 7, b'\x01'))
+        self.assertTrue(self.board.coil())
+        self.board.tick(500)
+        self.assertFalse(self.board.coil())
+        self.command('pulse', 10000)
+        self.command('off')
+        self.assertFalse(self.board.coil())
+        self.assertTrue(self.board.led())
+
+    def test_usb_shutdown_discards_partial_commands(self):
+        data = frame(0x40, 7, b'\xfa\x00')
+        for event in (self.board.suspend, self.board.disconnect, self.board.relayUsbStop):
+            self.command('pulse', 500)
+            self.feed(data[:-1], 0)
+            event()
+            self.assertFalse(self.board.coil())
+            self.board.tick(1)
+            self.feed(data[-1:], 0)
+            self.assertFalse(self.board.coil())
+
+    def test_invalid_pulses_and_relay_commands(self):
+        for action, ms in [('on', None), ('pulse', None), ('pulse', 19), ('pulse', 10001), ('off', 1)]:
+            with self.assertRaises(ValueError):
+                magnet_request(action, ms)
+        for op, data in [(0x40, b'\x13\x00'), (0x40, b'\x11\x27'), (0x40, b'\x00'),
+                         (0x30, b'\x01'), (0x31, b'\xfa\x00')]:
+            self.feed(frame(op, 7, data), 0xac0704)
+        bad = bytearray(frame(0x40, 7, b'\xfa\x00'))
         bad[-1] ^= 1
         self.feed(bad, 0xac0702)
         self.assertFalse(self.board.coil())

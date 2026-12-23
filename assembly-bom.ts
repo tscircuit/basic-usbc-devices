@@ -3,6 +3,11 @@ import sourcing from './sourcing.json'
 export const csv = (rows: unknown[][]) => rows.map(row => row.map(v =>
   '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\n') + '\n'
 
+// The KK-P20/15 is bolted on and wired by hand after assembly.
+export function isHandInstalled(part: {manufacturer_part_number?: string}) {
+  return part.manufacturer_part_number === 'KK-P20/15'
+}
+
 /** Group the assembly BOM while retaining one CPL row per physical placement. */
 export function assemblyFiles(cj: any[]) {
   const groups = new Map<string, {mpn: string, footprint: string, refs: string[]}>()
@@ -10,6 +15,7 @@ export function assemblyFiles(cj: any[]) {
   for (const part of cj.filter(e => e.type === 'source_component')) {
     // These are bare copper pads, not purchased test-point components.
     if (part.ftype === 'simple_test_point' && part.footprint_variant === 'pad') continue
+    if (isHandInstalled(part)) continue
     const id = part.supplier_part_numbers?.jlcpcb?.[0]
     if (!id || !/^C\d+$/.test(id)) throw new Error(`${part.name}: missing JLCPCB part number`)
     const source = sourcing.parts.find(p => p.lcsc === id)

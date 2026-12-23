@@ -111,6 +111,16 @@
   },
   {
     "backTextAlignment": "left",
+    "board": "electromagnet",
+    "backText": "Made by AI with tscircuit",
+    "backTextStrokeMm": 0.153,
+    "frontLogo": true,
+    "backLogo": true,
+    "topClearanceBeyondExclusionMm": 0.1066,
+    "bottomClearanceBeyondExclusionMm": 1.45
+  },
+  {
+    "backTextAlignment": "left",
     "board": "motor",
     "backText": "Made by AI with tscircuit",
     "backTextStrokeMm": 0.153,
