@@ -237,7 +237,9 @@ assert_pins(
 assert_pins("R30", "PROBE CC_DST_TEST")
 assert_pins("Q2", "BLEED GND BLEED_N")
 assert_pins("D1", "GND GND GND VBUS_IN VBUS_IN VBUS_IN GND")
-assert_pins("D3", "VBUS_OUT GND")
+assert_pins("D3", "GND VBUS_OUT")
+assert_pins("D4", "A_RED LED_RED")
+assert_pins("D5", "LED_GREEN A_GREEN")
 assert_pins("R8", "POWER_EN GND")
 assert_pins("R6", "CTRL_3V3 SW_OFF")
 assert_pins("R12", "BLEED GND")
@@ -255,6 +257,13 @@ assert (board["width"], board["height"], board["num_layers"], board["thickness"]
 parts = [c for c in source_components.values() if c["ftype"] != "simple_test_point"]
 assert len(parts) == 50
 assert all(c.get("supplier_part_numbers", {}).get("jlcpcb") for c in parts)
+locations = json.loads((ROOT / "resetter-v3/supplier-pin1.json").read_text())
+fitted = {e["source_component_id"]: e for e in elements("pcb_component") if not e.get("do_not_place")}
+for part in parts:
+    pcb = fitted[part["source_component_id"]]
+    [sku] = part["supplier_part_numbers"]["jlcpcb"]
+    assert pcb.get("pin1_location"), part["name"]
+    assert pcb["supplier_pin1_location_map"]["jlcpcb"] == locations[sku], part["name"]
 assert not [e for e in circuit if e["type"].endswith("_error")]
 print("PASS  Power, CC, data and assembly checks")
 
@@ -266,6 +275,13 @@ with (ROOT / "output/resetter-v3-jlc-cpl.csv").open() as f:
 assert len(placements) == len(parts)
 assert {r["Designator"] for r in placements} == {p["name"] for p in parts}
 lands = {label: shape for label, _, shape, _ in metal if label in pads}
+for ref, cathode in [("D3", 2), ("D4", 2), ("D5", 1)]:
+    ports = {p["pin_number"]: p["name"] for p in source_ports.values()
+             if p["source_component_id"] == by_ref[ref]["source_component_id"]}
+    assert ports == {cathode: "cathode", 3 - cathode: "anode"}, ref
+    assert lands[f"{ref}.{cathode}"].centroid.x < lands[f"{ref}.{3 - cathode}"].centroid.x, ref
+    assert next(row["Rotation"] for row in placements if row["Designator"] == ref) == "0", ref
+
 library_corner = {
     "D1": (-1, -1),
     "U1": (-1, 1),

@@ -1,7 +1,8 @@
 import { Fragment } from "react"
 
 // Land centers relative to the pickup origin in mm, looking down at the top side.
-// Entries follow pin order. For USBC each pair sharing a land is one port.
+// Entries follow pin order except for diodes, which are listed cathode first.
+// For USBC each pair sharing a land is one port.
 // The circular locating holes following SH4 never receive a port or a paste opening.
 type Land = [x: number, y: number, width: number, height: number, drillX?: number, drillY?: number]
 export const patterns = {
@@ -155,12 +156,10 @@ export const labels: Partial<Record<Pattern, string[]>> = {
   "LDO_SOT23": ["GND", "IN", "OUT"],
   "ESD_SOT23_6": ["IO1", "GND", "IO2", "IO3", "VCC", "IO4"],
   "TACT_2P": ["P1", "P2"],
-  "LED0603": ["K", "A"],
   "TSSOP16": ["SEL", "S1A", "S1B", "D1", "S2A", "S2B", "D2", "GND", "D3", "S3B", "S3A", "D4", "S4B", "S4A", "EN_N", "VDD"],
   "VSSOP10": ["SEL1", "NO1", "GND", "NO2", "SEL2", "COM2", "NC2", "VCC", "NC1", "COM1"],
   "RPW10": ["EN_UVLO", "OVLO", "PG", "PGTH", "IN", "OUT", "DVDT", "GND", "ILM", "ITIMER"],
   "DFN2020-6L": ["GND1", "GND2", "GND3", "IN4", "IN5", "IN6", "EP"],
-  "SMA": ["K", "A"],
   "SOT23": ["G", "S", "D"],
 }
 
@@ -231,7 +230,7 @@ export const bodies: Record<Pattern, [number, number]> = {
   ]
 }
 
-export function PatternPads({ pattern }: { pattern: Pattern }) {
+export function PatternPads({ pattern, anodeFirst }: { pattern: Pattern; anodeFirst: boolean }) {
   const lands: Land[] = patterns[pattern]
   const [width, height] = bodies[pattern]
   return (
@@ -239,7 +238,7 @@ export function PatternPads({ pattern }: { pattern: Pattern }) {
       <courtyardrect width={width + 0.15} height={pattern === "USBC" ? height : height + 0.15} />
       {lands.map(([x, y, width, height, dx, dy], i) => {
         const pos = { pcbX: x, pcbY: y }
-        const portHints = ["pin" + (i + 1)]
+        const portHints = ["pin" + (anodeFirst ? 2 - i : i + 1)]
         // RPW0010A corner lands are L-shaped. Keep the inner power bars separate.
         if (pattern === "RPW10" && [0, 3, 6, 9].includes(i)) {
           const points = [

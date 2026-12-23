@@ -83,6 +83,10 @@ python3 resetter-v3/quote.py 5 --small-run
 
 The build uses [TSX footprints](patterns.tsx), [fixed routing](routing.ts) and a [local router](router.ts). Reroute when changing placement. The [checks](verify.py) reconstruct copper, verify pin assignments and match GPIO definitions. The [report](../output/resetter-v3.checks.json) retains the custom sheet-size warning and a warning about D1, a passive shunt with no supply pin. The firmware tests cover the state machine, 10,000 simulated cycles and the sketch with simulated USB, ADC and GPIO.
 
+The build reads a reviewed [JLCPCB pin-1 snapshot](supplier-pin1.json) and uses the shared pick-and-place converter for both BOMs. Each fitted part in the volume Circuit JSON carries the unrotated footprint location and its JLCPCB counterpart. To refresh the snapshot from EasyEDA, run `bun resetter-v3/refresh-pin1.ts`, inspect the diff and repeat the build and checks. To replay saved API responses, pass the directory containing `easy-Cxxxx.json` files as the first argument.
+
+For the USB-C connectors, pin 1 follows the A1/B12 contact. D3 and D4 use pin 1 for the anode and D5 uses it for the cathode. All three cathodes face LOAD. Keep using the board-specific JLCPCB CPLs for the USB-C origin corrections.
+
 With Gerbonara 1.6.3 installed, run `python3 resetter-v3/verify_plots.py` to compare [Gerbers](../output/resetter-v3-gerbers) with Circuit JSON and check ink spacing, slots and drills. With ngspice, run `python3 resetter-v3/transients.py` to repeat the component models.
 
 ## Bring-up plan
