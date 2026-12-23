@@ -1,4 +1,4 @@
-// Adafruit 3872 nominal envelope. Coordinates are relative to the two lead holes.
+// KAKCOM KK-P20/15 nominal envelope. Coordinates are relative to the two lead holes.
 // The annular face and short lead paths are illustrative, not a fabrication drawing.
 type Point = [number, number, number]
 
@@ -35,7 +35,7 @@ function magnetObj() {
   ring(9,14.6,4,14.6)
 
   for (const x of [-2.5,2.5]) {
-    material(x < 0 ? 'positive' : 'return', x < 0 ? '0.85 0.04 0.03' : '0.06 0.06 0.06')
+    material(x < 0 ? 'positive' : 'return', '0.06 0.06 0.06')
     // Sweep the insulated lead through a 90-degree bend above its through-hole.
     const point = (i: number, t: number, y=0, z=0): Point => {
       const a = i*Math.PI/8

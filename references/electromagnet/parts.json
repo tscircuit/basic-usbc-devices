@@ -187,5 +187,26 @@
     }
   ],
   "installed": "0.9293",
-  "procurement5": "5.9374"
+  "procurement5": "5.9374",
+  "handInstalled": [
+    {
+      "refs": "EM1",
+      "manufacturer": "KAKCOM",
+      "mpn": "KK-P20/15",
+      "voltageV": 5,
+      "requiredMinColdOhms": 12.5,
+      "qty": 1,
+      "unit": "5.30",
+      "url": "https://kakcom.en.made-in-china.com/product/RUerawzTYucC/China-High-Efficiency-Circular-DC-Electromagnet-for-Low-Power-Applications.html",
+      "checkedDate": "2026-12-23",
+      "note": "Family price for 1–99. Confirm 5 V price and winding resistance before ordering."
+    },
+    {
+      "mpn": "EDLA-J2-M4-L8",
+      "qty": 1,
+      "unit": "0.0111",
+      "url": "https://jlcmc.com/product/s/E02/EDLA/hex-socket-screw-full-partial-thread-standard-type-din-912-gb-t-70-1",
+      "note": "Check tapped depth before fitting the M4 × 8 mm screw."
+    }
+  ]
 }

@@ -3,9 +3,9 @@ import sourcing from './sourcing.json'
 export const csv = (rows: unknown[][]) => rows.map(row => row.map(v =>
   '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\n') + '\n'
 
-// The P20/15 is bolted on and wired by hand after assembly.
+// The KK-P20/15 is bolted on and wired by hand after assembly.
 export function isHandInstalled(part: {manufacturer_part_number?: string}) {
-  return part.manufacturer_part_number === 'P20/15'
+  return part.manufacturer_part_number === 'KK-P20/15'
 }
 
 /** Group the assembly BOM while retaining one CPL row per physical placement. */

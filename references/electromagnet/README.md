@@ -1,6 +1,6 @@
 # USB-C electromagnet
 
-<img src="../../output/electromagnet.3d.png" width="440" alt="P20/15 electromagnet bolted to the board with its short leads soldered beside the USB-C controller">
+<img src="../../output/electromagnet.3d.png" width="440" alt="KK-P20/15 electromagnet bolted to the board with its short leads soldered beside the USB-C controller">
 
 [Interactive assembly](https://usb-c-electromagnet.seveibar.chatgpt.site/) · [tscircuit viewer](https://usb-c-electromagnet.seveibar.chatgpt.site/viewer.html) · [TSX](../../electromagnet.circuit.tsx) · [PCB](../../output/electromagnet.pcb.svg) · [Schematic](../../output/electromagnet.schematic.svg) · [Gerbers and drills](../../output/electromagnet-gerbers) · [Assembly BOM](../../output/electromagnet-bom.csv) · [Placements](../../output/electromagnet-cpl.csv)
 
@@ -13,13 +13,15 @@ All 16 PCB placements use JLCPCB parts. On 22 December 2026 all 13 distinct code
 | Item | USD per device |
 |---|---:|
 | Installed PCB components at first-tier JLCPCB prices | $0.9293 |
-| [Adafruit 3872](https://www.adafruit.com/product/3872) | $7.50 |
+| [KAKCOM KK-P20/15](https://kakcom.en.made-in-china.com/product/RUerawzTYucC/China-High-Efficiency-Circular-DC-Electromagnet-for-Low-Power-Applications.html), 5 V option | $5.30 |
 | [JLCMC EDLA-J2-M4-L8](https://jlcmc.com/product/s/E02/EDLA/hex-socket-screw-full-partial-thread-standard-type-din-912-gb-t-70-1) | $0.0111 |
-| **Parts estimate** | **$8.44** |
+| **Parts estimate** | **$6.24** |
 
-The JLCPCB catalog search did not turn up a verified 5 V, 220 mA P20/15 holding magnet. Order it separately. Adafruit lists $6.75 each for 10–99 and $6.00 each for 100+. Reuse a suitable M4 screw when possible. JLCMC sells the screw separately from PCB assembly.
+Source the holding magnet separately. The JLCPCB catalog search found no verified match. Zhejiang Kaka Electric lists the KK-P20/15 at $5.30 each for 1–99 pieces, $5.00 for 100–999 and $4.50 for 1,000+ on 23 December 2026. The listing offers multiple voltages. Confirm the 5 V price, winding resistance, thread depth and freight before ordering. JLCMC sells the screw separately from PCB assembly.
 
-For five boards, each JLCPCB order quantity is the greater of the minimum patch quantity or five times the placement count plus the loss allowance. The resulting electronic parts cost is $5.94 total. With five magnets and screws the estimate is **$43.49** using unrounded prices. This excludes fabrication, assembly, setup, shipping and taxes. Prices and stock can change.
+**Coil selection.** Specify a plain two-wire 5 V DC holding magnet, 20 mm diameter × 15 mm high, with an M4 tapped base and at least **12.5 Ω cold resistance** at the lowest operating temperature. The supplier lists the size, mount and voltage options but omits the winding resistance. This minimum is a board requirement. Other KK-P20/15 windings may exceed the USB budget.
+
+For five boards, each JLCPCB order quantity is the greater of the minimum patch quantity or five times the placement count plus the loss allowance. The resulting electronic parts cost is $5.94 total. With five magnets and screws the estimate is **$32.49** using unrounded prices. This excludes fabrication, assembly, setup, shipping and taxes. Prices and stock can change.
 
 ## Assemble
 
@@ -27,12 +29,13 @@ The BOM and placement file cover the 16 factory-installed components. Add these 
 
 | Quantity | Item |
 |---|---|
-| 1 | [Adafruit 3872, P20/15, 5 V electromagnet](https://www.adafruit.com/product/3872), 20 mm diameter × 15 mm tall, nominally 220 mA at 5 V |
-| 1 | M4 × 8 mm machine screw for the [threaded base](https://cdn-shop.adafruit.com/product-files/3872/3872_diagram.png) |
+| 1 | [KAKCOM KK-P20/15](https://kakcom.en.made-in-china.com/product/RUerawzTYucC/China-High-Efficiency-Circular-DC-Electromagnet-for-Low-Power-Applications.html) with the 5 V winding, subject to the resistance check above |
+| 1 | M4 × 8 mm machine screw if the base allows 6.4 mm of thread engagement through the board. Use a shorter screw if needed. |
 
-1. With USB disconnected, sit the flat base over the printed circle with the leads pointing toward USB. Fasten from the back through the 4.5 mm clearance hole. Check thread engagement before tightening. Keep the pole face exposed and support the board independently.
-2. Trim the leads with slack for the bend. With the USB connector nearest you, solder the positive lead to the **left +** hole and the return to the **right −** hole. The return goes to the MOSFET drain. Connecting it to ground would hold the coil on. Keep both leads insulated up to the pads.
-3. Check the coil resistance before power-up. The nominal current implies about 23 Ω. Check that neither pad shorts to the case or ground, and verify that the SS14 stripe faces the positive supply (left pad of D2).
+1. With USB disconnected, measure the loose coil across its two wires. Subtract meter lead resistance and reject coils below 12.5 Ω.
+2. Seat the flat base over the printed circle with the leads pointing toward USB. Fasten from the back through the 4.5 mm clearance hole. Check thread engagement before tightening. Keep the pole face exposed and support the board independently.
+3. Trim the leads with slack for the bend. With the USB connector nearest you, solder the positive lead to the **left +** hole and the return to the **right −** hole. The return goes to the MOSFET drain. Connecting it to ground would hold the coil on. Keep both leads insulated up to the pads.
+4. Check that neither pad shorts to the case or ground, and verify that the SS14 stripe faces the positive supply (left pad of D2).
 
 The two-layer board is 24 × 44 × 1.6 mm. The four M2 holes are on a 19 × 39 mm pattern. The magnet center is 9.5 mm above the board center, with a 10.2 mm radius keepout on both layers. The [CAD model](../../mechanical/electromagnet-model.ts) shows the nominal envelope and illustrative lead bends.
 
@@ -59,7 +62,7 @@ The [CDC frame protocol](../../firmware/USB-OUTPUTS.md#protocol) uses opcode `0x
 
 ## Electrical design and validation
 
-J1 has independent 5.1 kΩ CC pull-downs. U1 drives the AO3400A low-side switch from P1.4 through 220 Ω, with a 2 kΩ gate pull-down at reset. D2 is a [1 A SS14](https://jlcpcb.com/partdetail/C2480) flyback diode across the coil. The nominal coil load is 1.1 W. The firmware leaves the output off until the host configures USB and sends a valid pulse.
+J1 has independent 5.1 kΩ CC pull-downs. U1 drives the AO3400A low-side switch from P1.4 through 220 Ω, with a 2 kΩ gate pull-down at reset. D2 is a [1 A SS14](https://jlcpcb.com/partdetail/C2480) flyback diode across the coil. At the 12.5 Ω limit the coil draws up to 400 mA at 5 V (2 W) or 420 mA at 5.25 V. That leaves 80 mA for the rest of the board at 5.25 V. Verify the complete board stays within 500 mA on a current-limited bench supply before connecting it to a computer. The firmware leaves the output off until the host configures USB and sends a valid pulse.
 
 **Prototype, untested on hardware.** Start with short pulses over a bench surface. Check USB enumeration in both orientations, idle and energized current, supply droop, flyback voltage, reset and suspend behavior, release time and coil temperature. The command limit is not thermal protection. Let the coil cool between pulses and verify the duty cycle before repeated use. The vendor's holding-force figure assumes direct contact and does not specify a safe lifting load. Never suspend a hazardous load.
 
