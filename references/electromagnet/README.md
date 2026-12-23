@@ -37,7 +37,7 @@ The BOM and placement file cover the 16 factory-installed components. Add these 
 3. Trim the leads with slack for the bend. With the USB connector nearest you, solder the positive lead to the **left +** hole and the return to the **right −** hole. The return goes to the MOSFET drain. Connecting it to ground would hold the coil on. Keep both leads insulated up to the pads.
 4. Check that neither pad shorts to the case or ground, and verify that the SS14 stripe faces the positive supply (left pad of D2).
 
-The two-layer board is 24 × 44 × 1.6 mm. The four M2 holes are on a 19 × 39 mm pattern. The magnet center is 9.5 mm above the board center, with a 10.2 mm radius keepout on both layers. The [CAD model](../../mechanical/electromagnet-model.ts) shows the nominal envelope and illustrative lead bends.
+The two-layer board is 23 × 40 × 1.6 mm. Four 3.4 mm non-plated clearance holes take M3 screws on a 16.6 × 33.6 mm pattern. Use screw heads and supports up to 6 mm in diameter without oversized washers. Only the center fastener is M4. The magnet center is 6.35 mm above the board center, with a 10.2 mm radius keepout on both layers. The [CAD model](../../mechanical/electromagnet-model.ts) shows the nominal envelope and illustrative lead bends.
 
 ## Flash and control
 

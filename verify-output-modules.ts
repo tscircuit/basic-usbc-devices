@@ -1,3 +1,4 @@
+import { verifyM3 } from './verify-m3'
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {runAllChecks} from '@tscircuit/checks'
@@ -14,17 +15,20 @@ for(const name of ['display','buzzer','resetter','relay','electromagnet']){
   assert.ok(Math.abs(c.center.x-sheet.center.x)+c.size.width/2<sheet.sheet_width/u/2-.5,`${name}/${c.schematic_component_id} outside sheet width`)
   assert.ok(Math.abs(c.center.y-sheet.center.y)+c.size.height/2<sheet.sheet_height/u/2-.5,`${name}/${c.schematic_component_id} outside sheet height`)
  }
- assert.equal(of('pcb_hole').filter(e=>e.hole_diameter===(name==='resetter'?3.2:2.2)).length,4)
+ if(name!=='electromagnet')assert.equal(of('pcb_hole').filter(e=>e.hole_diameter===(name==='resetter'?3.2:2.2)).length,4)
  for(const v of of('pcb_via')){assert.equal(v.hole_diameter,.3);assert.equal(v.outer_diameter,.6)}
  for(const c of of('source_component').filter(e=>!e.do_not_place&&!isHandInstalled(e)&&e.ftype!=='simple_test_point'))assert.ok(c.supplier_part_numbers?.jlcpcb?.length,`${name}/${c.name} has no JLCPCB part`)
- if(name!=='resetter'){
+ if(name!=='resetter' && name!=='electromagnet'){
   const pts=of('pcb_hole').filter(e=>e.hole_diameter===2.2).map(e=>[e.x,e.y]).sort()
-  const y=name==='electromagnet'?19.5:12.5
+  const y=12.5
   assert.deepEqual(pts,[[-9.5,-y],[-9.5,y],[9.5,-y],[9.5,y]].sort())
  }
  if(name==='electromagnet'){
   const mount=of('pcb_hole').find(h=>h.hole_diameter===4.5)
-  assert.deepEqual([b.width,b.height,mount.x,mount.y],[24,44,0,9.5])
+  verifyM3(j, 23, 40, 16.6, 33.6)
+  assert.deepEqual([mount.x,mount.y],[0,6.35])
+  for(const h of of('pcb_hole').filter(h=>h.hole_diameter===3.4))
+   assert.ok(Math.hypot(h.x-mount.x,h.y-mount.y) >= 10.2 + 3.1, 'M3 hardware must clear the magnet')
   const parts=of('source_component')
   assert.deepEqual(parts.filter(isHandInstalled).map(c=>c.name),['EM1'])
   assert.equal(parts.find(c=>c.name==='D2').manufacturer_part_number,'SS14')

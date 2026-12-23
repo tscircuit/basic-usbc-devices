@@ -1,5 +1,4 @@
-// Positions in mm in the relay frame. J1 pin 1 anchors the same routes
-// seven mm lower on the taller electromagnet board.
+// All coordinates in millimetres from the board centre. J1 is unrotated at (0, -9.2).
 type Point = string | [number, number] | [number, number, 'bottom' | 'top']
 const port = (p: string) => '.' + p.replace('.', ' > .pin')
 function paths(routes: Point[][]) {
@@ -20,29 +19,20 @@ function Copper({from, net, routes, width=0.2}: {
     pcbPathRelativeTo=".J1 > .pin1" />
 }
 
-export function ControllerCopper({magnet = false} = {}) {
-  const coilSupply: Point[][] = magnet ? [
-    ['D1.5',[-0.5,0.5],'EM1.1'],
-    ['EM1.1',[0.3,5.3],'D2.1'],
-  ] : [
-    ['D1.5',[-0.5,0.6,'bottom'],[-0.5,3.05],'K1.2'],
-    ['K1.2',[-0.6,3.15],[3.1,3.15,'bottom'],[6.9,3.15,'top'],[7.75,4],'D2.1'],
-  ]
+export function ControllerCopper() {
   return <>
     {/* Load copper runs only on top and has no vias. K1 pins 3 and 4
         are the same moving contact. J2 is rotated towards the upper edge. */}
-    {!magnet && <>
-      <Copper from="K1.6" net="CONTACT_NC" width={0.8} routes={[
-        ['K1.6',[-7.18,2.11],[-7.18,7.67],'J2.3'],
-      ]} />
-      <Copper from="K1.1" net="CONTACT_NO" width={0.8} routes={[
-        ['K1.1',[-5.08,6.49],[-3.28,8.29],[0.44,8.29],'J2.1'],
-      ]} />
-      <Copper from="K1.3" net="COMMON" width={0.8} routes={[
-        ['K1.4','K1.3'],
-        ['K1.3',[5.08,6.49],[5.8,7.21],[5.8,11.35],[3.6,13.55],[2.2,13.55],'J2.2'],
-      ]} />
-    </>}
+    <Copper from="K1.6" net="CONTACT_NC" width={0.8} routes={[
+      ['K1.6',[-7.18,2.11],[-7.18,7.67],'J2.3'],
+    ]} />
+    <Copper from="K1.1" net="CONTACT_NO" width={0.8} routes={[
+      ['K1.1',[-5.08,6.49],[-3.28,8.29],[0.44,8.29],'J2.1'],
+    ]} />
+    <Copper from="K1.3" net="COMMON" width={0.8} routes={[
+      ['K1.4','K1.3'],
+      ['K1.3',[5.08,6.49],[5.8,7.21],[5.8,11.35],[3.6,13.55],[2.2,13.55],'J2.2'],
+    ]} />
 
     {/* Direct top-side USB routes use the two internal feedthroughs of D1. */}
     <Copper from="J1.7" net="DM" routes={[
@@ -65,19 +55,16 @@ export function ControllerCopper({magnet = false} = {}) {
     <Copper from="U1.10" net="V33" routes={[
       ['U1.10',[5.2,-5.12],[6.1,-6.02],'C3.1'],
     ]} />
-    <Copper from="U1.1" net={magnet ? "MAGNET_EN" : "RELAY_EN"} routes={[
+    <Copper from="U1.1" net="RELAY_EN" routes={[
       ['U1.1',[9.975,-5.12],[10.78,-5.925],'R5.1'],
     ]} />
     <Copper from="MOSFET1.1" net="GATE" routes={[
       ['R5.2',[10.95,-1.875],'R3.1'], ['R3.1',[10.625,-0.375],'MOSFET1.1'],
     ]} />
-    {magnet ? <Copper from="EM1.2" net="COIL_LOW" width={0.5} routes={[
-      ['EM1.2',[4.05,0.95],'MOSFET1.3'],
-      ['MOSFET1.3',[8.25,2.25],[9.965,3.965],'D2.2'],
-    ]} /> : <Copper from="K1.5" net="COIL_LOW" width={0.3} routes={[
+    <Copper from="K1.5" net="COIL_LOW" width={0.3} routes={[
       ['K1.5', [-0.1,2.45],[3.45,2.45],[3.7,2.2,'bottom'],[6.75,2.2,'top'],[8,0.95],'MOSFET1.3'],
       ['MOSFET1.3',[8.25,1.85],[10.4,4],'D2.2'],
-    ]} />}
+    ]} />
     <Copper from="U1.2" net="STATUS_SINK" routes={[
       ['LED_STATUS.2',[-11.1,-8.15,'bottom'],[-11.1,-4.65],[-8.25,-1.8],[5.3,-1.8],
         [7.35,-3.85],[7.35,-4.62,'top'],'U1.2'],
@@ -95,7 +82,8 @@ export function ControllerCopper({magnet = false} = {}) {
       ['J1.16',[-2.4,-6.25],[-2.8,-5.85],[-4.075,-5.85],'R4.1'],
       ['R4.1','C1.1'],['R4.1',[-4.1,-4.175],[-4.1,-3.775],'C4.1'],
       ['C4.1',[-2.05,-1.725],[-0.5,-1.725],'D1.5'],
-      ...coilSupply,
+      ['D1.5',[-0.5,0.6,'bottom'],[-0.5,3.05],'K1.2'],
+      ['K1.2',[-0.6,3.15],[3.1,3.15,'bottom'],[6.9,3.15,'top'],[7.75,4],'D2.1'],
       ['C1.1',[-7.175,-4,'bottom'],[-7.175,-4.3],[-9.9,-7.025],[-10.15,-7.025,'top'],'R_STATUS.1'],
     ]} />
     <Copper from="J1.1" net="GND" width={0.24} routes={[

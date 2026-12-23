@@ -17,7 +17,7 @@ function magnetObj() {
   function ring(r1: number, z1: number, r2: number, z2: number) {
     const point = (r: number, z: number, i: number): Point => {
       const a = i * Math.PI / 36
-      return [r*Math.cos(a), 14+r*Math.sin(a), z]
+      return [r*Math.cos(a), 11.74+r*Math.sin(a), z]
     }
     for (let i=0; i<72; i++) {
       quad(point(r1,z1,i), point(r1,z1,i+1), point(r2,z2,i+1), point(r2,z2,i))
@@ -49,7 +49,7 @@ function magnetObj() {
         const a = j*end/8, b = (j+1)*end/8
         quad(point(i,a),point(i,b),point(i+1,b),point(i+1,a))
       }
-      quad(point(i,end),point(i,end,4),point(i+1,end,4),point(i+1,end))
+      quad(point(i,end),point(i,end,2),point(i+1,end,2),point(i+1,end))
     }
   }
   return obj.join('\n')
