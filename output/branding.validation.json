@@ -108,5 +108,15 @@
     "backLogo": true,
     "topClearanceBeyondExclusionMm": 0.27,
     "bottomClearanceBeyondExclusionMm": 0.0852
+  },
+  {
+    "backTextAlignment": "left",
+    "board": "motor",
+    "backText": "Made by AI with tscircuit",
+    "backTextStrokeMm": 0.153,
+    "frontLogo": true,
+    "backLogo": true,
+    "topClearanceBeyondExclusionMm": 1.0571,
+    "bottomClearanceBeyondExclusionMm": 1.9744
   }
 ]

@@ -1,0 +1,19 @@
+%TF.GenerationSoftware,tscircuit,circuit-json-to-gerber,0.0.119*%
+%TF.CreationDate,2026-12-23T16:56:39.277Z*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Profile,NP*%
+%FSLAX46Y46*%
+%MOMM*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by tscircuit (builder) date 2026-12-23T16:56:39.277Z*
+G01*
+%LPD*%
+G75*
+%ADD10C,0.050000*%
+D10*
+X-23000000Y-20000000D02*
+X023000000Y-20000000D01*
+X023000000Y020000000D01*
+X-23000000Y020000000D01*
+X-23000000Y-20000000D01*
+M02*

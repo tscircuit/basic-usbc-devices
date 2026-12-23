@@ -306,5 +306,33 @@
       "y": 3.1,
       "size": 4
     }
+  },
+  "motor": {
+    "back": {
+      "logo": {
+        "x": 2.6554,
+        "y": 14.0,
+        "size": 5
+      },
+      "text": [
+        {
+          "text": "Made by AI",
+          "x": -6.541072578050219,
+          "y": 15.1,
+          "fontSize": 1.7
+        },
+        {
+          "text": "with tscircuit",
+          "x": -8.9446,
+          "y": 12.9,
+          "fontSize": 1.7
+        }
+      ]
+    },
+    "front": {
+      "x": -2,
+      "y": 15,
+      "size": 4
+    }
   }
 }

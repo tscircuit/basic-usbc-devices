@@ -1,6 +1,6 @@
 # Basic USB-C devices
 
-Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, plus a standalone USB-C relay and 7.5-inch e-paper controller, designed in tscircuit. The six original input modules, buzzer and relay are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
+Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, plus a standalone USB-C relay, USB PD motor driver and 7.5-inch e-paper controller, designed in tscircuit. The six original input modules, buzzer and relay are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
 
 | Board | Interface | Host reading |
 |---|---|---|
@@ -15,9 +15,16 @@ Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, pl
 | USB resetter | RP2040 + TPS22918, adapted from seveibar/usb-reseter | Host switches downstream USB power, passthrough data |
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | [USB-C relay](references/relay/README.md) | CH552E + Hongfa HFD23/005-1ZS SPDT dry contacts | On, off or timed pulse over USB CDC, up to 24 V DC at 1 A resistive |
+| [DC motor driver](references/motor/README.md) | CH552T + HUSB238 + DRV8876, two USB-C ports and a screw terminal | Forward and reverse PWM at 5, 9, 12, 15 or 20 V when offered by PD |
 | Four-port hub | CH334F + four TUSB321AI USB-C controllers | One upstream + four downstream USB-C ports, USB 2.0, computer-powered |
 
 The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm routing slots, tooling holes, and exposed 1 mm fiducials. Each board has four 2.2 mm non-plated M2 clearance holes, 2.5 mm in from each edge, with 4.6 mm diameter copper and placement keepouts for screw heads. All assembled parts are on the top side. The boards are independent USB devices; the panel is a manufacturing panel, not a USB hub.
+
+## Standalone USB PD motor driver
+
+Connect a computer to CTRL, a USB PD charger to PD and one brushed DC motor to the A/B screw terminal. The [motor firmware and host utility](references/motor/README.md) check the requested voltage and limit each move to 10 seconds. Blue, yellow and red LEDs flag missing power, a contract problem and a driver fault. The 0.5 A running-current target awaits bench validation.
+
+Run `bun run build:motor` to regenerate the standalone [PCB](output/motor.pcb.svg), [schematic](output/motor.schematic.svg) and [assembly drawing](output/motor.assembly.svg). See the [3D assembly](output/motor.3d.png).
 
 ## Standalone USB-C relay
 
