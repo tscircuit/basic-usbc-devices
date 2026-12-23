@@ -1,26 +1,26 @@
 M48
-; DRILL file {tscircuit} date 2026-12-23T16:56:39.376Z
+; DRILL file {tscircuit} date 2026-12-23T18:09:15.250Z
 ; FORMAT={-:-/ absolute / metric / decimal}
-; #@! TF.CreationDate,2026-12-23T16:56:39.376Z
+; #@! TF.CreationDate,2026-12-23T18:09:15.250Z
 ; #@! TF.GenerationSoftware,tscircuit
 ; #@! TF.FileFunction,NonPlated,1,2,NPTH
 FMAT,2
 METRIC
 ; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill
-T10C2.200000
+T10C3.400000
 ; #@! TA.AperFunction,NonPlated,NPTH,ComponentDrill
 T11C0.599999
 %
 G90
 G05
 T10
-X-20.5000Y-17.5000
-X-20.5000Y17.5000
-X20.5000Y-17.5000
-X20.5000Y17.5000
+X-14.8000Y-11.8000
+X-14.8000Y11.8000
+X14.8000Y-11.8000
+X14.8000Y11.8000
 T11
-X-13.8999Y-13.2944
-X-8.1001Y-13.2944
-X8.1001Y-13.2944
-X13.8999Y-13.2944
+X-9.2999Y-8.2944
+X-3.5001Y-8.2944
+X3.5001Y-8.2944
+X9.2999Y-8.2944
 M30

@@ -8,7 +8,7 @@ for(const name of process.argv.slice(2)){
  const lookAt:[number,number,number]=[base.lookAt[0],base.lookAt[1]+9,base.lookAt[2]]
  const camPos=base.camPos.map((v,i)=>lookAt[i]+1.2*(v-base.lookAt[i])) as [number,number,number]
  const camera=name==='motor'
-   ? {camPos:[-26,67,-50],lookAt:[0,2,0],fov:41,width:1180,height:1050} as const
+   ? {camPos:[-21,54,-40],lookAt:[0,2,0],fov:41,width:1180,height:1050} as const
    : name==='relay'
    ? {camPos:[-16,47,-32],lookAt:[0,1.1,0],fov:41.5,width:1100,height:1040} as const
    : {camPos,lookAt,fov:base.fov,width:720,height:600}

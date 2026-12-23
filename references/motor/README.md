@@ -61,7 +61,7 @@ Status 0 means accepted, 2 bad CRC, 3 oversized frame, 4 invalid or busy, 5 abse
 
 ## Assembly and validation
 
-The standalone 46 × 40 × 1.6 mm two-layer board has four M2 holes on a 41 × 35 mm pattern. Both USB sockets face the lower edge. J3 faces the upper edge. Inspect the 3.5 mm terminal entry direction, IC pin 1 marks, diode and LED polarity in the assembly preview. U3 uses ground vias beside its exposed pad to avoid solder loss through open vias.
+The standalone 36 × 30 × 1.6 mm two-layer board has four 3.4 mm non-plated clearance holes for M3 screws on a 29.6 × 23.6 mm pattern. Use screw heads and supports up to 6 mm in diameter without oversized washers. With both USB sockets facing you, CTRL is on the left and PD is on the right. The sockets are 12.8 mm apart center to center. Use slim cable housings. J3 faces the upper edge. Inspect the 3.5 mm terminal entry direction, IC pin 1 marks, diode and LED polarity in the assembly preview. U3 uses ground vias beside its exposed pad to avoid solder loss through open vias.
 
 The [JLCPCB snapshot](parts.json) covers 38 placements and 21 part numbers. J3 is wave soldered. The installed components total about **$2.81** at the recorded prices. Five boards require about $16.04 in components including listed minimums and attrition. Board fabrication, assembly fees, freight, taxes, motor and cables are extra. Recheck stock before ordering.
 

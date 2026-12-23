@@ -116,7 +116,7 @@
     "backTextStrokeMm": 0.153,
     "frontLogo": true,
     "backLogo": true,
-    "topClearanceBeyondExclusionMm": 1.0571,
-    "bottomClearanceBeyondExclusionMm": 1.9744
+    "topClearanceBeyondExclusionMm": 0.275,
+    "bottomClearanceBeyondExclusionMm": 0.0002
   }
 ]

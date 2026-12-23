@@ -22,7 +22,7 @@ The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm ro
 
 ## Standalone USB PD motor driver
 
-Connect a computer to CTRL, a USB PD charger to PD and one brushed DC motor to the A/B screw terminal. The [motor firmware and host utility](references/motor/README.md) check the requested voltage and limit each move to 10 seconds. Blue, yellow and red LEDs flag missing power, a contract problem and a driver fault. The 0.5 A running-current target awaits bench validation.
+This 36 × 30 mm board has four M3 mounting holes. Connect a computer to CTRL, a USB PD charger to PD and one brushed DC motor to the A/B screw terminal. The [motor firmware and host utility](references/motor/README.md) check the requested voltage and limit each move to 10 seconds. Blue, yellow and red LEDs flag missing power, a contract problem and a driver fault. The 0.5 A running-current target awaits bench validation.
 
 Run `bun run build:motor` to regenerate the standalone [PCB](output/motor.pcb.svg), [schematic](output/motor.schematic.svg) and [assembly drawing](output/motor.assembly.svg). See the [3D assembly](output/motor.3d.png).
 

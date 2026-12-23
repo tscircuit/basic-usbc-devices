@@ -1,3 +1,4 @@
+import { verifyM3 } from './verify-m3'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { runAllChecks } from '@tscircuit/checks'
@@ -6,6 +7,7 @@ import snapshot from './references/motor/parts.json'
 
 const read = (suffix: string) => readFileSync('output/motor' + suffix, 'utf8')
 const circuit: any[] = JSON.parse(read('.circuit.json'))
+verifyM3(circuit, 36, 30, 29.6, 23.6)
 const of = (type: string) => circuit.filter(e => e.type === type)
 assert.deepEqual(await runAllChecks(circuit), [])
 assert.deepEqual(circuit.filter(e => /_(warning|error)$/.test(e.type)), [])
