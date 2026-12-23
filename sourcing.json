@@ -687,6 +687,96 @@
       "assembly": "Economic and Standard",
       "class": "Extended Part",
       "note": "See references/relay/stock.json for the relay BOM inventory check."
+    },
+    {
+      "lcsc": "C7471904",
+      "url": "https://jlcpcb.com/partdetail/C7471904",
+      "mpn": "HUSB238_002DD",
+      "package": "DFN-10L(3x3)",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
+      "available_order_quantity": 17511,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C575551",
+      "url": "https://jlcpcb.com/partdetail/C575551",
+      "mpn": "DRV8876PWPR",
+      "package": "HTSSOP-16-EP",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
+      "available_order_quantity": 15575,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C474892",
+      "url": "https://jlcpcb.com/partdetail/C474892",
+      "mpn": "KF350-3.5-2P",
+      "package": "Plugin,P=3.5mm",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "Wave Soldering PCBA Type Economic and Standard",
+      "available_order_quantity": 20021,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C2287",
+      "url": "https://jlcpcb.com/partdetail/C2287",
+      "mpn": "KT-0603Y",
+      "package": "0603",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
+      "available_order_quantity": 104773,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C2293",
+      "url": "https://jlcpcb.com/partdetail/C2293",
+      "mpn": "KT-0805B",
+      "package": "0805",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
+      "available_order_quantity": 79178,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C353375",
+      "url": "https://jlcpcb.com/partdetail/C353375",
+      "mpn": "SMBJ22A",
+      "package": "SMB",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
+      "available_order_quantity": 11126,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C51205",
+      "url": "https://jlcpcb.com/partdetail/C51205",
+      "mpn": "CL31B475KBHNNNE",
+      "package": "1206",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
+      "available_order_quantity": 53361,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C77571",
+      "url": "https://jlcpcb.com/partdetail/C77571",
+      "mpn": "0603B223K500NT",
+      "package": "0603",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
+      "available_order_quantity": 134905,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C23162",
+      "url": "https://jlcpcb.com/partdetail/C23162",
+      "mpn": "0603WAF4701T5E",
+      "package": "0603",
+      "assembly": "Economic and Standard",
+      "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
+      "available_order_quantity": 19065448,
+      "stock_checked_at": "2026-12-23T16:46:00+00:00"
     }
   ],
   "external_items": [
