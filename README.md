@@ -13,6 +13,7 @@ Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, pl
 | Display adapter | CH552T + ILI9488 50-pin parallel LCD interface | Host sends RGB565 pixels and commands over USB CDC |
 | E-paper display | RP2040 + 2 MB QSPI flash + GDEY075T7 7.5-inch raw 800 × 480 panel | Host sends monochrome images and partial-refresh commands over USB CDC |
 | USB resetter | RP2040 + TPS22918, adapted from seveibar/usb-reseter | Host switches downstream USB power, passthrough data |
+| [USB-C PD resetter V3D](resetter-v3/README.md) | Three receptacles, CH552T and TPS259474L | Bench prototype for SPR passthrough and detach/reattach up to 20 V, 5 A. Requires two verified 5 A cables. |
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | [USB-C relay](references/relay/README.md) | CH552E + Hongfa HFD23/005-1ZS SPDT dry contacts | On, off or timed pulse over USB CDC, up to 24 V DC at 1 A resistive |
 | [USB-C electromagnet](references/electromagnet/README.md) | CH552E + 5 V KK-P20/15 holding magnet | Timed pulse or early release over USB CDC |
@@ -100,7 +101,7 @@ The absolute-position board uses a VCC-referenced 8-bit ADC, a 220 Ω / 100 nF w
 
 ## Schematics
 
-Each board has exactly one populated schematic sheet (A4, or A2 for the wider inherited resetter diagram). All components and wiring are children of that sheet, so they render in the interactive viewer. The panel4 viewer contains ten sheets, one per independent board, with references matching the fabrication panel. `make-viewer.ts` combines those schematic drawings with the unchanged manufacturing geometry and verifies sheet membership and CAD checks.
+Each board has one populated schematic sheet. The resetter designs use A2 for their larger schematics. All components and wiring are children of that sheet, so they render in the interactive viewer. The panel4 viewer contains ten sheets, one per independent board, with references matching the fabrication panel. `make-viewer.ts` combines those schematic drawings with the unchanged manufacturing geometry and verifies sheet membership and CAD checks.
 
 ## Files and reproducibility
 
@@ -190,6 +191,8 @@ Run `bun run build:panel3` after building the individual boards. The exported pa
 The display adapter uses the 8-bit ILI9488 interface from [abse/gameboy-advance@0.0.45](https://tscircuit.com/abse/gameboy-advance). Its **32 × 42 mm** PCB retains the common four-hole M2 pattern. The actual 3.5-inch LCD is larger and mounts separately. Order the **BuyDisplay ER-TFT035IPS-6 non-touch LCD** separately; it is not a JLCPCB component. The adapter supports host-controlled images through USB CDC, not an operating-system monitor interface. The 100 Ω backlight resistor intentionally limits brightness to fit the low-power budget. See [display provenance](references/display/README.md) and [firmware and host instructions](firmware/USB-OUTPUTS.md).
 
 The **42 × 42 mm resetter** adapts [seveibar/usb-reseter@1.1.4](https://tscircuit.com/seveibar/usb-reseter), preserving its RP2040 control circuit and three USB ports. Its four M3 holes use a **35 × 21 mm** pattern. The source's two-hole outline was extended, routing vias changed to 0.30/0.60 mm, affected copper repaired, and all components assigned to one schematic sheet. Original editable blocks and MicroPython firmware are in `references/resetter/`. The checked `resetter-layout.json` is the manufacturing source of truth; `build-resetter.ts` validates and exports it. Use the updated `firmware/resetter/main.py` with `on`, `off`, `cycle`, `status`, and `led on|off|auto` commands on the control port. Confirm the installed MicroPython USB power descriptor before connecting its control port through the 100 mA-per-port hub; a direct computer connection avoids that unverified descriptor dependency. Its separate passthrough input supplies the switched output load.
+
+The [**36 × 30 mm USB-C PD resetter V3D**](resetter-v3/README.md) is a standalone engineering prototype. All three USB-C ports are receptacles. The device and power supply negotiate directly. Its separate control port powers a CH552T. The existing resetter stays at 5 V. V3D is separate from the manufacturing panels. Build it with `bun run build:resetter-v3` and test with `bun run check:resetter-v3`.
 
 The **24 × 30 mm buzzer** has the common four M2 holes and a 5 V active 2.8 kHz buzzer driven by a MOSFET with a flyback diode. Its firmware accepts bounded timed beeps and switches off on USB reset, disconnect or suspend. The speaker module was omitted as requested.
 

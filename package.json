@@ -4,11 +4,11 @@
   "type": "module",
   "scripts": {
     "build": "bun build.tsx && bun export.tsx && bun make-viewer.ts && bun verify.ts && bun render.ts panel limit button toggle dial position distance",
-    "check": "tsc --noEmit && bun verify.ts && bun verify.ts panel2 && bun verify-hub.ts && bun verify-hub-transform.tsx && bun verify-panel3.ts && bun verify-output-modules.ts && bun verify-motor.ts && bun verify-panel4.ts && bun verify-status-leds.ts && bun verify-regulator.ts && python3 audit-bom.py && python3 verify-relay.py && python3 verify-branding.py && bun run check:epaper",
+    "check": "tsc --noEmit && bun verify.ts && bun verify.ts panel2 && bun verify-hub.ts && bun verify-hub-transform.tsx && bun verify-panel3.ts && bun verify-output-modules.ts && bun verify-motor.ts && bun verify-panel4.ts && bun verify-status-leds.ts && bun verify-regulator.ts && python3 audit-bom.py && python3 verify-relay.py && python3 verify-branding.py && bun run check:epaper && bun run check:resetter-v3",
     "test": "python3 -m unittest discover -s host -v",
     "build:panel2": "bun export.tsx panel2 && bun make-viewer.ts panel2 && bun verify.ts panel2 && bun render.ts panel2",
     "build:hub": "bun build.tsx hub && bun export-hub.ts && bun verify-hub.ts && bun render.ts hub",
-    "build:all": "bun run build && bun run build:panel2 && bun run build:hub && bun run build:panel3 && bun run build:display && bun run build:buzzer && bun run build:resetter && bun run build:panel4 && bun run build:epaper && bun run build:relay && bun run build:electromagnet && bun run build:motor",
+    "build:all": "bun run build && bun run build:panel2 && bun run build:hub && bun run build:panel3 && bun run build:display && bun run build:buzzer && bun run build:resetter && bun run build:panel4 && bun run build:epaper && bun run build:relay && bun run build:electromagnet && bun run build:motor && bun run build:resetter-v3",
     "build:panel3": "bun export.tsx panel3 && bun make-viewer.ts panel3 && bun verify-panel3.ts && bun render.ts panel3",
     "check:physical": "bun route-hub.ts && python3 verify-hub-copper.py && python3 verify-module-copper.py limit button toggle dial position distance hub display buzzer resetter relay electromagnet motor && python3 verify-panel4-mechanics.py",
     "build:display": "bun build.tsx display && bun export-module.ts display && bun render.ts display",
@@ -21,7 +21,9 @@
     "check:sourcing": "python3 audit-bom.py && python3 verify-relay.py",
     "brand": "bun refresh-branding.ts",
     "build:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper refresh:stock && bun run --cwd epaper build && bun build-epaper.ts && bun render.ts epaper",
-    "check:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper check"
+    "check:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper check",
+    "build:resetter-v3": "bun build-resetter-v3.tsx && bun render.ts resetter-v3 && python3 resetter-v3/resistance.py",
+    "check:resetter-v3": "bun test resetter-v3/placement.test.ts && python3 resetter-v3/verify.py && python3 resetter-v3/stock.py && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_control.c -o output/resetter-v3-test && output/resetter-v3-test && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_io.c -o output/resetter-v3-io-test && output/resetter-v3-io-test"
   },
   "dependencies": {
     "tscircuit": "0.0.3288",
@@ -29,6 +31,7 @@
     "@tscircuit/checks": "0.0.268",
     "circuit-to-svg": "0.0.455",
     "circuit-json-to-gerber": "0.0.120",
+    "circuit-json-to-pnp-csv": "0.0.20",
     "react": "19.2.6",
     "polygon-clipping": "0.15.7",
     "@resvg/resvg-js": "2.6.2",

@@ -10,6 +10,7 @@
         "@tscircuit/circuit-json-util": "0.0.128",
         "circuit-json-to-3d-png": "0.0.6",
         "circuit-json-to-gerber": "0.0.120",
+        "circuit-json-to-pnp-csv": "0.0.20",
         "circuit-to-svg": "0.0.455",
         "dsn-converter": "0.0.90",
         "easyeda": "0.0.394",
