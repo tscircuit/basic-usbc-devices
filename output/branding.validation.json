@@ -56,8 +56,8 @@
     "backTextStrokeMm": 0.153,
     "frontLogo": true,
     "backLogo": true,
-    "topClearanceBeyondExclusionMm": 0.0913,
-    "bottomClearanceBeyondExclusionMm": 0.0107
+    "topClearanceBeyondExclusionMm": 0.275,
+    "bottomClearanceBeyondExclusionMm": 0.0306
   },
   {
     "backTextAlignment": "left",
@@ -108,5 +108,25 @@
     "backLogo": true,
     "topClearanceBeyondExclusionMm": 0.27,
     "bottomClearanceBeyondExclusionMm": 0.0852
+  },
+  {
+    "backTextAlignment": "left",
+    "board": "electromagnet",
+    "backText": "Made by AI with tscircuit",
+    "backTextStrokeMm": 0.153,
+    "frontLogo": true,
+    "backLogo": true,
+    "topClearanceBeyondExclusionMm": 0.1066,
+    "bottomClearanceBeyondExclusionMm": 1.45
+  },
+  {
+    "backTextAlignment": "left",
+    "board": "motor",
+    "backText": "Made by AI with tscircuit",
+    "backTextStrokeMm": 0.153,
+    "frontLogo": true,
+    "backLogo": true,
+    "topClearanceBeyondExclusionMm": 0.275,
+    "bottomClearanceBeyondExclusionMm": 0.0002
   }
 ]

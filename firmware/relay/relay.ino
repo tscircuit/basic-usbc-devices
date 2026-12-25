@@ -30,6 +30,15 @@ void setup(void) {
 
 static uint8_t executeCommand(uint32_t now) {
   uint16_t ms;
+#ifdef USB_ELECTROMAGNET
+  // Never latch the coil or extend an active pulse. Zero cancels immediately.
+  if (opcode == 0x40 && length == 2) {
+    ms = (uint16_t)payload[0] | ((uint16_t)payload[1] << 8);
+    if (ms && (ms < 20 || ms > 10000 || duration)) return 4;
+    duration = ms;
+    started = now;
+    P1_4 = ms != 0;
+#else
   if (opcode == 0x30 && length == 1 && payload[0] <= 1) {
     duration = 0;
     P1_4 = payload[0];
@@ -39,6 +48,7 @@ static uint8_t executeCommand(uint32_t now) {
     duration = ms;
     started = now;
     P1_4 = 1;
+#endif
   } else if (opcode == 0x20 && length == 1 && payload[0] <= 1) {
     P1_5 = !payload[0];
   } else {

@@ -1,14 +1,17 @@
 import type { ChipProps } from "@tscircuit/props"
 
+// SOT-23 pinout from the Torex XC6206 datasheet: 1 VSS, 2 VOUT, 3 VIN.
+// EasyEDA lists VIN before VOUT, but the printed pin numbers are 3 and 2.
 const pinLabels = {
   pin1: ["GND"],
-  pin2: ["Vin"],
-  pin3: ["Vout"]
+  pin2: ["Vout"],
+  pin3: ["Vin"]
 } as const
 
 const pinAttributes = {
   pin1: {requiresGround: true},
-  pin2: {requiresPower: true}
+  pin2: {providesPower: true, providesVoltage: 3.3},
+  pin3: {requiresPower: true}
 } as const
 
 export const XC6206P332MR_G = (props: ChipProps<typeof pinLabels>) => {

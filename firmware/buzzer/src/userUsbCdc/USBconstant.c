@@ -44,7 +44,11 @@ __code USB_Descriptor_Configuration_t ConfigurationDescriptor = {
 
                .ConfigAttributes = (USB_CONFIG_ATTR_RESERVED),
 
+#ifdef USB_ELECTROMAGNET
+               .MaxPowerConsumption = USB_CONFIG_POWER_MA(500)},
+#else
                .MaxPowerConsumption = USB_CONFIG_POWER_MA(100)},
+#endif
 
     .CDC_IAD = {.Header = {.Size =
                                sizeof(USB_Descriptor_Interface_Association_t),
@@ -155,7 +159,10 @@ __code uint16_t SerialDescriptor[] = {
     (((5 + 1) * 2) | (DTYPE_String << 8)), 'C', 'H', '5', '5', 'x',
 };
 __code uint16_t ProductDescriptor[] = {
-    // Produce String Descriptor
+#ifdef USB_ELECTROMAGNET
+    (((13 + 1) * 2) | (DTYPE_String << 8)),
+    'E','l','e','c','t','r','o','m','a','g','n','e','t',
+#else
     (((10 + 1) * 2) | (DTYPE_String << 8)),
     'C',
     'H',
@@ -167,6 +174,7 @@ __code uint16_t ProductDescriptor[] = {
     'i',
     'n',
     'o',
+#endif
 };
 
 __code uint16_t CDCDescriptor[] = {
