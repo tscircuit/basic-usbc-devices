@@ -128,7 +128,12 @@ function Part({ mpn, pins, resistance, capacitance, ...position }: Component) {
   if (pattern === "SMA") return <diode {...props}
     pinLabels={polarity} schottky />
   if (pattern === "USBC") return <connector {...props} pinAttributes={pinAttributes} pinLabels={pinLabels} noConnect={noConnect} />
-  return <chip {...props} pinAttributes={pinAttributes} pinLabels={pinLabels} noConnect={noConnect} />
+  // Input and ground on the left, output on the right.
+  const schPinArrangement = pattern === "LDO_SOT23" ? {
+    leftSide: { pins: ["pin3", "pin1"], direction: "top-to-bottom" as const },
+    rightSide: { pins: ["pin2"], direction: "top-to-bottom" as const },
+  } : undefined
+  return <chip {...props} pinAttributes={pinAttributes} pinLabels={pinLabels} noConnect={noConnect} schPinArrangement={schPinArrangement} />
 }
 
 export function Components() {
@@ -224,15 +229,15 @@ export function Components() {
     <Part schSectionName="control" name="U6" pcbX={0} pcbY={3.82} pcbRotation={90} schX={-15.576} schY={-12.744}
       mpn="USBLC6-4SC6Y-ES" pins={["USB_N", "GND", "USB_P", "USB_P", "CTRL_5V", "USB_N"]} />
     <Part schSectionName="control" name="U5" pcbX={7.94} pcbY={11.5} schX={-7.788} schY={-12.744}
-      mpn="XC6206P332MR-G" pins={["GND", "CTRL_5V", "CTRL_3V3"]} />
+      mpn="XC6206P332MR-G" pins={["GND", "CTRL_3V3", "CTRL_5V"]} />
     <Part schSectionName="control" name="R17" pcbX={2.5} pcbY={4.62} pcbRotation={270} schX={-16.284} schY={-16.992}
       mpn="0402WGF5101TCE" resistance="5.1k" pins={["CTRL_CC1", "GND"]} />
     <Part schSectionName="control" name="R18" pcbX={-2.45} pcbY={4.62} pcbRotation={270} schX={-12.036} schY={-16.992}
       mpn="0402WGF5101TCE" resistance="5.1k" pins={["CTRL_CC2", "GND"]} />
-    <Part schSectionName="control" name="C9" pcbX={6} pcbY={11.5} pcbRotation={270} schX={-7.08} schY={-16.992}
-      mpn="CL05A105KA5NQNC" capacitance="1uF" pins={["GND", "CTRL_5V"]} />
-    <Part schSectionName="control" name="C10" pcbX={10.4} pcbY={11.5} pcbRotation={270} schX={-2.124} schY={-16.992}
-      mpn="CL05A105KA5NQNC" capacitance="1uF" pins={["CTRL_3V3", "GND"]} />
+    <Part schSectionName="control" name="C9" pcbX={6} pcbY={11.5} pcbRotation={270} schX={-2.124} schY={-16.992}
+      mpn="CL05A105KA5NQNC" capacitance="1uF" pins={["GND", "CTRL_3V3"]} />
+    <Part schSectionName="control" name="C10" pcbX={10.4} pcbY={11.5} pcbRotation={270} schX={-7.08} schY={-16.992}
+      mpn="CL05A105KA5NQNC" capacitance="1uF" pins={["CTRL_5V", "GND"]} />
 
     <schematicsection name="processor" displayName="CH552T, boot and status" sectionTitleFontSize={0.38} />
     <Part schSectionName="processor" name="U3" pcbX={-8.9} pcbY={5.9} schX={4.956} schY={-15.576}
