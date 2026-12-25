@@ -12,7 +12,7 @@
         "circuit-json-to-gerber": "0.0.120",
         "circuit-to-svg": "0.0.455",
         "dsn-converter": "0.0.90",
-        "easyeda": "0.0.388",
+        "easyeda": "0.0.394",
         "polygon-clipping": "0.15.7",
         "poppygl": "0.0.37",
         "react": "19.2.6",
@@ -321,7 +321,7 @@
 
     "earcut": ["earcut@3.2.4", "", {}, "sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg=="],
 
-    "easyeda": ["easyeda@0.0.388", "", { "peerDependencies": { "typescript": "^5.5.2", "zod": "3" }, "bin": { "easyeda": "dist/main.cjs", "easyeda-converter": "dist/main.cjs" } }, "sha512-+Y0NVRs4v81mbDVXJRNssLoIG8frmwyra3UVGuV+/8w7wYZYbipQ2OYI9Q48PtzjRleMl4hDHKEitq5k+tYEAA=="],
+    "easyeda": ["easyeda@0.0.394", "", { "peerDependencies": { "typescript": "^5.5.2", "zod": "3" }, "bin": { "easyeda": "dist/main.cjs", "easyeda-converter": "dist/main.cjs" } }, "sha512-R/hjqlkt50H1iWqwo+HtMRqGJpkErNDb3Z4aDolDnGHCT6+sPPYT42tEzklJEmA6LyN17I9/hM+ZNyZgZGn2bA=="],
 
     "entities": ["entities@4.5.0", "", {}, "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw=="],
 
