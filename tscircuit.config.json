@@ -17,6 +17,7 @@
     "output/resetter-v3.circuit.json",
     "output/buzzer.circuit.json",
     "output/relay.circuit.json",
+    "output/electromagnet.circuit.json",
     "output/panel4.viewer.circuit.json",
     "output/epaper.circuit.json"
   ],

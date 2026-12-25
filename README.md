@@ -1,6 +1,6 @@
 # Basic USB-C devices
 
-Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, plus a standalone USB-C relay and 7.5-inch e-paper controller, designed in tscircuit. The six original input modules, buzzer and relay are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
+Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, plus a standalone USB-C relay, electromagnet, USB PD motor driver and 7.5-inch e-paper controller, designed in tscircuit. The six original input modules, buzzer and relay are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
 
 | Board | Interface | Host reading |
 |---|---|---|
@@ -16,9 +16,25 @@ Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, pl
 | [USB-C PD resetter V3D](resetter-v3/README.md) | Three receptacles, CH552T and TPS259474L | Bench prototype for SPR passthrough and detach/reattach up to 20 V, 5 A. Requires two verified 5 A cables. |
 | Buzzer | CH552E + 5 V active buzzer | Host commands timed 2.8 kHz beeps |
 | [USB-C relay](references/relay/README.md) | CH552E + Hongfa HFD23/005-1ZS SPDT dry contacts | On, off or timed pulse over USB CDC, up to 24 V DC at 1 A resistive |
+| [USB-C electromagnet](references/electromagnet/README.md) | CH552E + 5 V KK-P20/15 holding magnet | Timed pulse or early release over USB CDC |
+| [DC motor driver](references/motor/README.md) | CH552T + HUSB238 + DRV8876, two USB-C ports and a screw terminal | Forward and reverse PWM at 5, 9, 12, 15 or 20 V when offered by PD |
 | Four-port hub | CH334F + four TUSB321AI USB-C controllers | One upstream + four downstream USB-C ports, USB 2.0, computer-powered |
 
 The 177 × 46 mm panel has side breakaway tabs, 0.5 mm mouse-bite holes, 3 mm routing slots, tooling holes, and exposed 1 mm fiducials. Each board has four 2.2 mm non-plated M2 clearance holes, 2.5 mm in from each edge, with 4.6 mm diameter copper and placement keepouts for screw heads. All assembled parts are on the top side. The boards are independent USB devices; the panel is a manufacturing panel, not a USB hub.
+
+## Standalone USB-C electromagnet
+
+The [23 × 40 mm board](electromagnet.circuit.tsx) has four M3 mounting holes and accepts a standard 20 × 15 mm holding electromagnet with an M4 base. For the KAKCOM KK-P20/15, confirm a 5 V winding with at least 12.5 Ω cold resistance before ordering. One USB-C cable supplies power and controls 20 ms to 10 s pulses. Use a **500 mA-capable USB host**. The project's 100 mA-per-port hub cannot power it. The magnet and M4 screw are separate purchases. Hardware validation is pending.
+
+[Interactive viewer](https://usb-c-electromagnet.seveibar.chatgpt.site/) · [Parts and cost](https://usb-c-electromagnet.seveibar.chatgpt.site/?view=parts) · [3D assembly](output/electromagnet.3d.png) · [PCB](output/electromagnet.pcb.svg) · [Schematic](output/electromagnet.schematic.svg) · [Assembly, firmware and host commands](references/electromagnet/README.md)
+
+Run `bun run build:electromagnet` to build the standalone board. The manufacturing panels are unchanged.
+
+## Standalone USB PD motor driver
+
+This 36 × 30 mm board has four M3 mounting holes. Connect a computer to CTRL, a USB PD charger to PD and one brushed DC motor to the A/B screw terminal. The [motor firmware and host utility](references/motor/README.md) check the requested voltage and limit each move to 10 seconds. Blue, yellow and red LEDs flag missing power, a contract problem and a driver fault. The 0.5 A running-current target awaits bench validation.
+
+Run `bun run build:motor` to regenerate the standalone [PCB](output/motor.pcb.svg), [schematic](output/motor.schematic.svg) and [assembly drawing](output/motor.assembly.svg). See the [3D assembly](output/motor.3d.png).
 
 ## Standalone USB-C relay
 
@@ -75,7 +91,7 @@ Both CC pins have independent 5.1 kΩ pull-downs for USB-C device operation. D+/
 
 The CH340C CTS# input has a 10 kΩ pull-up, 220 Ω contact resistor, and 100 nF filter. Firmware is not needed. The host debounces for 20 ms. A released NC limit switch asserts CTS; triggering opens the contact. An open switch path therefore reports triggered. The button has the opposite polarity. The toggle reports on when its selected throw closes to common. USB disconnection is reported separately, never treated as a released switch.
 
-The distance board powers both CH341T and VL53L0X from 3.3 V through XC6206P332MR-G. CH341T V3 and both VCC pins are tied to 3.3 V, and both GND pins are grounded. A 2 kΩ ACT# pull-down selects the I²C USB personality at startup without holding SDA low. The 12 MHz crystal has 33 pF load capacitors. The host initializes and calibrates the sensor using the Adafruit VL53L0X driver; there is no MCU to flash. I²C address is 0x29 (7-bit).
+The distance board powers both CH341T and VL53L0X from 3.3 V through XC6206P332MR-G. In SOT-23 this regulator is pin 1 VSS, pin 2 VOUT and pin 3 VIN; `verify-regulator.ts` checks that on every board and panel. CH341T V3 and both VCC pins are tied to 3.3 V, and both GND pins are grounded. A 2 kΩ ACT# pull-down selects the I²C USB personality at startup without holding SDA low. The 12 MHz crystal has 33 pF load capacitors. The host initializes and calibrates the sensor using the Adafruit VL53L0X driver; there is no MCU to flash. I²C address is 0x29 (7-bit).
 
 Distance thresholds default to trip at 50 mm and release at 55 mm. Invalid sensor status and measurements outside the requested 30–300 mm window report `invalid_range`, not a clear homing input. Offset/crosstalk calibration and threshold repeatability must be checked on the actual target and any cover window. USB and host scheduling do not provide a deterministic emergency-stop path.
 

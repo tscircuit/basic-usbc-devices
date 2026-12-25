@@ -25,7 +25,7 @@ export function DistanceBoard({pcbX=0,pcbY=0,pcbRotation=0}:{pcbX?:number,pcbY?:
  <R name="R6" value="10k" x={-4} y={11.7} a="net.V3V3" b="net.XSHUT"/>
  <Wiring nets={{
  MODE:['.U1 > .pin1'],XSHUT:['.U3 > .pin5'],GND:['.U1 > .pin11','.U1 > .pin12','.U2 > .pin1','.Y1 > .pin2','.Y1 > .pin4','.U3 > .pin2','.U3 > .pin3','.U3 > .pin4','.U3 > .pin6','.U3 > .pin12'],
- VBUS:['.U2 > .pin2'],V3V3:['.U2 > .pin3','.U1 > .pin6','.U1 > .pin13','.U1 > .pin20','.U3 > .pin1','.U3 > .pin11'],
+ VBUS:['.U2 > .pin3'],V3V3:['.U2 > .pin2','.U1 > .pin6','.U1 > .pin13','.U1 > .pin20','.U3 > .pin1','.U3 > .pin11'],
  DP:['.U1 > .pin7'],DM:['.U1 > .pin8'],XI:['.U1 > .pin9','.Y1 > .pin3'],XO:['.U1 > .pin10','.Y1 > .pin1'],
  SDA:['.U1 > .pin15','.U3 > .pin9'],SCL:['.U1 > .pin16','.U3 > .pin10']}}/>
  <trace name="CRYSTAL_0" from=".U1 > .pin9" to=".Y1 > .pin3" pcbPathRelativeTo=".U1 > .pin9" pcbPath={[{x:2.275078,y:-1.7},{x:4.5,y:-1.7},{x:4.5,y:1.1}]}/>

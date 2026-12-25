@@ -35,7 +35,7 @@ for(const name of [...common,'hub','resetter']){
  if(name==='display')eq('LED_STATUS',2,'U1',13)
  if(name==='distance'){
   eq('LED_STATUS',2,'U4',1);eq('U4',7,'U1',15);eq('U4',6,'U1',16)
-  eq('U4',8,'U2',3);eq('R_STATUS',1,'U2',3);eq('U4',4,'J1',13)
+  eq('U4',8,'U2',2);eq('R_STATUS',1,'U2',2);eq('U4',4,'J1',13)
  }
  if(name==='hub'){
   eq('LED_STATUS',2,'U1',21);eq('R_STATUS',1,'U1',23)

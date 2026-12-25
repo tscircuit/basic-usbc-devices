@@ -1,10 +1,12 @@
+import {MotorBoard} from './motor.circuit'
 import {addBoardBranding} from './branding'
+import {ElectromagnetBoard} from './electromagnet.circuit'
 import {RelayBoard} from './relay.circuit'
 import {BuzzerBoard} from './buzzer.circuit'
 import { DisplayBoard } from './display.circuit'
 import { HubBoard } from './hub.circuit'
 import { Circuit } from 'tscircuit'
-import { convertCircuitJsonToPcbSvg, convertCircuitJsonToSchematicSvg } from 'circuit-to-svg'
+import { convertCircuitJsonToAssemblySvg, convertCircuitJsonToPcbSvg, convertCircuitJsonToSchematicSvg } from 'circuit-to-svg'
 import { runAllChecks } from '@tscircuit/checks'
 import { writeFile, mkdir } from 'node:fs/promises'
 import { PositionBoard } from './position.circuit'
@@ -16,12 +18,13 @@ for (const kind of process.argv.slice(2).length?process.argv.slice(2):['limit','
  console.log('Building',kind)
  const c=new Circuit()
  if(kind==='hub'){c.on("autorouting:start",(e:any)=>console.log("Routing", e.phaseName??e.simpleRouteJson?.connections?.length, "connections")); c.on("autorouting:end",()=>console.log("Routing pass complete"))}
- c.add(kind==='relay'?<RelayBoard/>:kind==='buzzer'?<BuzzerBoard/>:kind==='display'?<DisplayBoard routingDisabled={process.env.DISPLAY_PLACEMENT_ONLY==='1'}/>:kind==='hub'?<HubBoard routingDisabled={process.env.HUB_PLACEMENT_ONLY==='1'}/>:kind==='position'?<PositionBoard/>:kind==='dial'?<DialBoard/>:kind==='distance'?<DistanceBoard/>:<DigitalBoard kind={kind as any}/>)
+ c.add(kind==='electromagnet'?<ElectromagnetBoard/>:kind==='motor'?<MotorBoard/>:kind==='relay'?<RelayBoard/>:kind==='buzzer'?<BuzzerBoard/>:kind==='display'?<DisplayBoard routingDisabled={process.env.DISPLAY_PLACEMENT_ONLY==='1'}/>:kind==='hub'?<HubBoard routingDisabled={process.env.HUB_PLACEMENT_ONLY==='1'}/>:kind==='position'?<PositionBoard/>:kind==='dial'?<DialBoard/>:kind==='distance'?<DistanceBoard/>:<DigitalBoard kind={kind as any}/>)
  await c.renderUntilSettled()
  const json=addBoardBranding(c.getCircuitJson(),kind)
  await writeFile(`output/${kind}.circuit.json`,JSON.stringify(json,null,2))
  await writeFile(`output/${kind}.pcb.svg`,convertCircuitJsonToPcbSvg(json))
  await writeFile(`output/${kind}.schematic.svg`,convertCircuitJsonToSchematicSvg(json))
+ if(kind==='motor')await writeFile('output/motor.assembly.svg',convertCircuitJsonToAssemblySvg(json))
  const errors=json.filter((e:any)=>e.type.endsWith('_error')||e.type.endsWith('_warning'))
  const checks=await runAllChecks(json)
  await writeFile(`output/${kind}.checks.json`,JSON.stringify({render:errors,checks},null,2))
