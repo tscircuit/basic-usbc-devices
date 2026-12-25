@@ -41,7 +41,7 @@ export const panels: Record<'round' | 'tall' | 'wide', Panel> = {
     connector: { mpn: 'FPC 0.5MM 8P Pull type H2.0mm bottom contact', jlcpcb: 'C11049', model: { uuid: '3a501bcec9f84cc4983b600fbedb3780', origin: [-10.2, -6.91], rotation: 180 } },
     // The panel ties its LED cathode to GND, so the switch is on the anode.
     cable: ['LEDA', GND, 'RESET', 'IO1', 'IO0', 'SCK', V, 'CS'],
-    fpc: [-1, 4], layout: 'side', highSideBacklight: true,
+    fpc: [-0.8, 4], layout: 'side', highSideBacklight: true,
   },
   wide: {
     id: 'display-ips-2p0', title: 'ER-TFT020-7  240 x 320', controller: 'ST7789 SPI',
