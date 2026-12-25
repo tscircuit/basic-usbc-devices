@@ -1,3 +1,4 @@
+import { prepareJlcpcbPlacement } from "./resetter-v3/placement"
 import { drawAssembly } from "./resetter-v3/assembly"
 import { Circuit } from "tscircuit"
 import { convertCircuitJsonToPcbSvg, convertCircuitJsonToSchematicSvg } from "circuit-to-svg"
@@ -10,7 +11,9 @@ import { packages, smallRunParts, supplier } from "./resetter-v3/components"
 const circuit = new Circuit()
 circuit.add(<ResetterV3Board />)
 await circuit.renderUntilSettled()
-const raw = circuit.getCircuitJson()
+const rendered = circuit.getCircuitJson()
+const { json: raw, rotations } = prepareJlcpcbPlacement(rendered)
+const { rotations: smallRotations } = prepareJlcpcbPlacement(rendered, smallRunParts)
 const prefix = "output/resetter-v3"
 const parts = raw.filter((e) => e.type === "source_component" && e.ftype !== "simple_test_point")
 const components = raw.filter((e) => e.type === "pcb_component")
@@ -18,19 +21,6 @@ type Bom = Map<string, { value: string; refs: string[] }>
 const volume: Bom = new Map()
 const small: Bom = new Map()
 const placements: unknown[][] = [["Designator", "Mid X", "Mid Y", "Layer", "Rotation"]]
-// JLCPCB measures rotation relative to its component library. Our TSX
-// patterns start with pin 1 at top left for each of these packages.
-// BL = pin 1 at bottom left in the library, BR = bottom right.
-const jlcOffsets: Record<string, number> = {
-  ESTVS2200DRVR: 270, // BL, C42400188
-  TMUX1574PWR: 270, // BL
-  TMUX1072DGSR: 270, // BL
-  CH552T: 270, // BL
-  "XC6206P332MR-G": 180, // BR
-  "USBLC6-4SC6Y-ES": 180, // BR
-  AO3400: 180, // BR
-  AO3400A: 180, // BR
-}
 // The TSX origin is the connector body center. JLCPCB's footprint origins
 // are closer to the contact row. Align the four plated slots and the two
 // locating pegs in local coordinates, then rotate into board coordinates.
@@ -68,17 +58,17 @@ for (const part of parts) {
   const center = [part.name, x.toFixed(4) + "mm", y.toFixed(4) + "mm", "Top"]
   const angle = pcb.rotation ?? 0
   placements.push([...center, angle])
-  const jlcRow = (choice: string) => {
+  const jlcRow = (choice: string, rotation: number | undefined) => {
+    if (rotation === undefined) throw new Error("Missing JLCPCB rotation for " + part.name)
     const localY = jlcInwardMm[choice] ?? 0
     if (localY && angle % 90) throw new Error("Check edge connector orientation")
     const radians = angle * Math.PI / 180
     const midX = x - localY * Math.round(Math.sin(radians))
     const midY = y + localY * Math.round(Math.cos(radians))
-    const rotation = (angle + (jlcOffsets[choice] ?? 0) + 360) % 360
     return [part.name, midX.toFixed(4) + "mm", midY.toFixed(4) + "mm", "Top", rotation]
   }
-  jlcPlacements.push(jlcRow(mpn))
-  smallJlcPlacements.push(jlcRow(smallRunParts[part.name] ?? mpn))
+  jlcPlacements.push(jlcRow(mpn, rotations.get(part.name)))
+  smallJlcPlacements.push(jlcRow(smallRunParts[part.name] ?? mpn, smallRotations.get(part.name)))
 }
 if (populated.size !== 50) throw new Error("Check population for V3")
 for (const [suffix, bom] of [["-bom", volume], ["-small-bom", small]] as const) {

@@ -1,4 +1,4 @@
-# USB-C PD resetter V3D R2
+# USB-C PD resetter V3D R3
 
 **36 × 30 mm · 3 USB-C receptacles · 20 V, 5 A SPR design target · bench prototype**
 
@@ -53,9 +53,11 @@ Build with [CH55xDuino](https://github.com/DeqingSun/ch55xduino) 0.0.26 and Ardu
 
 Use the [small-run BOM](../output/resetter-v3-small-bom.csv) for 5 assemblies and the [volume BOM](../output/resetter-v3-bom.csv) for 50 or 100 at the [estimated Standard rates](cost.md). They share one layout and firmware. J3 and Q2 differ. Use the corresponding placement file for J3. Keep the 5 A receptacles on SOURCE and LOAD.
 
-**Pair the R2 Gerbers and BOM with the matching [volume CPL](../output/resetter-v3-jlc-cpl.csv) or [small-run CPL](../output/resetter-v3-small-jlc-cpl.csv).** The top silk reads V3D R2. The [native CPL](../output/resetter-v3-cpl.csv) uses TSX coordinates. The JLCPCB files compensate for the offset between each TSX connector body center and the supplier footprint origin. This moves the placement reference inward 1.2975 mm for C963370 and 1.325 mm for C2988369. The board artwork stays fixed. Verify the contact rows, molded positioning pegs and all four shell slots on each connector. The JLCPCB export changes the angles for D1, U2, U3, U5, U6, U7 and Q2 to match the library. Inspect the vendor's placement preview before release.
+**Pair the R3 Gerbers and BOM with the matching [volume CPL](../output/resetter-v3-jlc-cpl.csv) or [small-run CPL](../output/resetter-v3-small-jlc-cpl.csv).** The top silk reads V3D R3. The [native CPL](../output/resetter-v3-cpl.csv) uses TSX coordinates. The JLCPCB files compensate for the offset between each TSX connector body center and the supplier footprint origin. This moves the placement reference inward 1.2975 mm for C963370 and 1.325 mm for C2988369. The board artwork stays fixed. Verify the contact rows, molded positioning pegs and all four shell slots on each connector. The JLCPCB export changes the angles for D1, U2, U3, U5, U6, U7 and Q2 to match the library. Inspect the vendor's placement preview before release.
 
-R2 replaces the unavailable input suppressor with [ElecSuper ESTVS2200DRVR, C42400188](https://jlcpcb.com/partdetail/ElecSuper-ESTVS2200DRVR/C42400188). Both BOMs require D1. The revised lands follow [ElecSuper rev 1.1, pp. 2, 7–8](https://datasheet.lcsc.com/datasheet/pdf/67d17f513677eb5b8ac1f0871ecbdb05.pdf). The pitch is 0.65 mm, row centers are 2.10 mm apart, each terminal land is 0.30 × 0.35 mm, and the center land is 1.10 × 1.65 mm. Looking at the board with CTRL at the top, pin 1 sits at the upper left. Pads 1–3 and exposed pad 7 go to ground. Pads 4–6 face SOURCE and connect to VBUS_IN. Confirm the dot, row orientation, center paste and solder joints on the first article.
+**R3 fixes the 3.3 V regulator. Do not build R2.** R2 had U5 pins 2 and 3 swapped, with 5 V on VOUT and the 3.3 V rail on VIN. The [XC6206 datasheet](https://product.torexsemi.com/system/files/series/xc6206.pdf#page=3) gives SOT-23 pin 1 VSS, pin 2 VOUT and pin 3 VIN. C9 is now the output capacitor and C10 the input capacitor. On the first article, measure the 3.3 V rail before testing PD switching.
+
+R2 replaced the unavailable input suppressor with [ElecSuper ESTVS2200DRVR, C42400188](https://jlcpcb.com/partdetail/ElecSuper-ESTVS2200DRVR/C42400188). Both BOMs require D1. The revised lands follow [ElecSuper rev 1.1, pp. 2, 7–8](https://datasheet.lcsc.com/datasheet/pdf/67d17f513677eb5b8ac1f0871ecbdb05.pdf). The pitch is 0.65 mm, row centers are 2.10 mm apart, each terminal land is 0.30 × 0.35 mm, and the center land is 1.10 × 1.65 mm. Looking at the board with CTRL at the top, pin 1 sits at the upper left. Pads 1–3 and exposed pad 7 go to ground. Pads 4–6 face SOURCE and connect to VBUS_IN. Confirm the dot, row orientation, center paste and solder joints on the first article.
 
 ## Power path and layout
 
@@ -82,6 +84,10 @@ python3 resetter-v3/quote.py 5 --small-run
 ```
 
 The build uses [TSX footprints](patterns.tsx), [fixed routing](routing.ts) and a [local router](router.ts). Reroute when changing placement. The [checks](verify.py) reconstruct copper, verify pin assignments and match GPIO definitions. The [report](../output/resetter-v3.checks.json) retains the custom sheet-size warning and a warning about D1, a passive shunt with no supply pin. The firmware tests cover the state machine, 10,000 simulated cycles and the sketch with simulated USB, ADC and GPIO.
+
+The build reads a reviewed [JLCPCB pin-1 snapshot](supplier-pin1.json) and uses the shared pick-and-place converter for both BOMs. Each fitted part in the volume Circuit JSON carries the unrotated footprint location and its JLCPCB counterpart. To refresh the snapshot from EasyEDA, run `bun resetter-v3/refresh-pin1.ts`, inspect the diff and repeat the build and checks. To replay saved API responses, pass the directory containing `easy-Cxxxx.json` files as the first argument.
+
+For the USB-C connectors, pin 1 follows the A1/B12 contact. D3 and D4 use pin 1 for the anode and D5 uses it for the cathode. All three cathodes face LOAD. Keep using the board-specific JLCPCB CPLs for the USB-C origin corrections.
 
 With Gerbonara 1.6.3 installed, run `python3 resetter-v3/verify_plots.py` to compare [Gerbers](../output/resetter-v3-gerbers) with Circuit JSON and check ink spacing, slots and drills. With ngspice, run `python3 resetter-v3/transients.py` to repeat the component models.
 

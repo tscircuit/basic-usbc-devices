@@ -229,7 +229,10 @@ assert_pins(
     "U3",
     "SENSE_IN CC_SRC_ADC CC_DST_ADC PROBE BLEED - POWER_EN SENSE_OUT LED_RED LED_GREEN LINK SW_OFF PG USB_P USB_N SEL_DST SEL_SRC GND CTRL_3V3 CTRL_3V3",
 )
-assert_pins("U5", "GND CTRL_5V CTRL_3V3")
+# XC6206 in SOT-23 is 1 VSS, 2 VOUT, 3 VIN.
+assert_pins("U5", "GND CTRL_3V3 CTRL_5V")
+assert_pins("C9", "GND CTRL_3V3")
+assert_pins("C10", "CTRL_5V GND")
 assert_pins("U6", "USB_N GND USB_P USB_P CTRL_5V USB_N")
 assert_pins(
     "U7", "SEL_SRC CC2_IN GND CC2_OUT SEL_DST CC_DST CC1_OUT CTRL_3V3 CC1_IN CC_SRC"
@@ -237,7 +240,9 @@ assert_pins(
 assert_pins("R30", "PROBE CC_DST_TEST")
 assert_pins("Q2", "BLEED GND BLEED_N")
 assert_pins("D1", "GND GND GND VBUS_IN VBUS_IN VBUS_IN GND")
-assert_pins("D3", "VBUS_OUT GND")
+assert_pins("D3", "GND VBUS_OUT")
+assert_pins("D4", "A_RED LED_RED")
+assert_pins("D5", "LED_GREEN A_GREEN")
 assert_pins("R8", "POWER_EN GND")
 assert_pins("R6", "CTRL_3V3 SW_OFF")
 assert_pins("R12", "BLEED GND")
@@ -255,6 +260,13 @@ assert (board["width"], board["height"], board["num_layers"], board["thickness"]
 parts = [c for c in source_components.values() if c["ftype"] != "simple_test_point"]
 assert len(parts) == 50
 assert all(c.get("supplier_part_numbers", {}).get("jlcpcb") for c in parts)
+locations = json.loads((ROOT / "resetter-v3/supplier-pin1.json").read_text())
+fitted = {e["source_component_id"]: e for e in elements("pcb_component") if not e.get("do_not_place")}
+for part in parts:
+    pcb = fitted[part["source_component_id"]]
+    [sku] = part["supplier_part_numbers"]["jlcpcb"]
+    assert pcb.get("pin1_location"), part["name"]
+    assert pcb["supplier_pin1_location_map"]["jlcpcb"] == locations[sku], part["name"]
 assert not [e for e in circuit if e["type"].endswith("_error")]
 print("PASS  Power, CC, data and assembly checks")
 
@@ -266,6 +278,13 @@ with (ROOT / "output/resetter-v3-jlc-cpl.csv").open() as f:
 assert len(placements) == len(parts)
 assert {r["Designator"] for r in placements} == {p["name"] for p in parts}
 lands = {label: shape for label, _, shape, _ in metal if label in pads}
+for ref, cathode in [("D3", 2), ("D4", 2), ("D5", 1)]:
+    ports = {p["pin_number"]: p["name"] for p in source_ports.values()
+             if p["source_component_id"] == by_ref[ref]["source_component_id"]}
+    assert ports == {cathode: "cathode", 3 - cathode: "anode"}, ref
+    assert lands[f"{ref}.{cathode}"].centroid.x < lands[f"{ref}.{3 - cathode}"].centroid.x, ref
+    assert next(row["Rotation"] for row in placements if row["Designator"] == ref) == "0", ref
+
 library_corner = {
     "D1": (-1, -1),
     "U1": (-1, 1),

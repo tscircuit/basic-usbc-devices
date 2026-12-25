@@ -88,9 +88,14 @@ export const smallRunParts: Record<string, string> = {
   Q2: "AO3400A",
 }
 
+// The SS54 and red LED number the anode first. All three diode patterns
+// keep the cathode on the left in the unrotated footprint.
+export const anodeFirst = (mpn: string) => mpn === "SS54" || mpn === "KT-0603R"
+
 // Pins are ordered by package number. A null entry is intentionally open.
 function Part({ mpn, pins, resistance, capacitance, ...position }: Component) {
   const pattern = packages[mpn]
+  const pin1IsAnode = anodeFirst(mpn)
   const names = labels[pattern]
   if (pins.length !== (names ?? patterns[pattern]).length) throw new Error(position.name + " pin count")
   const connections: Record<string, string> = {}
@@ -115,20 +120,27 @@ function Part({ mpn, pins, resistance, capacitance, ...position }: Component) {
   const props = {
     ...position, manufacturerPartNumber: mpn, connections,
     supplierPartNumbers: { jlcpcb: [supplier[mpn]] },
-    footprint: <PatternPads pattern={pattern} />,
+    footprint: <PatternPads pattern={pattern} anodeFirst={pin1IsAnode} />,
   }
   if (resistance) return <resistor {...props} resistance={resistance} />
   if (capacitance) return <capacitor {...props} capacitance={capacitance} />
   if (pattern === "SOT23") return <mosfet {...props} channelType="n" mosfetMode="enhancement"
     pinLabels={{pin1:"gate", pin2:"source", pin3:"drain"}} />
   if (pattern === "TACT_2P") return <pushbutton {...props} />
-  const polarity = {pin1:"cathode", pin2:"anode"} as const
+  const polarity = pin1IsAnode
+    ? {pin1:"anode", pin2:"cathode"} as const
+    : {pin1:"cathode", pin2:"anode"} as const
   if (pattern === "LED0603") return <led {...props} pinLabels={polarity}
-    color={pins[0]?.replace("LED_", "").toLowerCase()} />
+    color={pins[pin1IsAnode ? 1 : 0]?.replace("LED_", "").toLowerCase()} />
   if (pattern === "SMA") return <diode {...props}
     pinLabels={polarity} schottky />
   if (pattern === "USBC") return <connector {...props} pinAttributes={pinAttributes} pinLabels={pinLabels} noConnect={noConnect} />
-  return <chip {...props} pinAttributes={pinAttributes} pinLabels={pinLabels} noConnect={noConnect} />
+  // Input and ground on the left, output on the right.
+  const schPinArrangement = pattern === "LDO_SOT23" ? {
+    leftSide: { pins: ["pin3", "pin1"], direction: "top-to-bottom" as const },
+    rightSide: { pins: ["pin2"], direction: "top-to-bottom" as const },
+  } : undefined
+  return <chip {...props} pinAttributes={pinAttributes} pinLabels={pinLabels} noConnect={noConnect} schPinArrangement={schPinArrangement} />
 }
 
 export function Components() {
@@ -196,7 +208,7 @@ export function Components() {
     <Part schSectionName="power" name="D1" pcbX={8} pcbY={-8.25} schX={-24.072} schY={-4.248}
       mpn="ESTVS2200DRVR" pins={["GND", "GND", "GND", "VBUS_IN", "VBUS_IN", "VBUS_IN", "GND"]} />
     <Part schSectionName="power" name="D3" pcbX={-5.1} pcbY={-7} schX={-16.992} schY={-4.956}
-      mpn="SS54" pins={["VBUS_OUT", "GND"]} />
+      mpn="SS54" pins={["GND", "VBUS_OUT"]} />
 
     <schematicsection name="sense" displayName="VBUS sensing and test points" sectionTitleFontSize={0.38} />
     <Part schSectionName="sense" name="R2" pcbX={-16} pcbY={3.05} schX={6.372} schY={3.54}
@@ -224,15 +236,15 @@ export function Components() {
     <Part schSectionName="control" name="U6" pcbX={0} pcbY={3.82} pcbRotation={90} schX={-15.576} schY={-12.744}
       mpn="USBLC6-4SC6Y-ES" pins={["USB_N", "GND", "USB_P", "USB_P", "CTRL_5V", "USB_N"]} />
     <Part schSectionName="control" name="U5" pcbX={7.94} pcbY={11.5} schX={-7.788} schY={-12.744}
-      mpn="XC6206P332MR-G" pins={["GND", "CTRL_5V", "CTRL_3V3"]} />
+      mpn="XC6206P332MR-G" pins={["GND", "CTRL_3V3", "CTRL_5V"]} />
     <Part schSectionName="control" name="R17" pcbX={2.5} pcbY={4.62} pcbRotation={270} schX={-16.284} schY={-16.992}
       mpn="0402WGF5101TCE" resistance="5.1k" pins={["CTRL_CC1", "GND"]} />
     <Part schSectionName="control" name="R18" pcbX={-2.45} pcbY={4.62} pcbRotation={270} schX={-12.036} schY={-16.992}
       mpn="0402WGF5101TCE" resistance="5.1k" pins={["CTRL_CC2", "GND"]} />
-    <Part schSectionName="control" name="C9" pcbX={6} pcbY={11.5} pcbRotation={270} schX={-7.08} schY={-16.992}
-      mpn="CL05A105KA5NQNC" capacitance="1uF" pins={["GND", "CTRL_5V"]} />
-    <Part schSectionName="control" name="C10" pcbX={10.4} pcbY={11.5} pcbRotation={270} schX={-2.124} schY={-16.992}
-      mpn="CL05A105KA5NQNC" capacitance="1uF" pins={["CTRL_3V3", "GND"]} />
+    <Part schSectionName="control" name="C9" pcbX={6} pcbY={11.5} pcbRotation={270} schX={-2.124} schY={-16.992}
+      mpn="CL05A105KA5NQNC" capacitance="1uF" pins={["GND", "CTRL_3V3"]} />
+    <Part schSectionName="control" name="C10" pcbX={10.4} pcbY={11.5} pcbRotation={270} schX={-7.08} schY={-16.992}
+      mpn="CL05A105KA5NQNC" capacitance="1uF" pins={["CTRL_5V", "GND"]} />
 
     <schematicsection name="processor" displayName="CH552T, boot and status" sectionTitleFontSize={0.38} />
     <Part schSectionName="processor" name="U3" pcbX={-8.9} pcbY={5.9} schX={4.956} schY={-15.576}
@@ -244,7 +256,7 @@ export function Components() {
     <Part schSectionName="processor" name="R19" pcbX={-3.2} pcbY={3.1} schX={21.948} schY={-12.036}
       mpn="0402WGF1001TCE" resistance="1k" pins={["BOOT", "USB_P"]} />
     <Part schSectionName="processor" name="D4" pcbX={-16.54} pcbY={5.02} schX={15.576} schY={-15.576}
-      mpn="KT-0603R" pins={["LED_RED", "A_RED"]} />
+      mpn="KT-0603R" pins={["A_RED", "LED_RED"]} />
     <Part schSectionName="processor" name="R23" pcbX={-16.49} pcbY={6.2} schX={21.24} schY={-15.576}
       mpn="0402WGF1001TCE" resistance="1k" pins={["CTRL_3V3", "A_RED"]} />
     <Part schSectionName="processor" name="D5" pcbX={-14.01} pcbY={5.02} schX={15.576} schY={-18.408}
