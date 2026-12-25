@@ -522,31 +522,33 @@
   {
     "type": "source_port",
     "source_port_id": "source_port_27",
-    "name": "Vin",
+    "name": "Vout",
     "pin_number": 2,
     "port_hints": [
-      "Vin",
+      "Vout",
       "pin2",
       "2"
     ],
     "source_component_id": "source_component_4",
     "subcircuit_id": "subcircuit_source_group_3",
-    "requires_power": true,
-    "subcircuit_connectivity_map_key": "motor_connectivity_net3"
+    "provides_power": true,
+    "provides_voltage": 3.3,
+    "subcircuit_connectivity_map_key": "motor_connectivity_net4"
   },
   {
     "type": "source_port",
     "source_port_id": "source_port_28",
-    "name": "Vout",
+    "name": "Vin",
     "pin_number": 3,
     "port_hints": [
-      "Vout",
+      "Vin",
       "pin3",
       "3"
     ],
     "source_component_id": "source_component_4",
     "subcircuit_id": "subcircuit_source_group_3",
-    "subcircuit_connectivity_map_key": "motor_connectivity_net4"
+    "requires_power": true,
+    "subcircuit_connectivity_map_key": "motor_connectivity_net3"
   },
   {
     "type": "source_component",
@@ -4252,13 +4254,13 @@
     "type": "source_trace",
     "source_trace_id": "source_trace_68",
     "connected_source_port_ids": [
-      "source_port_27"
+      "source_port_28"
     ],
     "connected_source_net_ids": [
       "source_net_3"
     ],
     "subcircuit_id": "subcircuit_source_group_3",
-    "display_name": ".U4 > .pin2 to net.VUSB",
+    "display_name": ".U4 > .pin3 to net.VUSB",
     "subcircuit_connectivity_map_key": "motor_connectivity_net3"
   },
   {
@@ -4278,13 +4280,13 @@
     "type": "source_trace",
     "source_trace_id": "source_trace_70",
     "connected_source_port_ids": [
-      "source_port_28"
+      "source_port_27"
     ],
     "connected_source_net_ids": [
       "source_net_4"
     ],
     "subcircuit_id": "subcircuit_source_group_3",
-    "display_name": ".U4 > .pin3 to net.VCC",
+    "display_name": ".U4 > .pin2 to net.VCC",
     "min_trace_thickness": 0.23,
     "subcircuit_connectivity_map_key": "motor_connectivity_net4"
   },
@@ -5345,8 +5347,8 @@
     "pin_spacing": 0.2,
     "port_labels": {
       "pin1": "GND",
-      "pin2": "Vin",
-      "pin3": "Vout"
+      "pin2": "Vout",
+      "pin3": "Vin"
     },
     "source_component_id": "source_component_4",
     "schematic_sheet_id": "schematic_sheet_0",
@@ -6782,10 +6784,10 @@
     "side_of_component": "left",
     "pin_number": 2,
     "true_ccw_index": 1,
-    "display_pin_label": "Vin",
+    "display_pin_label": "Vout",
     "is_connected": true,
     "schematic_sheet_id": "schematic_sheet_0",
-    "has_input_arrow": true
+    "has_output_arrow": true
   },
   {
     "type": "schematic_port",
@@ -6801,9 +6803,10 @@
     "side_of_component": "right",
     "pin_number": 3,
     "true_ccw_index": 2,
-    "display_pin_label": "Vout",
-    "is_connected": false,
-    "schematic_sheet_id": "schematic_sheet_0"
+    "display_pin_label": "Vin",
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0",
+    "has_input_arrow": true
   },
   {
     "type": "schematic_port",
@@ -9904,6 +9907,26 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_18",
+    "source_trace_id": "schematic_port_28-schematic_port_29",
+    "edges": [
+      {
+        "from": {
+          "x": -11.049999999999999,
+          "y": 0
+        },
+        "to": {
+          "x": -10.05,
+          "y": 0
+        }
+      }
+    ],
+    "junctions": [],
+    "subcircuit_connectivity_map_key": "motor_connectivity_net3",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_19",
     "source_trace_id": "schematic_port_98-schematic_port_100",
     "edges": [
       {
@@ -9963,7 +9986,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_19",
+    "schematic_trace_id": "schematic_trace_20",
     "source_trace_id": "schematic_port_108-schematic_port_133",
     "edges": [
       {
@@ -10003,7 +10026,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_20",
+    "schematic_trace_id": "schematic_trace_21",
     "source_trace_id": "schematic_port_131-schematic_port_151",
     "edges": [
       {
@@ -10043,7 +10066,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_21",
+    "schematic_trace_id": "schematic_trace_22",
     "source_trace_id": "schematic_port_143-schematic_port_147",
     "edges": [
       {
@@ -10103,7 +10126,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_22",
+    "schematic_trace_id": "schematic_trace_23",
     "source_trace_id": "schematic_port_104-schematic_port_129",
     "edges": [
       {
@@ -10143,7 +10166,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_23",
+    "schematic_trace_id": "schematic_trace_24",
     "source_trace_id": "schematic_port_112-schematic_port_92",
     "edges": [
       {
@@ -10183,7 +10206,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_24",
+    "schematic_trace_id": "schematic_trace_25",
     "source_trace_id": "schematic_port_15-schematic_port_14",
     "edges": [
       {
@@ -10228,7 +10251,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_25",
+    "schematic_trace_id": "schematic_trace_26",
     "source_trace_id": "schematic_port_76-schematic_port_75",
     "edges": [
       {
@@ -10268,7 +10291,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_26",
+    "schematic_trace_id": "schematic_trace_27",
     "source_trace_id": "schematic_port_17-schematic_port_23",
     "edges": [
       {
@@ -10308,7 +10331,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_27",
+    "schematic_trace_id": "schematic_trace_28",
     "source_trace_id": "schematic_port_26-schematic_port_130",
     "edges": [
       {
@@ -10317,24 +10340,24 @@
           "y": 0.1
         },
         "to": {
-          "x": -13.6135,
+          "x": -13.5535,
           "y": 0.1
         }
       },
       {
         "from": {
-          "x": -13.6135,
+          "x": -13.5535,
           "y": 0.1
         },
         "to": {
-          "x": -13.6885,
+          "x": -13.628499999999999,
           "y": 0.1
         },
         "is_crossing": true
       },
       {
         "from": {
-          "x": -13.6885,
+          "x": -13.628499999999999,
           "y": 0.1
         },
         "to": {
@@ -10389,7 +10412,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_28",
+    "schematic_trace_id": "schematic_trace_29",
     "source_trace_id": "schematic_port_6-schematic_port_8",
     "edges": [
       {
@@ -10449,7 +10472,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_29",
+    "schematic_trace_id": "schematic_trace_30",
     "source_trace_id": "schematic_port_34-schematic_port_93",
     "edges": [
       {
@@ -10509,7 +10532,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_30",
+    "schematic_trace_id": "schematic_trace_31",
     "source_trace_id": "available-net-orientation-0-GND",
     "edges": [
       {
@@ -10534,7 +10557,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_31",
+    "schematic_trace_id": "schematic_trace_32",
     "source_trace_id": "available-net-orientation-3-GND",
     "edges": [
       {
@@ -10564,7 +10587,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_32",
+    "schematic_trace_id": "schematic_trace_33",
     "source_trace_id": "available-net-orientation-5-GND",
     "edges": [
       {
@@ -10594,7 +10617,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_33",
+    "schematic_trace_id": "schematic_trace_34",
     "source_trace_id": "available-net-orientation-6-GND",
     "edges": [
       {
@@ -10624,7 +10647,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_34",
+    "schematic_trace_id": "schematic_trace_35",
     "source_trace_id": "available-net-orientation-7-GND",
     "edges": [
       {
@@ -10654,7 +10677,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_35",
+    "schematic_trace_id": "schematic_trace_36",
     "source_trace_id": "available-net-orientation-8-GND",
     "edges": [
       {
@@ -10684,7 +10707,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_36",
+    "schematic_trace_id": "schematic_trace_37",
     "source_trace_id": "available-net-orientation-9-GND",
     "edges": [
       {
@@ -10714,7 +10737,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_37",
+    "schematic_trace_id": "schematic_trace_38",
     "source_trace_id": "available-net-orientation-10-GND",
     "edges": [
       {
@@ -10739,7 +10762,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_38",
+    "schematic_trace_id": "schematic_trace_39",
     "source_trace_id": "available-net-orientation-11-GND",
     "edges": [
       {
@@ -10774,7 +10797,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_39",
+    "schematic_trace_id": "schematic_trace_40",
     "source_trace_id": "available-net-orientation-12-GND",
     "edges": [
       {
@@ -10799,7 +10822,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_40",
+    "schematic_trace_id": "schematic_trace_41",
     "source_trace_id": "available-net-orientation-13-GND",
     "edges": [
       {
@@ -10829,7 +10852,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_41",
+    "schematic_trace_id": "schematic_trace_42",
     "source_trace_id": "available-net-orientation-14-GND",
     "edges": [
       {
@@ -10859,7 +10882,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_42",
+    "schematic_trace_id": "schematic_trace_43",
     "source_trace_id": "available-net-orientation-15-GND",
     "edges": [
       {
@@ -10889,7 +10912,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_43",
+    "schematic_trace_id": "schematic_trace_44",
     "source_trace_id": "available-net-orientation-16-GND",
     "edges": [
       {
@@ -10919,7 +10942,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_44",
+    "schematic_trace_id": "schematic_trace_45",
     "source_trace_id": "available-net-orientation-18-GND",
     "edges": [
       {
@@ -10944,7 +10967,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_45",
+    "schematic_trace_id": "schematic_trace_46",
     "source_trace_id": "available-net-orientation-19-GND",
     "edges": [
       {
@@ -10974,7 +10997,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_46",
+    "schematic_trace_id": "schematic_trace_47",
     "source_trace_id": "available-net-orientation-20-GND",
     "edges": [
       {
@@ -10999,7 +11022,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_47",
+    "schematic_trace_id": "schematic_trace_48",
     "source_trace_id": "available-net-orientation-21-GND",
     "edges": [
       {
@@ -11029,7 +11052,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_48",
+    "schematic_trace_id": "schematic_trace_49",
     "source_trace_id": "available-net-orientation-34-VUSB",
     "edges": [
       {
@@ -11064,7 +11087,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_49",
+    "schematic_trace_id": "schematic_trace_50",
     "source_trace_id": "available-net-orientation-35-VUSB",
     "edges": [
       {
@@ -11094,8 +11117,8 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_50",
-    "source_trace_id": "available-net-orientation-36-VUSB",
+    "schematic_trace_id": "schematic_trace_51",
+    "source_trace_id": "available-net-orientation-37-VCC",
     "edges": [
       {
         "from": {
@@ -11103,59 +11126,29 @@
           "y": -0.1
         },
         "to": {
-          "x": -13.651,
+          "x": -13.591,
           "y": -0.1
         }
       },
       {
         "from": {
-          "x": -13.651,
+          "x": -13.591,
           "y": -0.1
         },
         "to": {
-          "x": -13.651,
+          "x": -13.591,
           "y": 0.30099999999999993
         }
       }
     ],
     "junctions": [],
-    "subcircuit_connectivity_map_key": "motor_connectivity_net3",
-    "schematic_sheet_id": "schematic_sheet_0"
-  },
-  {
-    "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_51",
-    "source_trace_id": "available-net-orientation-37-VUSB",
-    "edges": [
-      {
-        "from": {
-          "x": -10.05,
-          "y": 0
-        },
-        "to": {
-          "x": -10.351,
-          "y": 0
-        }
-      },
-      {
-        "from": {
-          "x": -10.351,
-          "y": 0
-        },
-        "to": {
-          "x": -10.351,
-          "y": 0.45099999999999996
-        }
-      }
-    ],
-    "junctions": [],
-    "subcircuit_connectivity_map_key": "motor_connectivity_net3",
+    "subcircuit_connectivity_map_key": "motor_connectivity_net4",
     "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_52",
-    "source_trace_id": "available-net-orientation-39-VCC",
+    "source_trace_id": "available-net-orientation-38-VCC",
     "edges": [
       {
         "from": {
@@ -11185,7 +11178,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_53",
-    "source_trace_id": "available-net-orientation-40-VCC",
+    "source_trace_id": "available-net-orientation-39-VCC",
     "edges": [
       {
         "from": {
@@ -11220,7 +11213,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_54",
-    "source_trace_id": "available-net-orientation-41-VCC",
+    "source_trace_id": "available-net-orientation-40-VCC",
     "edges": [
       {
         "from": {
@@ -11250,7 +11243,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_55",
-    "source_trace_id": "available-net-orientation-42-VCC",
+    "source_trace_id": "available-net-orientation-41-VCC",
     "edges": [
       {
         "from": {
@@ -11280,7 +11273,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_56",
-    "source_trace_id": "available-net-orientation-43-VCC",
+    "source_trace_id": "available-net-orientation-42-VCC",
     "edges": [
       {
         "from": {
@@ -11310,7 +11303,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_57",
-    "source_trace_id": "available-net-orientation-51-VMON",
+    "source_trace_id": "available-net-orientation-50-VMON",
     "edges": [
       {
         "from": {
@@ -11355,7 +11348,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_58",
-    "source_trace_id": "available-net-orientation-79-VM",
+    "source_trace_id": "available-net-orientation-78-VM",
     "edges": [
       {
         "from": {
@@ -11385,7 +11378,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_59",
-    "source_trace_id": "available-net-orientation-80-VM",
+    "source_trace_id": "available-net-orientation-79-VM",
     "edges": [
       {
         "from": {
@@ -11415,7 +11408,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_60",
-    "source_trace_id": "available-net-orientation-81-VM",
+    "source_trace_id": "available-net-orientation-80-VM",
     "edges": [
       {
         "from": {
@@ -11445,7 +11438,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_61",
-    "source_trace_id": "available-net-orientation-83-VM",
+    "source_trace_id": "available-net-orientation-82-VM",
     "edges": [
       {
         "from": {
@@ -11475,7 +11468,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_62",
-    "source_trace_id": "available-net-orientation-84-VM",
+    "source_trace_id": "available-net-orientation-83-VM",
     "edges": [
       {
         "from": {
@@ -11505,7 +11498,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_63",
-    "source_trace_id": "available-net-orientation-85-VM",
+    "source_trace_id": "available-net-orientation-84-VM",
     "edges": [
       {
         "from": {
@@ -11535,7 +11528,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_64",
-    "source_trace_id": "available-net-orientation-87-VREF",
+    "source_trace_id": "available-net-orientation-86-VREF",
     "edges": [
       {
         "from": {
@@ -11565,7 +11558,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_65",
-    "source_trace_id": "available-net-orientation-88-VREF",
+    "source_trace_id": "available-net-orientation-87-VREF",
     "edges": [
       {
         "from": {
@@ -11595,7 +11588,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_66",
-    "source_trace_id": "available-net-orientation-95-VCP",
+    "source_trace_id": "available-net-orientation-94-VCP",
     "edges": [
       {
         "from": {
@@ -11625,7 +11618,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_67",
-    "source_trace_id": "available-net-orientation-96-VCP",
+    "source_trace_id": "available-net-orientation-95-VCP",
     "edges": [
       {
         "from": {
@@ -11675,7 +11668,7 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_69",
-    "source_trace_id": "inline-net-label-clearance-48-VREF",
+    "source_trace_id": "inline-net-label-clearance-47-VREF",
     "edges": [
       {
         "from": {
@@ -12121,12 +12114,12 @@
     "text": "VUSB",
     "source_net_id": "source_net_3",
     "anchor_position": {
-      "x": -13.651,
-      "y": 0.30099999999999993
+      "x": -10.55,
+      "y": 0
     },
     "center": {
-      "x": -13.651,
-      "y": 0.3909999999999999
+      "x": -10.55,
+      "y": 0.09
     },
     "anchor_side": "bottom",
     "schematic_sheet_id": "schematic_sheet_0",
@@ -12135,15 +12128,15 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_26",
-    "text": "VUSB",
-    "source_net_id": "source_net_3",
+    "text": "VCC",
+    "source_net_id": "source_net_4",
     "anchor_position": {
-      "x": -10.351,
-      "y": 0.45099999999999996
+      "x": -13.591,
+      "y": 0.30099999999999993
     },
     "center": {
-      "x": -10.351,
-      "y": 0.5409999999999999
+      "x": -13.591,
+      "y": 0.3909999999999999
     },
     "anchor_side": "bottom",
     "schematic_sheet_id": "schematic_sheet_0",
@@ -12155,22 +12148,6 @@
     "text": "VCC",
     "source_net_id": "source_net_4",
     "anchor_position": {
-      "x": -11.049999999999999,
-      "y": 0
-    },
-    "center": {
-      "x": -10.809999999999999,
-      "y": 0
-    },
-    "anchor_side": "left",
-    "schematic_sheet_id": "schematic_sheet_0"
-  },
-  {
-    "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_28",
-    "text": "VCC",
-    "source_net_id": "source_net_4",
-    "anchor_position": {
       "x": -7.291,
       "y": 0.45099999999999996
     },
@@ -12184,7 +12161,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_29",
+    "schematic_net_label_id": "schematic_net_label_28",
     "text": "VCC",
     "source_net_id": "source_net_4",
     "anchor_position": {
@@ -12201,7 +12178,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_30",
+    "schematic_net_label_id": "schematic_net_label_29",
     "text": "VCC",
     "source_net_id": "source_net_4",
     "anchor_position": {
@@ -12218,7 +12195,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_31",
+    "schematic_net_label_id": "schematic_net_label_30",
     "text": "VCC",
     "source_net_id": "source_net_4",
     "anchor_position": {
@@ -12235,7 +12212,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_32",
+    "schematic_net_label_id": "schematic_net_label_31",
     "text": "VCC",
     "source_net_id": "source_net_4",
     "anchor_position": {
@@ -12252,7 +12229,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_33",
+    "schematic_net_label_id": "schematic_net_label_32",
     "text": "VCC",
     "source_net_id": "source_net_4",
     "anchor_position": {
@@ -12269,7 +12246,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_34",
+    "schematic_net_label_id": "schematic_net_label_33",
     "text": "VCC",
     "source_net_id": "source_net_4",
     "anchor_position": {
@@ -12286,7 +12263,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_35",
+    "schematic_net_label_id": "schematic_net_label_34",
     "text": "VCC",
     "source_net_id": "source_net_4",
     "anchor_position": {
@@ -12295,6 +12272,23 @@
     },
     "center": {
       "x": -5.94,
+      "y": -4.59
+    },
+    "anchor_side": "bottom",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "symbol_name": "rail_up"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_35",
+    "text": "VCC",
+    "source_net_id": "source_net_4",
+    "anchor_position": {
+      "x": -9.74,
+      "y": -4.68
+    },
+    "center": {
+      "x": -9.74,
       "y": -4.59
     },
     "anchor_side": "bottom",
@@ -12304,23 +12298,6 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_36",
-    "text": "VCC",
-    "source_net_id": "source_net_4",
-    "anchor_position": {
-      "x": -9.74,
-      "y": -4.68
-    },
-    "center": {
-      "x": -9.74,
-      "y": -4.59
-    },
-    "anchor_side": "bottom",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "symbol_name": "rail_up"
-  },
-  {
-    "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_37",
     "text": "VMON",
     "source_net_id": "source_net_7",
     "anchor_position": {
@@ -12337,7 +12314,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_38",
+    "schematic_net_label_id": "schematic_net_label_37",
     "text": "VMON",
     "source_net_id": "source_net_7",
     "anchor_position": {
@@ -12354,7 +12331,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_39",
+    "schematic_net_label_id": "schematic_net_label_38",
     "text": "SCL",
     "source_net_id": "source_net_22",
     "anchor_position": {
@@ -12370,7 +12347,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_40",
+    "schematic_net_label_id": "schematic_net_label_39",
     "text": "VM",
     "source_net_id": "source_net_6",
     "anchor_position": {
@@ -12387,7 +12364,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_41",
+    "schematic_net_label_id": "schematic_net_label_40",
     "text": "VM",
     "source_net_id": "source_net_6",
     "anchor_position": {
@@ -12404,7 +12381,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_42",
+    "schematic_net_label_id": "schematic_net_label_41",
     "text": "VM",
     "source_net_id": "source_net_6",
     "anchor_position": {
@@ -12421,7 +12398,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_43",
+    "schematic_net_label_id": "schematic_net_label_42",
     "text": "VM",
     "source_net_id": "source_net_6",
     "anchor_position": {
@@ -12438,7 +12415,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_44",
+    "schematic_net_label_id": "schematic_net_label_43",
     "text": "VM",
     "source_net_id": "source_net_6",
     "anchor_position": {
@@ -12455,7 +12432,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_45",
+    "schematic_net_label_id": "schematic_net_label_44",
     "text": "VM",
     "source_net_id": "source_net_6",
     "anchor_position": {
@@ -12472,7 +12449,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_46",
+    "schematic_net_label_id": "schematic_net_label_45",
     "text": "VM",
     "source_net_id": "source_net_6",
     "anchor_position": {
@@ -12489,7 +12466,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_47",
+    "schematic_net_label_id": "schematic_net_label_46",
     "text": "VM",
     "source_net_id": "source_net_6",
     "anchor_position": {
@@ -12506,7 +12483,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_48",
+    "schematic_net_label_id": "schematic_net_label_47",
     "text": "VREF",
     "source_net_id": "source_net_11",
     "anchor_position": {
@@ -12522,7 +12499,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_49",
+    "schematic_net_label_id": "schematic_net_label_48",
     "text": "VREF",
     "source_net_id": "source_net_11",
     "anchor_position": {
@@ -12531,6 +12508,23 @@
     },
     "center": {
       "x": 2.8509999999999995,
+      "y": -7.359
+    },
+    "anchor_side": "bottom",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "symbol_name": "rail_up"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_49",
+    "text": "VREF",
+    "source_net_id": "source_net_11",
+    "anchor_position": {
+      "x": -1.351,
+      "y": -7.449
+    },
+    "center": {
+      "x": -1.351,
       "y": -7.359
     },
     "anchor_side": "bottom",
@@ -12540,23 +12534,6 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_50",
-    "text": "VREF",
-    "source_net_id": "source_net_11",
-    "anchor_position": {
-      "x": -1.351,
-      "y": -7.449
-    },
-    "center": {
-      "x": -1.351,
-      "y": -7.359
-    },
-    "anchor_side": "bottom",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "symbol_name": "rail_up"
-  },
-  {
-    "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_51",
     "text": "VCP",
     "source_net_id": "source_net_8",
     "anchor_position": {
@@ -12573,7 +12550,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_52",
+    "schematic_net_label_id": "schematic_net_label_51",
     "text": "VCP",
     "source_net_id": "source_net_8",
     "anchor_position": {
@@ -12590,7 +12567,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_53",
+    "schematic_net_label_id": "schematic_net_label_52",
     "text": "CP",
     "source_net_id": "source_net_24",
     "anchor_position": {
@@ -12606,7 +12583,7 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_54",
+    "schematic_net_label_id": "schematic_net_label_53",
     "text": "CN",
     "source_net_id": "source_net_25",
     "anchor_position": {
@@ -27776,36 +27753,8 @@
       },
       {
         "route_type": "wire",
-        "x": -15.3,
-        "y": -1.0999999999999996,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -13.8,
-        "y": -2.5999999999999996,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -12.4,
-        "y": -2.5999999999999996,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -12.2,
-        "y": -2.3999999999999995,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -12.2,
-        "y": -0.6999999999999993,
+        "x": -15,
+        "y": -1.049999999999999,
         "width": 0.23,
         "layer": "top"
       },
@@ -27821,7 +27770,7 @@
     "is_antenna_trace": false,
     "source_trace_id": "source_trace_42",
     "subcircuit_id": "subcircuit_source_group_3",
-    "trace_length": 7.565374144903293
+    "trace_length": 2.7818782861642486
   },
   {
     "type": "pcb_trace",
@@ -29104,37 +29053,23 @@
       {
         "route_type": "wire",
         "x": -12,
-        "y": -3.5999999999999996,
+        "y": -0.8999999999999986,
         "width": 0.23,
         "layer": "top"
       },
       {
         "route_type": "wire",
-        "x": -13,
-        "y": -2.5999999999999996,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -14,
-        "y": -2.5999999999999996,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -15.535075,
-        "y": -1.0500399999999999,
+        "x": -13.475000000000001,
+        "y": 0.6,
         "width": 0.23,
         "layer": "top",
-        "end_pcb_port_id": "pcb_port_26"
+        "end_pcb_port_id": "pcb_port_32"
       }
     ],
     "is_antenna_trace": false,
     "source_trace_id": "source_trace_42",
     "subcircuit_id": "subcircuit_source_group_3",
-    "trace_length": 6.885705836700852
+    "trace_length": 7.09373466267144
   },
   {
     "type": "pcb_trace",
@@ -29418,24 +29353,38 @@
       },
       {
         "route_type": "wire",
-        "x": -15.5,
-        "y": -4.299999999999999,
+        "x": -14.3,
+        "y": -3.8999999999999995,
         "width": 0.24,
         "layer": "top"
       },
       {
         "route_type": "wire",
-        "x": -15.535075,
-        "y": -2.94996,
+        "x": -13.4,
+        "y": -3.8999999999999995,
+        "width": 0.24,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -13.06,
+        "y": -3.5599999999999996,
+        "width": 0.24,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -13.064925,
+        "y": -2,
         "width": 0.24,
         "layer": "top",
-        "end_pcb_port_id": "pcb_port_27"
+        "end_pcb_port_id": "pcb_port_28"
       }
     ],
     "is_antenna_trace": false,
     "source_trace_id": "source_trace_66",
     "subcircuit_id": "subcircuit_source_group_3",
-    "trace_length": 1.8987883648552055
+    "trace_length": 4.090024878882383
   },
   {
     "type": "pcb_trace",
@@ -30045,16 +29994,30 @@
     "route": [
       {
         "route_type": "wire",
-        "x": -13.064925,
-        "y": -2,
+        "x": -15.535075,
+        "y": -2.94996,
         "width": 0.23,
         "layer": "top",
-        "start_pcb_port_id": "pcb_port_28"
+        "start_pcb_port_id": "pcb_port_27"
       },
       {
         "route_type": "wire",
-        "x": -15.1,
-        "y": 0,
+        "x": -16.5,
+        "y": -1.9999999999999991,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -16.5,
+        "y": -0.29999999999999893,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -15.6,
+        "y": 0.6000000000000014,
         "width": 0.23,
         "layer": "top"
       },
@@ -30070,7 +30033,7 @@
     "is_antenna_trace": false,
     "source_trace_id": "source_trace_70",
     "subcircuit_id": "subcircuit_source_group_3",
-    "trace_length": 3.453857295567524
+    "trace_length": 4.801861723267384
   },
   {
     "type": "pcb_trace",

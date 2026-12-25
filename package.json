@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bun build.tsx && bun export.tsx && bun make-viewer.ts && bun verify.ts && bun render.ts panel limit button toggle dial position distance",
-    "check": "tsc --noEmit && bun verify.ts && bun verify.ts panel2 && bun verify-hub.ts && bun verify-hub-transform.tsx && bun verify-panel3.ts && bun verify-output-modules.ts && bun verify-motor.ts && bun verify-panel4.ts && bun verify-status-leds.ts && python3 audit-bom.py && python3 verify-relay.py && python3 verify-branding.py && bun run check:epaper",
+    "check": "tsc --noEmit && bun verify.ts && bun verify.ts panel2 && bun verify-hub.ts && bun verify-hub-transform.tsx && bun verify-panel3.ts && bun verify-output-modules.ts && bun verify-motor.ts && bun verify-panel4.ts && bun verify-status-leds.ts && bun verify-regulator.ts && python3 audit-bom.py && python3 verify-relay.py && python3 verify-branding.py && bun run check:epaper",
     "test": "python3 -m unittest discover -s host -v",
     "build:panel2": "bun export.tsx panel2 && bun make-viewer.ts panel2 && bun verify.ts panel2 && bun render.ts panel2",
     "build:hub": "bun build.tsx hub && bun export-hub.ts && bun verify-hub.ts && bun render.ts hub",

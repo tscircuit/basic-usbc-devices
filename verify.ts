@@ -63,8 +63,8 @@ for(const name of ['limit','button','toggle','dial','position','distance',panelN
   eq('J1',13,'D1',2);eq('J1',15,'D1',5)
   if(name==='distance'){
    eq('J1',8,'U1',7);eq('J1',7,'U1',8)
-   eq('J1',15,'U2',2);eq('U2',3,'U1',20);eq('U1',20,'U1',13);eq('U1',20,'U1',6);eq('U1',11,'J1',13);eq('U1',12,'J1',13)
-   eq('U2',3,'U3',1);eq('U2',3,'U3',11)
+   eq('J1',15,'U2',3);eq('U2',2,'U1',20);eq('U1',20,'U1',13);eq('U1',20,'U1',6);eq('U1',11,'J1',13);eq('U1',12,'J1',13)
+   eq('U2',2,'U3',1);eq('U2',2,'U3',11)
    assert.notEqual(pin('J1',15),pin('U3',1))
    for(const p of [2,3,4,6,12])eq('U3',p,'J1',13)
    eq('U1',15,'U3',9);eq('U1',16,'U3',10)
