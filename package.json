@@ -23,6 +23,8 @@
     "build:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper refresh:stock && bun run --cwd epaper build && bun build-epaper.ts && bun render.ts epaper",
     "check:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper check",
     "build:resetter-v3": "bun build-resetter-v3.tsx && bun render.ts resetter-v3 && python3 resetter-v3/resistance.py",
+    "build:ips": "bun build-ips.tsx && bun build-ips-panel.tsx",
+    "check:ips": "python3 verify-module-copper.py display-round-1p5 display-ips-1p47 display-ips-2p0 && python3 verify-ips-panel.py",
     "check:resetter-v3": "bun test resetter-v3/placement.test.ts && python3 resetter-v3/verify.py && python3 resetter-v3/stock.py && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_control.c -o output/resetter-v3-test && output/resetter-v3-test && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_io.c -o output/resetter-v3-io-test && output/resetter-v3-io-test"
   },
   "dependencies": {

@@ -1,0 +1,39 @@
+"""BOM, pick-and-place and ZIP for the IPS panel. Usage: package-ips-panel.py GERBER_DIR OUT_ZIP"""
+import csv, io, json, sys, zipfile
+from pathlib import Path
+O = Path('output'); gerbers, dest = Path(sys.argv[1]), Path(sys.argv[2])
+j = json.loads((O / 'ips-panel.circuit.json').read_text())
+sources = {e['source_component_id']: e for e in j if e['type'] == 'source_component'}
+modules = {'A': ('resetter-v3', -33, 16.5), 'B': ('resetter-v3', 6, 16.5), 'C': ('display-round-1p5', 39, 18.5), 'D': ('motor', -33, -19.5), 'E': ('display-ips-1p47', 0, -18.5), 'F': ('display-ips-2p0', 27, -18.5)}
+small = {'J3': ('GT-USB-7010AN', 'C963370'), 'Q2': ('AO3400A', 'C20917')}
+# Our drawing angle minus the JLCPCB library angle. Other imported parts match.
+library_turn = {'C19268290': -90, 'C11049': 180}
+checked = {r['Designator']: r for r in csv.DictReader((O / 'resetter-v3-small-jlc-cpl.csv').open())}
+bom, cpl = {}, []
+for e in j:
+    if e['type'] != 'pcb_component' or e.get('do_not_place'): continue
+    s = sources.get(e.get('source_component_id'))
+    if not s or not s.get('supplier_part_numbers') or not s['supplier_part_numbers'].get('jlcpcb'): continue
+    ref, tag = s['name'].rsplit('_', 1); name, dx, dy = modules[tag]
+    mpn, sku = s['manufacturer_part_number'], s['supplier_part_numbers']['jlcpcb'][0]
+    if name == 'resetter-v3':
+        if ref in small: mpn, sku = small[ref]
+        r = checked[ref]; x, y, turn = float(r['Mid X'][:-2]) + dx, float(r['Mid Y'][:-2]) + dy, float(r['Rotation'])
+    else:
+        # J2 uses the supplier footprint origin, which is not the middle of its pads.
+        o = e['footprint_origin'] if ref == 'J2' and name.startswith('display') and e.get('footprint_origin') else e['center']
+        x, y, turn = o['x'], o['y'], (e.get('rotation') or 0) + library_turn.get(sku, 0)
+    bom.setdefault(sku, [mpn, []])[1].append(s['name'])
+    cpl.append([s['name'], f'{x:.4f}mm', f'{y:.4f}mm', 'Top', f'{turn % 360:g}'])
+def text(rows):
+    f = io.StringIO(); csv.writer(f, lineterminator='\n').writerows(rows); return f.getvalue()
+B = text([['Comment', 'Designator', 'Footprint', 'JLCPCB Part #', 'Quantity']] + [[m, ','.join(sorted(r)), '', k, len(r)] for k, (m, r) in sorted(bom.items())])
+P = text([['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation']] + sorted(cpl))
+placed = [r[0] for r in cpl]; assert len(placed) == len(set(placed)) and sorted(placed) == sorted(x for _, r in bom.values() for x in r)
+want = {'A': 50, 'B': 50}; got = {t: sum(p.endswith('_' + t) for p in placed) for t in modules}; assert all(got[t] == n for t, n in want.items()), got
+(O / 'ips-panel-bom.csv').write_text(B); (O / 'ips-panel-cpl.csv').write_text(P)
+dest.unlink(missing_ok=True)
+with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:
+    for f in sorted(gerbers.iterdir()): z.write(f, 'gerber/' + f.name)
+    z.writestr('bom.csv', B); z.writestr('pick_and_place.csv', P)
+print(len(placed), 'placements', len(bom), 'part numbers', got)
