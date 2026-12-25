@@ -4,7 +4,7 @@ import { Fragment } from "react"
 const legends: [text: string, x: number, y: number, size: number][] = [
   ["tscircuit", 30.0, 1.0, 0.75],
   ["PD RESET", 30.7, 2.05, 0.69],
-  ["V3D R2", 3.0, 1.05, 0.72],
+  ["V3D R3", 3.0, 1.05, 0.72],
   ["SOURCE", 32.45, 23.05, 0.65],
   ["LOAD", 3, 23.05, 0.65],
   ["CTRL", 24.65, 1.04, 0.68],

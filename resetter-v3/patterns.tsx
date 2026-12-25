@@ -153,7 +153,8 @@ export type Pattern = keyof typeof patterns
 export const labels: Partial<Record<Pattern, string[]>> = {
   "USBC": ["A1_B12", "A4_B9", "A5_CC1", "A6_DP", "A7_DM", "A8_SBU1", "A9_B4", "A12_B1", "B5_CC2", "B6_DP", "B7_DM", "B8_SBU2", "SH1", "SH2", "SH3", "SH4"],
   "TSSOP20": ["P32_AIN3", "P14_AIN1", "P15_AIN2", "P16", "P17", "RST", "P10", "P11_AIN0", "P31", "P30", "P33", "P34", "P35", "UDP", "UDM", "P13", "P12", "GND", "VCC", "V33"],
-  "LDO_SOT23": ["GND", "IN", "OUT"],
+  // Torex XC6206 datasheet, SOT-23: 1 VSS, 2 VOUT, 3 VIN.
+  "LDO_SOT23": ["GND", "OUT", "IN"],
   "ESD_SOT23_6": ["IO1", "GND", "IO2", "IO3", "VCC", "IO4"],
   "TACT_2P": ["P1", "P2"],
   "TSSOP16": ["SEL", "S1A", "S1B", "D1", "S2A", "S2B", "D2", "GND", "D3", "S3B", "S3A", "D4", "S4B", "S4A", "EN_N", "VDD"],
