@@ -16,8 +16,8 @@ import paths from './motor-routes.json'
 
 const nets: Record<string, string> = {
   GND: 'J1.1 J1.2 J1.3 J1.4 J1.13 J1.14 J2.1 J2.2 J2.3 J2.4 J2.13 J2.14 D1.2 U1.18 U2.8 U2.9 U2.11 U3.9 U3.15 U3.16 U3.17 U4.1 D2.2 C9.2',
-  VUSB: 'J1.15 J1.16 U4.2 D1.5',
-  VCC: 'U4.3 U1.19 U1.20 R6.1 R7.1 U3.7',
+  VUSB: 'J1.15 J1.16 U4.3 D1.5',
+  VCC: 'U4.2 U1.19 U1.20 R6.1 R7.1 U3.7',
   CC1: 'J1.6', CC2: 'J1.12',
   DM: 'J1.7 J1.9 D1.1 D1.6 U1.15',
   DP: 'J1.8 J1.10 D1.3 D1.4 U1.14 TP2.1',

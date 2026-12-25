@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "bun build.tsx && bun export.tsx && bun make-viewer.ts && bun verify.ts && bun render.ts panel limit button toggle dial position distance",
-    "check": "tsc --noEmit && bun verify.ts && bun verify.ts panel2 && bun verify-hub.ts && bun verify-hub-transform.tsx && bun verify-panel3.ts && bun verify-output-modules.ts && bun verify-motor.ts && bun verify-panel4.ts && bun verify-status-leds.ts && python3 audit-bom.py && python3 verify-relay.py && python3 verify-branding.py && bun run check:epaper",
+    "check": "tsc --noEmit && bun verify.ts && bun verify.ts panel2 && bun verify-hub.ts && bun verify-hub-transform.tsx && bun verify-panel3.ts && bun verify-output-modules.ts && bun verify-motor.ts && bun verify-panel4.ts && bun verify-status-leds.ts && bun verify-regulator.ts && python3 audit-bom.py && python3 verify-relay.py && python3 verify-branding.py && bun run check:epaper",
     "test": "python3 -m unittest discover -s host -v",
     "build:panel2": "bun export.tsx panel2 && bun make-viewer.ts panel2 && bun verify.ts panel2 && bun render.ts panel2",
     "build:hub": "bun build.tsx hub && bun export-hub.ts && bun verify-hub.ts && bun render.ts hub",
@@ -32,7 +32,7 @@
     "react": "19.2.6",
     "polygon-clipping": "0.15.7",
     "@resvg/resvg-js": "2.6.2",
-    "easyeda": "0.0.388",
+    "easyeda": "0.0.394",
     "circuit-json-to-3d-png": "0.0.6",
     "poppygl": "0.0.37",
     "dsn-converter": "0.0.90"

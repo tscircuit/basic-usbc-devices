@@ -27,10 +27,10 @@ function expect(net: string, pins: string) {
 
 // The control cable must never supply the motor. Check the complete pin
 // sets, including the capacitor voltage domains and the rail divider.
-expect('VUSB', 'J1.15 J1.16 U4.2 D1.5 C1.1')
+expect('VUSB', 'J1.15 J1.16 U4.3 D1.5 C1.1')
 expect('VM', 'J2.15 J2.16 U2.1 U3.11 D2.1 C5.1 C7.1 C8.2 C9.1 R4.1')
 expect('VMON', 'U1.2 R4.2 R5.1 C6.1')
-expect('VCC', 'U4.3 U1.19 U1.20 R3.1 R6.1 R7.1 R9.1 R10.1 R14.1 R15.1 R16.1 U3.7 C2.1 C3.1 C4.1')
+expect('VCC', 'U4.2 U1.19 U1.20 R3.1 R6.1 R7.1 R9.1 R10.1 R14.1 R15.1 R16.1 U3.7 C2.1 C3.1 C4.1')
 expect('CC1', 'J1.6 R1.1')
 expect('CC2', 'J1.12 R2.1')
 expect('PD_CC1', 'J2.6 U2.4')
