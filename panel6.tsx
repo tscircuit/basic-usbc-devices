@@ -1,23 +1,21 @@
 import { SilkLogo, SilkText } from './silk'
 import { Fragment } from 'react'
 /**
- * Two PD resetters, the DC motor driver and the four small screen boards.
- * Five panels give 10 resetters and one board for every screen that was ordered.
+ * Two PD resetters, the DC motor driver and three screen boards.
+ * Only screens with a plug-in cable are here: Slate, Marquee and Ticker.
+ * Five panels give 10 resetters and 5 of each other board.
  * The resetter needs four layers and 0.8 mm, so the whole panel uses both.
  */
-export const panelSize = { width: 100, height: 100 }
-export interface Module { name: string, tag: string, x: number, y: number, w: number, h: number, left: [number, number], right: [number, number] }
+export const panelSize = { width: 100, height: 86 }
+export interface Module { name: string, tag: string, x: number, y: number, w: number, h: number, left: number[], right: number[] }
 // Tabs sit on the side edges, clear of USB sockets. Touching neighbours share them.
 export const modules: Module[] = [
-  { name: 'resetter-v3', tag: 'A', x: -19.4, y: 26.9, w: 36, h: 30, left: [-11, 9], right: [-11, 9] },
-  { name: 'resetter-v3', tag: 'B', x: 19.4, y: 26.9, w: 36, h: 30, left: [-11, 9], right: [-11, 9] },
-  { name: 'motor', tag: 'C', x: -18.6, y: -5.9, w: 36, h: 30, left: [-8, 7.5], right: [-8, 7.5] },
-  { name: 'display-marquee', tag: 'D', x: 21.6, y: 0.7, w: 31.6, h: 16.8, left: [-5.8, 1.7], right: [-5.8, 1.7] },
-  { name: 'display-baton', tag: 'E', x: 18.1, y: -21.8, w: 11, h: 22.6, left: [-6.1, 5.5], right: [-6.1, 5.5] },
-  { name: 'display-baton', tag: 'F', x: 31.9, y: -21.8, w: 11, h: 22.6, left: [-6.1, 5.5], right: [-6.1, 5.5] },
-  { name: 'display-speck', tag: 'G', x: -30.65, y: -33.3, w: 11.9, h: 19.2, left: [-4.7, 5.4], right: [-4.7, 5.4] },
-  { name: 'display-speck', tag: 'H', x: -15.95, y: -33.3, w: 11.9, h: 19.2, left: [-4.7, 5.4], right: [-4.7, 5.4] },
-  { name: 'display-tile', tag: 'I', x: 1.3, y: -32.9, w: 17, h: 18.4, left: [-5.1, 5], right: [-5.1, 5] },
+  { name: 'resetter-v3', tag: 'A', x: -19.4, y: 19.9, w: 36, h: 30, left: [-11, 9], right: [-11, 9] },
+  { name: 'resetter-v3', tag: 'B', x: 19.4, y: 19.9, w: 36, h: 30, left: [-11, 9], right: [-11, 9] },
+  { name: 'motor', tag: 'C', x: -26.9, y: -12.9, w: 36, h: 30, left: [-8, 7.5], right: [-8, 7.5] },
+  { name: 'display-slate', tag: 'D', x: 2.2, y: -14.2, w: 16.6, h: 32.6, left: [-6.7, 8.8], right: [-8, 9.6] },
+  { name: 'display-marquee', tag: 'E', x: 29.1, y: -6.3, w: 31.6, h: 16.8, left: [1.7], right: [-5.8, 1.7] },
+  { name: 'display-ticker', tag: 'F', x: 25, y: -26.2, w: 23.4, h: 17.4, left: [4], right: [-3, 4.5] },
 ]
 const channel = 2.8, bite = 0.5
 export function PanelFrame() {
@@ -25,7 +23,7 @@ export function PanelFrame() {
   return <board {...panelSize} layers={4} thickness={0.8} routingDisabled>
     {modules.map(m => {
       const rect = (key: string, x: number, y: number, width: number, height: number) => <Fragment key={key}><cutout shape="rect" pcbX={m.x + x} pcbY={m.y + y} width={width} height={height} /></Fragment>
-      const gaps = (t: [number, number]) => [[-m.h / 2, t[0] - 2], [t[0] + 2, t[1] - 2], [t[1] + 2, m.h / 2]].filter(([a, z]) => z > a + 0.01)
+      const gaps = (t: number[]) => [...t, m.h / 2 + 2].map((y, i) => [i ? t[i - 1] + 2 : -m.h / 2, y - 2]).filter(([a, z]) => z > a + 0.01)
       const sides = [[-1, m.left], [1, m.right]] as const
       return <Fragment key={m.tag}>
         {[-1, 1].map(s => rect(`end${s}`, 0, s * (m.h / 2 + channel / 2), m.w + 2 * channel, channel))}

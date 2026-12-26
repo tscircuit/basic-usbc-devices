@@ -5,12 +5,12 @@ import { savedRoutes } from './mini-routes'
 import { SilkLogo, SilkText } from './silk'
 
 /**
- * USB-C boards for the four small BuyDisplay screens in order 100104548.
+ * USB-C boards for small BuyDisplay screens.
  *
  * Every part sits on one side. The screen lies on the empty side and hides the
- * board. The three colour screens have solder tails: the tail folds under the
- * screen and is soldered to pads on the screen side. The OLED tail wraps over
- * the top edge into a top-contact ZIF socket.
+ * board. Marquee, Slate and Ticker have a socket: the screen cable comes over
+ * the top edge and plugs in. Tile, Baton and Speck are for screens with solder
+ * tails, which are soldered to pads on the screen side.
  *
  * Positions are in mm. y = 0 is the mouth of the USB-C socket.
  * Views are from the parts side, so left and right are swapped for the screen.
@@ -33,6 +33,10 @@ export interface Mini {
   mcu: Record<string, number>
   at: Record<string, Spot>
   highSideBacklight?: boolean, oled?: boolean
+  /** Socket with contacts on both sides, for the colour screens with a plug-in cable. */
+  socket?: boolean
+  /** Backlight resistors in parallel. Default: one 150 ohm 0402. */
+  backlight?: { value: string, refs: string[] }
   /** Programming pads on the parts side: first pad, spacing, and pads per row. `debug` adds IO, CK and 3V. */
   service: { x: number, y: number, dx: number, dy: number, perRow: number, debug?: boolean }
   /** Printing: [text, or null for the tscircuit logo, side, x, y, size], from the board centre. */
@@ -41,7 +45,7 @@ export interface Mini {
 const G = 'GND', V = 'V3'
 const spi = { BL: 4, RST: 5, CS: 6, SCK: 7, DC: 8, SDA: 9 }
 const fastSpi = { CS: 7, SCK: 8, DC: 9, SDA: 10, RST: 11, BL: 17 }
-export const minis: Record<'marquee' | 'tile' | 'baton' | 'speck', Mini> = {
+export const minis: Record<'marquee' | 'slate' | 'ticker' | 'tile' | 'baton' | 'speck', Mini> = {
   marquee: {
     id: 'marquee', title: '1.54 inch OLED', part: 'ER-OLED015-2W', controller: 'SSD1309, 8-bit 8080 bus', width: 31.6, top: 17.2,
     screen: { width: 42.04, height: 27.22, thickness: 1.45, bottom: 0 }, holes: [[-13.9, 14.9], [13.9, 14.9]],
@@ -55,6 +59,37 @@ export const minis: Record<'marquee' | 'tile' | 'baton' | 'speck', Mini> = {
       Q2: [14.4, 1.7], Q1: [14.4, 3.4], R10: [14.6, 4.8], R11: [14.6, 5.9], C8: [14.6, 7], C9: [14.6, 8.1], R12: [12.6, 9.2],
     }, oled: true, service: { x: -14, y: 9.7, dx: 1.9, dy: 2.2, perRow: 3, debug: true }, art: [
       [null, 'top', 13.4, 2.6, 3.2], ['MARQUEE', 'top', 8.8, 0.3, 1.3], [null, 'bottom', 9, 5.2, 5], ['MARQUEE', 'bottom', 9.3, -5.6, 1.7], ['ER-OLED015-2W', 'bottom', 4, 1.6, 1.2],
+    ],
+  },
+  slate: {
+    id: 'slate', title: '2.0 inch 240 x 320', part: 'ER-TFT020-7', controller: 'ST7789, 8-bit 8080 bus', width: 16.6, top: 33,
+    // The cable leaves the far end of the screen and is 24.8 mm long. A shorter board would put the socket out of reach.
+    screen: { width: 34.6, height: 47.8, thickness: 1.95, bottom: 0 }, holes: [[-6.1, 12.4], [6.1, 12.4]],
+    // IM2..IM0 = 000 selects the 8-bit bus. It is about twice as fast as the serial link. RD is not used.
+    cable: ['LEDA', 'LEDK', G, G, G, V, 'D7', 'D6', 'D5', 'D4', 'D3', 'D2', 'D1', 'D0', V, 'WR', 'DC', 'CS', 'TE', 'RST', G, G],
+    // D2..D7 are PB10..PB15. D0, D1 and WR share port C, so a byte needs three port writes. BL is a timer pin.
+    socket: true, highSpeed: true, mcu: { D7: 16, D6: 15, D5: 14, D4: 13, D3: 12, D2: 11, D1: 5, D0: 4, WR: 25, DC: 10, CS: 9, TE: 8, RST: 7, BL: 17 },
+    backlight: { value: '100/0603', refs: ['R5', 'R7'] },
+    at: {
+      J2: [0, 28.45, 180], U1: [0, 21.9, 90], D1: [0, 9.7], R1: [-6.9, 6.4], R2: [6.9, 6.4], C1: [-6.9, 7.7], U2: [-5.9, 16.6], C2: [-6.6, 19.2], C13: [-3.3, 19.9, 90], C4: [-3.3, 21.9, 90],
+      Y1: [5.1, 21.1], C10: [4, 18.9], C11: [7.6, 21.6, 90], C12: [3.45, 23.25], C3: [5.6, 23.25], R5: [-6.2, 25.2], R7: [-6.2, 23.9], Q1: [-6.2, 22.2], R4: [-6.2, 20.8],
+    }, service: { x: -2.6, y: 13.8, dx: 2.2, dy: 2.4, perRow: 2, debug: true }, art: [
+      [null, 'top', 5.4, -0.2, 3], ['SLATE', 'top', 5, 8.35, 1.4], [null, 'bottom', 0, 8, 6], ['SLATE', 'bottom', 0, 2.6, 2], ['ER-TFT020-7', 'bottom', 0, 0.2, 1.2],
+    ],
+  },
+  ticker: {
+    id: 'ticker', title: '2.79 inch 142 x 428', part: 'ER-TFT2.79-1', controller: 'NV3007, 4-wire SPI', width: 23.4, top: 17.8,
+    // The cable leaves at the USB end, runs up behind the screen, turns back and enters the socket.
+    // The turn can sit anywhere above the board, so a long or a short cable both fit.
+    screen: { width: 24.38, height: 69.43, thickness: 2.1, bottom: 1.3 }, holes: [[-10, 2.4], [10, 2.4]], screw: 'M1.6',
+    cable: ['SDA', 'SCK', 'DC', 'RST', 'CS', 'TE', V, 'LEDK', 'LEDA', G],
+    socket: true, highSpeed: true, mcu: { ...fastSpi, TE: 12 },
+    backlight: { value: '82/0603', refs: ['R5', 'R7', 'R8'] },
+    at: {
+      J2: [0, 13.25, 180], D1: [0, 9.7], U1: [7.7, 13.6], Y1: [7.3, 9], C10: [6.4, 6.75], C11: [8.5, 6.75], R2: [6.3, 5.6], C12: [10.85, 9.6, 270], C3: [9.82, 9.6, 270], C13: [6.4, 16.7], C4: [8.6, 16.7],
+      R1: [-6.3, 5.7], C1: [-6.6, 6.8], U2: [-7, 9], C2: [-10, 9.2, 90], R5: [-6.8, 16.5], R7: [-6.8, 15.2], R8: [-6.8, 13.9], Q1: [-9.7, 16.3], R4: [-9.7, 14.9],
+    }, service: { x: -10.6, y: 11.6, dx: 1.65, dy: 0, perRow: 4, debug: true }, art: [
+      ['TICKER', 'top', 8.2, -4.45, 0.9], [null, 'bottom', -6.8, 2.3, 5.5], ['TICKER', 'bottom', 3.4, 2.2, 2.2], ['ER-TFT2.79-1', 'bottom', 3.4, -0.6, 1.2],
     ],
   },
   tile: {
@@ -148,18 +183,19 @@ function Fet({ name, p, at, ...rest }: { name: string, p?: boolean, at: Place, c
 const cap = model('C1525', '32fe2cf9314f444ca2785a33c2db7189', 0, 0, -0.25), res = model('C11702', '026a4a15ab5c4a92ac0e421d6d013717')
 const passives: Record<string, [sku: string, mpn: string]> = {
   '100nF': ['C1525', 'CL05B104KO5NNNC'], '1uF': ['C52923', 'CL05A105KA5NQNC'], '4.7uF': ['C23733', 'CL05A475MP5NRNC'], '15pF': ['C86285', 'CL05C150JB5NNNC'],
+  '100/0603': ['C22775', '0603WAF1000T5E'], '82/0603': ['C23255', '0603WAF820JT5E'],
   '150': ['C25082', '0402WGF1500TCE'], '5.1k': ['C25905', '0402WGF5101TCE'], '10k': ['C25744', '0402WGF1002TCE'], '100k': ['C25741', '0402WGF1003TCE'], '910k': ['C25800', '0402WGF9103TCE'],
   // 0.1 percent parts for the OLED supply.
   '240k': ['C852659', 'RT0402BRD07240KL'], '12.1k': ['C281773', 'RT0402BRD0712K1L'],
 }
-/** 0402 resistor or capacitor. */
+/** Resistor or capacitor, 0402 unless the value says 0603. */
 function Small({ name, value, at, a, b = G }: { name: string, value: string, at: Place, a: string, b?: string }) {
-  const [sku, mpn] = passives[value], c = value.endsWith('F')
+  const [sku, mpn] = passives[value], c = value.endsWith('F'), [amount, big] = value.split('/')
   const props = {
-    ...at, name, manufacturerPartNumber: mpn, supplierPartNumbers: { jlcpcb: [sku] }, connections: { pin1: `net.${a}`, pin2: `net.${b}` }, cadModel: c ? cap : res,
-    footprint: <Pads court={[1.8, 1]} pads={[[1, -0.42, 0, 0.5, 0.54], [2, 0.42, 0, 0.5, 0.54]]} />,
+    ...at, name, manufacturerPartNumber: mpn, supplierPartNumbers: { jlcpcb: [sku] }, connections: { pin1: `net.${a}`, pin2: `net.${b}` }, cadModel: big ? model('C22775', '6bd5cd867e9542ebae21caaf5d2d4c4d', 90) : c ? cap : res,
+    footprint: big ? <Pads court={[2.7, 1.2]} pads={[[1, -0.753, 0, 0.806, 0.864], [2, 0.753, 0, 0.806, 0.864]]} /> : <Pads court={[1.8, 1]} pads={[[1, -0.42, 0, 0.5, 0.54], [2, 0.42, 0, 0.5, 0.54]]} />,
   }
-  return c ? <capacitor {...props} capacitance={value} /> : <resistor {...props} resistance={value} />
+  return c ? <capacitor {...props} capacitance={value} /> : <resistor {...props} resistance={amount} />
 }
 
 /** 0.5 mm slide-lock ZIF, contacts on top. Drawn with the mouth facing down. */
@@ -168,6 +204,15 @@ function Zif({ at, noConnect }: { at: Place, noConnect: string[] }) {
   return <connector name="J2" {...at} noConnect={noConnect as any} manufacturerPartNumber="AFC07-S24ECA-00" supplierPartNumbers={{ jlcpcb: ['C262643'] }} pinLabels={Object.fromEntries([...pins, 25, 26].map(p => [`pin${p}`, [`pin${p}`]])) as any}
     cadModel={model('C262643', 'ec271815632f4a7f80222270e9be74ee', 0, 1.48)}
     footprint={<Pads court={[17.9, 6.2, -1.1]} pads={[...pins.map(p => [p, -5.75 + (p - 1) * 0.5, 1.27, 0.3, 1.2] as Pad), [25, -7.4, -1.26, 2.2, 3.3], [26, 7.4, -1.26, 2.2, 3.3]]} />} />
+}
+
+/** 0.5 mm flip-lock ZIF with contacts on both sides, so it works whichever way the cable contacts face. Drawn with the mouth facing down. */
+const sockets: Record<number, [sku: string, uuid: string]> = { 10: ['C6364659', 'da241f1a7d884fb195448ae927a98141'], 22: ['C6364665', '3816b3e94e7044b6b69db89ce42e3942'] }
+function Socket({ n, at, noConnect }: { n: number, at: Place, noConnect: string[] }) {
+  const pins = Array.from({ length: n }, (_, i) => i + 1), end = (n - 1) / 4, [sku, uuid] = sockets[n]
+  return <connector name="J2" {...at} noConnect={noConnect as any} manufacturerPartNumber={`FPC 0.5-${n}P HYH2.0`} supplierPartNumbers={{ jlcpcb: [sku] }} pinLabels={Object.fromEntries([...pins, n + 1, n + 2].map(p => [`pin${p}`, [`pin${p}`]])) as any}
+    cadModel={model(sku, uuid, 0, -1.6)}
+    footprint={<Pads court={[2 * end + 5.4, 6.1, -0.7]} pads={[...pins.map(p => [p, -end + (p - 1) * 0.5, 1.58, 0.3, 1.2] as Pad), [n + 1, end + 1.65, -1.58, 1.8, 2], [n + 2, -end - 1.65, -1.58, 1.8, 2]]} />} />
 }
 
 /** Pads for a solder tail, on the screen side. Soldered by hand after assembly. */
@@ -192,7 +237,7 @@ function Screen({ mini, y, gap }: { mini: Mini, y: (v: number) => number, gap: n
 
 export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id) }: { mini: Mini, screenGap?: number, autorouter?: any }) {
   const bottom = 0.4, mid = (mini.top + bottom) / 2, y = (v: number) => v - mid
-  const { oled, highSideBacklight: high, highSpeed: fast, cable } = mini, n = cable.length, debug = fast || mini.service.debug
+  const { oled, highSideBacklight: high, highSpeed: fast, socket, cable } = mini, light = mini.backlight ?? { value: '150', refs: ['R5'] }, n = cable.length, debug = fast || mini.service.debug
   // Drawing positions. A third value turns the part: 270 puts pin 1 on top.
   const sch: Record<string, [x: number, y: number, rotation?: number]> = {
     D1: [-6.9, 5], R1: [-11.4, 2, 270], R2: [-9.8, 2, 270], C1: [-12.2, -1.7, 270], U2: [-9.7, -1.4], C2: [-7.2, -1.7, 270],
@@ -200,7 +245,7 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
     ...(oled ? {
       R10: [2.2, -1.3, 270], C8: [3.6, -1.3, 270], Q2: [5.3, -1.3], C9: [6.9, -1.7, 270], L1: [8.4, -0.8], D2: [10.3, -0.8], C5: [11.9, -1.7, 270], R12: [13.2, -1.7, 270],
       R11: [3.2, -3.4, 270], Q1: [3, -5.2], R9: [1.4, -5.8, 270], C7: [5.4, -5.2, 270], U3: [7.9, -4.9], R7: [10.6, -4.2, 270], R8: [10.6, -6.2, 270], C6: [12, -5.2, 270], R6: [13.3, -5.2, 270],
-    } : high ? { Q1: [6.4, -3.4], R4: [4.8, -4, 270], R6: [6.5, -1.3, 270], Q2: [8.6, -1.8], R5: [10.8, -1.8] } : { R5: [8, -0.9, 270], Q1: [7.9, -3.2], R4: [6.2, -3.9, 270] }) as Record<string, [number, number, number?]>,
+    } : high ? { Q1: [6.4, -3.4], R4: [4.8, -4, 270], R6: [6.5, -1.3, 270], Q2: [8.6, -1.8], R5: [10.8, -1.8] } : { R5: [8, -0.9, 270], R7: [9.4, -0.9, 270], R8: [10.8, -0.9, 270], Q1: [7.9, -3.2], R4: [6.2, -3.9, 270] }) as Record<string, [number, number, number?]>,
   }
   const at = (ref: string): Place => { const [x, v, r = 0] = mini.at[ref], [schX, schY, schRotation] = sch[ref]; return { pcbX: x, pcbY: y(v), pcbRotation: r, schX, schY, ...(schRotation ? { schRotation } : {}) } }
   const pin = (ref: string, ...p: number[]) => p.map(i => `.${ref} > .pin${i}`)
@@ -215,9 +260,10 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
   for (const [net, p] of Object.entries(mini.mcu)) { add(net, ...pin('U1', p)); used.add(p) }
   // The ZIF sits with its mouth up, so cable pin 1 lands on its last contact.
   const open: string[] = []
-  cable.forEach((net, i) => { const p = oled ? n - i : i + 1; if (net) add(net, ...pin('J2', p)); else open.push(`pin${p}`) })
+  cable.forEach((net, i) => { const p = oled || socket ? n - i : i + 1; if (net) add(net, ...pin('J2', p)); else open.push(`pin${p}`) })
   if (oled) { add(G, ...pin('J2', 25, 26), ...pin('U3', 2)); add('VBUS', ...pin('Q2', 2)); add('VSW', ...pin('Q2', 3), ...pin('U3', 4, 5), ...pin('L1', 1)); add('GATE', ...pin('Q2', 1)); add('PULL', ...pin('Q1', 3)); add('EN', ...pin('Q1', 1)); add(G, ...pin('Q1', 2)); add('SW', ...pin('U3', 1), ...pin('L1', 2), ...pin('D2', 1)); add('FB', ...pin('U3', 3)); add('VCC', ...pin('D2', 2)) }
   else { add('BL', ...pin('Q1', 1)); add(G, ...pin('Q1', 2)); add(high ? 'GATE' : 'LEDK', ...pin('Q1', 3)) }
+  if (socket) add(G, ...pin('J2', n + 1, n + 2))
   const spare = Array.from({ length: fast ? 29 : 21 }, (_, i) => i + 1).filter(p => !used.has(p)).map(p => `pin${p}`)
   const power = ['VBUS', 'VSW', V, 'VCC', 'SW', 'LEDA', 'LEDK', 'LED5'], hidden = { visibility: 'hidden' }
   const small = (name: string, value: string, a: string, b = G) => <Fragment key={name}><Small name={name} value={value} at={at(name)} a={a} b={b} /></Fragment>
@@ -262,10 +308,11 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
         <Fet name="Q2" p at={at('Q2')} /><Fet name="Q1" at={at('Q1')} />
         {small('R10', '100k', 'VBUS', 'GATE')}{small('R11', '10k', 'GATE', 'PULL')}{small('C8', '100nF', 'VBUS', 'GATE')}{small('C9', '1uF', 'VSW')}{small('R12', '10k', 'VCC')}
       </> : <>
-        <Tail mini={mini} y={y(mini.tail!.y)} />
-        <SilkText text="1" side="bottom" x={(mini.tail!.pin1 === 'left' ? -1 : 1) * ((n - 1) * mini.tail!.pitch + (mini.tail!.markBeside ? 1.2 : 0.9)) / 2} y={y(mini.tail!.y) + (mini.tail!.markBeside ? 0 : mini.tail!.length / 2 + 0.6)} size={1} />
-        {/* 150 ohm from 5 V gives about 13 mA at Vf 3.0 V, and at most 18 mA at 5.5 V and Vf 2.8 V. The LED limit is 20 mA. */}
-        {small('R5', '150', high ? 'LED5' : 'VBUS', 'LEDA')}{small('R4', '10k', 'BL')}<Fet name="Q1" at={at('Q1')} />
+        {socket ? <Socket n={n} at={at('J2')} noConnect={open} /> : <Tail mini={mini} y={y(mini.tail!.y)} />}
+        {!socket && <SilkText text="1" side="bottom" x={(mini.tail!.pin1 === 'left' ? -1 : 1) * ((n - 1) * mini.tail!.pitch + (mini.tail!.markBeside ? 1.2 : 0.9)) / 2} y={y(mini.tail!.y) + (mini.tail!.markBeside ? 0 : mini.tail!.length / 2 + 0.6)} size={1} />}
+        {/* 150 ohm from 5 V gives about 13 mA at Vf 3.0 V, and at most 18 mA at 5.5 V and Vf 2.8 V. The LED limit is 20 mA.
+            Slate: 50 ohm, about 38 mA. Ticker: 27 ohm, about 73 mA, for a backlight rated 100 mA. */}
+        {light.refs.map(ref => small(ref, light.value, high ? 'LED5' : 'VBUS', 'LEDA'))}{small('R4', '10k', 'BL')}<Fet name="Q1" at={at('Q1')} />
         {high && <><Fet name="Q2" p at={at('Q2')} connections={{ pin1: 'net.GATE', pin2: 'net.VBUS', pin3: 'net.LED5' }} />{small('R6', '10k', 'VBUS', 'GATE')}</>}
       </>}
       {/* Bare programming pads on the parts side, so they can still be reached with the screen in place. */}
