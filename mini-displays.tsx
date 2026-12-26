@@ -155,7 +155,7 @@ function Tail({ mini, y }: { mini: Mini, y: number }) {
   return <connector name="J2" doNotPlace pcbX={0} pcbY={y} schX={13} schY={4} pinLabels={Object.fromEntries(mini.cable.map((net, i) => [`pin${i + 1}`, [`${net ?? 'NC'}_${i + 1}`]])) as any}
     noConnect={mini.cable.flatMap((net, i) => net ? [] : [`pin${i + 1}`]) as any}
     footprint={<footprint insertionDirection="from_above">
-      {mini.cable.map((_, i) => <Fragment key={i}><smtpad layer="bottom" shape="rect" portHints={[`pin${i + 1}`]} pcbX={dir * (i - (n - 1) / 2) * t.pitch} pcbY={0} width={t.width} height={t.length} /></Fragment>)}
+      {mini.cable.map((_, i) => <Fragment key={i}><smtpad layer="bottom" shape="rect" noSolderPaste portHints={[`pin${i + 1}`]} pcbX={dir * (i - (n - 1) / 2) * t.pitch} pcbY={0} width={t.width} height={t.length} /></Fragment>)}
       <courtyardrect layer="bottom" width={w} height={t.length + 0.3} />
     </footprint>} />
 }
@@ -228,11 +228,14 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
         {small('R5', '120', high ? 'LED5' : 'VBUS', 'LEDA')}{small('R4', '10k', 'BL')}<Fet name="Q1" at={at('Q1')} />
         {high && <><Fet name="Q2" p at={at('Q2')} connections={{ pin1: 'net.GATE', pin2: 'net.VBUS', pin3: 'net.LED5' }} />{small('R6', '10k', 'VBUS', 'GATE')}</>}
       </>}
-      {/* Service pads are on the screen side. Use them before the screen is stuck down. */}
-      {service.map(([label, net], i) => { const x = (i - 2.5) * mini.service.pitch, v = y(mini.service.y); return <Fragment key={label}>
-        <testpoint name={`TP${i + 1}`} doNotPlace footprintVariant="pad" padDiameter={1} layer="bottom" pcbX={x} pcbY={v} schX={-8 + i * 2} schY={-9} connections={{ pin1: `net.${net}` }} />
-        <SilkText text={label} side="bottom" x={x} y={v + 1.05} size={1} />
-      </Fragment> })}
+      {/* Bare service pads on the screen side. Use them before the screen is stuck down. Nothing is placed there. */}
+      <connector name="J3" doNotPlace pcbX={0} pcbY={y(mini.service.y)} schX={-3} schY={-9} pinLabels={Object.fromEntries(service.map(([label], i) => [`pin${i + 1}`, [label]])) as any}
+        connections={Object.fromEntries(service.map(([, net], i) => [`pin${i + 1}`, `net.${net}`])) as any}
+        footprint={<footprint insertionDirection="from_above">
+          {service.map((_, i) => <Fragment key={i}><smtpad layer="bottom" shape="circle" radius={0.5} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={(i - 2.5) * mini.service.pitch} pcbY={0} /></Fragment>)}
+          <courtyardrect layer="bottom" width={5 * mini.service.pitch + 1.2} height={1.2} />
+        </footprint>} />
+      {service.map(([label], i) => <Fragment key={label}><SilkText text={label} side="bottom" x={(i - 2.5) * mini.service.pitch} y={y(mini.service.y) + 1.05} size={1} /></Fragment>)}
       {mini.art.map(([text, side, x, v, size], i) => <Fragment key={i}>{text ? <SilkText text={text} side={side} x={x} y={v} size={size} /> : <SilkLogo side={side} x={x} y={v} size={size} />}</Fragment>)}
       <Wiring nets={wires} />
       {screenGap !== undefined && <Screen mini={mini} y={y} gap={screenGap} />}

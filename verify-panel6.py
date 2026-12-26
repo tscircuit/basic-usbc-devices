@@ -59,3 +59,8 @@ _logos = [p['brep_shape']['outer_ring']['vertices'][0] for p in _e if p['type'] 
 for _x in _m: assert any(abs(v['x']-_x['x']) < 18 and abs(v['y']-_x['y']) < 15 and min(_m, key=lambda o: max(abs(v['x']-o['x'])/18, abs(v['y']-o['y'])/15) if o['name'] in ('motor', 'resetter-v3') else max(abs(v['x']-o['x'])/14, abs(v['y']-o['y'])/9))['tag'] == _x['tag'] for v in _logos), f"no logo on {_x['tag']}"
 assert not _bad, f'{_bad} printed shapes touch a pad or hole'
 print('tscircuit logo on all', len(_m), 'boards; printing clear of pads and holes')
+
+# Single-sided assembly: no part and no solder paste on the bottom.
+_low = [p for p in _e if p['type'] in ('pcb_component', 'pcb_solder_paste') and p['layer'] == 'bottom']
+assert not _low, f'{len(_low)} items on the bottom side'
+print('single-sided assembly: nothing to place or paste on the bottom')

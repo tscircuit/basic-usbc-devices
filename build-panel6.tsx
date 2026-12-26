@@ -28,6 +28,8 @@ for (const m of modules) {
     return typeof v === 'string' && /_ids?$/.test(key) ? `${m.tag}_${v}` : v
   }
   for (const e of json) {
+    // Parts and paste go on the top only, so the order is single-sided assembly.
+    if (e.type === 'pcb_solder_paste' && e.layer === 'bottom') continue
     if (/^pcb_(board|stackup)$|^source_(board|project_metadata)$|schematic|warning|_error$/.test(e.type)) continue
     const n = walk(e)
     if (n.type === 'source_component' && n.name) n.name += `_${m.tag}`
