@@ -129,7 +129,7 @@ function Fet({ name, p, at, ...rest }: { name: string, p?: boolean, at: Place, c
 const cap = model('C1525', '32fe2cf9314f444ca2785a33c2db7189', 0, 0, -0.25), res = model('C11702', '026a4a15ab5c4a92ac0e421d6d013717')
 const passives: Record<string, [sku: string, mpn: string]> = {
   '100nF': ['C1525', 'CL05B104KO5NNNC'], '1uF': ['C52923', 'CL05A105KA5NQNC'], '4.7uF': ['C23733', 'CL05A475MP5NRNC'],
-  '150': ['C25082', '0402WGF1500TCE'], '5.1k': ['C25905', '0402WGF5101TCE'], '10k': ['C25744', '0402WGF1002TCE'], '100k': ['C25741', '0402WGF1003TCE'], '200k': ['C25764', '0402WGF2003TCE'], '910k': ['C25800', '0402WGF9103TCE'],
+  '120': ['C25079', '0402WGF1200TCE'], '5.1k': ['C25905', '0402WGF5101TCE'], '10k': ['C25744', '0402WGF1002TCE'], '100k': ['C25741', '0402WGF1003TCE'], '200k': ['C25764', '0402WGF2003TCE'], '910k': ['C25800', '0402WGF9103TCE'],
 }
 /** 0402 resistor or capacitor. */
 function Small({ name, value, at, a, b = G }: { name: string, value: string, at: Place, a: string, b?: string }) {
@@ -224,8 +224,8 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
       </> : <>
         <Tail mini={mini} y={y(mini.tail!.y)} />
         <SilkText text="1" side="bottom" x={(mini.tail!.pin1 === 'left' ? -1 : 1) * ((n - 1) * mini.tail!.pitch + (mini.tail!.markBeside ? 1.5 : 0.9)) / 2} y={y(mini.tail!.y) + (mini.tail!.markBeside ? 0 : mini.tail!.length / 2 + 0.6)} size={1} />
-        {/* 150 ohm from 5 V gives about 13 mA at Vf 3.0 V. The LED maximum is 20 mA. */}
-        {small('R5', '150', high ? 'LED5' : 'VBUS', 'LEDA')}{small('R4', '10k', 'BL')}<Fet name="Q1" at={at('Q1')} />
+        {/* 120 ohm from 5 V gives about 17 mA at Vf 3.0 V. The LEDs are rated 15 mA typical, 20 mA maximum. */}
+        {small('R5', '120', high ? 'LED5' : 'VBUS', 'LEDA')}{small('R4', '10k', 'BL')}<Fet name="Q1" at={at('Q1')} />
         {high && <><Fet name="Q2" p at={at('Q2')} connections={{ pin1: 'net.GATE', pin2: 'net.VBUS', pin3: 'net.LED5' }} />{small('R6', '10k', 'VBUS', 'GATE')}</>}
       </>}
       {/* Service pads are on the screen side. Use them before the screen is stuck down. */}
