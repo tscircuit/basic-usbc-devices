@@ -27,7 +27,7 @@ export function createRouter() {
       if (!connection || matched.has(connection.name)) throw new Error("Check placement and routing for " + net)
       matched.add(connection.name)
       const id = connection.source_trace_id ?? connection.name
-      for (const layer of ["top", "bottom"] as const) {
+      for (const layer of ["top", "inner2", "bottom"] as const) {
         for (const [width, ...coords] of group[layer] ?? []) {
           if (coords.length < 4 || coords.length % 2) throw new Error("Invalid path for " + net)
           // End a trace at every intermediate land so both PCB ports are explicit.

@@ -15,12 +15,12 @@ import { M3Mounts } from './mounts-m3'
 import paths from './motor-routes.json'
 
 const nets: Record<string, string> = {
-  GND: 'J1.1 J1.2 J1.3 J1.4 J1.13 J1.14 J2.1 J2.2 J2.3 J2.4 J2.13 J2.14 D1.2 U1.18 U2.8 U2.9 U2.11 U3.9 U3.15 U3.16 U3.17 U4.1 D2.2 C9.2',
-  VUSB: 'J1.15 J1.16 U4.3 D1.5',
+  GND: 'J1.1 J1.2 J1.3 J1.4 J1.13 J1.14 J2.1 J2.2 J2.3 J2.4 J2.13 J2.14 D1.2 U1.18 U2.8 U2.9 U2.11 U3.9 U3.15 U3.16 U3.17 U4.1 D2.2 C9.2 TP4.1',
+  VUSB: 'J1.15 J1.16 U4.3 D1.5 TP3.1',
   VCC: 'U4.2 U1.19 U1.20 R6.1 R7.1 U3.7',
   CC1: 'J1.6', CC2: 'J1.12',
-  DM: 'J1.7 J1.9 D1.1 D1.6 U1.15',
-  DP: 'J1.8 J1.10 D1.3 D1.4 U1.14 TP2.1',
+  DM: 'J1.7 J1.9 D1.1 D1.6 U1.15 TP6.1',
+  DP: 'J1.8 J1.10 D1.3 D1.4 U1.14 TP2.1 TP5.1',
   BOOT: 'TP1.1',
   PD_CC1: 'J2.6 U2.4', PD_CC2: 'J2.12 U2.5',
   VM: 'J2.15 J2.16 U2.1 U3.11 D2.1 C9.1 R4.1',
@@ -69,6 +69,10 @@ function Control() {
     {[1,2].map(i => <testpoint key={i} name={'TP'+i} doNotPlace footprintVariant="pad"
       footprint={<footprint><smtpad shape="circle" radius={0.5} portHints={['pin1']} noSolderPaste /></footprint>}
       padDiameter={1} pcbX={-3.2-i*1.5} pcbY={-1.35} schX={-1.6+i*1.6} schY={0} />)}
+    {/* Bare pads on the back for flashing with spring pins: 5 V, ground, D+ and D-. */}
+    {[[-6.45,-7.5],[-9.3,-10.2],[-6.2,0.65],[-9.35,-2.95]].map(([x,y],i) => <testpoint key={i} name={'TP'+(i+3)} doNotPlace footprintVariant="pad" layer="bottom"
+      footprint={<footprint><smtpad shape="circle" radius={0.7} portHints={['pin1']} noSolderPaste /></footprint>}
+      padDiameter={1.4} pcbX={x} pcbY={y} schX={-13+i*1.6} schY={-1.5} />)}
     <silkscreentext text="BOOT" pcbX={-9.8} pcbY={-1.2} fontSize={0.9} />
   </>
 }

@@ -24,6 +24,42 @@
         "source_port_119"
       ],
       "subcircuit_id": "subcircuit_source_group_0"
+    },
+    {
+      "type": "schematic_element_outside_sheet_warning",
+      "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_0",
+      "warning_type": "schematic_element_outside_sheet_warning",
+      "message": "schematic_component schematic_component_43 extends outside the drawing area of schematic sheet \"USB-C resetter V3D    /    20 V   5 A    /    Engineering prototype\"",
+      "schematic_sheet_id": "schematic_sheet_0",
+      "schematic_element_type": "schematic_component",
+      "schematic_element_id": "schematic_component_43"
+    },
+    {
+      "type": "schematic_element_outside_sheet_warning",
+      "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_1",
+      "warning_type": "schematic_element_outside_sheet_warning",
+      "message": "schematic_component schematic_component_44 extends outside the drawing area of schematic sheet \"USB-C resetter V3D    /    20 V   5 A    /    Engineering prototype\"",
+      "schematic_sheet_id": "schematic_sheet_0",
+      "schematic_element_type": "schematic_component",
+      "schematic_element_id": "schematic_component_44"
+    },
+    {
+      "type": "schematic_element_outside_sheet_warning",
+      "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_2",
+      "warning_type": "schematic_element_outside_sheet_warning",
+      "message": "schematic_trace schematic_trace_123 extends outside the drawing area of schematic sheet \"USB-C resetter V3D    /    20 V   5 A    /    Engineering prototype\"",
+      "schematic_sheet_id": "schematic_sheet_0",
+      "schematic_element_type": "schematic_trace",
+      "schematic_element_id": "schematic_trace_123"
+    },
+    {
+      "type": "schematic_element_outside_sheet_warning",
+      "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_3",
+      "warning_type": "schematic_element_outside_sheet_warning",
+      "message": "schematic_trace schematic_trace_130 extends outside the drawing area of schematic sheet \"USB-C resetter V3D    /    20 V   5 A    /    Engineering prototype\"",
+      "schematic_sheet_id": "schematic_sheet_0",
+      "schematic_element_type": "schematic_trace",
+      "schematic_element_id": "schematic_trace_130"
     }
   ],
   "checks": [
