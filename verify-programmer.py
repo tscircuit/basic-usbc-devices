@@ -1,7 +1,7 @@
-"""Independent check of the programmer on panel 6. Reads the built circuit JSON.
+"""Independent check of the programmer board on panel 6. Reads the built circuit JSON.
 
 1. The wiring of the programmer, worked out from copper touching copper.
-2. The whole path of every wire: programmer pin, frame, break-off tab, board, chip pin.
+2. The whole path of every wire: programmer pin, break-off tab, frame, break-off tab, chip pin.
 3. No copper from the programmer enters a board that it does not serve.
 4. Every board works alone after it is snapped off: its own nets are still separate and complete.
 """
@@ -68,7 +68,7 @@ HUB = {'A': ('U2', 11, 12), 'C': ('U2', 9, 10), 'D': ('U1', 11, 12), 'F': ('U1',
 MUX = {'D': (1, 12), 'E': (5, 14), 'F': (2, 15)}; LOAD = {'A': 21, 'B': 22, 'C': 23}
 # ---- chip pins on the boards ----
 CHIP = {'A': dict(DM='U3.15', DP='U3.14', VBUS='J3.2', GND='J3.1'), 'C': dict(DM='U1.15', DP='U1.14', VBUS='U4.3', GND='U1.18'), 'D': dict(DM='U1.27', DP='U1.28', DIO='U1.19', CLK='U1.22', VBUS='U2.1', GND='U1.29'), 'E': dict(DM='U1.17', DP='U1.18', DIO='U1.14', CLK='U1.16', VBUS='U2.1', GND='U1.21')}
-CHIP['B'], CHIP['F'] = CHIP['A'], CHIP['D']; name = dict(A='Resetter A', B='Resetter B', C='Motor driver', D='Slate', E='Marquee', F='Ticker')
+CHIP['B'], CHIP['F'] = CHIP['A'], CHIP['D']; name = dict(A='Resetter A', B='Resetter B', C='Motor driver', D='Slate', E='Marquee', F='Ticker', P='Programmer')
 seen = {}
 for t, chip in CHIP.items():
     at = lambda k: '_{}.'.format(t).join(chip[k].split('.')); h, m, p = HUB[t]
@@ -92,8 +92,8 @@ for e in data:
         if len(line) > 1 and LineString(line).intersects(area.buffer(-.01)): serve.setdefault(t, set()).add(e['source_trace_id'])
 names = {e['source_net_id']: e['name'] for e in data if e['type'] == 'source_net' and not re.match('[A-F]_source', e['source_net_id'])}
 for t, ids in sorted(serve.items()):
-    got = {names.get(i, i) for i in ids}; ok = {'GND', 'VT1' if t in 'ABC' else 'VT2', *[f'{t}_{k}' for k in ('DM', 'DP', 'DIO', 'CLK')]}
-    need(got <= ok, f'{got - ok} enters {name[t]}'); need(got == {n for n in ok if n[2:] not in ('DIO', 'CLK') or t in MUX}, f'{name[t]} gets {got}')
+    got = {names.get(i, i) for i in ids}; ok = {n for n in names.values()} if t == 'P' else {'GND', 'VT1' if t in 'ABC' else 'VT2', *[f'{t}_{k}' for k in ('DM', 'DP', 'DIO', 'CLK')]}
+    need(got <= ok, f'{got - ok} enters {name[t]}'); need(t == 'P' or got == {n for n in ok if n[2:] not in ('DIO', 'CLK') or t in MUX}, f'{name[t]} gets {got}')
 # Every pin against the net that its own circuit declares, on the panel and on each board alone.
 def declared(items):
     get = lambda k: [e for e in items if e['type'] == k]
@@ -120,7 +120,7 @@ for m in modules:
     t = m['tag']; items = json.load(open(f"output/{m['name']}.circuit.json")); nets = declared(items)
     nets_ok(f'{name[t]} alone', copper(items)[2], nets)
     count += nets_ok(f'{name[t]} on the panel', net, {p.replace('.', f'_{t}.'): n for p, n in nets.items()})
-print(f'{count} nets of the six boards are complete and separate, on the panel and alone')
+print(f'{count} nets of all seven boards are complete and separate, on the panel and alone')
 low = [e for e in data if e['type'] in ('pcb_component', 'pcb_solder_paste') and e.get('layer') == 'bottom' and not e.get('do_not_place')]; need(not low, 'parts on the bottom')
 b = by('pcb_board')[0]
 for e in by('pcb_component'):

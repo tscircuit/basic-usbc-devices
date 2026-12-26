@@ -1,6 +1,7 @@
 import { SilkLogo, SilkText } from './silk'
 import { Fragment } from 'react'
-import { Programmer } from './programmer'
+import { links } from './panel6-links'
+import { Wiring } from './common'
 import { savedRoutes } from './mini-routes'
 import { modules, panelSize } from './panel6-layout'
 const channel = 2.8, bite = 0.5
@@ -9,20 +10,26 @@ export const panelRules = { layers: 4, thickness: 0.8, isViaInPadAllowed: true, 
   pcbSx: Object.fromEntries(['footprint', 'capacitor', 'resistor'].map(k => [`& ${k} silkscreentext`, { visibility: 'hidden' }])) } as any
 /** JLCPCB wants no break-off holes next to traces, so a tab with copper has a free lane in the middle. */
 const holes = (free: boolean) => free ? [-1.5, -0.75, 0.75, 1.5] : [-1.5, -0.75, 0, 0.75, 1.5]
-/** The frame around the boards, with the programmer on it. */
-export function PanelFrame({ autorouter = savedRoutes('programmer') }: { autorouter?: any }) {
+const neck = 2.3
+/** Ground on the free parts of the frame, under the wires. */
+const ground = [[-49.4, -45.3], [-5.8, -45.3], [-5.8, -26.9], [10, -26.9], [10, -31.3], [40.1, -31.3], [40.1, -11.1], [48.2, -11.1], [48.2, 49.4], [49.4, 49.4], [49.4, -49.4], [-49.4, -49.4]].map(([x, y]) => ({ x, y }))
+/** The frame around the boards, with the wires from the programmer to the other boards. */
+export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?: any }) {
   const { width: w, height: h } = panelSize
-  return <board name="programmer" {...panelSize} {...panelRules} autorouter={autorouter} routeRemaining>
+  return <board name="panel6" {...panelSize} {...panelRules} autorouter={autorouter} routeRemaining>
     {modules.map(m => {
+      const start = m.flush ? -m.w / 2 + neck : -m.w / 2 - channel
       const rect = (key: string, x: number, y: number, width: number, height: number) => <Fragment key={key}><cutout shape="rect" pcbX={m.x + x} pcbY={m.y + y} width={width} height={height} /></Fragment>
       const gaps = (t: number[]) => [...t, m.h / 2 + 2].map((y, i) => [i ? t[i - 1] + 2 : -m.h / 2, y - 2]).filter(([a, z]) => z > a + 0.01)
-      const sides = [[-1, m.left], [1, m.right]] as const
+      const sides = ([[-1, m.left], [1, m.right]] as [number, number[]][]).filter(([s]) => !m.flush || s > 0)
       return <Fragment key={m.tag}>
         {/* Tabs at the top and bottom are 3 mm wide and stand beside the USB socket. */}
-        {([[1, m.top ?? []], [-1, m.bottom ?? []]] as const).map(([s, t]) => <Fragment key={s}>
-          {[...t, m.w / 2 + channel + 1.5].map((x, i, all) => [i ? all[i - 1] + 1.5 : -m.w / 2 - channel, x - 1.5]).map(([a, z]) => rect(`end${s}_${a}`, (a + z) / 2, s * (m.h / 2 + channel / 2), z - a, channel))}
+        {/* The slot under the motor driver is also the top slot of the programmer. */}
+        {([...(m.flush ? [] : [[1, m.top ?? []]]), [-1, m.bottom ?? []]] as [number, number[]][]).map(([s, t]) => <Fragment key={s}>
+          {[...t, m.w / 2 + channel + 1.5].map((x, i, all) => [i ? all[i - 1] + 1.5 : start, x - 1.5]).map(([a, z]) => rect(`end${s}_${a}`, (a + z) / 2, s * (m.h / 2 + channel / 2), z - a, channel))}
           {t.flatMap(x => [-0.8, 0.8].map(d => <Fragment key={`${x}_${d}`}><hole diameter={bite} pcbX={m.x + x + d} pcbY={m.y + s * (m.h / 2 + 0.2)} /></Fragment>))}
         </Fragment>)}
+        {m.flush && [[1, -0.7], [1, 0.7], [-1, -0.7], [-1, 0], [-1, 0.7]].map(([s, d]) => <Fragment key={`n${s}_${d}`}><hole diameter={bite} pcbX={m.x - m.w / 2 + neck / 2 + d} pcbY={m.y + s * (m.h / 2 + 0.2)} /></Fragment>)}
         {sides.flatMap(([s, t]) => gaps(t).map(([a, z]) => rect(`side${s}_${a}`, s * (m.w / 2 + channel / 2), (a + z) / 2, channel, z - a)))}
         {sides.flatMap(([s, t]) => t.flatMap(y => holes(m.wired === (s < 0 ? 'left' : 'right')).map(d => <Fragment key={`${s}_${y}_${d}`}><hole diameter={bite} pcbX={m.x + s * (m.w / 2 + 0.2)} pcbY={m.y + y + d} /></Fragment>)))}
       </Fragment>
@@ -35,7 +42,14 @@ export function PanelFrame({ autorouter = savedRoutes('programmer') }: { autorou
       {name === 'resetter-v3' && <SilkLogo side="bottom" x={x - 10.4} y={y - 12} size={5} />}
       {name === 'motor' && <><SilkText text="DC MOTOR DRIVER" x={x - 11.6} y={y + 8.1} size={1} /><SilkText text="DC MOTOR DRIVER" side="bottom" x={x + 1.5} y={y - 9.5} size={1.9} /></>}
     </Fragment>)}
-    <Programmer />
+    <copperpour name="GROUND_PLANE" layer="inner1" connectsTo="net.GND" clearance={0.25} outline={ground} />
+    <copperpour name="GROUND" layer="bottom" connectsTo="net.GND" clearance={0.25} outline={ground} />
+    {/* Stand-ins for the back pads of the boards. The real boards replace them when the panel is put together. */}
+    {modules.map(({ tag }, i) => <Fragment key={tag}><chip name={`LINK_${tag}`} doNotPlace pcbX={0} pcbY={0} schX={-15 + i * 5} schY={0} schWidth={2} schHeight={5}
+      pinLabels={Object.fromEntries(links.filter(l => l.tag === tag).map((l, n) => [`pin${n + 1}`, [l.kind]])) as any}
+      footprint={<footprint>{links.filter(l => l.tag === tag).map((l, n) => <Fragment key={n}><smtpad layer="bottom" shape="circle" radius={tag === 'P' ? 0.6 : 0.7} pcbX={l.x} pcbY={l.y} portHints={[`pin${n + 1}`]} /></Fragment>)}</footprint>} /></Fragment>)}
+    <Wiring nets={Object.fromEntries([...new Set(links.map(l => l.net))].map(net => [net, links.filter(l => l.net === net).map(l => `.LINK_${l.tag} > .pin${links.filter(q => q.tag === l.tag).indexOf(l) + 1}`)]))} />
+    <SilkText text="PLUG IN ONE USB-C CABLE ABOVE. IT REACHES ALL 6 BOARDS" x={-14} y={-47.4} size={1.3} />
     <silkscreentext text="USB-C PANEL 6   4 LAYER   0.8 mm" pcbX={0} pcbY={h / 2 - 2.5} fontSize={1.6} />
   </board>
 }

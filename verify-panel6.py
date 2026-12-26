@@ -59,15 +59,15 @@ _e = _j.load(open('output/panel6.circuit.json')); _m = _j.load(open('output/pane
 for _side in ('top', 'bottom'):
     _pads = [_G([(q['x'], q['y']) for q in p['points']]) if 'points' in p else _P(p['x'], p['y']).buffer(p['radius']) if p['shape'] == 'circle' else _B(p['x']-p['width']/2, p['y']-p['height']/2, p['x']+p['width']/2, p['y']+p['height']/2) for p in _e if p['type'] == 'pcb_smtpad' and p['layer'] == _side and (p.get('ccw_rotation') or 0) % 90 == 0]
     _pads += [_P(p['x'], p['y']).buffer(p['hole_diameter']/2) for p in _e if p['type'] == 'pcb_hole']
-    _pads += [_B(p['x']-w/2, p['y']-h/2, p['x']+w/2, p['y']+h/2) for p in _e if p['type'] == 'pcb_plated_hole' for w, h in [(p.get('outer_width') or p['outer_diameter'], p.get('outer_height') or p['outer_diameter'])]]
+    _pads += [_B(p['x']-w/2, p['y']-h/2, p['x']+w/2, p['y']+h/2) for p in _e if p['type'] == 'pcb_plated_hole' for w, h in [(p.get('outer_width') or p['outer_diameter'], p.get('outer_height') or p['outer_diameter'])[::-1 if round(p.get('ccw_rotation') or 0) % 180 else 1]]]
     _tree = _T(_pads)
     _silk = [_L([(q['x'], q['y']) for q in p['route']]).buffer(p['stroke_width']/2) for p in _e if p['type'] == 'pcb_silkscreen_path' and p['layer'] == _side and p['stroke_width'] == 0.15 and len(p['route']) > 1]
     _silk += [_G([(q['x'], q['y']) for q in p['brep_shape']['outer_ring']['vertices']]) for p in _e if p['type'] == 'pcb_silkscreen_graphic' and p['layer'] == _side]
     _bad += sum(any(s.intersects(_pads[i]) for i in _tree.query(s)) for s in _silk)
 _logos = [p['brep_shape']['outer_ring']['vertices'][0] for p in _e if p['type'] == 'pcb_silkscreen_graphic']
-for _x in _m + [dict(tag='P', x=0, y=-38, w=100, h=16)]: assert any(abs(v['x']-_x['x']) < _x['w']/2 and abs(v['y']-_x['y']) < _x['h']/2 for v in _logos), f"no logo on {_x['tag']}"
+for _x in _m: assert any(abs(v['x']-_x['x']) < _x['w']/2 and abs(v['y']-_x['y']) < _x['h']/2 for v in _logos), f"no logo on {_x['tag']}"
 assert not _bad, f'{_bad} printed shapes touch a pad or hole'
-print('tscircuit logo on all', len(_m), 'boards and the programmer; printing clear of pads and holes')
+print('tscircuit logo on all', len(_m), 'boards; printing clear of pads and holes')
 
 # Single-sided assembly: no part and no solder paste on the bottom.
 _low = [p for p in _e if p['type'] in ('pcb_component', 'pcb_solder_paste') and p['layer'] == 'bottom' and not p.get('do_not_place')]

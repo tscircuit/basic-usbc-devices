@@ -2,43 +2,42 @@ import { Fragment } from 'react'
 import { TYPE_C_31_M_12 } from './imports/C165948'
 import { Wiring } from './common'
 import { SilkLogo, SilkText } from './silk'
-import { Chip, Fet, Pads, Small, backPads, minis, model } from './mini-displays'
-import { modules } from './panel6-layout'
+import { Chip, Fet, Pads, Small, model } from './mini-displays'
+import { savedRoutes } from './mini-routes'
 
 /**
- * The programmer on the frame of USB-C panel 6.
+ * Programmer for the six boards of USB-C panel 6. It is a board of its own on that panel.
  *
  * One USB-C cable connects the computer to all six boards while they are still
- * on the panel. Copper runs through the break-off tabs, so there is nothing to
- * plug in or solder. Two USB hubs give every board its own USB line. A CH32X035
+ * on the panel: copper runs from this board through the break-off tabs to every
+ * other board. Two USB hubs give every board its own USB line. A CH32X035
  * programs Marquee, Slate and Ticker over their debug pins.
- *
- * All positions are panel positions in mm.
  */
-/** Bare pads on the back of the resetter and the motor driver, from their board centres. */
-const pads: Record<string, [kind: string, x: number, y: number, ref: string][]> = {
-  'resetter-v3': [['VBUS', -6.2, 5.65, 'TP7'], ['GND', 8.15, 8.6, 'TP8'], ['DP', -11.6, 9.4, 'TP9'], ['DM', -9.9, 11.9, 'TP10']],
-  motor: [['VBUS', -6.45, -7.5, 'TP3'], ['GND', -9.3, -10.2, 'TP4'], ['DP', -6.2, 0.65, 'TP5'], ['DM', -9.35, -2.95, 'TP6']],
-}
-export interface Link { tag: string, kind: string, net: string, x: number, y: number, ref: string, pin: number }
-/** Every wire from the programmer to a board: its net here, and the back pad it belongs to on that board. */
-export const links: Link[] = modules.flatMap(({ name, tag, x, y }) => {
-  const mini = minis[name.replace('display-', '') as keyof typeof minis]
-  const list = mini ? backPads.map(([net, px, py], i) => [net, px, py - (mini.top + 0.4) / 2, 'J4', i + 1] as const) : pads[name].map(p => [...p, 1] as const)
-  return list.map(([kind, px, py, ref, pin]) => ({ tag, kind, ref, pin, x: +(x + px).toFixed(3), y: +(y + py).toFixed(3), net: kind === 'GND' ? 'GND' : kind === 'VBUS' ? (mini ? 'VT2' : 'VT1') : `${tag}_${kind}` }))
-})
+export const programmerSize = { width: 41, height: 18.4 }
+/** Bare pads on the back, one row for each board. The same lines leave through the tabs on the panel. */
+const rows: [label: string, nets: string[]][] = [
+  ['SLATE', ['D_DM', 'D_DP', 'D_DIO', 'D_CLK']], ['TICKER', ['F_DM', 'F_DP', 'F_DIO', 'F_CLK']], ['MARQUEE', ['E_DM', 'E_DP', 'E_DIO', 'E_CLK']],
+  ['RESET B', ['B_DM', 'B_DP']], ['RESET A', ['A_DM', 'A_DP']], ['MOTOR', ['C_DM', 'C_DP']],
+]
+export const outPads: { net: string, x: number, y: number }[] = [
+  ...rows.flatMap(([, nets], i) => nets.map((net, k) => ({ net, x: 8.6 + k * 2.1, y: 5.4 - i * 2.1 }))),
+  { net: 'VT2', x: 12.8, y: -3 }, { net: 'VT1', x: 14.9, y: -3 }, { net: 'GND', x: 12.8, y: -5.1 },
+]
 
 const at: Record<string, [x: number, y: number, rotation?: number]> = {
-  J1: [-44.61, -36, 270], D1: [-40.3, -36, 270], R1: [-41.6, -29.6], R2: [-41.6, -42.4], C1: [-38, -31.6, 90],
-  U2: [-29, -35.1, 90], Y2: [-23.55, -35.1, 90], C24: [-23.55, -38.25, 180], C25: [-23.55, -31.95], R3: [-26.3, -38.7, 270], C21: [-30.35, -38.95], C22: [-30.35, -40.15], C23: [-30.35, -41.35],
-  U3: [-14.5, -33], C31: [-18.1, -35.4, 90], C32: [-19.3, -35.4, 90], SW1: [-15.5, -40.6], R6: [-15.5, -43.5], LED1: [-9.6, -43.5], R7: [-9.6, -41.7],
-  U4: [-3.5, -35.5], C41: [-7.6, -32.6, 90], R8: [-8.8, -32.6, 90], R9: [-5.4, -41.2], R10: [-2.8, -41.2],
-  U1: [9, -37.1, 90], Y1: [14.45, -37.1, 90], C14: [14.45, -40.25, 180], C15: [14.45, -33.95], R4: [11.7, -40.7, 270], C11: [7.65, -40.95], C12: [7.65, -42.15], C13: [7.65, -43.35],
-  U5: [22.5, -39], C51: [26, -39.6, 90], C52: [19.4, -38.8, 90],
-  Q1: [-34.8, -28], Q3: [-32.4, -28], R11: [-34.8, -26.3], R12: [-32.4, -29.7], C61: [-37, -28, 90],
-  Q2: [31.2, -38], Q4: [33.6, -38], R13: [31.2, -36.3], R14: [33.6, -39.7], C62: [29, -38, 90],
-  R21: [-30.4, -31, 90], R23: [-27.6, -31, 90], R22: [14.2, -31.6],
+  J1: [-15.11, 0, 270], D1: [-10.75, 0, 270], R1: [-11.4, 3.3, 90], R2: [-11.4, -3.3, 90], C1: [-11.4, 5.3, 90],
+  U2: [-5.6, 3.4, 90], Y2: [-0.15, 3.4, 90], C24: [-0.15, 0.25, 180], C25: [-0.15, 6.55], R3: [-2.95, -0.2, 270], C21: [-6.95, -0.45], C22: [-6.95, -1.65], C23: [-6.95, -2.85],
+  U1: [6.9, 3.4, 90], Y1: [12.35, 3.4, 90], C14: [12.35, 0.25, 180], C15: [12.35, 6.55], R4: [9.55, -0.2, 270], C11: [5.55, -0.45], C12: [5.55, -1.65], C13: [5.55, -2.85],
+  Q1: [-8.9, -5.1], Q3: [-6.5, -5.1], R11: [-8.9, -6.8], R12: [-6.5, -6.8], C61: [-6.4, -8.3],
+  SW1: [-13.4, -7.4], R6: [-8.6, -8.3], LED1: [-15, 7.6], R7: [-12.2, 7.6],
+  U3: [-1.4, -5.6], C31: [1.4, -4.4, 90], C32: [1.4, -6.8, 90],
+  U4: [7.2, -6.3, 90], C41: [2.6, -4.4, 90], R8: [2.6, -6.8, 90], R9: [11.8, -7.6, 90], R10: [11.8, -5.1, 90],
+  U5: [17.6, -0.6], C51: [15.2, -1.2, 90], C52: [18.4, 1.9],
+  Q2: [14.8, -5.2], Q4: [17.2, -5.2], R13: [14.8, -3.5], R14: [17.2, -6.9], C62: [19.2, -5.3, 90],
+  R21: [-7.8, 7.7, 90], R23: [-5.4, 7.7, 90], R22: [15.6, 8.2],
 }
+/** M2 holes. */
+const holes: [x: number, y: number][] = [[-18.4, -7.2], [18.5, 7.2]]
 const sch: Record<string, [x: number, y: number, rotation?: number]> = {
   J1: [-16, 9], R1: [-17, 5.4, 270], R2: [-15.2, 5.4, 270], D1: [-12, 9], C1: [-10, 5.4, 270],
   U2: [-5.5, 8], Y2: [-6, 2.4], C24: [-8.2, 2, 270], C25: [-3.8, 2, 270], C21: [-2, 2.4, 270], C22: [-0.8, 2.4, 270], C23: [0.4, 2.4, 270], R3: [-9.4, 5, 270],
@@ -68,11 +67,7 @@ const Crystal = ({ name }: { name: string }) => <crystal name={name} {...place(n
 /** Picks which screen board gets the debug pins: S1 S0 = 00 Slate, 01 Marquee, 10 Ticker. */
 const muxPins = ['IO0', 'IO2', 'IO_COM', 'IO3', 'IO1', 'E_N', 'VEE', 'GND', 'S1', 'S0', 'CK3', 'CK0', 'CK_COM', 'CK1', 'CK2', 'VCC']
 
-/** Free frame around the boards: the block at the bottom and the strips at the sides. */
-const ground = [[-49.4, 49.4], [-48.2, 49.4], [-48.2, -24.3], [-8.4, -24.3], [-8.4, -26.9], [10, -26.9], [10, -31.3], [40.1, -31.3], [40.1, -11.1], [48.2, -11.1], [48.2, 49.4], [49.4, 49.4], [49.4, -49.4], [-49.4, -49.4]].map(([x, y]) => ({ x, y }))
-
-/** Goes inside the panel board. On a panel made of subcircuits, boardPin gives the selector of a board's back pad. */
-export function Programmer({ boardPin }: { boardPin?: (link: Link) => string }) {
+export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { autorouter?: any }) {
   const wires: Record<string, string[]> = {}
   const add = (net: string, ...p: string[]) => (wires[net] ??= []).push(...p)
   add(G, ...pin('J1', 1, 2, 3, 4, 13, 14), ...pin('D1', 2)); add('VBUS', ...pin('J1', 15, 16), ...pin('D1', 5))
@@ -93,12 +88,18 @@ export function Programmer({ boardPin }: { boardPin?: (link: Link) => string }) 
   // Two switches for the power of the boards. Both are on by default, so every board shows up even before U3 has firmware.
   for (const [p, n, i] of [['Q1', 'Q3', 1], ['Q2', 'Q4', 2]] as const) { add(`GATE${i}`, ...pin(p, 1), ...pin(n, 3)); add('VBUS', ...pin(p, 2)); add(`VT${i}`, ...pin(p, 3)); add(`EN${i}`, ...pin(n, 1)); add(G, ...pin(n, 2)) }
   add('BOOT', ...pin('SW1', 1)); add('P_DP', ...pin('SW1', 2)); add('LIT', ...pin('LED1', 1)); add('LAMP', ...pin('LED1', 2))
-  links.forEach(l => add(l.net, boardPin ? boardPin(l) : `.LINK_${l.tag} > .${l.kind}`))
+  outPads.forEach(({ net }, i) => add(net, ...pin('J2', i + 1)))
   const used = new Set([1, 21, ...Object.values(mcu)]), power = ['VBUS', V, 'V33_1', 'V33_2', 'VT1', 'VT2'], hidden = { visibility: 'hidden' }
   const small = (name: string, value: string, a: string, b = G) => <Fragment key={name}><Small name={name} value={value} at={place(name)} a={a} b={b} /></Fragment>
-  return <schematicsheet name="programmer_sheet" displayName="PROGRAMMER / one USB-C for the whole panel">
-      <copperpour name="GROUND_PLANE" layer="inner1" connectsTo="net.GND" clearance={0.25} outline={ground} />
-      <copperpour name="GROUND" layer="bottom" connectsTo="net.GND" clearance={0.25} outline={ground} />
+  return <board name="programmer" width={programmerSize.width} height={programmerSize.height} layers={4} thickness={0.8} fabricatorPreset="jlcpcb_standard"
+    minTraceWidth={0.13} minTraceToPadEdgeClearance={0.1} minPadEdgeToPadEdgeClearance={0.13} minViaEdgeToPadEdgeClearance={0.1} minViaHoleDiameter={0.3} minViaPadDiameter={0.45} minViaHoleEdgeToViaHoleEdgeClearance={0.25} minBoardEdgeClearance={0.25} isViaInPadAllowed
+    pcbStyle={{ viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }} autorouter={autorouter} schMaxTraceDistance={2} schLayout={{ layoutMode: 'none' }} schStyle={{ defaultPassiveSize: 'xs' }}
+    pcbSx={{ '& footprint silkscreentext': hidden, '& capacitor silkscreentext': hidden, '& resistor silkscreentext': hidden } as any} routeRemaining>
+    <schematicsheet name="programmer_sheet" displayName="PROGRAMMER / one USB-C for all boards of panel 6">
+      <copperpour name="GROUND_PLANE" layer="inner1" connectsTo="net.GND" clearance={0.2} boardEdgeMargin={0.4} />
+      {/* The back stays free near the tabs, for the wires to the other boards. */}
+      <copperpour name="GROUND" layer="bottom" connectsTo="net.GND" clearance={0.2} outline={[[-20.1, -8.8], [7, -8.8], [7, 6.4], [-11, 6.4], [-11, 5.4], [-20.1, 5.4]].map(([x, y]) => ({ x, y }))} />
+      {holes.map(([x, y], i) => <Fragment key={i}><hole name={`H${i + 1}`} diameter={2.2} pcbX={x} pcbY={y} /><keepout shape="circle" radius={1.4} pcbX={x} pcbY={y} layers={['top', 'inner1', 'inner2', 'bottom']} /></Fragment>)}
       {Object.keys(wires).map(net => <Fragment key={net}><net name={net} isGroundNet={net === G || undefined} isPowerNet={power.includes(net) || undefined} /></Fragment>)}
       <schematictext text="USB-C  /  one cable to the computer" schX={-14} schY={12.6} fontSize={0.4} />
       <schematictext text="Hub 1: resetter A, motor driver, programmer, hub 2" schX={-4.5} schY={12.6} fontSize={0.4} />
@@ -107,7 +108,7 @@ export function Programmer({ boardPin }: { boardPin?: (link: Link) => string }) 
       <schematictext text="Board select" schX={-6} schY={-0.8} fontSize={0.4} />
       <schematictext text="3.1 V" schX={3.6} schY={-0.8} fontSize={0.4} />
       <schematictext text="Power for the boards" schX={11} schY={-0.4} fontSize={0.4} />
-      <schematictext text="Wires to the boards" schX={0} schY={-10.6} fontSize={0.4} />
+      <schematictext text="Lines to the boards" schX={0} schY={-10.6} fontSize={0.4} />
       <TYPE_C_31_M_12 name="J1" allowOffBoard pcbX={at.J1[0]} pcbY={at.J1[1]} pcbRotation={at.J1[2]} schX={sch.J1[0]} schY={sch.J1[1]} noConnect={['pin5', 'pin11']}
         pinAttributes={{ pin13: { requiresGround: true }, pin14: { requiresGround: true }, pin15: { providesPower: true, providesVoltage: 5 }, pin16: { providesPower: true, providesVoltage: 5 } }} />
       <Chip name="D1" at={place('D1')} internal={[['pin1', 'pin6'], ['pin3', 'pin4']]} />
@@ -129,15 +130,18 @@ export function Programmer({ boardPin }: { boardPin?: (link: Link) => string }) 
       {small('R11', '100k', 'VBUS', 'GATE1')}{small('R12', '10k', V, 'EN1')}{small('R14', '10k', V, 'EN2')}{small('C61', '1uF', 'VT1')}{small('R13', '100k', 'VBUS', 'GATE2')}{small('C62', '1uF', 'VT2')}
       {/* LOADER high, then power on: the CH552T boards start their USB loader. New chips start it on their own. */}
       {small('R21', '10k', 'LOADER', 'A_DP')}{small('R22', '10k', 'LOADER', 'B_DP')}{small('R23', '10k', 'LOADER', 'C_DP')}
-      {/* Stand-ins for the back pads of the boards. The real boards replace them when the panel is put together. */}
-      {!boardPin && modules.map(({ tag }, i) => <Fragment key={tag}><chip name={`LINK_${tag}`} doNotPlace pcbX={0} pcbY={0} schX={-13 + i * 5} schY={-13} schWidth={1.6} schHeight={1.6}
-        pinLabels={Object.fromEntries(links.filter(l => l.tag === tag).map((l, n) => [`pin${n + 1}`, [l.kind]])) as any}
-        footprint={<footprint>{links.filter(l => l.tag === tag).map((l, n) => <Fragment key={n}><smtpad layer="bottom" shape="circle" radius={0.7} pcbX={l.x} pcbY={l.y} portHints={[`pin${n + 1}`]} /></Fragment>)}</footprint>} /></Fragment>)}
+      <connector name="J2" doNotPlace pcbX={0} pcbY={0} schX={0} schY={-13.4} pinLabels={Object.fromEntries(outPads.map(({ net }, i) => [`pin${i + 1}`, [net]])) as any}
+        footprint={<footprint insertionDirection="from_above">
+          {outPads.map(({ x, y }, i) => <Fragment key={i}><smtpad layer="bottom" shape="circle" radius={0.6} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={x} pcbY={y} /></Fragment>)}
+        </footprint>} />
+      {rows.map(([label], i) => <Fragment key={label}><SilkText text={label} side="bottom" x={4.6} y={5.4 - i * 2.1} size={1} /></Fragment>)}
+      {['D-', 'D+', 'IO', 'CK'].map((label, k) => <Fragment key={label}><SilkText text={label} side="bottom" x={8.6 + k * 2.1} y={7} size={0.9} /></Fragment>)}
+      {([['5V', 12.8, -4.05 + 2.1 - 0.05], ['5V', 14.9, -4.05 + 2.1 - 0.05], ['G', 14.3, -5.1]] as const).map(([label, x, y], i) => <Fragment key={i}><SilkText text={label} side="bottom" x={x} y={y} size={0.9} /></Fragment>)}
       {art.map(([text, side, x, y, size], i) => <Fragment key={i}>{text ? <SilkText text={text} side={side} x={x} y={y} size={size} /> : <SilkLogo side={side} x={x} y={y} size={size} />}</Fragment>)}
       <Wiring nets={wires} />
     </schematicsheet>
+  </board>
 }
 const art: [text: string | null, side: 'top' | 'bottom', x: number, y: number, size: number][] = [
-  [null, 'top', 44.6, -35, 5], ['PROGRAMMER', 'top', 41, -40.6, 1.8], ['PLUG IN ONE USB-C CABLE HERE', 'top', -30, -47.4, 1.4], ['IT REACHES ALL 6 BOARDS', 'top', 0, -47.4, 1.4], ['BOOT', 'top', -20.6, -40.6, 1],
-  [null, 'bottom', 0, -36, 9], ['PROGRAMMER', 'bottom', -22, -36, 3],
+  [null, 'bottom', -6, 3.8, 6], ['PROGRAMMER', 'bottom', -6, -2.6, 1.8], ['USB-C PANEL 6', 'bottom', -6, -5.2, 1.2], ['PROGRAMMER', 'top', 16.4, -8.5, 1], ['BOOT', 'top', -13.4, -5.4, 0.8],
 ]

@@ -4,7 +4,7 @@ from pathlib import Path
 O = Path('output'); gerbers, dest = Path(sys.argv[1]), Path(sys.argv[2])
 j = json.loads((O / 'panel6.circuit.json').read_text())
 sources = {e['source_component_id']: e for e in j if e['type'] == 'source_component'}
-modules = {'P': ('programmer', 0, 0)} | {m['tag']: (m['name'], m['x'], m['y']) for m in json.loads((O / 'panel6.modules.json').read_text())}
+modules = {m['tag']: (m['name'], m['x'], m['y']) for m in json.loads((O / 'panel6.modules.json').read_text())}
 small = {'J3': ('GT-USB-7010AN', 'C963370'), 'Q2': ('AO3400A', 'C20917')}
 # Our drawing angle minus the JLCPCB library angle. Other imported parts match.
 library_turn = {'C19268290': -90, 'C11049': 180}

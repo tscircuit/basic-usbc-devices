@@ -1,10 +1,16 @@
-# Programmer on panel 6
+# Programmer
 
-Panel 6 has its own programmer. Plug one USB-C cable into the left edge of the panel and the computer reaches all six boards, before they are snapped off.
+A board of its own on USB-C panel 6. It programs the other six boards while they are still on the panel.
 
-![Panel 6 with the programmer](../output/panel6-3d.png)
+![Programmer](../output/programmer-3d.png)
 
-It sits on the frame at the bottom of the panel, with all parts on the same side as the other boards. Copper runs from it through the break-off tabs to every board. When a board is snapped off, its wires break at the tab and the board works on its own.
+41 x 18.4 mm, 4 layers, 0.8 mm, parts on one side, two M2 holes. It snaps off like the other boards.
+
+On the panel, copper runs from this board through the break-off tabs to every other board. Plug one USB-C cable into it, at the left edge of the panel, and the computer reaches all six boards. When a board is snapped off, its wires break at the tab and it works on its own.
+
+![Panel 6](../output/panel6-3d.png)
+
+Snap the programmer off last. After that, its lines are still on the bare pads on its back, one row for each board, so it can be wired to a single board by hand.
 
 ## How it works
 
@@ -47,8 +53,10 @@ Hub 2 is on port 4 of hub 1.
 - Not tested on hardware.
 - The board-select firmware is not written yet, and Slate, Marquee and Ticker have no firmware yet.
 - The programmer project lists CH32X035, CH32V203 and CH32V307 as supported. CH32V305 is not on its list.
-- JLCPCB does not say if parts and wires on the panel frame are allowed. Ask before ordering. The tabs with wires have no holes next to the wires, as its mouse bite guide asks.
+- JLCPCB does not say if wires through the frame and the tabs are allowed. Ask before ordering. The tabs with wires have no holes next to the wires, as its mouse bite guide asks.
 
-`python3 verify-programmer.py` follows all 30 wires from the programmer through the tabs to the chip pins, and checks that each board keeps its own nets after it is snapped off.
+## Checks
 
-The copper is saved in `mini-routes.json` under `programmer`. Route it again after moving a board or a part.
+`python3 verify-programmer.py` follows all 30 wires from the programmer through the tabs to the chip pins, and checks all nets of the seven boards, on the panel and alone.
+
+The copper is saved in `mini-routes.json`: `programmer` for this board and `panel6` for the wires between the boards.

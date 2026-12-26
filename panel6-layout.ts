@@ -1,13 +1,15 @@
 /**
  * Two PD resetters, the DC motor driver and three screen boards.
+ * The programmer is a board of its own, wired to the other six through the tabs.
  * Only screens with a plug-in cable are here: Slate, Marquee and Ticker.
  * Five panels give 10 resetters and 5 of each other board.
  * The resetter needs four layers and 0.8 mm, so the whole panel uses both.
  */
 export const panelSize = { width: 100, height: 100 }
-export interface Module { name: string, tag: string, x: number, y: number, w: number, h: number, left: number[], right: number[], top?: number[], bottom?: number[], wired?: 'left' | 'right' | 'top' | 'bottom' }
+export interface Module { name: string, tag: string, x: number, y: number, w: number, h: number, left: number[], right: number[], top?: number[], bottom?: number[], wired?: 'left' | 'right' | 'top' | 'bottom', flush?: boolean }
 // Tabs sit on the side edges, clear of USB sockets. Touching neighbours share them.
 // `wired` is the side whose tabs carry copper from the programmer.
+// `flush`: the left side is the edge of the panel, so its USB socket can be used. Narrow necks hold the two left corners.
 export const modules: Module[] = [
   { name: 'resetter-v3', tag: 'A', x: -19.4, y: 26.9, w: 36, h: 30, left: [-11, 9], right: [-11, 9], top: [-10], wired: 'top' },
   { name: 'resetter-v3', tag: 'B', x: 19.4, y: 26.9, w: 36, h: 30, left: [-11, 9], right: [-11, 9], top: [-10], wired: 'top' },
@@ -15,4 +17,5 @@ export const modules: Module[] = [
   { name: 'display-slate', tag: 'D', x: 2.2, y: -7.2, w: 16.6, h: 32.6, left: [-6.7, 8.8], right: [-8, 9.6], bottom: [-6.6, 6.6], wired: 'bottom' },
   { name: 'display-marquee', tag: 'E', x: 29.1, y: 0.7, w: 31.6, h: 16.8, left: [1.7], right: [-5.8, 1.7], wired: 'right' },
   { name: 'display-ticker', tag: 'F', x: 25, y: -19.2, w: 23.4, h: 17.4, left: [4], right: [-3, 4.5], wired: 'right' },
+  { name: 'programmer', tag: 'P', x: -29.5, y: -32.9, w: 41, h: 18.4, left: [], right: [-6, -0.6, 4.8], bottom: [6], wired: 'right', flush: true },
 ]

@@ -5,7 +5,7 @@ import polygonClipping from 'polygon-clipping'
 import { Resvg } from '@resvg/resvg-js'
 import { PanelFrame } from './panel6'
 import { modules, panelSize } from './panel6-layout'
-import { links } from './programmer'
+import { links } from './panel6-links'
 const circuit = new Circuit(); circuit.add(<PanelFrame />); await circuit.renderUntilSettled()
 const rendered = circuit.getCircuitJson() as any[]
 // Wires to the boards end on copper that is not here yet. verify-programmer.py follows them after the boards are added.
@@ -22,7 +22,7 @@ const slots = frame.filter(e => e.type === 'pcb_cutout').map(({ center: { x, y }
 const merged = polygonClipping.union(slots[0], ...slots.slice(1))
 if (merged.some(p => p.length > 1)) throw new Error('A channel encloses a loose board')
 const all = ['top', 'inner1', 'inner2', 'bottom']
-const covered = (e: any) => e.type === 'pcb_copper_pour' && e.layer.startsWith('inner') ? { ...e, covered_with_solder_mask: true } : e.type === 'source_component' && e.name && !/^(TOOL|FID)/.test(e.name) ? { ...e, name: `${e.name}_P` } : e.type === 'pcb_plated_hole' || e.type === 'pcb_via' ? { ...e, layers: all } : e
+const covered = (e: any) => e.type === 'pcb_copper_pour' && e.layer.startsWith('inner') ? { ...e, covered_with_solder_mask: true } : e.type === 'pcb_plated_hole' || e.type === 'pcb_via' ? { ...e, layers: all } : e
 const out: any[] = frame.filter(e => e.type !== 'pcb_cutout' && !(e.type === 'pcb_solder_paste' && e.layer === 'bottom')).map(covered).map(e => e.type === 'pcb_board' ? { ...e, num_layers: 4, thickness: 0.8 } : e.type === 'pcb_smtpad' && !e.pcb_port_id && e.shape === 'circle' ? { ...e, is_covered_with_solder_mask: false, soldermask_margin: 0.5 } : e)
 merged.forEach(([ring], i) => out.push({ type: 'pcb_cutout', pcb_cutout_id: `slot_${i}`, shape: 'polygon', points: ring.slice(0, -1).map(([x, y]) => ({ x, y })) }))
 for (const m of modules) {
