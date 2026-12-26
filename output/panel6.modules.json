@@ -1,0 +1,56 @@
+[
+ {
+  "tag": "A",
+  "name": "resetter-v3",
+  "x": -19.4,
+  "y": 26.9
+ },
+ {
+  "tag": "B",
+  "name": "resetter-v3",
+  "x": 19.4,
+  "y": 26.9
+ },
+ {
+  "tag": "C",
+  "name": "motor",
+  "x": -18.6,
+  "y": -5.9
+ },
+ {
+  "tag": "D",
+  "name": "display-marquee",
+  "x": 22.3,
+  "y": -5.9
+ },
+ {
+  "tag": "E",
+  "name": "display-baton",
+  "x": -34.4,
+  "y": -32.8
+ },
+ {
+  "tag": "F",
+  "name": "display-baton",
+  "x": -20.6,
+  "y": -32.8
+ },
+ {
+  "tag": "G",
+  "name": "display-speck",
+  "x": -6.35,
+  "y": -32.8
+ },
+ {
+  "tag": "H",
+  "name": "display-speck",
+  "x": 8.35,
+  "y": -32.8
+ },
+ {
+  "tag": "I",
+  "name": "display-tile",
+  "x": 31.4,
+  "y": -32.8
+ }
+]

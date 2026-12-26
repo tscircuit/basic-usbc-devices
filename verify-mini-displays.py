@@ -1,0 +1,103 @@
+"""Independent check of the small screen boards. Reads the built circuit JSON.
+
+Connectivity is worked out from copper touching copper, not from net labels.
+Usage: python3 verify-mini-displays.py [folder]   (default: output)
+"""
+import json, math, sys
+from shapely.geometry import Point, LineString, Polygon, box
+from shapely.affinity import rotate
+from shapely.strtree import STRtree
+ALL = ['top', 'inner1', 'inner2', 'bottom']
+# Cable pin 1 first, typed from the BuyDisplay datasheets.
+SPI = {'SCK': 'U1.7', 'SDA': 'U1.9', 'CS': 'U1.6', 'DC': 'U1.8', 'RST': 'U1.5'}
+CABLE = {
+ 'marquee': ['NC/GND', 'VLSS', 'VSS', 'NC', 'VDD', 'BS1', 'BS2', 'CS', 'RES', 'DC', 'RW', 'ERD'] + [f'D{i}' for i in range(8)] + ['IREF', 'VCOMH', 'VCC', 'NC/GND'],
+ 'tile': ['GND', 'LEDK', 'LEDA', 'VDD', 'GND', 'GND', 'DC', 'CS', 'SCL', 'SDA', 'RST', 'GND'],
+ 'baton': ['SDA', 'SCL', 'RS', 'RES', 'CS', 'GND', 'VCC', 'LEDA', 'LEDK', 'GND'],
+ 'speck': ['NC', 'NC', 'NC', 'NC', 'LEDA', 'VSS', 'VDD', 'NC', 'CS', 'RES', 'DC', 'SCLK', 'SDIN', 'NC', 'NC', 'NC'],
+}
+SPI_PIN = dict(SCL='U1.7', SCLK='U1.7', SDA='U1.9', SDIN='U1.9', CS='U1.6', DC='U1.8', RS='U1.8', RES='U1.5', RST='U1.5')
+OLED = {'CS': 'U1.10', 'RES': 'U1.11', 'DC': 'U1.12', 'RW': 'U1.13', 'ERD': 'U1.15', **{f'D{i}': f'U1.{i+2}' for i in range(8)}, 'IREF': 'R6.1', 'VCOMH': 'C6.1', 'VCC': 'D2.2', 'BS1': 'U2.2', 'BS2': 'U2.2'}
+GND = {'GND', 'VSS', 'VLSS', 'NC/GND'}
+# Cable pin 1 side, seen from the parts side with the cable edge up.
+PIN1 = {'marquee': -1, 'tile': 1, 'baton': 1, 'speck': -1}
+COMMON = [('J1.6', 'R1.1'), ('J1.12', 'R2.1'), ('J1.7', 'J1.9'), ('J1.7', 'D1.1'), ('J1.7', 'U1.17'), ('J1.8', 'J1.10'), ('J1.8', 'D1.3'), ('J1.8', 'U1.18'), ('J1.15', 'J1.16'), ('J1.15', 'U2.3'), ('J1.15', 'D1.5'), ('U2.2', 'U1.1'), ('U2.1', 'J1.13'), ('U1.21', 'J1.13'), ('R1.2', 'J1.13'), ('R2.2', 'J1.13'), ('D1.2', 'J1.13')]
+EXTRA = {
+ 'marquee': [('U3.5', 'J1.15'), ('L1.1', 'J1.15'), ('L1.2', 'U3.1'), ('D2.1', 'U3.1'), ('D2.2', 'C5.1'), ('R7.1', 'D2.2'), ('R7.2', 'U3.3'), ('R8.1', 'U3.3'), ('R8.2', 'J1.13'), ('U3.4', 'U1.19'), ('U3.2', 'J1.13')],
+ 'tile': [('Q1.1', 'U1.4'), ('Q1.2', 'J1.13'), ('Q1.3', 'J2.2'), ('R5.2', 'J2.3'), ('R5.1', 'J1.15')],
+ 'baton': [('Q1.1', 'U1.3'), ('Q1.2', 'J1.13'), ('Q1.3', 'J2.9'), ('R5.2', 'J2.8'), ('R5.1', 'J1.15')],
+ 'speck': [('Q1.1', 'U1.4'), ('Q1.2', 'J1.13'), ('Q1.3', 'Q2.1'), ('R6.2', 'Q2.1'), ('R6.1', 'J1.15'), ('Q2.2', 'J1.15'), ('Q2.3', 'R5.1'), ('R5.2', 'J2.5')],
+}
+folder = sys.argv[1] if len(sys.argv) > 1 else 'output'; bad = 0
+for k in CABLE:
+    j = json.load(open(f'{folder}/display-{k}.circuit.json')); by = lambda t: [e for e in j if e['type'] == t]
+    comp = {e['source_component_id']: e.get('name') for e in by('source_component')}
+    sp = {e['source_port_id']: f"{comp.get(e.get('source_component_id'))}.{e.get('pin_number')}" for e in by('source_port')}
+    port = {e['pcb_port_id']: sp.get(e['source_port_id']) for e in by('pcb_port')}
+    items, holes = [], []
+    def add(kind, name, layers, g):
+        for l in layers: items.append((kind, name, l, g))
+    for p in by('pcb_smtpad'):
+        g = Polygon([(q['x'], q['y']) for q in p['points']]) if p['shape'] == 'polygon' else Point(p['x'], p['y']).buffer(p['radius'], 32) if p['shape'] == 'circle' else rotate(box(p['x']-p['width']/2, p['y']-p['height']/2, p['x']+p['width']/2, p['y']+p['height']/2), p.get('ccw_rotation') or 0)
+        add('pad', port.get(p.get('pcb_port_id')), [p['layer']], g)
+    for p in by('pcb_plated_hole'):
+        w, h = p.get('outer_width') or p['outer_diameter'], p.get('outer_height') or p['outer_diameter']
+        if (p.get('ccw_rotation') or 0) % 180 > 1: w, h = h, w
+        r = min(w, h)/2; add('pad', port.get(p.get('pcb_port_id')), ALL, LineString([(p['x']-w/2+r, p['y']-h/2+r), (p['x']+w/2-r, p['y']+h/2-r)]).buffer(r) if w != h else Point(p['x'], p['y']).buffer(r))
+    for p in by('pcb_hole'): holes.append(Point(p['x'], p['y']).buffer(p['hole_diameter']/2))
+    vias = by('pcb_via')
+    for i, v in enumerate(vias):
+        assert v['hole_diameter'] >= .3 and v['outer_diameter'] >= .45
+        add('via', f"via{i}", ALL, Point(v['x'], v['y']).buffer(v['outer_diameter']/2, 32))
+    for t in by('pcb_trace'):
+        r = t['route']
+        for a, b in zip(r, r[1:]):
+            if a['route_type'] == b['route_type'] == 'wire' and a['layer'] == b['layer']: add('trace', '', [a['layer']], LineString([(a['x'], a['y']), (b['x'], b['y'])]).buffer(a['width']/2, 16))
+    par = list(range(len(items)))
+    def f(x):
+        while par[x] != x: par[x] = par[par[x]]; x = par[x]
+        return x
+    tree = STRtree([i[3] for i in items]); first = {}
+    for a, i in enumerate(items):
+        if i[0] != 'trace' and i[1]:
+            if i[1] in first and (i[0] == 'via' or items[first[i[1]]][3].equals(i[3])): par[f(a)] = f(first[i[1]])
+            first.setdefault(i[1], a)
+        for b in tree.query(i[3]):
+            if b > a and items[b][2] == i[2] and i[3].intersects(items[b][3]): par[f(int(b))] = f(a)
+    gap = {}
+    for a, i in enumerate(items):
+        for b in tree.query(i[3].buffer(.3)):
+            if b > a and items[b][2] == i[2] and f(int(b)) != f(a):
+                d = i[3].distance(items[b][3]); q = '-'.join(sorted((i[0], items[b][0])))
+                if d < gap.get(q, (9,))[0]: gap[q] = (round(d, 3), i[1], items[b][1], i[2])
+    groups = {}
+    for a, i in enumerate(items):
+        if i[0] == 'pad' and i[1]: groups.setdefault(f(a), set()).add(i[1])
+    where = {n: g for g, ns in groups.items() for n in ns}
+    want = COMMON + EXTRA[k]; n = len(CABLE[k]); lone = []
+    for i, name in enumerate(CABLE[k]):
+        pin = f'J2.{n-i if k == "marquee" else i+1}'
+        if name == 'NC':
+            if len(groups[where[pin]]) > 1: print('  NC pin is wired', pin); bad += 1
+            continue
+        target = 'J1.13' if name in GND else 'U2.2' if name in ('VDD', 'VCC') and not (k == 'marquee' and name == 'VCC') else None if name in ('LEDA', 'LEDK') else (OLED if k == 'marquee' else SPI_PIN)[name]
+        if target: want = want + [(pin, target)]
+    for a, b in want:
+        if where.get(a) != where.get(b): print('  OPEN', a, b); bad += 1
+    # Separate rails must stay separate.
+    rails = {'GND': 'J1.13', 'VBUS': 'J1.15', '3V0': 'U2.2', 'D-': 'J1.7', 'D+': 'J1.8', 'CC1': 'J1.6', 'CC2': 'J1.12', **{f'U1.{p}': f'U1.{p}' for p in range(2, 21) if p not in (17, 18)}}
+    if k == 'marquee': rails.update(VCC='D2.2', SW='U3.1', FB='U3.3', IREF='R6.1', VCOMH='C6.1')
+    ids = [where[v] for v in rails.values()]
+    if len(set(ids)) != len(ids): print('  SHORT between rails'); bad += 1
+    pads = {port.get(p.get('pcb_port_id')): p for p in by('pcb_smtpad')}; p1 = pads[f'J2.{n if k == "marquee" else 1}']; board = by('pcb_board')[0]
+    if (p1['x'] - board['center']['x']) * PIN1[k] <= 0: print('  cable pin 1 is on the wrong side'); bad += 1
+    if (p1['layer'] == 'bottom') == (k == 'marquee'): print('  cable pads are on the wrong side of the board'); bad += 1
+    hole = min((i[3].distance(h), i[0], i[1]) for i in items for h in holes); vh = [(v['x'], v['y']) for v in vias]
+    drill = min(math.dist(a, b) for i, a in enumerate(vh) for b in vh[i+1:]) - .3
+    e = board['outline'] if board.get('outline') else None
+    x0, x1, y0, y1 = board['center']['x']-board['width']/2, board['center']['x']+board['width']/2, board['center']['y']-board['height']/2, board['center']['y']+board['height']/2
+    edge = min(min(i[3].bounds[0]-x0, x1-i[3].bounds[2], i[3].bounds[1]-y0, y1-i[3].bounds[3]) for i in items if not (i[1] or '').startswith('J1.'))
+    if any(v[0] < .099 for q, v in gap.items() if q != 'pad-pad') or gap['pad-pad'][0] < .1 or hole[0] < .19 or drill < .249 or edge < .24: print('  SPACING'); bad += 1
+    errs = [e for e in j if e['type'].endswith('_error')]; bad += len(errs)
+    print(k, f"{board['width']:.1f} x {board['height']:.1f} mm, vias {len(vias)}, holes {len(holes)}, connections checked {len(want)}, tscircuit errors {len(errs)}\n  min gaps {gap}\n  hole {hole[0]:.3f} drill {drill:.3f} edge {edge:.3f}")
+print('FAILED' if bad else 'All checks passed', bad or ''); sys.exit(bool(bad))
