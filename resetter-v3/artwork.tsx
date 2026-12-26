@@ -51,7 +51,7 @@ export function Artwork() {
         </Fragment>
       ))}
       <silkscreentext layer="bottom" text="tscircuit" pcbY={11} fontSize={1.6} />
-      <silkscreentext layer="bottom" text="USB-C PD RESETTER   V3D" pcbY={5.92} fontSize={1.1} />
+      <silkscreentext layer="bottom" text="USB-C PD RESETTER   V3D" pcbY={4.2} fontSize={1.1} />
       <silkscreentext layer="bottom" text="BENCH PROTOTYPE   /   SPR ONLY" pcbY={3} fontSize={0.82} />
       <silkscreentext layer="bottom" text="USE TWO VERIFIED 5A CABLES" pcbY={0.5} fontSize={0.85} />
       <silkscreentext layer="bottom" text="CONTROL 5V ONLY" pcbY={-9} fontSize={0.82} />
