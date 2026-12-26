@@ -84,8 +84,8 @@ const model = (sku: string, uuid: string, rotation = 0, y = 0, z = 0) => {
   return { objUrl: `${url}.obj?uuid=${uuid}`, stepUrl: `${url}.step?uuid=${uuid}`, pcbRotationOffset: rotation, modelOriginPosition: { x: 0, y, z } } as any
 }
 type Pad = [pin: number, x: number, y: number, width: number, height: number]
-const Pads = ({ pads, court: [w, h, dy = 0] }: { pads: Pad[], court: [number, number, number?] }) => <footprint>
-  {pads.map(([pin, x, y, width, height]) => <Fragment key={pin}><smtpad shape="rect" portHints={[`pin${pin}`]} pcbX={x} pcbY={y} width={width} height={height} /></Fragment>)}
+const Pads = ({ pads, hints, court: [w, h, dy = 0] }: { pads: Pad[], hints?: string[][], court: [number, number, number?] }) => <footprint>
+  {pads.map(([pin, x, y, width, height]) => <Fragment key={pin}><smtpad shape="rect" portHints={[`pin${pin}`, ...(hints?.[pin - 1] ?? [])]} pcbX={x} pcbY={y} width={width} height={height} /></Fragment>)}
   <courtyardrect width={w} height={h} pcbY={dy} />
 </footprint>
 /** Land patterns from the EasyEDA part of each SKU, mm. */
@@ -208,7 +208,7 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
         <Zif at={at('J2')} noConnect={open} />
         <Chip name="U3" at={at('U3')} noConnect={['pin6']} />
         <inductor name="L1" {...at('L1')} inductance="10uH" manufacturerPartNumber="FHD252012S-100MT" supplierPartNumbers={{ jlcpcb: ['C602018'] }} cadModel={model('C602018', 'ad5e75685c10499c98bee356614f63c6', 90, 0, -0.025)} footprint={<Pads court={[3.1, 2.4]} pads={[[1, -0.95, 0, 1, 2.2], [2, 0.95, 0, 1, 2.2]]} />} />
-        <diode name="D2" {...at('D2')} manufacturerPartNumber="B5819WS" supplierPartNumbers={{ jlcpcb: ['C7420331'] }} cadModel={model('C7420331', 'b0e9999aadcd493d83877471dcbb85ca', 180)} footprint={<Pads court={[3.1, 1.6]} pads={[[1, -1.04, 0, 0.78, 0.5], [2, 1.04, 0, 0.78, 0.5]]} />} />
+        <diode name="D2" schottky {...at('D2')} manufacturerPartNumber="B5819WS" supplierPartNumbers={{ jlcpcb: ['C7420331'] }} cadModel={model('C7420331', 'b0e9999aadcd493d83877471dcbb85ca', 180)} footprint={<Pads hints={[['anode', 'pos'], ['cathode', 'neg']]} court={[3.1, 1.6]} pads={[[1, -1.04, 0, 0.78, 0.5], [2, 1.04, 0, 0.78, 0.5]]} />} />
         {/* 0.6 V x (1 + 200k / 10k) = 12.6 V. The panel wants 12.0 to 13.0 V. */}
         <capacitor name="C5" {...at('C5')} capacitance="10uF" maxVoltageRating="25V" manufacturerPartNumber="CL21A106KAYNNNE" supplierPartNumbers={{ jlcpcb: ['C15850'] }} footprint={<Pads court={[3.6, 1.6]} pads={[[1, -1, 0, 1.41, 1.35], [2, 1, 0, 1.41, 1.35]]} />} cadModel={cap} connections={{ pin1: 'net.VCC', pin2: 'net.GND' }} />
         <capacitor name="C6" {...at('C6')} capacitance="4.7uF" maxVoltageRating="25V" manufacturerPartNumber="CL10A475KA8NQNC" supplierPartNumbers={{ jlcpcb: ['C69335'] }} footprint={<Pads court={[2.7, 1.2]} pads={[[1, -0.75, 0, 0.8, 0.86], [2, 0.75, 0, 0.8, 0.86]]} />} cadModel={cap} connections={{ pin1: 'net.VCOMH', pin2: 'net.GND' }} />
