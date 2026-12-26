@@ -118,10 +118,10 @@ const chips = {
       ...[0, 1, 2, 3, 4].map(i => [i + 11, 1.4, -0.8 + i * 0.4, 0.6, 0.2] as Pad), ...[0, 1, 2, 3, 4].map(i => [i + 16, 0.8 - i * 0.4, 1.4, 0.2, 0.6] as Pad), [21, 0, 0, 1.7, 1.7] as Pad],
   },
   // 3.1 V, 2 percent: 3.04 to 3.16 V. USB needs at least 3.0 V and the screens allow at most 3.3 V.
-  U2: { mpn: 'LP5907MFX-3.1/NOPB', sku: 'C2860052', cad: model('C2860052', '8c971aea3af54c53b74baeb1f489d393', 90), court: [3.5, 3.2], names: ['VIN', 'GND', 'EN', 'NC', 'VOUT'], pads: [[1, 1.1, -0.95, 1, 0.6], [2, 1.1, 0, 1, 0.6], [3, 1.1, 0.95, 1, 0.6], [4, -1.1, 0.95, 1, 0.6], [5, -1.1, -0.95, 1, 0.6]] as Pad[] },
+  U2: { mpn: 'LP5907MFX-3.1/NOPB', sku: 'C2860052', cad: model('C2860052', '8c971aea3af54c53b74baeb1f489d393', 90, 0, -0.7), court: [3.5, 3.2], names: ['VIN', 'GND', 'EN', 'NC', 'VOUT'], pads: [[1, 1.1, -0.95, 1, 0.6], [2, 1.1, 0, 1, 0.6], [3, 1.1, 0.95, 1, 0.6], [4, -1.1, 0.95, 1, 0.6], [5, -1.1, -0.95, 1, 0.6]] as Pad[] },
   /** USB High Speed. Pin 18 is PA8 and PC9 joined inside. The package has no BOOT0 pin. */
   U1HS: {
-    mpn: 'CH32V305GBU6', sku: 'C19100608', cad: model('C19100608', 'c2a26005c0984d008dbcca2fbd02d6aa'), court: [4.9, 4.9],
+    mpn: 'CH32V305GBU6', sku: 'C19100608', cad: model('C19100608', 'c2a26005c0984d008dbcca2fbd02d6aa', 0, 0, -0.72), court: [4.9, 4.9],
     names: ['OSC_IN', 'OSC_OUT', 'NRST', 'PC2', 'PC3', 'VIO', 'PA4', 'PA5', 'PA6', 'PA7', 'PB10', 'PB11', 'PB12', 'PB13', 'PB14', 'PB15', 'PC8', 'PA8_PC9', 'PA13_DIO', 'VSS', 'VDD', 'PA14_CLK', 'PC10', 'PC11', 'PC12', 'PD2', 'PB6_UDM', 'PB7_UDP', 'GND'],
     pads: [
       ...[0, 1, 2, 3, 4, 5, 6].map(i => [i + 1, -1.2 + i * 0.4, -2, 0.2, 0.7] as Pad), ...[0, 1, 2, 3, 4, 5, 6].map(i => [i + 8, 2, -1.2 + i * 0.4, 0.7, 0.2] as Pad),
