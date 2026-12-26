@@ -35,6 +35,8 @@ export interface Mini {
   highSideBacklight?: boolean, oled?: boolean
   /** Socket with contacts on both sides, for the colour screens with a plug-in cable. */
   socket?: boolean
+  /** Six bare pads on the back for the spring pins of the Dock programmer. */
+  dock?: boolean
   /** Backlight resistors in parallel. Default: one 150 ohm 0402. */
   backlight?: { value: string, refs: string[] }
   /** Programming pads on the parts side: first pad, spacing, and pads per row. `debug` adds IO, CK and 3V. */
@@ -57,7 +59,7 @@ export const minis: Record<'marquee' | 'slate' | 'ticker' | 'tile' | 'baton' | '
       J2: [0, 11.5, 180], U1: [-9.8, 5.9, 180], D1: [-6.55, 7.1], U2: [-7.5, 2.1], C1: [-10.8, 2.9], R1: [-10.8, 1.7], C3: [-6.7, 4.35], C2: [-12.9, 2.9], R2: [-12.9, 1.7], R3: [-13.2, 4.4], C4: [-13.2, 5.6],
       U3: [7.5, 6.3], L1: [7.1, 2.5], D2: [10.7, 1.5], C5: [11, 3.4], C6: [10.8, 5.2], R7: [10.5, 6.6], R8: [12.5, 6.6], C7: [10.5, 7.8], R9: [12.5, 7.8], R6: [10.6, 10.2],
       Q2: [14.4, 1.7], Q1: [14.4, 3.4], R10: [14.6, 4.8], R11: [14.6, 5.9], C8: [14.6, 7], C9: [14.6, 8.1], R12: [12.6, 9.2],
-    }, oled: true, service: { x: -14, y: 9.7, dx: 1.9, dy: 2.2, perRow: 3, debug: true }, art: [
+    }, oled: true, dock: true, service: { x: -14, y: 9.7, dx: 1.9, dy: 2.2, perRow: 3, debug: true }, art: [
       [null, 'top', 13.4, 2.6, 3.2], ['MARQUEE', 'top', 8.8, 0.3, 1.3], [null, 'bottom', 9, 5.2, 5], ['MARQUEE', 'bottom', 9.3, -5.6, 1.7], ['ER-OLED015-2W', 'bottom', 4, 1.6, 1.2],
     ],
   },
@@ -68,7 +70,7 @@ export const minis: Record<'marquee' | 'slate' | 'ticker' | 'tile' | 'baton' | '
     // IM2..IM0 = 000 selects the 8-bit bus. It is about twice as fast as the serial link. RD is not used.
     cable: ['LEDA', 'LEDK', G, G, G, V, 'D7', 'D6', 'D5', 'D4', 'D3', 'D2', 'D1', 'D0', V, 'WR', 'DC', 'CS', 'TE', 'RST', G, G],
     // D2..D7 are PB10..PB15. D0, D1 and WR share port C, so a byte needs three port writes. BL is a timer pin.
-    socket: true, highSpeed: true, mcu: { D7: 16, D6: 15, D5: 14, D4: 13, D3: 12, D2: 11, D1: 5, D0: 4, WR: 25, DC: 10, CS: 9, TE: 8, RST: 7, BL: 17 },
+    socket: true, dock: true, highSpeed: true, mcu: { D7: 16, D6: 15, D5: 14, D4: 13, D3: 12, D2: 11, D1: 5, D0: 4, WR: 25, DC: 10, CS: 9, TE: 8, RST: 7, BL: 17 },
     backlight: { value: '100/0603', refs: ['R5', 'R7'] },
     at: {
       J2: [0, 28.45, 180], U1: [0, 21.9, 90], D1: [0, 9.7], R1: [-6.9, 6.4], R2: [6.9, 6.4], C1: [-6.9, 7.7], U2: [-5.9, 16.6], C2: [-6.6, 19.2], C13: [-3.3, 19.9, 90], C4: [-3.3, 21.9, 90],
@@ -83,13 +85,13 @@ export const minis: Record<'marquee' | 'slate' | 'ticker' | 'tile' | 'baton' | '
     // The turn can sit anywhere above the board, so a long or a short cable both fit.
     screen: { width: 24.38, height: 69.43, thickness: 2.1, bottom: 1.3 }, holes: [[-10, 2.4], [10, 2.4]], screw: 'M1.6',
     cable: ['SDA', 'SCK', 'DC', 'RST', 'CS', 'TE', V, 'LEDK', 'LEDA', G],
-    socket: true, highSpeed: true, mcu: { ...fastSpi, TE: 12 },
+    socket: true, dock: true, highSpeed: true, mcu: { ...fastSpi, TE: 12 },
     backlight: { value: '82/0603', refs: ['R5', 'R7', 'R8'] },
     at: {
       J2: [0, 13.25, 180], D1: [0, 9.7], U1: [7.7, 13.6], Y1: [7.3, 9], C10: [6.4, 6.75], C11: [8.5, 6.75], R2: [6.3, 5.6], C12: [10.85, 9.6, 270], C3: [9.82, 9.6, 270], C13: [6.4, 16.7], C4: [8.6, 16.7],
       R1: [-6.3, 5.7], C1: [-6.6, 6.8], U2: [-7, 9], C2: [-10, 9.2, 90], R5: [-6.8, 16.5], R7: [-6.8, 15.2], R8: [-6.8, 13.9], Q1: [-9.7, 16.3], R4: [-9.7, 14.9],
     }, service: { x: -10.6, y: 11.6, dx: 1.65, dy: 0, perRow: 4, debug: true }, art: [
-      ['TICKER', 'top', 8.2, -4.45, 0.9], [null, 'bottom', -6.8, 2.3, 5.5], ['TICKER', 'bottom', 3.4, 2.2, 2.2], ['ER-TFT2.79-1', 'bottom', 3.4, -0.6, 1.2],
+      ['TICKER', 'top', 8.2, -4.45, 0.9], [null, 'bottom', -6.8, 2.3, 5.5], ['TICKER', 'bottom', 3.4, 3.4, 2.2], ['ER-TFT2.79-1', 'bottom', 3.4, 1, 1.2],
     ],
   },
   tile: {
@@ -134,12 +136,12 @@ export const minis: Record<'marquee' | 'slate' | 'ticker' | 'tile' | 'baton' | '
   },
 }
 
-const model = (sku: string, uuid: string, rotation = 0, y = 0, z = 0) => {
+export const model = (sku: string, uuid: string, rotation = 0, y = 0, z = 0) => {
   const url = `https://modelcdn.tscircuit.com/easyeda_models/assets/${sku}`
   return { objUrl: `${url}.obj?uuid=${uuid}`, stepUrl: `${url}.step?uuid=${uuid}`, pcbRotationOffset: rotation, modelOriginPosition: { x: 0, y, z } } as any
 }
 type Pad = [pin: number, x: number, y: number, width: number, height: number]
-const Pads = ({ pads, hints, court: [w, h, dy = 0] }: { pads: Pad[], hints?: string[][], court: [number, number, number?] }) => <footprint>
+export const Pads = ({ pads, hints, court: [w, h, dy = 0] }: { pads: Pad[], hints?: string[][], court: [number, number, number?] }) => <footprint>
   {pads.map(([pin, x, y, width, height]) => <Fragment key={pin}><smtpad shape="rect" portHints={[`pin${pin}`, ...(hints?.[pin - 1] ?? [])]} pcbX={x} pcbY={y} width={width} height={height} /></Fragment>)}
   <courtyardrect width={w} height={h} pcbY={dy} />
 </footprint>
@@ -166,7 +168,7 @@ const chips = {
   D1: { mpn: 'USBLC6-2P6', sku: 'C2827693', cad: model('C2827693', '2f83ac3d23f34d74addd6042b9238491', 90), court: [1.9, 2.2], names: ['IO1', 'GND', 'IO2', 'IO2B', 'VBUS', 'IO1B'], pads: ([[-0.5, -0.75], [0, -0.75], [0.5, -0.75], [0.5, 0.75], [0, 0.75], [-0.5, 0.75]] as const).map(([x, y], i) => [i + 1, x, y, 0.3, 0.5] as Pad) },
 } as const
 type Place = { pcbX: number, pcbY: number, pcbRotation: number, schX: number, schY: number, schRotation?: number }
-function Chip({ name, chip = name, at, noConnect, internal, width, height }: { name: string, chip?: string, at: Place, noConnect?: string[], internal?: any, width?: number, height?: number }) {
+export function Chip({ name, chip = name, at, noConnect, internal, width, height }: { name: string, chip?: string, at: Place, noConnect?: string[], internal?: any, width?: number, height?: number }) {
   const { mpn, sku, cad, court, names, pads } = chips[chip as keyof typeof chips]
   const power = { VDD: { requiresPower: true }, VIO: { requiresPower: true }, VIN: { requiresPower: true }, VBUS: { requiresPower: true }, VOUT: { providesPower: true, providesVoltage: 3.1 }, GND: { requiresGround: true }, VSS: { requiresGround: true } } as Record<string, any>
   return <chip name={name} {...at} pinAttributes={Object.fromEntries(names.flatMap((n, i) => power[n] ? [[`pin${i + 1}`, power[n]]] : [])) as any} schWidth={width} schHeight={height} manufacturerPartNumber={mpn} supplierPartNumbers={{ jlcpcb: [sku] }} cadModel={cad} noConnect={noConnect as any} internallyConnectedPins={internal}
@@ -174,7 +176,7 @@ function Chip({ name, chip = name, at, noConnect, internal, width, height }: { n
 }
 
 /** CJ3134K and CJ3139K, SOT-723: 1 gate, 2 source, 3 drain. */
-function Fet({ name, p, at, ...rest }: { name: string, p?: boolean, at: Place, connections?: any }) {
+export function Fet({ name, p, at, ...rest }: { name: string, p?: boolean, at: Place, connections?: any }) {
   return <mosfet name={name} channelType={p ? 'p' : 'n'} mosfetMode="enhancement" {...at} {...rest} manufacturerPartNumber={p ? 'CJ3139K' : 'CJ3134K'} supplierPartNumbers={{ jlcpcb: [p ? 'C70022' : 'C62503'] }}
     pinLabels={{ pin1: 'gate', pin2: 'source', pin3: 'drain' } as any} cadModel={model(p ? 'C70022' : 'C62503', '68188f8082144610b58dbe133e9323ff', 180)}
     footprint={<Pads court={[1.7, 1.5]} pads={[[1, 0.53, -0.4, 0.49, 0.29], [2, 0.53, 0.4, 0.49, 0.29], [3, -0.53, 0, 0.49, 0.43]]} />} />
@@ -184,18 +186,19 @@ const cap = model('C1525', '32fe2cf9314f444ca2785a33c2db7189', 0, 0, -0.25), res
 const passives: Record<string, [sku: string, mpn: string]> = {
   '100nF': ['C1525', 'CL05B104KO5NNNC'], '1uF': ['C52923', 'CL05A105KA5NQNC'], '4.7uF': ['C23733', 'CL05A475MP5NRNC'], '15pF': ['C86285', 'CL05C150JB5NNNC'],
   '100/0603': ['C22775', '0603WAF1000T5E'], '82/0603': ['C23255', '0603WAF820JT5E'],
+  '33pF/0603': ['C1663', 'CL10C330JB8NNNC'], '1k/0603': ['C21190', '0603WAF1001T5E'],
   '150': ['C25082', '0402WGF1500TCE'], '5.1k': ['C25905', '0402WGF5101TCE'], '10k': ['C25744', '0402WGF1002TCE'], '100k': ['C25741', '0402WGF1003TCE'], '910k': ['C25800', '0402WGF9103TCE'],
   // 0.1 percent parts for the OLED supply.
   '240k': ['C852659', 'RT0402BRD07240KL'], '12.1k': ['C281773', 'RT0402BRD0712K1L'],
 }
 /** Resistor or capacitor, 0402 unless the value says 0603. */
-function Small({ name, value, at, a, b = G }: { name: string, value: string, at: Place, a: string, b?: string }) {
-  const [sku, mpn] = passives[value], c = value.endsWith('F'), [amount, big] = value.split('/')
+export function Small({ name, value, at, a, b = G }: { name: string, value: string, at: Place, a: string, b?: string }) {
+  const [sku, mpn] = passives[value], [amount, big] = value.split('/'), c = amount.endsWith('F')
   const props = {
-    ...at, name, manufacturerPartNumber: mpn, supplierPartNumbers: { jlcpcb: [sku] }, connections: { pin1: `net.${a}`, pin2: `net.${b}` }, cadModel: big ? model('C22775', '6bd5cd867e9542ebae21caaf5d2d4c4d', 90) : c ? cap : res,
+    ...at, name, manufacturerPartNumber: mpn, supplierPartNumbers: { jlcpcb: [sku] }, connections: { pin1: `net.${a}`, pin2: `net.${b}` }, cadModel: big && c ? model('C1663', 'ac9b32e974bc448eab36b1293f859dcb', 0, 0, -0.4) : big ? model('C22775', '6bd5cd867e9542ebae21caaf5d2d4c4d', 90) : c ? cap : res,
     footprint: big ? <Pads court={[2.7, 1.2]} pads={[[1, -0.753, 0, 0.806, 0.864], [2, 0.753, 0, 0.806, 0.864]]} /> : <Pads court={[1.8, 1]} pads={[[1, -0.42, 0, 0.5, 0.54], [2, 0.42, 0, 0.5, 0.54]]} />,
   }
-  return c ? <capacitor {...props} capacitance={value} /> : <resistor {...props} resistance={amount} />
+  return c ? <capacitor {...props} capacitance={amount} /> : <resistor {...props} resistance={amount} />
 }
 
 /** 0.5 mm slide-lock ZIF, contacts on top. Drawn with the mouth facing down. */
@@ -224,6 +227,21 @@ function Tail({ mini, y }: { mini: Mini, y: number }) {
       {mini.cable.map((_, i) => <Fragment key={i}><smtpad layer="bottom" shape="rect" noSolderPaste portHints={[`pin${i + 1}`]} pcbX={dir * (i - (n - 1) / 2) * t.pitch} pcbY={0} width={t.width} height={t.length} /></Fragment>)}
       <courtyardrect layer="bottom" width={w} height={t.length + 0.3} />
     </footprint>} />
+}
+
+/** Same place under the USB socket on every board: [net, x, y, label]. y = 0 is the USB mouth. */
+export const dockPads: [net: string, x: number, y: number, label: string][] = [
+  ['DM', -1.3, 7.8, 'D-'], ['DP', 1.3, 7.8, 'D+'], ['VBUS', -1.3, 5.2, '5V'], ['GND', 1.3, 5.2, 'G'], ['DIO', -1.3, 2.6, 'IO'], ['CLK', 1.3, 2.6, 'CK'],
+]
+function DockPads({ y }: { y: (v: number) => number }) {
+  return <>
+    <connector name="J4" doNotPlace pcbX={0} pcbY={0} schX={-13.2} schY={-5} pinLabels={Object.fromEntries(dockPads.map(([net], i) => [`pin${i + 1}`, [net]])) as any}
+      connections={Object.fromEntries(dockPads.map(([net], i) => [`pin${i + 1}`, `net.${net}`])) as any}
+      footprint={<footprint insertionDirection="from_above">
+        {dockPads.map(([, x, v], i) => <Fragment key={i}><smtpad layer="bottom" shape="circle" radius={0.7} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={x} pcbY={y(v)} /></Fragment>)}
+      </footprint>} />
+    {dockPads.map(([net, x, v, label]) => <Fragment key={net}><SilkText text={label} side="bottom" x={x * 2.2} y={y(v)} size={0.8} /></Fragment>)}
+  </>
 }
 
 /** View-only outline of the screen, from its datasheet. Never placed or fabricated. */
@@ -321,6 +339,7 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
         footprint={<footprint insertionDirection="from_above">
           {service.map((_, i) => <Fragment key={i}><smtpad shape="circle" radius={0.5} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={spot(i).x} pcbY={spot(i).y} /></Fragment>)}
         </footprint>} />
+      {mini.dock && <DockPads y={y} />}
       {service.map(([label], i) => <Fragment key={label}><SilkText text={label} x={spot(i).x} y={spot(i).y + 0.93} size={0.85} /></Fragment>)}
       {mini.art.map(([text, side, x, v, size], i) => <Fragment key={i}>{text ? <SilkText text={text} side={side} x={x} y={v} size={size} /> : <SilkLogo side={side} x={x} y={v} size={size} />}</Fragment>)}
       <Wiring nets={wires} />

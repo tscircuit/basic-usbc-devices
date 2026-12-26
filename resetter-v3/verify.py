@@ -134,6 +134,8 @@ def root(i):
     return i
 
 
+# The Dock programmer touches these bare pads on the back. They are never soldered.
+spring_pads = {"TP7.1", "TP8.1", "TP9.1", "TP10.1"}
 minimum = math.inf
 tree = STRtree([m[2] for m in metal])
 for i, (left, n1, a, faces) in enumerate(metal):
@@ -144,6 +146,7 @@ for i, (left, n1, a, faces) in enumerate(metal):
         distance = a.distance(b)
         if (
             left in pads
+            and left not in spring_pads
             and right.startswith("pcb_via_")
             and distance < rules["clearance_mm"] - 1e-5
         ):
@@ -184,8 +187,8 @@ for issue in findings:
 assert not findings, f"{len(findings)} physical findings"
 
 # Check the port roles, the two independent CC paths and the firmware board file.
-assert len(pads) == 207 and len(source_nets) == 43
-assert len(elements("pcb_via")) == 138
+assert len(pads) == 211 and len(source_nets) == 43
+assert len(elements("pcb_via")) == 139
 assert len(elements("pcb_plated_hole")) == 12 and len(elements("pcb_hole")) == 10
 assert len(elements("pcb_solder_paste")) == 189
 assert all(p["layer"] == "top" for p in elements("pcb_solder_paste"))
@@ -249,6 +252,8 @@ assert_pins("R12", "BLEED GND")
 assert_pins("R13", "BLEED_N VBUS_OUT")
 assert_pins("SW1", "CTRL_3V3 BOOT")
 assert_pins("R19", "BOOT USB_P")
+for ref, net in zip(("TP7", "TP8", "TP9", "TP10"), ("CTRL_5V", "GND", "USB_P", "USB_N")):
+    assert_pins(ref, net)
 
 [board] = elements("pcb_board")
 assert (board["width"], board["height"], board["num_layers"], board["thickness"]) == (

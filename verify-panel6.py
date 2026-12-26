@@ -41,6 +41,9 @@ for name, cuts in (('routed slot', slots), ('breakaway hole', bites)):
 names = [e['name'] for e in j if e['type'] == 'source_component']; assert len(names) == len(set(names))
 v = [(e['hole_diameter'], e['outer_diameter']) for e in j if e['type'] == 'pcb_via']; print('vias', {x: v.count(x) for x in set(v)}); assert min(v)[0] >= .3
 print('parts', len(names), 'unique names')
+fid = [e for e in j if e['type'] == 'pcb_smtpad' and e['shape'] == 'circle' and e.get('is_covered_with_solder_mask') is False and e.get('soldermask_margin') == 0.5]
+assert len(fid) == 3 and all(H / 2 - abs(e['y']) >= 3.849 for e in fid), 'fiducials are too close to the edge'
+print('fiducials 3.85 mm from the edge')
 
 # Every board carries the tscircuit logo and its name, and no printing sits on a pad or hole.
 from shapely.geometry import LineString as _L, Point as _P, Polygon as _G, box as _B
@@ -61,6 +64,6 @@ assert not _bad, f'{_bad} printed shapes touch a pad or hole'
 print('tscircuit logo on all', len(_m), 'boards; printing clear of pads and holes')
 
 # Single-sided assembly: no part and no solder paste on the bottom.
-_low = [p for p in _e if p['type'] in ('pcb_component', 'pcb_solder_paste') and p['layer'] == 'bottom']
+_low = [p for p in _e if p['type'] in ('pcb_component', 'pcb_solder_paste') and p['layer'] == 'bottom' and not p.get('do_not_place')]
 assert not _low, f'{len(_low)} items on the bottom side'
 print('single-sided assembly: nothing to place or paste on the bottom')

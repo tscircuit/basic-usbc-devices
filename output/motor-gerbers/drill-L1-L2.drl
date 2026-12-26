@@ -1,7 +1,7 @@
 M48
-; DRILL file {tscircuit} date 2026-12-23T18:09:15.246Z
+; DRILL file {tscircuit} date 2026-12-26T18:33:20.936Z
 ; FORMAT={-:-/ absolute / metric / decimal}
-; #@! TF.CreationDate,2026-12-23T18:09:15.246Z
+; #@! TF.CreationDate,2026-12-26T18:33:20.936Z
 ; #@! TF.GenerationSoftware,tscircuit
 ; #@! TF.FileFunction,Plated,1,2,PTH
 FMAT,2
@@ -68,6 +68,8 @@ X-3.9000Y10.7000
 X-10.5000Y-1.3000
 X-1.8000Y-0.4000
 X10.2000Y8.5000
+X-8.3500Y-1.7000
+X-6.2500Y-0.4500
 X-1.8000Y-2.8000
 X-3.6000Y-0.8000
 X5.2000Y-8.2000

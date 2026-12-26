@@ -32,7 +32,8 @@ export function PanelFrame() {
       </Fragment>
     })}
     {[[-1, 1], [1, 1], [-1, -1]].map(([sx, sy], i) => <Fragment key={i}><hole name={`TOOL${i + 1}`} diameter={2} pcbX={sx * (w / 2 - 2.5)} pcbY={sy * (h / 2 - 2.5)} /></Fragment>)}
-    {[[-1, 1], [1, 1], [1, -1]].map(([sx, sy], i) => <Fragment key={i}><fiducial name={`FID${i + 1}`} padDiameter={1} pcbX={sx * (w / 2 - 10)} pcbY={sy * (h / 2 - 2.5)} /></Fragment>)}
+    {/* JLCPCB wants fiducials at least 3.85 mm from the edge. */}
+    {[[-1, 1], [1, 1], [1, -1]].map(([sx, sy], i) => <Fragment key={i}><fiducial name={`FID${i + 1}`} padDiameter={1} pcbX={sx * (w / 2 - 10)} pcbY={sy * (h / 2 - 3.85)} /></Fragment>)}
     {/* Printing only. The resetter had no logo and the motor driver had no name. */}
     {modules.map(({ name, tag, x, y }) => <Fragment key={tag}>
       {name === 'resetter-v3' && <SilkLogo side="bottom" x={x - 10.4} y={y - 12} size={5} />}

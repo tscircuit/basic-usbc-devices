@@ -48,6 +48,8 @@ EXTRA = {
  'baton': LOW_SIDE + [('Q1.3', 'J2.9'), ('R5.2', 'J2.8')],
  'speck': [('Q1.1', 'U1.4'), ('Q1.2', 'J1.13'), ('Q1.3', 'Q2.1'), ('R6.2', 'Q2.1'), ('R6.1', 'J1.15'), ('Q2.2', 'J1.15'), ('Q2.3', 'R5.1'), ('R5.2', 'J2.5')],
 }
+# Back pads for the Dock programmer: D-, D+, 5 V, ground, IO and CK. The debug pins depend on the chip.
+DOCK = [('J4.1', 'J1.7'), ('J4.2', 'J1.8'), ('J4.3', 'J1.15'), ('J4.4', 'J1.13')]
 # Folded cable: x0, y0, x1, y1 in mm from the middle of the USB mouth.
 CABLE_AREA = {'ticker': (-7.4, 1.3, 8.1, 11.3), 'tile': (-6.3, 3.65, 6.3, 20.8), 'baton': (-4.3, 1.3, 4.3, 13.2), 'speck': (-5.6, 3.7, 5.6, 12.1)}
 folder = sys.argv[1] if len(sys.argv) > 1 else 'output'; bad = 0
@@ -96,7 +98,7 @@ for k in CABLE:
     for a, i in enumerate(items):
         if i[0] == 'pad' and i[1]: groups.setdefault(f(a), set()).add(i[1])
     where = {n: g for g, ns in groups.items() for n in ns}
-    want = COMMON + CHIP[k in HS] + EXTRA[k]; n = len(CABLE[k]); lone = []
+    want = COMMON + CHIP[k in HS] + EXTRA[k] + (DOCK if k in SOCKET else []); n = len(CABLE[k]); lone = []
     for i, name in enumerate(CABLE[k]):
         pin = f'J2.{n-i if k in SOCKET else i+1}'
         if name == 'NC':
@@ -106,6 +108,9 @@ for k in CABLE:
         if target: want = want + [(pin, target)]
     for a, b in want:
         if where.get(a) != where.get(b): print('  OPEN', a, b); bad += 1
+    if k in SOCKET:
+        for a, b in (('J4.5', 'U1.19' if k in HS else 'U1.14'), ('J4.6', 'U1.22' if k in HS else 'U1.16')):
+            if where.get(a) != where.get(b): print('  OPEN', a, b); bad += 1
     # Separate rails must stay separate.
     rails = {'GND': 'J1.13', 'VBUS': 'J1.15', '3V1': 'U2.5', 'D-': 'J1.7', 'D+': 'J1.8', 'CC1': 'J1.6', 'CC2': 'J1.12', **{f'U1.{p}': f'U1.{p}' for p in (set(range(1, 29)) - {6, 20, 21, 27, 28} if k in HS else set(range(2, 21)) - {17, 18})}}
     if k == 'marquee': rails.update(VSW='Q2.3', GATE='Q2.1', PULL='Q1.3', VCC='D2.2', SW='U3.1', FB='U3.3', IREF='R6.1', VCOMH='C6.1')
