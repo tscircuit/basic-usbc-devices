@@ -10,7 +10,7 @@ const circuit = new Circuit(); circuit.add(<PanelFrame />); await circuit.render
 const rendered = circuit.getCircuitJson() as any[]
 // Wires to the boards end on copper that is not here yet. verify-programmer.py follows them after the boards are added.
 const onBoard = (q?: { x: number, y: number }) => !!q && modules.some(m => Math.abs(q.x - m.x) < m.w / 2 && Math.abs(q.y - m.y) < m.h / 2)
-const expected = (e: any) => /not_connected|missing/.test(e.type) && /LINK_|net \[([A-F]_|VT|GND)/.test(e.message) || /(disconnected|dangling) endpoint/.test(e.message) && onBoard(e.center)
+const expected = (e: any) => /not_connected|missing/.test(e.type) && /LINK_|net \[([A-G]_|VT|GND)/.test(e.message) || /(disconnected|dangling) endpoint/.test(e.message) && onBoard(e.center)
 const errors = rendered.filter(e => e.type.endsWith('_error') && !expected(e)); if (errors.length) throw new Error(JSON.stringify(errors.slice(0, 5).map(e => e.message)))
 // The stand-in pads leave. The real back pads of the boards take over their connections.
 const standIns = new Set(rendered.filter(e => e.type === 'source_component' && e.name.startsWith('LINK_')).map(e => e.source_component_id))

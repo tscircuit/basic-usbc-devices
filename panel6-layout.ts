@@ -1,7 +1,7 @@
 /**
- * Two PD resetters, the DC motor driver and three screen boards.
- * The programmer is a board of its own, wired to the other six through the tabs.
- * Only screens with a plug-in cable are here: Slate, Marquee and Ticker.
+ * Two PD resetters, the DC motor driver and four screen boards.
+ * The programmer is a board of its own, wired to the other seven through the tabs.
+ * Slate, Marquee and Ticker take screens with a plug-in cable. Baton is for testing: its screen is soldered on by hand.
  * Five panels give 10 resetters and 5 of each other board.
  * The resetter needs four layers and 0.8 mm, so the whole panel uses both.
  */
@@ -17,5 +17,6 @@ export const modules: Module[] = [
   { name: 'display-slate', tag: 'D', x: 2.2, y: -7.2, w: 16.6, h: 32.6, left: [-6.7, 8.8], right: [-8, 9.6], bottom: [-6.6, 6.6], wired: 'bottom' },
   { name: 'display-marquee', tag: 'E', x: 29.1, y: 0.7, w: 31.6, h: 16.8, left: [1.7], right: [-5.8, 1.7], wired: 'right' },
   { name: 'display-ticker', tag: 'F', x: 25, y: -19.2, w: 23.4, h: 17.4, left: [4], right: [-3, 4.5], wired: 'right' },
+  { name: 'display-baton-side', tag: 'G', x: 24.6, y: -36.2, w: 22.6, h: 11, left: [0], right: [], bottom: [-7, 7], wired: 'left' },
   { name: 'programmer', tag: 'P', x: -29.5, y: -32.9, w: 41, h: 18.4, left: [], right: [-6, -0.6, 4.8], bottom: [6], wired: 'right', flush: true },
 ]

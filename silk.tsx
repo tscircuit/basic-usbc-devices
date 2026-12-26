@@ -25,12 +25,14 @@ export function textStrokes(text: string, x: number, y: number, size: number, si
   return strokes
 }
 
-export const SilkText = ({ text, x, y, size, side = 'top' }: { text: string, x: number, y: number, size: number, side?: Side }) =>
-  <>{textStrokes(text, x, y, size, side).map((route, i) => <Fragment key={i}><silkscreenpath layer={side} strokeWidth={silkStroke} route={route} /></Fragment>)}</>
+/** `turned` turns the print a quarter to the left, around the board centre. */
+export const SilkText = ({ text, x, y, size, side = 'top', turned = false }: { text: string, x: number, y: number, size: number, side?: Side, turned?: boolean }) =>
+  <>{textStrokes(text, x, y, size, side).map((route, i) => <Fragment key={i}><silkscreenpath layer={side} strokeWidth={silkStroke} route={turned ? route.map(q => ({ x: -q.y, y: q.x })) : route} /></Fragment>)}</>
 
 /** The official tscircuit logo from branding/, as one printed shape. */
-export const SilkLogo = ({ x, y, size, side = 'top' }: { x: number, y: number, size: number, side?: Side }) => {
-  const d = (logo as number[][][][]).flat().map(ring => 'M' + ring.map(([px, py]) => `${((side === 'bottom' ? -px : px) * 153 + 76.5).toFixed(2)} ${(76.5 - py * 153).toFixed(2)}`).join('L') + 'Z').join('')
+export const SilkLogo = ({ x, y, size, side = 'top', turned = false }: { x: number, y: number, size: number, side?: Side, turned?: boolean }) => {
+  const spin = ([px, py]: number[]) => turned ? [-py, px] : [px, py]
+  const d = (logo as number[][][][]).flat().map(ring => 'M' + ring.map(([px, py]) => spin([side === 'bottom' ? -px : px, py])).map(([px, py]) => `${(px * 153 + 76.5).toFixed(2)} ${(76.5 - py * 153).toFixed(2)}`).join('L') + 'Z').join('')
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 153 153"><path fill="black" fill-rule="evenodd" d="${d}"/></svg>`
-  return <silkscreengraphic layer={side} pcbX={x} pcbY={y} width={size} height={size} imageUrl={`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`} />
+  return <silkscreengraphic layer={side} pcbX={spin([x, y])[0]} pcbY={spin([x, y])[1]} width={size} height={size} imageUrl={`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`} />
 }

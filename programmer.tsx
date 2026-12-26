@@ -6,21 +6,21 @@ import { Chip, Fet, Pads, Small, model } from './mini-displays'
 import { savedRoutes } from './mini-routes'
 
 /**
- * Programmer for the six boards of USB-C panel 6. It is a board of its own on that panel.
+ * Programmer for the seven other boards of USB-C panel 6. It is a board of its own on that panel.
  *
- * One USB-C cable connects the computer to all six boards while they are still
+ * One USB-C cable connects the computer to the boards while they are still
  * on the panel: copper runs from this board through the break-off tabs to every
- * other board. Two USB hubs give every board its own USB line. A CH32X035
- * programs Marquee, Slate and Ticker over their debug pins.
+ * other board. Two USB hubs give every board but Baton its own USB line. A CH32X035
+ * programs Marquee, Slate, Ticker and Baton over their debug pins.
  */
 export const programmerSize = { width: 41, height: 18.4 }
 /** Bare pads on the back, one row for each board. The same lines leave through the tabs on the panel. */
 const rows: [label: string, nets: string[]][] = [
   ['SLATE', ['D_DM', 'D_DP', 'D_DIO', 'D_CLK']], ['TICKER', ['F_DM', 'F_DP', 'F_DIO', 'F_CLK']], ['MARQUEE', ['E_DM', 'E_DP', 'E_DIO', 'E_CLK']],
-  ['RESET B', ['B_DM', 'B_DP']], ['RESET A', ['A_DM', 'A_DP']], ['MOTOR', ['C_DM', 'C_DP']],
+  ['RESET B', ['B_DM', 'B_DP']], ['RESET A', ['A_DM', 'A_DP']], ['MOTOR', ['C_DM', 'C_DP']], ['BATON', ['', '', 'G_DIO', 'G_CLK']],
 ]
 export const outPads: { net: string, x: number, y: number }[] = [
-  ...rows.flatMap(([, nets], i) => nets.map((net, k) => ({ net, x: 8.6 + k * 2.1, y: 5.4 - i * 2.1 }))),
+  ...rows.flatMap(([, nets], i) => nets.map((net, k) => ({ net, x: 8.6 + k * 2.1, y: 5.4 - i * 2.1 }))).filter(p => p.net),
   { net: 'VT2', x: 12.8, y: -3 }, { net: 'VT1', x: 14.9, y: -3 }, { net: 'GND', x: 12.8, y: -5.1 },
 ]
 
@@ -64,7 +64,7 @@ const Hub = ({ name }: { name: string }) => <chip name={name} {...place(name)} s
 const Crystal = ({ name }: { name: string }) => <crystal name={name} {...place(name)} frequency="12MHz" loadCapacitance="20pF" pinVariant="four_pin" manufacturerPartNumber="X322512MSB4SI" supplierPartNumbers={{ jlcpcb: ['C9002'] }} cadModel={model('C9002', '02485e56ba8d4732a26526d2983fc729')}
   footprint={<Pads court={[3.8, 3.1]} pads={[[1, -1.1, -0.85, 1.4, 1.2], [2, 1.1, -0.85, 1.4, 1.2], [3, 1.1, 0.85, 1.4, 1.2], [4, -1.1, 0.85, 1.4, 1.2]]} />} />
 
-/** Picks which screen board gets the debug pins: S1 S0 = 00 Slate, 01 Marquee, 10 Ticker. */
+/** Picks which screen board gets the debug pins: S1 S0 = 00 Slate, 01 Marquee, 10 Ticker, 11 Baton. */
 const muxPins = ['IO0', 'IO2', 'IO_COM', 'IO3', 'IO1', 'E_N', 'VEE', 'GND', 'S1', 'S0', 'CK3', 'CK0', 'CK_COM', 'CK1', 'CK2', 'VCC']
 
 export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { autorouter?: any }) {
@@ -84,7 +84,7 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
   for (const [net, p] of Object.entries(mcu)) add(net, ...pin('U3', p))
   add(V, ...pin('U3', 1), ...pin('U4', 16), ...pin('U5', 5)); add(G, ...pin('U3', 21), ...pin('U4', 6, 7, 8), ...pin('U5', 2)); add('VBUS', ...pin('U5', 1, 3))
   add('SWDIO', ...pin('U4', 3)); add('SWCLK', ...pin('U4', 13)); add('S1', ...pin('U4', 9)); add('S0', ...pin('U4', 10))
-  add('D_DIO', ...pin('U4', 1)); add('E_DIO', ...pin('U4', 5)); add('F_DIO', ...pin('U4', 2)); add('D_CLK', ...pin('U4', 12)); add('E_CLK', ...pin('U4', 14)); add('F_CLK', ...pin('U4', 15))
+  add('D_DIO', ...pin('U4', 1)); add('E_DIO', ...pin('U4', 5)); add('F_DIO', ...pin('U4', 2)); add('D_CLK', ...pin('U4', 12)); add('E_CLK', ...pin('U4', 14)); add('F_CLK', ...pin('U4', 15)); add('G_DIO', ...pin('U4', 4)); add('G_CLK', ...pin('U4', 11))
   // Two switches for the power of the boards. Both are on by default, so every board shows up even before U3 has firmware.
   for (const [p, n, i] of [['Q1', 'Q3', 1], ['Q2', 'Q4', 2]] as const) { add(`GATE${i}`, ...pin(p, 1), ...pin(n, 3)); add('VBUS', ...pin(p, 2)); add(`VT${i}`, ...pin(p, 3)); add(`EN${i}`, ...pin(n, 1)); add(G, ...pin(n, 2)) }
   add('BOOT', ...pin('SW1', 1)); add('P_DP', ...pin('SW1', 2)); add('LIT', ...pin('LED1', 1)); add('LAMP', ...pin('LED1', 2))
@@ -114,7 +114,7 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
       <Chip name="D1" at={place('D1')} internal={[['pin1', 'pin6'], ['pin3', 'pin4']]} />
       <Hub name="U1" /><Hub name="U2" /><Crystal name="Y1" /><Crystal name="Y2" />
       <Chip name="U3" chip="U1" at={place('U3')} noConnect={Array.from({ length: 21 }, (_, i) => i + 1).filter(p => !used.has(p)).map(p => `pin${p}`)} width={3} height={5} />
-      <chip name="U4" {...place('U4')} schWidth={2.4} schHeight={3.6} manufacturerPartNumber="74HC4052PW,118" supplierPartNumbers={{ jlcpcb: ['C5646'] }} cadModel={model('C5646', '534f03d8fe164fbab551f91e5a792e30', 90)} noConnect={['pin4', 'pin11']}
+      <chip name="U4" {...place('U4')} schWidth={2.4} schHeight={3.6} manufacturerPartNumber="74HC4052PW,118" supplierPartNumbers={{ jlcpcb: ['C5646'] }} cadModel={model('C5646', '534f03d8fe164fbab551f91e5a792e30', 90)}
         pinLabels={Object.fromEntries(muxPins.map((n, i) => [`pin${i + 1}`, [n]])) as any} pinAttributes={{ pin16: { requiresPower: true }, pin8: { requiresGround: true } } as any}
         footprint={<Pads court={[5.4, 7.6]} pads={muxPins.map((_, i) => [i + 1, i < 8 ? -2.275 + i * 0.65 : 2.275 - (i - 8) * 0.65, i < 8 ? -2.87 : 2.87, 0.36, 1.5]) as any} />} />
       <Chip name="U5" chip="U2" at={place('U5')} noConnect={['pin4']} />

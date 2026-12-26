@@ -3,16 +3,17 @@ import saved from './mini-routes.json'
 const layers = ['top', 'inner1', 'inner2', 'bottom']
 /**
  * Replays the saved traces in mini-routes.json, so every build gives the same board.
+ * `turned` gives the copper of a board that lies on its left side.
  * Each row is [net, width, [layer, x, y, layer, x, y, ...]]. A layer change is a via.
  */
-export const savedRoutes = (id: string) => ({
+export const savedRoutes = (id: string, turned = false) => ({
   local: true, groupMode: 'subcircuit',
   algorithmFn: async (problem: any) => {
     const { minX, maxX, minY, maxY } = problem.bounds, cx = (minX + maxX) / 2, cy = (minY + maxY) / 2
     const traces = ((saved as any)[id] as [string, number, number[]][]).map(([connection_name, width, p], n) => {
       const route: any[] = []
       for (let i = 0; i < p.length; i += 3) {
-        const layer = layers[p[i]], x = p[i + 1] + cx, y = p[i + 2] + cy, before = i && layers[p[i - 3]]
+        const layer = layers[p[i]], x = (turned ? -p[i + 2] : p[i + 1]) + cx, y = (turned ? p[i + 1] : p[i + 2]) + cy, before = i && layers[p[i - 3]]
         if (before && before !== layer) route.push({ route_type: 'via', x, y, from_layer: before, to_layer: layer, via_diameter: 0.45, via_hole_diameter: 0.3 })
         route.push({ route_type: 'wire', x, y, width, layer })
       }

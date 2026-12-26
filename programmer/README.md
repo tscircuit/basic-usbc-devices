@@ -1,12 +1,12 @@
 # Programmer
 
-A board of its own on USB-C panel 6. It programs the other six boards while they are still on the panel.
+A board of its own on USB-C panel 6. It programs the other boards while they are still on the panel.
 
 ![Programmer](../output/programmer-3d.png)
 
 41 x 18.4 mm, 4 layers, 0.8 mm, parts on one side, two M2 holes. It snaps off like the other boards.
 
-On the panel, copper runs from this board through the break-off tabs to every other board. Plug one USB-C cable into it, at the left edge of the panel, and the computer reaches all six boards. When a board is snapped off, its wires break at the tab and it works on its own.
+On the panel, copper runs from this board through the break-off tabs to every other board. Plug one USB-C cable into it, at the left edge of the panel, and the computer reaches all of them. When a board is snapped off, its wires break at the tab and it works on its own.
 
 ![Panel 6](../output/panel6-3d.png)
 
@@ -14,8 +14,8 @@ Snap the programmer off last. After that, its lines are still on the bare pads o
 
 ## How it works
 
-- Two CH334F hubs give every board its own USB line to the computer.
-- A CH32X035 (U3) is the programmer. It reaches the debug pins of Slate, Marquee and Ticker through a switch chip (U4).
+- Two CH334F hubs give every board but Baton its own USB line to the computer.
+- A CH32X035 (U3) is the programmer. It reaches the debug pins of Slate, Marquee, Ticker and Baton through a switch chip (U4).
 - Two power switches turn the boards off and on from U3. They are on by default.
 
 | Board | USB | Programmer | Shows on the computer |
@@ -26,6 +26,7 @@ Snap the programmer off last. After that, its lines are still on the bare pads o
 | Slate (CH32V305) | hub 2, port 1 | U4 channel 0 | after its first flash through U3 |
 | Ticker (CH32V305) | hub 2, port 2 | U4 channel 2 | after its first flash through U3 |
 | Marquee (CH32X035) | hub 2, port 3 | U4 channel 1 | after its first flash through U3 |
+| Baton (CH32V305) | none, all hub ports are in use | U4 channel 3 | not through this cable. It can be flashed here, and shows up with a cable in its own USB-C socket after it is snapped off |
 | Resetter B (CH552T) | hub 2, port 4 | not needed | new chip: as a CH55x loader. After flashing: as the resetter |
 
 Hub 2 is on port 4 of hub 1.
@@ -35,14 +36,14 @@ Hub 2 is on port 4 of hub 1.
 1. Plug the cable into the panel only. Do not plug other cables into the boards while they are on the panel.
 2. Flash U3: hold BOOT, plug in the panel, and use `wchisp` with the WCH-Link build of [ch32-tapioca-probe](https://github.com/pierrejay/ch32-tapioca-probe). The pins of U3 match that project.
 3. Resetters and motor driver: use a CH55x USB loader tool with the HEX files in this repository.
-4. Slate, Marquee and Ticker: use `minichlink -C linke`. The project above talks to Slate only. To reach the others it must also set the board-select pins.
+4. Slate, Marquee, Ticker and Baton: use `minichlink -C linke`. The project above talks to Slate only. To reach the others it must also set the board-select pins.
 5. Snap the boards off.
 
 | U3 pin | Use |
 |---|---|
-| PA0, PA1 | board select: 0 0 Slate, 1 0 Marquee, 0 1 Ticker |
+| PA0, PA1 | board select: 0 0 Slate, 1 0 Marquee, 0 1 Ticker, 1 1 Baton |
 | PA2 | LED1, lit when low |
-| PA3 | power for the three screen boards, on when high or free |
+| PA3 | power for the four screen boards, on when high or free |
 | PA6 | power for the resetters and the motor driver, on when high or free |
 | PA5 | high while that power comes back: flashed CH552T boards start their loader again. Leave free otherwise |
 | PC18, PC19 | debug clock and data |
@@ -51,12 +52,12 @@ Hub 2 is on port 4 of hub 1.
 ## Limits
 
 - Not tested on hardware.
-- The board-select firmware is not written yet, and Slate, Marquee and Ticker have no firmware yet.
+- The board-select firmware is not written yet, and Slate, Marquee, Ticker and Baton have no firmware yet.
 - The programmer project lists CH32X035, CH32V203 and CH32V307 as supported. CH32V305 is not on its list.
 - JLCPCB does not say if wires through the frame and the tabs are allowed. Ask before ordering. The tabs with wires have no holes next to the wires, as its mouse bite guide asks.
 
 ## Checks
 
-`python3 verify-programmer.py` follows all 30 wires from the programmer through the tabs to the chip pins, and checks all nets of the seven boards, on the panel and alone.
+`python3 verify-programmer.py` follows all 34 wires from the programmer through the tabs to the chip pins, and checks all nets of the eight boards, on the panel and alone.
 
 The copper is saved in `mini-routes.json`: `programmer` for this board and `panel6` for the wires between the boards.

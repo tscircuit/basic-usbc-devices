@@ -12,7 +12,7 @@ export const panelRules = { layers: 4, thickness: 0.8, isViaInPadAllowed: true, 
 const holes = (free: boolean) => free ? [-1.5, -0.75, 0.75, 1.5] : [-1.5, -0.75, 0, 0.75, 1.5]
 const neck = 2.3
 /** Ground on the free parts of the frame, under the wires. */
-const ground = [[-49.4, -45.3], [-5.8, -45.3], [-5.8, -26.9], [10, -26.9], [10, -31.3], [40.1, -31.3], [40.1, -11.1], [48.2, -11.1], [48.2, 49.4], [49.4, 49.4], [49.4, -49.4], [-49.4, -49.4]].map(([x, y]) => ({ x, y }))
+const ground = [[-49.4, -45.3], [-5.8, -45.3], [-5.8, -26.9], [10, -26.9], [10, -44.9], [40.1, -44.9], [40.1, -11.1], [48.2, -11.1], [48.2, 49.4], [49.4, 49.4], [49.4, -49.4], [-49.4, -49.4]].map(([x, y]) => ({ x, y }))
 /** The frame around the boards, with the wires from the programmer to the other boards. */
 export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?: any }) {
   const { width: w, height: h } = panelSize
@@ -47,9 +47,9 @@ export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?
     {/* Stand-ins for the back pads of the boards. The real boards replace them when the panel is put together. */}
     {modules.map(({ tag }, i) => <Fragment key={tag}><chip name={`LINK_${tag}`} doNotPlace pcbX={0} pcbY={0} schX={-15 + i * 5} schY={0} schWidth={2} schHeight={5}
       pinLabels={Object.fromEntries(links.filter(l => l.tag === tag).map((l, n) => [`pin${n + 1}`, [l.kind]])) as any}
-      footprint={<footprint>{links.filter(l => l.tag === tag).map((l, n) => <Fragment key={n}><smtpad layer="bottom" shape="circle" radius={tag === 'P' ? 0.6 : 0.7} pcbX={l.x} pcbY={l.y} portHints={[`pin${n + 1}`]} /></Fragment>)}</footprint>} /></Fragment>)}
+      footprint={<footprint>{links.filter(l => l.tag === tag).map((l, n) => <Fragment key={n}><smtpad layer={l.layer ?? 'bottom'} shape="circle" radius={l.radius ?? 0.7} pcbX={l.x} pcbY={l.y} portHints={[`pin${n + 1}`]} /></Fragment>)}</footprint>} /></Fragment>)}
     <Wiring nets={Object.fromEntries([...new Set(links.map(l => l.net))].map(net => [net, links.filter(l => l.net === net).map(l => `.LINK_${l.tag} > .pin${links.filter(q => q.tag === l.tag).indexOf(l) + 1}`)]))} />
-    <SilkText text="PLUG IN ONE USB-C CABLE ABOVE. IT REACHES ALL 6 BOARDS" x={-14} y={-47.4} size={1.3} />
+    <SilkText text="PLUG IN ONE USB-C CABLE ABOVE. IT REACHES THE OTHER 7 BOARDS" x={-12} y={-47.4} size={1.3} />
     <silkscreentext text="USB-C PANEL 6   4 LAYER   0.8 mm" pcbX={0} pcbY={h / 2 - 2.5} fontSize={1.6} />
   </board>
 }

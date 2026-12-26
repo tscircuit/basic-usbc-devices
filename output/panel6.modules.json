@@ -48,6 +48,14 @@
   "h": 17.4
  },
  {
+  "tag": "G",
+  "name": "display-baton-side",
+  "x": 24.6,
+  "y": -36.2,
+  "w": 22.6,
+  "h": 11
+ },
+ {
   "tag": "P",
   "name": "programmer",
   "x": -29.5,

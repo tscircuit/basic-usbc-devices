@@ -219,9 +219,9 @@ function Socket({ n, at, noConnect }: { n: number, at: Place, noConnect: string[
 }
 
 /** Pads for a solder tail, on the screen side. Soldered by hand after assembly. */
-function Tail({ mini, y }: { mini: Mini, y: number }) {
+function Tail({ mini, at }: { mini: Mini, at: Partial<Place> }) {
   const t = mini.tail!, n = mini.cable.length, dir = t.pin1 === 'left' ? 1 : -1, w = (n - 1) * t.pitch + 1.2
-  return <connector name="J2" doNotPlace pcbX={0} pcbY={y} schX={13} schY={4} pinLabels={Object.fromEntries(mini.cable.map((net, i) => [`pin${i + 1}`, [`${net ?? 'NC'}_${i + 1}`]])) as any}
+  return <connector name="J2" doNotPlace {...at} schX={13} schY={4} pinLabels={Object.fromEntries(mini.cable.map((net, i) => [`pin${i + 1}`, [`${net ?? 'NC'}_${i + 1}`]])) as any}
     noConnect={mini.cable.flatMap((net, i) => net ? [] : [`pin${i + 1}`]) as any}
     footprint={<footprint insertionDirection="from_above">
       {mini.cable.map((_, i) => <Fragment key={i}><smtpad layer="bottom" shape="rect" noSolderPaste portHints={[`pin${i + 1}`]} pcbX={dir * (i - (n - 1) / 2) * t.pitch} pcbY={0} width={t.width} height={t.length} /></Fragment>)}
@@ -253,7 +253,8 @@ function Screen({ mini, y, gap }: { mini: Mini, y: (v: number) => number, gap: n
   return <>{slab('SCREEN', width, height, thickness, -0.8 - gap - thickness / 2, [0.07, 0.07, 0.08])}{slab('SCREEN_AREA', width - 2, height - 4, 0.1, -0.85 - gap - thickness, [0.1, 0.4, 0.85])}</>
 }
 
-export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id) }: { mini: Mini, screenGap?: number, autorouter?: any }) {
+/** `turned` lays the board on its left side, with the USB socket to the right. The panel uses it where an upright board does not fit. */
+export function MiniDisplay({ mini, screenGap, turned = false, autorouter = savedRoutes(mini.id, turned) }: { mini: Mini, screenGap?: number, turned?: boolean, autorouter?: any }) {
   const bottom = 0.4, mid = (mini.top + bottom) / 2, y = (v: number) => v - mid
   const { oled, highSideBacklight: high, highSpeed: fast, socket, cable } = mini, light = mini.backlight ?? { value: '150', refs: ['R5'] }, n = cable.length, debug = fast || mini.service.debug
   // Drawing positions. A third value turns the part: 270 puts pin 1 on top.
@@ -265,7 +266,8 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
       R11: [3.2, -3.4, 270], Q1: [3, -5.2], R9: [1.4, -5.8, 270], C7: [5.4, -5.2, 270], U3: [7.9, -4.9], R7: [10.6, -4.2, 270], R8: [10.6, -6.2, 270], C6: [12, -5.2, 270], R6: [13.3, -5.2, 270],
     } : high ? { Q1: [6.4, -3.4], R4: [4.8, -4, 270], R6: [6.5, -1.3, 270], Q2: [8.6, -1.8], R5: [10.8, -1.8] } : { R5: [8, -0.9, 270], R7: [9.4, -0.9, 270], R8: [10.8, -0.9, 270], Q1: [7.9, -3.2], R4: [6.2, -3.9, 270] }) as Record<string, [number, number, number?]>,
   }
-  const at = (ref: string): Place => { const [x, v, r = 0] = mini.at[ref], [schX, schY, schRotation] = sch[ref]; return { pcbX: x, pcbY: y(v), pcbRotation: r, schX, schY, ...(schRotation ? { schRotation } : {}) } }
+  const put = (x: number, v: number, r = 0) => turned ? { pcbX: -v, pcbY: x, pcbRotation: r + 90 } : { pcbX: x, pcbY: v, pcbRotation: r }
+  const at = (ref: string): Place => { const [x, v, r = 0] = mini.at[ref], [schX, schY, schRotation] = sch[ref]; return { ...put(x, y(v), r), schX, schY, ...(schRotation ? { schRotation } : {}) } }
   const pin = (ref: string, ...p: number[]) => p.map(i => `.${ref} > .pin${i}`)
   const wires: Record<string, string[]> = {
     CC1: pin('J1', 6), CC2: pin('J1', 12), DM: [...pin('J1', 7, 9), ...pin('D1', 1, 6), ...pin('U1', fast ? 27 : 17)], DP: [...pin('J1', 8, 10), ...pin('D1', 3, 4), ...pin('U1', fast ? 28 : 18)],
@@ -289,7 +291,7 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
   const service: [string, string][] = fast ? [['IO', 'DIO'], ['CK', 'CLK'], ['3V', V], ['G', G]] : [['BT', 'BOOT'], ['D+', 'DP'], ['G', G], ...(debug ? [['IO', 'DIO'], ['CK', 'CLK'], ['3V', V]] as [string, string][] : [])]
   const spot = (i: number) => ({ x: mini.service.x + (i % mini.service.perRow) * mini.service.dx, y: y(mini.service.y + Math.floor(i / mini.service.perRow) * mini.service.dy) })
   const [drill, clear] = mini.screw === 'M1.6' ? [1.8, 1.2] : [2.2, 1.4]
-  return <board name={mini.id} width={mini.width} height={mini.top - bottom} layers={4} thickness={0.8} fabricatorPreset="jlcpcb_standard"
+  return <board name={mini.id} width={turned ? mini.top - bottom : mini.width} height={turned ? mini.width : mini.top - bottom} layers={4} thickness={0.8} fabricatorPreset="jlcpcb_standard"
     minTraceWidth={0.13} minTraceToPadEdgeClearance={0.1} minPadEdgeToPadEdgeClearance={0.13} minViaEdgeToPadEdgeClearance={0.1} minViaHoleDiameter={0.3} minViaPadDiameter={0.45} minViaHoleEdgeToViaHoleEdgeClearance={0.25} minBoardEdgeClearance={0.25} isViaInPadAllowed
     pcbStyle={{ viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }} autorouter={autorouter} schMaxTraceDistance={3} schLayout={{ layoutMode: 'none' }} schStyle={{ defaultPassiveSize: 'xs' }}
     pcbSx={{ '& footprint silkscreentext': hidden, '& capacitor silkscreentext': hidden, '& resistor silkscreentext': hidden, '& testpoint silkscreentext': hidden } as any}>
@@ -297,11 +299,11 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
       <copperpour name="GROUND_PLANE" layer="inner1" connectsTo="net.GND" clearance={0.2} boardEdgeMargin={0.4} />
       <copperpour name="GROUND" layer="bottom" connectsTo="net.GND" clearance={0.2} boardEdgeMargin={0.4} />
       {[...new Set([...Object.keys(wires), ...(fast ? [] : ['BOOT']), ...(oled ? ['IREF', 'VCOMH'] : ['LEDA']), ...(high ? ['LED5'] : [])])].map(net => <Fragment key={net}><net name={net} isGroundNet={net === G || undefined} isPowerNet={power.includes(net) || undefined} /></Fragment>)}
-      {mini.holes.map(([x, v], i) => <Fragment key={i}><hole name={`H${i + 1}`} diameter={drill} pcbX={x} pcbY={y(v)} /><keepout shape="circle" radius={clear} pcbX={x} pcbY={y(v)} layers={['top', 'inner1', 'inner2', 'bottom']} /></Fragment>)}
+      {mini.holes.map(([x, v], i) => <Fragment key={i}><hole name={`H${i + 1}`} diameter={drill} pcbX={put(x, y(v)).pcbX} pcbY={put(x, y(v)).pcbY} /><keepout shape="circle" radius={clear} pcbX={put(x, y(v)).pcbX} pcbY={put(x, y(v)).pcbY} layers={['top', 'inner1', 'inner2', 'bottom']} /></Fragment>)}
       <schematictext text="USB-C  /  5 V to 3.1 V" schX={-9.5} schY={8} fontSize={0.4} />
       <schematictext text={fast ? 'CH32V305GBU6  /  USB High Speed' : 'CH32X035F8U6'} schX={-1.6} schY={8} fontSize={0.4} />
       <schematictext text={`${mini.part}  /  ${mini.controller}`} schX={8} schY={8} fontSize={0.35} />
-      <TYPE_C_31_M_12 name="J1" allowOffBoard pcbX={0} pcbY={y(5.39)} schX={-11} schY={5} noConnect={['pin5', 'pin11']}
+      <TYPE_C_31_M_12 name="J1" allowOffBoard {...put(0, y(5.39))} schX={-11} schY={5} noConnect={['pin5', 'pin11']}
         pinAttributes={{ pin13: { requiresGround: true }, pin14: { requiresGround: true }, pin15: { providesPower: true, providesVoltage: 5 }, pin16: { providesPower: true, providesVoltage: 5 } }} />
       <Chip name="D1" at={at('D1')} internal={[['pin1', 'pin6'], ['pin3', 'pin4']]} /><Chip name="U2" at={at('U2')} noConnect={['pin4']} />
       <Chip name="U1" chip={fast ? 'U1HS' : 'U1'} at={at('U1')} noConnect={spare} width={3} height={fast ? 6 : 5} />
@@ -326,22 +328,22 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
         <Fet name="Q2" p at={at('Q2')} /><Fet name="Q1" at={at('Q1')} />
         {small('R10', '100k', 'VBUS', 'GATE')}{small('R11', '10k', 'GATE', 'PULL')}{small('C8', '100nF', 'VBUS', 'GATE')}{small('C9', '1uF', 'VSW')}{small('R12', '10k', 'VCC')}
       </> : <>
-        {socket ? <Socket n={n} at={at('J2')} noConnect={open} /> : <Tail mini={mini} y={y(mini.tail!.y)} />}
-        {!socket && <SilkText text="1" side="bottom" x={(mini.tail!.pin1 === 'left' ? -1 : 1) * ((n - 1) * mini.tail!.pitch + (mini.tail!.markBeside ? 1.2 : 0.9)) / 2} y={y(mini.tail!.y) + (mini.tail!.markBeside ? 0 : mini.tail!.length / 2 + 0.6)} size={1} />}
+        {socket ? <Socket n={n} at={at('J2')} noConnect={open} /> : <Tail mini={mini} at={put(0, y(mini.tail!.y))} />}
+        {!socket && <SilkText turned={turned} text="1" side="bottom" x={(mini.tail!.pin1 === 'left' ? -1 : 1) * ((n - 1) * mini.tail!.pitch + (mini.tail!.markBeside ? 1.2 : 0.9)) / 2} y={y(mini.tail!.y) + (mini.tail!.markBeside ? 0 : mini.tail!.length / 2 + 0.6)} size={1} />}
         {/* 150 ohm from 5 V gives about 13 mA at Vf 3.0 V, and at most 18 mA at 5.5 V and Vf 2.8 V. The LED limit is 20 mA.
             Slate: 50 ohm, about 38 mA. Ticker: 27 ohm, about 73 mA, for a backlight rated 100 mA. */}
         {light.refs.map(ref => small(ref, light.value, high ? 'LED5' : 'VBUS', 'LEDA'))}{small('R4', '10k', 'BL')}<Fet name="Q1" at={at('Q1')} />
         {high && <><Fet name="Q2" p at={at('Q2')} connections={{ pin1: 'net.GATE', pin2: 'net.VBUS', pin3: 'net.LED5' }} />{small('R6', '10k', 'VBUS', 'GATE')}</>}
       </>}
       {/* Bare programming pads on the parts side, so they can still be reached with the screen in place. */}
-      <connector name="J3" doNotPlace pcbX={0} pcbY={0} schX={-9.7} schY={-5} pinLabels={Object.fromEntries(service.map(([label], i) => [`pin${i + 1}`, [label.replace('+', 'P')]])) as any}
+      <connector name="J3" doNotPlace {...put(0, 0)} schX={-9.7} schY={-5} pinLabels={Object.fromEntries(service.map(([label], i) => [`pin${i + 1}`, [label.replace('+', 'P')]])) as any}
         connections={Object.fromEntries(service.map(([, net], i) => [`pin${i + 1}`, `net.${net}`])) as any}
         footprint={<footprint insertionDirection="from_above">
           {service.map((_, i) => <Fragment key={i}><smtpad shape="circle" radius={0.5} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={spot(i).x} pcbY={spot(i).y} /></Fragment>)}
         </footprint>} />
       {mini.backPads && <BackPads y={y} />}
-      {service.map(([label], i) => <Fragment key={label}><SilkText text={label} x={spot(i).x} y={spot(i).y + 0.93} size={0.85} /></Fragment>)}
-      {mini.art.map(([text, side, x, v, size], i) => <Fragment key={i}>{text ? <SilkText text={text} side={side} x={x} y={v} size={size} /> : <SilkLogo side={side} x={x} y={v} size={size} />}</Fragment>)}
+      {service.map(([label], i) => <Fragment key={label}><SilkText turned={turned} text={label} x={spot(i).x} y={spot(i).y + 0.93} size={0.85} /></Fragment>)}
+      {mini.art.map(([text, side, x, v, size], i) => <Fragment key={i}>{text ? <SilkText turned={turned} text={text} side={side} x={x} y={v} size={size} /> : <SilkLogo turned={turned} side={side} x={x} y={v} size={size} />}</Fragment>)}
       <Wiring nets={wires} />
       {screenGap !== undefined && <Screen mini={mini} y={y} gap={screenGap} />}
     </schematicsheet>
