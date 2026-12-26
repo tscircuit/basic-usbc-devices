@@ -1,3 +1,4 @@
+import { SilkLogo, SilkText } from './silk'
 import { Fragment } from 'react'
 /**
  * Two PD resetters, the DC motor driver and the four small screen boards.
@@ -35,6 +36,11 @@ export function PanelFrame() {
     })}
     {[[-1, 1], [1, 1], [-1, -1]].map(([sx, sy], i) => <Fragment key={i}><hole name={`TOOL${i + 1}`} diameter={2} pcbX={sx * (w / 2 - 2.5)} pcbY={sy * (h / 2 - 2.5)} /></Fragment>)}
     {[[-1, 1], [1, 1], [1, -1]].map(([sx, sy], i) => <Fragment key={i}><fiducial name={`FID${i + 1}`} padDiameter={1} pcbX={sx * (w / 2 - 10)} pcbY={sy * (h / 2 - 2.5)} /></Fragment>)}
+    {/* Printing only. The resetter had no logo and the motor driver had no name. */}
+    {modules.map(({ name, tag, x, y }) => <Fragment key={tag}>
+      {name === 'resetter-v3' && <SilkLogo side="bottom" x={x - 10.4} y={y - 12} size={5} />}
+      {name === 'motor' && <><SilkText text="DC MOTOR DRIVER" x={x - 11.6} y={y + 8.1} size={1} /><SilkText text="DC MOTOR DRIVER" side="bottom" x={x + 1.5} y={y - 9.5} size={1.9} /></>}
+    </Fragment>)}
     <silkscreentext text="USB-C PANEL 6   4 LAYER   0.8 mm" pcbX={0} pcbY={h / 2 - 2.5} fontSize={1.6} />
   </board>
 }

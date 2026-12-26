@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { TYPE_C_31_M_12 } from './imports/C165948'
 import { Wiring } from './common'
 import { savedRoutes } from './mini-routes'
+import { SilkLogo, SilkText } from './silk'
 
 /**
  * USB-C boards for the four small BuyDisplay screens in order 100104548.
@@ -23,14 +24,14 @@ export interface Mini {
   /** Net on each cable pin, pin 1 first. */
   cable: (string | null)[]
   /** Solder tail: pad pitch, pad size, centre y, and side of pin 1. */
-  tail?: { pitch: number, width: number, length: number, y: number, pin1: 'left' | 'right' }
+  tail?: { pitch: number, width: number, length: number, y: number, pin1: 'left' | 'right', /** Print the 1 beside pad 1, not above it. */ markBeside?: boolean }
   /** CH32X035 pin for each screen signal. */
   mcu: Record<string, number>
   at: Record<string, Spot>
   highSideBacklight?: boolean, oled?: boolean
   service: { y: number, pitch: number }
-  /** Height of the board name on the screen side. */
-  label: number
+  /** Printing: [text, or null for the tscircuit logo, side, x, y, size], from the board centre. */
+  art: [text: string | null, side: 'top' | 'bottom', x: number, y: number, size: number][]
 }
 const G = 'GND', V = 'V3'
 const spi = { BL: 4, RST: 5, CS: 6, SCK: 7, DC: 8, SDA: 9 }
@@ -50,24 +51,30 @@ export const minis: Record<'marquee' | 'tile' | 'baton' | 'speck', Mini> = {
     at: {
       J2: [0, 11.5, 180], U1: [-9.6, 5.9, 180], D1: [-6.45, 7.1], U2: [-7.4, 2.05], C1: [-10.6, 2.9], R1: [-10.6, 1.7], C3: [-6.7, 4.2], C2: [-12.7, 2.9], R2: [-12.7, 1.7], R3: [-12.9, 4.4], C4: [-12.9, 5.6],
       U3: [7.6, 6.3], L1: [7.3, 2.5], D2: [11.3, 1.5], C5: [11.6, 3.5], C6: [11.5, 5.3], R7: [10.7, 6.8], R8: [12.8, 6.8], C7: [11, 8.1], R6: [10.6, 10.2], R9: [12.9, 8.1],
-    }, oled: true, service: { y: 8.6, pitch: 1.9 }, label: 4.5,
+    }, oled: true, service: { y: 8.6, pitch: 1.9 }, art: [
+      [null, 'top', -12, 2.8, 3.6], ['MARQUEE', 'top', 8.5, 7.6, 1.3], [null, 'bottom', 9.5, 1, 5], ['MARQUEE', 'bottom', 9.3, -5.1, 1.7], ['ER-OLED015-2W', 'bottom', 3.8, -3.7, 1.2],
+    ],
   },
   tile: {
     id: 'tile', title: '0.85 inch 128 x 128', part: 'ER-TFT0.85-1', controller: 'GC9107, 4-wire SPI', width: 17, top: 14,
     screen: { width: 17.58, height: 20.82, thickness: 1.46, bottom: 0 }, holes: [[-6.75, 3.4], [6.75, 3.4]],
     cable: [G, 'LEDK', 'LEDA', V, G, G, 'DC', 'CS', 'SCK', 'SDA', 'RST', G],
     // The pads sit between the two rows of USB shell tabs.
-    tail: { pitch: 0.7, width: 0.4, length: 1.9, y: 4.65, pin1: 'right' }, mcu: spi,
+    tail: { pitch: 0.7, width: 0.4, length: 1.9, y: 4.65, pin1: 'right', markBeside: true }, mcu: spi,
     at: {
       D1: [1.9, 9.8], U1: [-2.2, 10.85, 180], C3: [0.35, 10, 90], R1: [-6.8, 6.4], R2: [6.8, 6.4], C1: [6.8, 7.7], U2: [6.4, 10.8, 180], C2: [2.2, 12.1], R3: [-6.8, 7.7],
       Q1: [-5.4, 9.7, 180], R4: [-7.3, 9.9, 90], R5: [-5.3, 12.1], C4: [-7.4, 12.1],
-    }, service: { y: 9.5, pitch: 1.9 }, label: 13,
+    }, service: { y: 9.5, pitch: 1.9 }, art: [
+      ['TILE', 'top', 6.2, 5.9, 1.7], [null, 'bottom', -6.6, -0.9, 2.8], ['TILE', 'bottom', 0, -5.5, 1.7], ['ER-TFT0.85-1', 'bottom', 4.1, 5.2, 1],
+    ],
   },
   baton: {
     id: 'baton', title: '0.72 inch 60 x 160', part: 'ER-TFT0.72-2', controller: 'GC9D01, 4-wire SPI', width: 11, top: 18.2,
     screen: { width: 8.52, height: 21.69, thickness: 1.47, bottom: 0.4 }, holes: [[-3.8, 16.5], [3.8, 16.5]],
     cable: ['SDA', 'SCK', 'DC', 'RST', 'CS', G, V, 'LEDA', 'LEDK', G],
-    tail: { pitch: 0.7, width: 0.4, length: 2.1, y: 11.2, pin1: 'right' }, mcu: { ...spi, BL: 3 }, at: { ...narrow, D1: [0, 9.8], C4: [4.85, 9.45, 90], Q1: [4.4, 11.5, 180], R4: [4.4, 12.9], R5: [4.4, 14.1] }, service: { y: 13.9, pitch: 1.75 }, label: 5,
+    tail: { pitch: 0.7, width: 0.4, length: 2.1, y: 11.2, pin1: 'right' }, mcu: { ...spi, BL: 3 }, at: { ...narrow, D1: [0, 9.8], C4: [4.85, 9.45, 90], Q1: [4.4, 11.5, 180], R4: [4.4, 12.9], R5: [4.4, 14.1] }, service: { y: 13.9, pitch: 1.75 }, art: [
+      ['BATON', 'top', 0, 8.2, 1.2], [null, 'bottom', 0, -5.6, 4], ['BATON', 'bottom', 0, -1.7, 1.7], ['TFT0.72-2', 'bottom', 1.2, -0.6, 1],
+    ],
   },
   speck: {
     id: 'speck', title: '0.42 inch 96 x 54', part: 'ER-TFT0.42-1', controller: 'ST7735P3, 4-wire SPI', width: 11.9, top: 18.6,
@@ -75,7 +82,9 @@ export const minis: Record<'marquee' | 'tile' | 'baton' | 'speck', Mini> = {
     // The LED cathode is tied to ground inside the screen, so Q2 switches the anode.
     cable: [null, null, null, null, 'LEDA', G, V, null, 'CS', 'RST', 'DC', 'SCK', 'SDA', null, null, null],
     tail: { pitch: 0.65, width: 0.36, length: 1.9, y: 11.1, pin1: 'left' }, mcu: spi, highSideBacklight: true,
-    at: { ...narrow, C1: [-3.6, 9.05], C2: [-3.6, 10.2], U2: [-4.05, 12.95, 90], U1: [-0.3, 14.9, 180], C3: [2.2, 12.6, 90], R3: [3.6, 9.05], C4: [3.6, 10.15], Q2: [4.75, 11.5, 180], R6: [3.35, 12.7, 90], Q1: [4.75, 13.1, 180], R4: [4.7, 14.45], R5: [2.75, 14.6] }, service: { y: 14.2, pitch: 1.85 }, label: 5,
+    at: { ...narrow, C1: [-3.6, 9.05], C2: [-3.6, 10.2], U2: [-4.05, 12.95, 90], U1: [-0.3, 14.9, 180], C3: [2.2, 12.6, 90], R3: [3.6, 9.05], C4: [3.6, 10.15], Q2: [4.75, 11.5, 180], R6: [3.35, 12.7, 90], Q1: [4.75, 13.1, 180], R4: [4.7, 14.45], R5: [2.75, 14.6] }, service: { y: 14.2, pitch: 1.85 }, art: [
+      ['SPECK', 'top', 0, 8.3, 1.3], [null, 'bottom', 0, -5.4, 4], ['SPECK', 'bottom', 0, -1.9, 1.7], ['TFT0.42-1', 'bottom', 0.2, -8.2, 1.2],
+    ],
   },
 }
 
@@ -147,7 +156,6 @@ function Tail({ mini, y }: { mini: Mini, y: number }) {
     noConnect={mini.cable.flatMap((net, i) => net ? [] : [`pin${i + 1}`]) as any}
     footprint={<footprint insertionDirection="from_above">
       {mini.cable.map((_, i) => <Fragment key={i}><smtpad layer="bottom" shape="rect" portHints={[`pin${i + 1}`]} pcbX={dir * (i - (n - 1) / 2) * t.pitch} pcbY={0} width={t.width} height={t.length} /></Fragment>)}
-      <silkscreentext layer="bottom" text="1" pcbX={dir * -(w / 2 + 0.05)} pcbY={t.length / 2 + 0.5} fontSize={0.7} />
       <courtyardrect layer="bottom" width={w} height={t.length + 0.3} />
     </footprint>} />
 }
@@ -186,7 +194,7 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
   const spare = Array.from({ length: 21 }, (_, i) => i + 1).filter(p => !used.has(p)).map(p => `pin${p}`)
   const power = ['VBUS', V, 'VCC', 'SW', 'LEDA', 'LEDK', 'LED5'], hidden = { visibility: 'hidden' }
   const small = (name: string, value: string, a: string, b = G) => <Fragment key={name}><Small name={name} value={value} at={at(name)} a={a} b={b} /></Fragment>
-  const service: [string, string][] = [['BOOT', 'BOOT'], ['D+', 'DP'], ['DIO', 'DIO'], ['CLK', 'CLK'], ['3V', V], ['GND', G]]
+  const service: [string, string][] = [['BT', 'BOOT'], ['D+', 'DP'], ['IO', 'DIO'], ['CK', 'CLK'], ['3V', V], ['G', G]]
   return <board name={mini.id} width={mini.width} height={mini.top - bottom} layers={4} thickness={0.8} fabricatorPreset="jlcpcb_standard"
     minTraceWidth={0.13} minTraceToPadEdgeClearance={0.1} minPadEdgeToPadEdgeClearance={0.13} minViaEdgeToPadEdgeClearance={0.1} minViaHoleDiameter={0.3} minViaPadDiameter={0.45} minViaHoleEdgeToViaHoleEdgeClearance={0.25} minBoardEdgeClearance={0.25} isViaInPadAllowed
     pcbStyle={{ viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }} autorouter={autorouter} schMaxTraceDistance={1} schLayout={{ layoutMode: 'none' }} schStyle={{ defaultPassiveSize: 'xs' }}
@@ -215,6 +223,7 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
         {small('C7', '4.7uF', 'VBUS')}{small('R7', '200k', 'VCC', 'FB')}{small('R8', '10k', 'FB')}{small('R9', '100k', 'EN')}{small('R6', '910k', 'IREF')}
       </> : <>
         <Tail mini={mini} y={y(mini.tail!.y)} />
+        <SilkText text="1" side="bottom" x={(mini.tail!.pin1 === 'left' ? -1 : 1) * ((n - 1) * mini.tail!.pitch + (mini.tail!.markBeside ? 1.5 : 0.9)) / 2} y={y(mini.tail!.y) + (mini.tail!.markBeside ? 0 : mini.tail!.length / 2 + 0.6)} size={1} />
         {/* 150 ohm from 5 V gives about 13 mA at Vf 3.0 V. The LED maximum is 20 mA. */}
         {small('R5', '150', high ? 'LED5' : 'VBUS', 'LEDA')}{small('R4', '10k', 'BL')}<Fet name="Q1" at={at('Q1')} />
         {high && <><Fet name="Q2" p at={at('Q2')} connections={{ pin1: 'net.GATE', pin2: 'net.VBUS', pin3: 'net.LED5' }} />{small('R6', '10k', 'VBUS', 'GATE')}</>}
@@ -222,10 +231,9 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
       {/* Service pads are on the screen side. Use them before the screen is stuck down. */}
       {service.map(([label, net], i) => { const x = (i - 2.5) * mini.service.pitch, v = y(mini.service.y); return <Fragment key={label}>
         <testpoint name={`TP${i + 1}`} doNotPlace footprintVariant="pad" padDiameter={1} layer="bottom" pcbX={x} pcbY={v} schX={-8 + i * 2} schY={-9} connections={{ pin1: `net.${net}` }} />
-        <silkscreentext text={label} layer="bottom" pcbX={x} pcbY={v + 1} fontSize={0.6} />
+        <SilkText text={label} side="bottom" x={x} y={v + 1.05} size={1} />
       </Fragment> })}
-      <silkscreentext text={mini.id.toUpperCase()} layer="bottom" pcbX={0} pcbY={y(mini.label)} fontSize={1} />
-      <silkscreentext text={mini.part} layer="bottom" pcbX={0} pcbY={y(mini.label - 1.2)} fontSize={0.65} />
+      {mini.art.map(([text, side, x, v, size], i) => <Fragment key={i}>{text ? <SilkText text={text} side={side} x={x} y={v} size={size} /> : <SilkLogo side={side} x={x} y={v} size={size} />}</Fragment>)}
       <Wiring nets={wires} />
       {screenGap !== undefined && <Screen mini={mini} y={y} gap={screenGap} />}
     </schematicsheet>

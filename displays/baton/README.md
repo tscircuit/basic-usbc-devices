@@ -28,4 +28,6 @@ bunx tsci dev displays/baton/with-screen.circuit.tsx
 
 The four screen boards share [`mini-displays.tsx`](../../mini-displays.tsx). Their traces are saved in [`mini-routes.json`](../../mini-routes.json), so every build is the same. If you move a part or change a net, the traces must be routed again. Run `bun run build:displays` and `bun run check:displays` after any change.
 
+Pads on the back: `BT` boot, `D+` USB data, `IO` and `CK` debug, `3V` supply, `G` ground.
+
 Not tested on hardware. No firmware yet.

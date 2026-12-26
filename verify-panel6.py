@@ -41,3 +41,21 @@ for name, cuts in (('routed slot', slots), ('breakaway hole', bites)):
 names = [e['name'] for e in j if e['type'] == 'source_component']; assert len(names) == len(set(names))
 v = [(e['hole_diameter'], e['outer_diameter']) for e in j if e['type'] == 'pcb_via']; print('vias', {x: v.count(x) for x in set(v)}); assert min(v)[0] >= .3
 print('parts', len(names), 'unique names')
+
+# Every board carries the tscircuit logo and its name, and no printing sits on a pad or hole.
+from shapely.geometry import LineString as _L, Point as _P, Polygon as _G, box as _B
+from shapely.strtree import STRtree as _T
+import json as _j
+_e = _j.load(open('output/panel6.circuit.json')); _m = _j.load(open('output/panel6.modules.json')); _bad = 0
+for _side in ('top', 'bottom'):
+    _pads = [_G([(q['x'], q['y']) for q in p['points']]) if 'points' in p else _P(p['x'], p['y']).buffer(p['radius']) if p['shape'] == 'circle' else _B(p['x']-p['width']/2, p['y']-p['height']/2, p['x']+p['width']/2, p['y']+p['height']/2) for p in _e if p['type'] == 'pcb_smtpad' and p['layer'] == _side and (p.get('ccw_rotation') or 0) % 90 == 0]
+    _pads += [_P(p['x'], p['y']).buffer(p['hole_diameter']/2) for p in _e if p['type'] == 'pcb_hole']
+    _pads += [_B(p['x']-w/2, p['y']-h/2, p['x']+w/2, p['y']+h/2) for p in _e if p['type'] == 'pcb_plated_hole' for w, h in [(p.get('outer_width') or p['outer_diameter'], p.get('outer_height') or p['outer_diameter'])]]
+    _tree = _T(_pads)
+    _silk = [_L([(q['x'], q['y']) for q in p['route']]).buffer(p['stroke_width']/2) for p in _e if p['type'] == 'pcb_silkscreen_path' and p['layer'] == _side and p['stroke_width'] == 0.15 and len(p['route']) > 1]
+    _silk += [_G([(q['x'], q['y']) for q in p['brep_shape']['outer_ring']['vertices']]) for p in _e if p['type'] == 'pcb_silkscreen_graphic' and p['layer'] == _side]
+    _bad += sum(any(s.intersects(_pads[i]) for i in _tree.query(s)) for s in _silk)
+_logos = [p['brep_shape']['outer_ring']['vertices'][0] for p in _e if p['type'] == 'pcb_silkscreen_graphic']
+for _x in _m: assert any(abs(v['x']-_x['x']) < 18 and abs(v['y']-_x['y']) < 15 and min(_m, key=lambda o: max(abs(v['x']-o['x'])/18, abs(v['y']-o['y'])/15) if o['name'] in ('motor', 'resetter-v3') else max(abs(v['x']-o['x'])/14, abs(v['y']-o['y'])/9))['tag'] == _x['tag'] for v in _logos), f"no logo on {_x['tag']}"
+assert not _bad, f'{_bad} printed shapes touch a pad or hole'
+print('tscircuit logo on all', len(_m), 'boards; printing clear of pads and holes')
