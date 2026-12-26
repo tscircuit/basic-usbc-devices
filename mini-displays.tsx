@@ -54,7 +54,7 @@ export const minis: Record<'marquee' | 'tile' | 'baton' | 'speck', Mini> = {
       U3: [7.5, 6.3], L1: [7.1, 2.5], D2: [10.7, 1.5], C5: [11, 3.4], C6: [10.8, 5.2], R7: [10.5, 6.6], R8: [12.5, 6.6], C7: [10.5, 7.8], R9: [12.5, 7.8], R6: [10.6, 10.2],
       Q2: [14.4, 1.7], Q1: [14.4, 3.4], R10: [14.6, 4.8], R11: [14.6, 5.9], C8: [14.6, 7], C9: [14.6, 8.1], R12: [12.6, 9.2],
     }, oled: true, service: { x: -14, y: 9.7, dx: 1.9, dy: 2.2, perRow: 3, debug: true }, art: [
-      [null, 'top', 13.4, 2.6, 3.2], ['MARQUEE', 'top', 8, 7.7, 1.5], [null, 'bottom', 9, 5.2, 5], ['MARQUEE', 'bottom', 9.3, -5.6, 1.7], ['ER-OLED015-2W', 'bottom', 4, 1.6, 1.2],
+      [null, 'top', 13.4, 2.6, 3.2], ['MARQUEE', 'top', 8.8, 0.3, 1.3], [null, 'bottom', 9, 5.2, 5], ['MARQUEE', 'bottom', 9.3, -5.6, 1.7], ['ER-OLED015-2W', 'bottom', 4, 1.6, 1.2],
     ],
   },
   tile: {
