@@ -7,18 +7,17 @@ import { Fragment } from 'react'
  */
 export const panelSize = { width: 100, height: 100 }
 export interface Module { name: string, tag: string, x: number, y: number, w: number, h: number, left: [number, number], right: [number, number] }
-const small = { left: [-5.7, 3.7], right: [-5.7, 3.7] } as Pick<Module, 'left' | 'right'>
 // Tabs sit on the side edges, clear of USB sockets. Touching neighbours share them.
 export const modules: Module[] = [
   { name: 'resetter-v3', tag: 'A', x: -19.4, y: 26.9, w: 36, h: 30, left: [-11, 9], right: [-11, 9] },
   { name: 'resetter-v3', tag: 'B', x: 19.4, y: 26.9, w: 36, h: 30, left: [-11, 9], right: [-11, 9] },
   { name: 'motor', tag: 'C', x: -18.6, y: -5.9, w: 36, h: 30, left: [-8, 7.5], right: [-8, 7.5] },
-  { name: 'display-marquee', tag: 'D', x: 22.3, y: -5.9, w: 28.6, h: 16.8, left: [-5.8, 1.7], right: [-5.8, 1.7] },
-  { name: 'display-baton', tag: 'E', x: -34.4, y: -32.8, w: 11, h: 17.8, ...small },
-  { name: 'display-baton', tag: 'F', x: -20.6, y: -32.8, w: 11, h: 17.8, ...small },
-  { name: 'display-speck', tag: 'G', x: -6.35, y: -32.8, w: 11.9, h: 18.2, ...small },
-  { name: 'display-speck', tag: 'H', x: 8.35, y: -32.8, w: 11.9, h: 18.2, ...small },
-  { name: 'display-tile', tag: 'I', x: 31.4, y: -32.8, w: 17, h: 13.6, left: [-1.3, 4.5], right: [-1.3, 4.5] },
+  { name: 'display-marquee', tag: 'D', x: 21.6, y: 0.7, w: 31.6, h: 16.8, left: [-5.8, 1.7], right: [-5.8, 1.7] },
+  { name: 'display-baton', tag: 'E', x: 18.1, y: -21.8, w: 11, h: 22.6, left: [-6.1, 5.5], right: [-6.1, 5.5] },
+  { name: 'display-baton', tag: 'F', x: 31.9, y: -21.8, w: 11, h: 22.6, left: [-6.1, 5.5], right: [-6.1, 5.5] },
+  { name: 'display-speck', tag: 'G', x: -30.65, y: -33.3, w: 11.9, h: 19.2, left: [-4.7, 5.4], right: [-4.7, 5.4] },
+  { name: 'display-speck', tag: 'H', x: -15.95, y: -33.3, w: 11.9, h: 19.2, left: [-4.7, 5.4], right: [-4.7, 5.4] },
+  { name: 'display-tile', tag: 'I', x: 1.3, y: -32.9, w: 17, h: 18.4, left: [-5.1, 5], right: [-5.1, 5] },
 ]
 const channel = 2.8, bite = 0.5
 export function PanelFrame() {

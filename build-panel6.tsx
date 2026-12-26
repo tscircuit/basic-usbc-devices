@@ -34,6 +34,8 @@ for (const m of modules) {
     const n = walk(e)
     if (n.type === 'source_component' && n.name) n.name += `_${m.tag}`
     if (n.type === 'pcb_via' || n.type === 'pcb_plated_hole') n.layers = all
+    // The exporter otherwise asks for a solder mask film on a buried layer.
+    if (n.type === 'pcb_copper_pour' && String(n.layer).startsWith('inner')) n.covered_with_solder_mask = true
     // Preserve offsets that are relative to their parent element.
     for (const k of ['anchor_offset', 'hole_offset']) if (e[k]) n[k] = e[k]
     out.push(n)
@@ -43,5 +45,5 @@ writeFileSync('output/panel6.circuit.json', JSON.stringify(out) + '\n')
 const svg = convertCircuitJsonToPcbSvg(out as any)
 writeFileSync('output/panel6.pcb.svg', svg)
 writeFileSync('output/panel6.pcb.png', new Resvg(svg, { fitTo: { mode: 'width', value: 1800 }, font: { loadSystemFonts: true } }).render().asPng())
-writeFileSync('output/panel6.modules.json', JSON.stringify(modules.map(({ tag, name, x, y }) => ({ tag, name, x, y })), null, 1) + '\n')
+writeFileSync('output/panel6.modules.json', JSON.stringify(modules.map(({ tag, name, x, y, w, h }) => ({ tag, name, x, y, w, h })), null, 1) + '\n')
 console.log('panel', panelSize, 'elements', out.length, 'slots', merged.length)

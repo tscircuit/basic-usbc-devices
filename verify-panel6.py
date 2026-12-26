@@ -56,7 +56,7 @@ for _side in ('top', 'bottom'):
     _silk += [_G([(q['x'], q['y']) for q in p['brep_shape']['outer_ring']['vertices']]) for p in _e if p['type'] == 'pcb_silkscreen_graphic' and p['layer'] == _side]
     _bad += sum(any(s.intersects(_pads[i]) for i in _tree.query(s)) for s in _silk)
 _logos = [p['brep_shape']['outer_ring']['vertices'][0] for p in _e if p['type'] == 'pcb_silkscreen_graphic']
-for _x in _m: assert any(abs(v['x']-_x['x']) < 18 and abs(v['y']-_x['y']) < 15 and min(_m, key=lambda o: max(abs(v['x']-o['x'])/18, abs(v['y']-o['y'])/15) if o['name'] in ('motor', 'resetter-v3') else max(abs(v['x']-o['x'])/14, abs(v['y']-o['y'])/9))['tag'] == _x['tag'] for v in _logos), f"no logo on {_x['tag']}"
+for _x in _m: assert any(abs(v['x']-_x['x']) < _x['w']/2 and abs(v['y']-_x['y']) < _x['h']/2 for v in _logos), f"no logo on {_x['tag']}"
 assert not _bad, f'{_bad} printed shapes touch a pad or hole'
 print('tscircuit logo on all', len(_m), 'boards; printing clear of pads and holes')
 

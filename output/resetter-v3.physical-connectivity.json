@@ -1,31 +1,5 @@
 {
   "checkedNets": 53,
-  "disconnectedNets": {
-    "CC2_IN": 2,
-    "PG": 3,
-    "USB_P": 4,
-    "CTRL_3V3": 10,
-    "DP_OUT": 2,
-    "CC_SRC_TEST": 2,
-    "DP_IN": 2,
-    "LINK": 2,
-    "POWER_EN": 4,
-    "SEL_DST": 2,
-    "CC_DST_ADC": 2,
-    "BLEED": 2,
-    "VBUS_IN": 7,
-    "CC_DST": 2,
-    "CC_SRC_ADC": 2,
-    "CC2_OUT": 2,
-    "DM_IN": 2,
-    "SW_OFF": 2,
-    "LED_RED": 2,
-    "LED_GREEN": 2,
-    "CTRL_5V": 4,
-    "SEL_SRC": 2,
-    "GND": 46,
-    "CC_SRC": 2,
-    "VBUS_OUT": 7
-  },
+  "disconnectedNets": {},
   "includesFinalGroundPour": true
 }
