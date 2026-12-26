@@ -89,12 +89,12 @@ export const minis: Record<'marquee' | 'tile' | 'baton' | 'speck', Mini> = {
     screen: { width: 12.32, height: 12.1, thickness: 1.5, bottom: 3.8 }, holes: [[-4.15, 17.9], [4.15, 17.9]],
     // The LED cathode is tied to ground inside the screen, so Q2 switches the anode.
     cable: [null, null, null, null, 'LEDA', G, V, null, 'CS', 'RST', 'DC', 'SCK', 'SDA', null, null, null],
-    tail: { pitch: 0.65, width: 0.36, length: 1.9, y: 11.1, pin1: 'right' }, mcu: spi, highSideBacklight: true,
+    tail: { pitch: 0.65, width: 0.36, length: 1.9, y: 11.1, pin1: 'right', markBeside: true }, mcu: spi, highSideBacklight: true,
     at: {
       D1: [0, 9.75], R1: [-1.6, 9.5, 90], R2: [1.6, 9.5, 90], C1: [-3.6, 9.05], C2: [-3.6, 10.2], U2: [-4.05, 12.95, 90], U1: [-0.3, 14.9, 180], C3: [2.2, 12.6, 90],
       R3: [3.6, 9.05], C4: [3.6, 10.15], Q2: [4.75, 11.5, 180], R6: [3.35, 12.7, 90], Q1: [4.75, 13.1, 180], R4: [4.7, 14.45], R5: [2.75, 14.6],
     }, service: { x: -1.7, y: 17.9, dx: 1.7, dy: 0, perRow: 3 }, art: [
-      ['SPECK', 'top', 3.7, 6.2, 1.1], [null, 'bottom', 0, -6.7, 5], ['SPECK', 'bottom', 0, -2.2, 1.7], ['ER-TFT0.42-1', 'bottom', 1.8, -1.1, 1],
+      ['SPECK', 'top', 3.7, 6.2, 1.1], [null, 'bottom', 0, -6.7, 5], ['SPECK', 'bottom', 0, -2.2, 1.7], ['TFT0.42-1', 'bottom', 2.2, -1.1, 1],
     ],
   },
 }
@@ -263,7 +263,7 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
         {small('R10', '100k', 'VBUS', 'GATE')}{small('R11', '10k', 'GATE', 'PULL')}{small('C8', '100nF', 'VBUS', 'GATE')}{small('C9', '1uF', 'VSW')}{small('R12', '10k', 'VCC')}
       </> : <>
         <Tail mini={mini} y={y(mini.tail!.y)} />
-        <SilkText text="1" side="bottom" x={(mini.tail!.pin1 === 'left' ? -1 : 1) * ((n - 1) * mini.tail!.pitch + (mini.tail!.markBeside ? 1.5 : 0.9)) / 2} y={y(mini.tail!.y) + (mini.tail!.markBeside ? 0 : mini.tail!.length / 2 + 0.6)} size={1} />
+        <SilkText text="1" side="bottom" x={(mini.tail!.pin1 === 'left' ? -1 : 1) * ((n - 1) * mini.tail!.pitch + (mini.tail!.markBeside ? 1.2 : 0.9)) / 2} y={y(mini.tail!.y) + (mini.tail!.markBeside ? 0 : mini.tail!.length / 2 + 0.6)} size={1} />
         {/* 150 ohm from 5 V gives about 13 mA at Vf 3.0 V, and at most 18 mA at 5.5 V and Vf 2.8 V. The LED limit is 20 mA. */}
         {small('R5', '150', high ? 'LED5' : 'VBUS', 'LEDA')}{small('R4', '10k', 'BL')}<Fet name="Q1" at={at('Q1')} />
         {high && <><Fet name="Q2" p at={at('Q2')} connections={{ pin1: 'net.GATE', pin2: 'net.VBUS', pin3: 'net.LED5' }} />{small('R6', '10k', 'VBUS', 'GATE')}</>}
