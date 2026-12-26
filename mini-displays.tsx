@@ -35,8 +35,8 @@ export interface Mini {
   highSideBacklight?: boolean, oled?: boolean
   /** Socket with contacts on both sides, for the colour screens with a plug-in cable. */
   socket?: boolean
-  /** Six bare pads on the back for the spring pins of the Dock programmer. */
-  dock?: boolean
+  /** Six bare pads on the back for flashing with spring pins. */
+  backPads?: boolean
   /** Backlight resistors in parallel. Default: one 150 ohm 0402. */
   backlight?: { value: string, refs: string[] }
   /** Programming pads on the parts side: first pad, spacing, and pads per row. `debug` adds IO, CK and 3V. */
@@ -59,7 +59,7 @@ export const minis: Record<'marquee' | 'slate' | 'ticker' | 'tile' | 'baton' | '
       J2: [0, 11.5, 180], U1: [-9.8, 5.9, 180], D1: [-6.55, 7.1], U2: [-7.5, 2.1], C1: [-10.8, 2.9], R1: [-10.8, 1.7], C3: [-6.7, 4.35], C2: [-12.9, 2.9], R2: [-12.9, 1.7], R3: [-13.2, 4.4], C4: [-13.2, 5.6],
       U3: [7.5, 6.3], L1: [7.1, 2.5], D2: [10.7, 1.5], C5: [11, 3.4], C6: [10.8, 5.2], R7: [10.5, 6.6], R8: [12.5, 6.6], C7: [10.5, 7.8], R9: [12.5, 7.8], R6: [10.6, 10.2],
       Q2: [14.4, 1.7], Q1: [14.4, 3.4], R10: [14.6, 4.8], R11: [14.6, 5.9], C8: [14.6, 7], C9: [14.6, 8.1], R12: [12.6, 9.2],
-    }, oled: true, dock: true, service: { x: -14, y: 9.7, dx: 1.9, dy: 2.2, perRow: 3, debug: true }, art: [
+    }, oled: true, backPads: true, service: { x: -14, y: 9.7, dx: 1.9, dy: 2.2, perRow: 3, debug: true }, art: [
       [null, 'top', 13.4, 2.6, 3.2], ['MARQUEE', 'top', 8.8, 0.3, 1.3], [null, 'bottom', 9, 5.2, 5], ['MARQUEE', 'bottom', 9.3, -5.6, 1.7], ['ER-OLED015-2W', 'bottom', 4, 1.6, 1.2],
     ],
   },
@@ -70,7 +70,7 @@ export const minis: Record<'marquee' | 'slate' | 'ticker' | 'tile' | 'baton' | '
     // IM2..IM0 = 000 selects the 8-bit bus. It is about twice as fast as the serial link. RD is not used.
     cable: ['LEDA', 'LEDK', G, G, G, V, 'D7', 'D6', 'D5', 'D4', 'D3', 'D2', 'D1', 'D0', V, 'WR', 'DC', 'CS', 'TE', 'RST', G, G],
     // D2..D7 are PB10..PB15. D0, D1 and WR share port C, so a byte needs three port writes. BL is a timer pin.
-    socket: true, dock: true, highSpeed: true, mcu: { D7: 16, D6: 15, D5: 14, D4: 13, D3: 12, D2: 11, D1: 5, D0: 4, WR: 25, DC: 10, CS: 9, TE: 8, RST: 7, BL: 17 },
+    socket: true, backPads: true, highSpeed: true, mcu: { D7: 16, D6: 15, D5: 14, D4: 13, D3: 12, D2: 11, D1: 5, D0: 4, WR: 25, DC: 10, CS: 9, TE: 8, RST: 7, BL: 17 },
     backlight: { value: '100/0603', refs: ['R5', 'R7'] },
     at: {
       J2: [0, 28.45, 180], U1: [0, 21.9, 90], D1: [0, 9.7], R1: [-6.9, 6.4], R2: [6.9, 6.4], C1: [-6.9, 7.7], U2: [-5.9, 16.6], C2: [-6.6, 19.2], C13: [-3.3, 19.9, 90], C4: [-3.3, 21.9, 90],
@@ -85,7 +85,7 @@ export const minis: Record<'marquee' | 'slate' | 'ticker' | 'tile' | 'baton' | '
     // The turn can sit anywhere above the board, so a long or a short cable both fit.
     screen: { width: 24.38, height: 69.43, thickness: 2.1, bottom: 1.3 }, holes: [[-10, 2.4], [10, 2.4]], screw: 'M1.6',
     cable: ['SDA', 'SCK', 'DC', 'RST', 'CS', 'TE', V, 'LEDK', 'LEDA', G],
-    socket: true, dock: true, highSpeed: true, mcu: { ...fastSpi, TE: 12 },
+    socket: true, backPads: true, highSpeed: true, mcu: { ...fastSpi, TE: 12 },
     backlight: { value: '82/0603', refs: ['R5', 'R7', 'R8'] },
     at: {
       J2: [0, 13.25, 180], D1: [0, 9.7], U1: [7.7, 13.6], Y1: [7.3, 9], C10: [6.4, 6.75], C11: [8.5, 6.75], R2: [6.3, 5.6], C12: [10.85, 9.6, 270], C3: [9.82, 9.6, 270], C13: [6.4, 16.7], C4: [8.6, 16.7],
@@ -230,17 +230,17 @@ function Tail({ mini, y }: { mini: Mini, y: number }) {
 }
 
 /** Same place under the USB socket on every board: [net, x, y, label]. y = 0 is the USB mouth. */
-export const dockPads: [net: string, x: number, y: number, label: string][] = [
+export const backPads: [net: string, x: number, y: number, label: string][] = [
   ['DM', -1.3, 7.8, 'D-'], ['DP', 1.3, 7.8, 'D+'], ['VBUS', -1.3, 5.2, '5V'], ['GND', 1.3, 5.2, 'G'], ['DIO', -1.3, 2.6, 'IO'], ['CLK', 1.3, 2.6, 'CK'],
 ]
-function DockPads({ y }: { y: (v: number) => number }) {
+function BackPads({ y }: { y: (v: number) => number }) {
   return <>
-    <connector name="J4" doNotPlace pcbX={0} pcbY={0} schX={-13.2} schY={-5} pinLabels={Object.fromEntries(dockPads.map(([net], i) => [`pin${i + 1}`, [net]])) as any}
-      connections={Object.fromEntries(dockPads.map(([net], i) => [`pin${i + 1}`, `net.${net}`])) as any}
+    <connector name="J4" doNotPlace pcbX={0} pcbY={0} schX={-13.2} schY={-5} pinLabels={Object.fromEntries(backPads.map(([net], i) => [`pin${i + 1}`, [net]])) as any}
+      connections={Object.fromEntries(backPads.map(([net], i) => [`pin${i + 1}`, `net.${net}`])) as any}
       footprint={<footprint insertionDirection="from_above">
-        {dockPads.map(([, x, v], i) => <Fragment key={i}><smtpad layer="bottom" shape="circle" radius={0.7} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={x} pcbY={y(v)} /></Fragment>)}
+        {backPads.map(([, x, v], i) => <Fragment key={i}><smtpad layer="bottom" shape="circle" radius={0.7} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={x} pcbY={y(v)} /></Fragment>)}
       </footprint>} />
-    {dockPads.map(([net, x, v, label]) => <Fragment key={net}><SilkText text={label} side="bottom" x={x * 2.2} y={y(v)} size={0.8} /></Fragment>)}
+    {backPads.map(([net, x, v, label]) => <Fragment key={net}><SilkText text={label} side="bottom" x={x * 2.2} y={y(v)} size={0.8} /></Fragment>)}
   </>
 }
 
@@ -339,7 +339,7 @@ export function MiniDisplay({ mini, screenGap, autorouter = savedRoutes(mini.id)
         footprint={<footprint insertionDirection="from_above">
           {service.map((_, i) => <Fragment key={i}><smtpad shape="circle" radius={0.5} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={spot(i).x} pcbY={spot(i).y} /></Fragment>)}
         </footprint>} />
-      {mini.dock && <DockPads y={y} />}
+      {mini.backPads && <BackPads y={y} />}
       {service.map(([label], i) => <Fragment key={label}><SilkText text={label} x={spot(i).x} y={spot(i).y + 0.93} size={0.85} /></Fragment>)}
       {mini.art.map(([text, side, x, v, size], i) => <Fragment key={i}>{text ? <SilkText text={text} side={side} x={x} y={v} size={size} /> : <SilkLogo side={side} x={x} y={v} size={size} />}</Fragment>)}
       <Wiring nets={wires} />

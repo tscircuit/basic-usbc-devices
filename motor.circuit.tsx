@@ -69,7 +69,7 @@ function Control() {
     {[1,2].map(i => <testpoint key={i} name={'TP'+i} doNotPlace footprintVariant="pad"
       footprint={<footprint><smtpad shape="circle" radius={0.5} portHints={['pin1']} noSolderPaste /></footprint>}
       padDiameter={1} pcbX={-3.2-i*1.5} pcbY={-1.35} schX={-1.6+i*1.6} schY={0} />)}
-    {/* Bare pads on the back for the spring pins of the Dock programmer: 5 V, ground, D+ and D-. */}
+    {/* Bare pads on the back for flashing with spring pins: 5 V, ground, D+ and D-. */}
     {[[-6.45,-7.5],[-9.3,-10.2],[-6.2,0.65],[-9.35,-2.95]].map(([x,y],i) => <testpoint key={i} name={'TP'+(i+3)} doNotPlace footprintVariant="pad" layer="bottom"
       footprint={<footprint><smtpad shape="circle" radius={0.7} portHints={['pin1']} noSolderPaste /></footprint>}
       padDiameter={1.4} pcbX={x} pcbY={y} schX={-13+i*1.6} schY={-1.5} />)}

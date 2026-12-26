@@ -4,16 +4,18 @@ from pathlib import Path
 O = Path('output'); gerbers, dest = Path(sys.argv[1]), Path(sys.argv[2])
 j = json.loads((O / 'panel6.circuit.json').read_text())
 sources = {e['source_component_id']: e for e in j if e['type'] == 'source_component'}
-modules = {m['tag']: (m['name'], m['x'], m['y']) for m in json.loads((O / 'panel6.modules.json').read_text())}
+modules = {'P': ('programmer', 0, 0)} | {m['tag']: (m['name'], m['x'], m['y']) for m in json.loads((O / 'panel6.modules.json').read_text())}
 small = {'J3': ('GT-USB-7010AN', 'C963370'), 'Q2': ('AO3400A', 'C20917')}
 # Our drawing angle minus the JLCPCB library angle. Other imported parts match.
 library_turn = {'C19268290': -90, 'C11049': 180}
+programmer_turn = {'C2286': 180}
 checked = {r['Designator']: r for r in csv.DictReader((O / 'resetter-v3-small-jlc-cpl.csv').open())}
 bom, cpl = {}, []
 for e in j:
     if e['type'] != 'pcb_component' or e.get('do_not_place'): continue
     s = sources.get(e.get('source_component_id'))
     if not s or not s.get('supplier_part_numbers') or not s['supplier_part_numbers'].get('jlcpcb'): continue
+    if s['name'].startswith(('TOOL', 'FID')): continue
     ref, tag = s['name'].rsplit('_', 1); name, dx, dy = modules[tag]
     mpn, sku = s['manufacturer_part_number'], s['supplier_part_numbers']['jlcpcb'][0]
     if name == 'resetter-v3':
@@ -22,7 +24,7 @@ for e in j:
     else:
         # J2 uses the supplier footprint origin, which is not the middle of its pads.
         o = e['footprint_origin'] if ref == 'J2' and name.startswith('display') and e.get('footprint_origin') else e['center']
-        x, y, turn = o['x'], o['y'], (e.get('rotation') or 0) + library_turn.get(sku, 0)
+        x, y, turn = o['x'], o['y'], (e.get('rotation') or 0) + library_turn.get(sku, 0) + (programmer_turn.get(sku, 0) if tag == 'P' else 0)
     bom.setdefault(sku, [mpn, []])[1].append(s['name'])
     cpl.append([s['name'], f'{x:.4f}mm', f'{y:.4f}mm', 'Top', f'{turn % 360:g}'])
 def text(rows):

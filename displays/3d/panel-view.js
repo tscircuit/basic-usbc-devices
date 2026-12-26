@@ -1,5 +1,5 @@
 // 3D view of panel 6 with the real part models. Paste into the console of tscircuit.com, then call shot(x, y, z, tx, ty, tz, fov).
-// window.SHA selects the commit. window.VIEW is panel (default), dock or both; window.LIFT raises the panel above its 4 mm gap.
+// window.SHA selects the commit.
 const T=await import('https://esm.sh/three@0.165.0'); const {OBJLoader}=await import('https://esm.sh/three@0.165.0/examples/jsm/loaders/OBJLoader.js'); const {MTLLoader}=await import('https://esm.sh/three@0.165.0/examples/jsm/loaders/MTLLoader.js');
 const RAW=`https://raw.githubusercontent.com/tscircuit/basic-usbc-devices/${window.SHA ?? 'main'}/output/`; const W=1080,H=980;
 document.body.innerHTML='';document.body.style.cssText='margin:0;background:#fff;overflow:hidden';
@@ -22,14 +22,11 @@ for(const e of j){if(e.type==='pcb_cutout')sh.holes.push(new T.Path(e.points.map
 const body=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:TH,bevelEnabled:false,curveSegments:16}),[new T.MeshStandardMaterial({color:0x0b4d2c}),new T.MeshStandardMaterial({color:0xb9b087})]);body.position.z=-TH;grp.add(body);
 for(const [side,z] of [['top',.012],['bottom',-TH-.012]]){const G=new T.ShapeGeometry(sh,16),P=G.attributes.position,uv=G.attributes.uv;for(let i=0;i<P.count;i++)uv.setXY(i,(P.getX(i)+PW/2)/PW,(P.getY(i)+PH/2)/PH);const m=new T.Mesh(G,new T.MeshStandardMaterial({map:cv(side),side:side==='top'?T.FrontSide:T.BackSide,roughness:.6}));m.position.z=z;grp.add(m)}
 const put=(s,u,x,y,z,rot,ox,oy,oz)=>jobs.push(load(s,u).then(g=>{const o=g.clone();o.position.set(-ox,-oy,-oz);const p=new T.Group();p.add(o);p.rotation.z=rot*Math.PI/180;p.position.set(x,y,z);grp.add(p)}).catch(e=>(window.BAD??=[]).push(s+' '+e)));
-for(const e of j)if(e.type==='cad_component'&&e.model_obj_url){const m=e.model_obj_url.match(/assets\/(C\d+)\.obj\?uuid=(\w+)/);if(!m)continue;const thick=file==='dock'||e.pcb_component_id.startsWith('C_')?1.6:.8,o=e.model_origin_position||{x:0,y:0,z:0};put(m[1],m[2],e.position.x,e.position.y,e.position.z-thick/2,e.rotation?.z||0,o.x,o.y,o.z)}
+for(const e of j)if(e.type==='cad_component'&&e.model_obj_url){const m=e.model_obj_url.match(/assets\/(C\d+)\.obj\?uuid=(\w+)/);if(!m)continue;const thick=e.pcb_component_id.startsWith('C_')?1.6:.8,o=e.model_origin_position||{x:0,y:0,z:0};put(m[1],m[2],e.position.x,e.position.y,e.position.z-thick/2,e.rotation?.z||0,o.x,o.y,o.z)}
 if(file!=='panel6')return;
-for(const mx of [-19.4,19.4])for(const [s,u,x,y,a,cx,cy,lz] of Object.values(await (await fetch(RAW.replace('/output/','/displays/3d/resetter-poses.json'))).json()))jobs.push(load(s,u).then(g=>{const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3()),o=g.clone();o.position.set(-c.x,-c.y,-b.min.z);const p=new T.Group();p.add(o);p.rotation.z=a*Math.PI/180;const r=a*Math.PI/180;p.position.set(mx+x+cx*Math.cos(r)-cy*Math.sin(r),19.9+y+cx*Math.sin(r)+cy*Math.cos(r),lz);grp.add(p)}));
+for(const mx of [-19.4,19.4])for(const [s,u,x,y,a,cx,cy,lz] of Object.values(await (await fetch(RAW.replace('/output/','/displays/3d/resetter-poses.json'))).json()))jobs.push(load(s,u).then(g=>{const b=new T.Box3().setFromObject(g),c=b.getCenter(new T.Vector3()),o=g.clone();o.position.set(-c.x,-c.y,-b.min.z);const p=new T.Group();p.add(o);p.rotation.z=a*Math.PI/180;const r=a*Math.PI/180;p.position.set(mx+x+cx*Math.cos(r)-cy*Math.sin(r),26.9+y+cx*Math.sin(r)+cy*Math.cos(r),lz);grp.add(p)}));
 };
-const VIEW=window.VIEW??'panel';
-if(VIEW!=='panel')await board('dock',79,77.6,1.6,40,0,-5.8,-4.8);
-if(VIEW!=='dock')await board('panel6',100,86,.8,40,0,0,window.LIFT??0);
-if(VIEW==='both')for(const [x,y] of [[-34.4,29.9],[34.4,29.9],[-3.9,-18.5],[8.3,-18.5],[-36.5,-40.2],[36.5,-40.2]]){const m=new T.Mesh(new T.CylinderGeometry(2,2,4,32),new T.MeshStandardMaterial({color:0xe8e8e8}));m.rotation.x=Math.PI/2;m.position.set(x,y,-2.8);S.add(m)}
+await board('panel6',100,100,.8,40,0,0,0);
 window.S=S;window.T3=T;window.R3=R;
 window.shot=(x,y,z,tx,ty,tz,fov,sub)=>{const C=new T.PerspectiveCamera(fov,W/H,1,2000);C.up.set(0,z<0?1:1,0);C.position.set(x,y,z);C.lookAt(tx,ty,tz);if(sub){C.setViewOffset(W*sub[2],H*sub[2],W*sub[0],H*sub[1],W,H)}C.updateProjectionMatrix();R.render(S,C)};
 window.ready=Promise.all(jobs).then(()=>jobs.length);

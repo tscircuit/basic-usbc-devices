@@ -134,7 +134,7 @@ def root(i):
     return i
 
 
-# The Dock programmer touches these bare pads on the back. They are never soldered.
+# Bare pads on the back for flashing with spring pins. They are never soldered.
 spring_pads = {"TP7.1", "TP8.1", "TP9.1", "TP10.1"}
 minimum = math.inf
 tree = STRtree([m[2] for m in metal])
@@ -188,7 +188,7 @@ assert not findings, f"{len(findings)} physical findings"
 
 # Check the port roles, the two independent CC paths and the firmware board file.
 assert len(pads) == 211 and len(source_nets) == 43
-assert len(elements("pcb_via")) == 139
+assert len(elements("pcb_via")) == 141
 assert len(elements("pcb_plated_hole")) == 12 and len(elements("pcb_hole")) == 10
 assert len(elements("pcb_solder_paste")) == 189
 assert all(p["layer"] == "top" for p in elements("pcb_solder_paste"))

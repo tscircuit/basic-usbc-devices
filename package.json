@@ -23,8 +23,8 @@
     "build:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper refresh:stock && bun run --cwd epaper build && bun build-epaper.ts && bun render.ts epaper",
     "check:epaper": "bun install --cwd epaper --frozen-lockfile && bun run --cwd epaper check",
     "build:resetter-v3": "bun build-resetter-v3.tsx && bun render.ts resetter-v3 && python3 resetter-v3/resistance.py",
-    "build:displays": "bun build-mini-displays.tsx && bun build-panel6.tsx && bun export-panel6.ts && bun build-dock.tsx && bun export-panel6.ts output/dock",
-    "check:displays": "python3 verify-mini-displays.py && python3 verify-panel6.py && python3 verify-dock.py",
+    "build:displays": "bun build-mini-displays.tsx && bun build-panel6.tsx && bun export-panel6.ts",
+    "check:displays": "python3 verify-mini-displays.py && python3 verify-panel6.py && python3 verify-programmer.py",
     "check:resetter-v3": "bun test resetter-v3/placement.test.ts && python3 resetter-v3/verify.py && python3 resetter-v3/stock.py && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_control.c -o output/resetter-v3-test && output/resetter-v3-test && cc -std=c11 -Wall -Wextra -Werror firmware/resetter-v3/test_io.c -o output/resetter-v3-io-test && output/resetter-v3-io-test"
   },
   "dependencies": {

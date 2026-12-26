@@ -43,7 +43,13 @@ v = [(e['hole_diameter'], e['outer_diameter']) for e in j if e['type'] == 'pcb_v
 print('parts', len(names), 'unique names')
 fid = [e for e in j if e['type'] == 'pcb_smtpad' and e['shape'] == 'circle' and e.get('is_covered_with_solder_mask') is False and e.get('soldermask_margin') == 0.5]
 assert len(fid) == 3 and all(H / 2 - abs(e['y']) >= 3.849 for e in fid), 'fiducials are too close to the edge'
-print('fiducials 3.85 mm from the edge')
+ring = unary_union([Point(e['x'], e['y']).buffer(1) for e in fid]); near = 9
+for e in j:
+    if e['type'] == 'pcb_trace':
+        near = min([near] + [LineString([(p['x'], p['y']), (q['x'], q['y'])]).distance(ring) - p['width'] / 2 for p, q in zip(e['route'], e['route'][1:]) if p['route_type'] == q['route_type'] == 'wire' and p['layer'] == q['layer'] == 'top'])
+    elif e['type'] == 'pcb_via': near = min(near, Point(e['x'], e['y']).distance(ring) - e['outer_diameter'] / 2)
+assert near > .05, f'copper {near:.2f} mm from the clear ring of a fiducial'
+print('fiducials 3.85 mm from the edge, no copper in their clear rings')
 
 # Every board carries the tscircuit logo and its name, and no printing sits on a pad or hole.
 from shapely.geometry import LineString as _L, Point as _P, Polygon as _G, box as _B
@@ -59,9 +65,9 @@ for _side in ('top', 'bottom'):
     _silk += [_G([(q['x'], q['y']) for q in p['brep_shape']['outer_ring']['vertices']]) for p in _e if p['type'] == 'pcb_silkscreen_graphic' and p['layer'] == _side]
     _bad += sum(any(s.intersects(_pads[i]) for i in _tree.query(s)) for s in _silk)
 _logos = [p['brep_shape']['outer_ring']['vertices'][0] for p in _e if p['type'] == 'pcb_silkscreen_graphic']
-for _x in _m: assert any(abs(v['x']-_x['x']) < _x['w']/2 and abs(v['y']-_x['y']) < _x['h']/2 for v in _logos), f"no logo on {_x['tag']}"
+for _x in _m + [dict(tag='P', x=0, y=-38, w=100, h=16)]: assert any(abs(v['x']-_x['x']) < _x['w']/2 and abs(v['y']-_x['y']) < _x['h']/2 for v in _logos), f"no logo on {_x['tag']}"
 assert not _bad, f'{_bad} printed shapes touch a pad or hole'
-print('tscircuit logo on all', len(_m), 'boards; printing clear of pads and holes')
+print('tscircuit logo on all', len(_m), 'boards and the programmer; printing clear of pads and holes')
 
 # Single-sided assembly: no part and no solder paste on the bottom.
 _low = [p for p in _e if p['type'] in ('pcb_component', 'pcb_solder_paste') and p['layer'] == 'bottom' and not p.get('do_not_place')]

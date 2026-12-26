@@ -229,11 +229,11 @@ export function Components() {
     <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" name="TP4" pcbX={6.65} pcbY={-12.8} schX={15.576} schY={-3.54} padDiameter={1.1} connections={{ pin1: "net.POWER_EN" }} />
     <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" name="TP5" pcbX={6.65} pcbY={-10.7} schX={19.116} schY={-3.54} padDiameter={1.1} connections={{ pin1: "net.PG" }} />
     <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" name="TP6" pcbX={11.85} pcbY={6.85} schX={22.656} schY={-3.54} padDiameter={1.1} connections={{ pin1: "net.CTRL_3V3" }} />
-    {/* Bare pads on the back for the spring pins of the Dock programmer. */}
+    {/* Bare pads on the back for flashing with spring pins. */}
     <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" layer="bottom" name="TP7" pcbX={-6.2} pcbY={5.65} schX={26.196} schY={-3.54} padDiameter={1.4} connections={{ pin1: "net.CTRL_5V" }} />
     <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" layer="bottom" name="TP8" pcbX={8.15} pcbY={8.6} schX={29.736} schY={-3.54} padDiameter={1.4} connections={{ pin1: "net.GND" }} />
-    <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" layer="bottom" name="TP9" pcbX={-0.55} pcbY={2.9} schX={33.276} schY={-3.54} padDiameter={1.4} connections={{ pin1: "net.USB_P" }} />
-    <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" layer="bottom" name="TP10" pcbX={2.85} pcbY={4.95} schX={36.816} schY={-3.54} padDiameter={1.4} connections={{ pin1: "net.USB_N" }} />
+    <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" layer="bottom" name="TP9" pcbX={-11.6} pcbY={9.4} schX={33.276} schY={-3.54} padDiameter={1.4} connections={{ pin1: "net.USB_P" }} />
+    <testpoint schSectionName="sense" doNotPlace footprintVariant="pad" layer="bottom" name="TP10" pcbX={-9.9} pcbY={11.9} schX={36.816} schY={-3.54} padDiameter={1.4} connections={{ pin1: "net.USB_N" }} />
 
     <schematicsection name="control" displayName="Control port and 3.3 V supply" sectionTitleFontSize={0.38} />
     <Part schSectionName="control" name="J3" pcbX={0} pcbY={11.325} pcbRotation={180} schX={-24.072} schY={-14.868}
