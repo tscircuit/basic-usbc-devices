@@ -11,8 +11,8 @@ USB-C board for a 2.79" color IPS bar screen, made with [tscircuit](https://tsci
 | Screen | [BuyDisplay ER-TFT2.79-1](https://www.buydisplay.com/wide-angle-2-79-inch-142x428-color-ips-tft-display-nv3007-controller), 142 x 428, NV3007 |
 | Screen size | 24.4 x 69.4 mm |
 | Board size | 23.4 x 17.4 mm, 4 layers, 0.8 mm thick, parts on one side |
-| Screen bus | 4-wire SPI at 52 MHz, the only bus on its cable. About 53 full frames a second at most |
-| Microcontroller | CH32V305GBU6, USB High Speed (480 Mbit/s), SPI at 52 MHz |
+| Screen bus | 4-wire SPI at 36 MHz, the only bus on its cable. About 37 full frames a second at most. The screen chip needs 10 ns before and after each clock edge, so 50 MHz is its limit without any margin |
+| Microcontroller | CH32V305GBU6, USB High Speed (480 Mbit/s), SPI at 36 MHz |
 | Mounting | two M1.6 holes. An M2 head would press on the screen cable |
 
 The screen cable leaves at the USB end, runs up behind the screen, turns back above the board and plugs into J2. J2 has contacts on both sides. Fit the M1.6 screws, with heads up to 3.0 mm wide, before the screen goes on. The screen covers them. The TE line is connected, so the firmware can avoid tearing.

@@ -50,7 +50,9 @@ All other lines are still on the bare pads on the back, one row for each board.
 | Baton (CH32V305) | none, all hub ports are in use | U4 channel 3 | not through this cable. It can be flashed here, and shows up with a cable in its own USB-C socket after it is snapped off |
 | Resetter B (CH552T) | hub 2, port 4 | not needed | new chip: as a CH55x loader. After flashing: as the resetter |
 
-Hub 2 is on port 4 of hub 1.
+Hub 2 is on port 4 of hub 1. Both hubs report themselves as self-powered (pin 18 open). A computer can refuse a bus-powered hub behind another bus-powered hub.
+
+Both resetters and the motor driver use the same chip, so their loaders look the same on the computer. Tell them apart by the USB port in this table, not by the name. Flash one board at a time.
 
 ## Use
 
@@ -73,6 +75,9 @@ Hub 2 is on port 4 of hub 1.
 ## Limits
 
 - Not tested on hardware.
+- All boards get power as soon as the cable is plugged in, and all of it comes from that one cable. Use a USB port that gives at least 1 A. The hubs do not measure or limit the current. Measure it on the first panel. Firmware should keep the screen backlights off while the boards are on the panel.
+- The 5 V line of the full panel has about 17 uF of capacitors. The USB guideline is 10 uF at plug-in.
+- On the panel, the USB wires to Slate and Ticker are long and their impedance is not controlled. High speed may not work there. If so, let the firmware use full speed while on the panel.
 - The board-select firmware is not written yet, and Slate, Marquee, Ticker and Baton have no firmware yet.
 - The programmer project lists CH32X035, CH32V203 and CH32V307 as supported. CH32V305 is not on its list.
 - JLCPCB does not say if wires through the frame and the tabs are allowed. Ask before ordering. The tabs with wires have no holes next to the wires, as its mouse bite guide asks.

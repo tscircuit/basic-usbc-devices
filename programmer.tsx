@@ -54,11 +54,11 @@ const place = (ref: string) => { const [x, y, r = 0] = at[ref], [schX, schY, sch
 const pin = (ref: string, ...p: number[]) => p.map(i => `.${ref} > .pin${i}`)
 const G = 'GND', V = 'V3'
 
-/** USB 2.0 hub, four ports. Same chip and wiring as hub.circuit.tsx. */
+/** USB 2.0 hub, four ports. PSELF (pin 18) stays open: a built-in pull-up makes the hub report itself as self-powered. A computer refuses a bus-powered hub behind another bus-powered hub. */
 const hubPins = ['OVCUR_N', 'NC2', 'XO', 'XI', 'DM4', 'DP4', 'DM3', 'DP3', 'DM2', 'DP2', 'DM1', 'DP1', 'LED3', 'DMU', 'DPU', 'RESET_N', 'NC17', 'PSELF', 'V5', 'VDD33', 'LED4', 'LED1', 'LED2', 'PWREN_N', 'GND']
 const six = [0, 1, 2, 3, 4, 5], step = (i: number) => -1.25 + i * 0.5
 const Hub = ({ name }: { name: string }) => <chip name={name} {...place(name)} schWidth={2.6} schHeight={5} manufacturerPartNumber="CH334F" supplierPartNumbers={{ jlcpcb: ['C5187527'] }} cadModel={model('C5187527', 'f4a3249710724deb990f62f343cd4553')}
-  noConnect={[2, 13, 16, 17, 21, 22, 23, 24].map(p => `pin${p}`) as any} pinLabels={Object.fromEntries(hubPins.map((n, i) => [`pin${i + 1}`, [n]])) as any}
+  noConnect={[2, 13, 16, 17, 18, 21, 22, 23, 24].map(p => `pin${p}`) as any} pinLabels={Object.fromEntries(hubPins.map((n, i) => [`pin${i + 1}`, [n]])) as any}
   pinAttributes={{ pin19: { requiresPower: true }, pin20: { providesPower: true, providesVoltage: 3.3 }, pin25: { requiresGround: true } } as any}
   footprint={<Pads court={[5, 5]} pads={[...six.map(i => [i + 1, step(i), -2, 0.28, 0.7] as any), ...six.map(i => [i + 7, 2, step(i), 0.7, 0.28] as any), ...six.map(i => [i + 13, -step(i), 2, 0.28, 0.7] as any), ...six.map(i => [i + 19, -2, -step(i), 0.7, 0.28] as any), [25, 0, 0, 2.8, 2.8]]} />} />
 
@@ -74,7 +74,7 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
   add(G, ...pin('J1', 1, 2, 3, 4, 13, 14), ...pin('D1', 2)); add('VBUS', ...pin('J1', 15, 16), ...pin('D1', 5))
   add('CC1', ...pin('J1', 6)); add('CC2', ...pin('J1', 12)); add('PC_DM', ...pin('J1', 7, 9), ...pin('D1', 1, 6), ...pin('U2', 14)); add('PC_DP', ...pin('J1', 8, 10), ...pin('D1', 3, 4), ...pin('U2', 15))
   for (const [hub, crystal, n] of [['U1', 'Y1', 1], ['U2', 'Y2', 2]] as const) {
-    add(G, ...pin(hub, 18, 25), ...pin(crystal, 2, 4)); add('VBUS', ...pin(hub, 19)); add(`V33_${n}`, ...pin(hub, 20)); add(`OVC_${n}`, ...pin(hub, 1)); add(`XO_${n}`, ...pin(hub, 3), ...pin(crystal, 1)); add(`XI_${n}`, ...pin(hub, 4), ...pin(crystal, 3))
+    add(G, ...pin(hub, 25), ...pin(crystal, 2, 4)); add('VBUS', ...pin(hub, 19)); add(`V33_${n}`, ...pin(hub, 20)); add(`OVC_${n}`, ...pin(hub, 1)); add(`XO_${n}`, ...pin(hub, 3), ...pin(crystal, 1)); add(`XI_${n}`, ...pin(hub, 4), ...pin(crystal, 3))
   }
   // Hub U2 is on the cable. Its ports: resetter A, motor driver, programmer chip and hub U1. Hub U1: Slate, Ticker, Marquee and resetter B.
   add('A_DM', ...pin('U2', 11)); add('A_DP', ...pin('U2', 12)); add('C_DM', ...pin('U2', 9)); add('C_DP', ...pin('U2', 10)); add('P_DM', ...pin('U2', 7)); add('P_DP', ...pin('U2', 8))

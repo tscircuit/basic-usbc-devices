@@ -1,0 +1,60 @@
+"""JLCPCB spacing limits, measured on the built copper of panel 6 and every board on it.
+
+Via hole to copper of another net: 0.2 mm. Pads of different nets: 0.15 mm.
+Break-off holes: 0.3 mm, edge to edge. JLCPCB moves holes that are closer.
+"""
+import json, math
+from shapely.geometry import Point,LineString,Polygon,box
+from shapely.affinity import rotate
+from shapely.strtree import STRtree
+failed=0
+for f in ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in ('slate','marquee','ticker','baton','tile','speck')]):
+    j=json.load(open(f'output/{f}.circuit.json')); by=lambda k:[e for e in j if e['type']==k]
+    comp={e['source_component_id']:e.get('name') for e in by('source_component')}; sp={e['source_port_id']:f"{comp.get(e.get('source_component_id'))}.{e.get('pin_number')}" for e in by('source_port')}; port={e['pcb_port_id']:sp.get(e['source_port_id']) for e in by('pcb_port')}
+    A=['top','inner1','inner2','bottom']; it=[]
+    for p in by('pcb_smtpad'):
+        g=Polygon([(q['x'],q['y']) for q in p['points']]) if 'points' in p else Point(p['x'],p['y']).buffer(p['radius'],32) if p['shape']=='circle' else rotate(box(p['x']-p['width']/2,p['y']-p['height']/2,p['x']+p['width']/2,p['y']+p['height']/2),p.get('ccw_rotation') or 0)
+        it.append(('pad',port.get(p.get('pcb_port_id')),p['layer'],g))
+    for i,v in enumerate(by('pcb_via')):
+        for l in A: it.append(('via',f'via{i}',l,Point(v['x'],v['y']).buffer(v['outer_diameter']/2,32)))
+    for i,p in enumerate(by('pcb_plated_hole')):
+        a,b=p.get('outer_width') or p['outer_diameter'],p.get('outer_height') or p['outer_diameter']; q=min(a,b)/2; c=(p['x'],p['y'])
+        g=rotate(LineString([(c[0]-a/2+q,c[1]-b/2+q),(c[0]+a/2-q,c[1]+b/2-q)]).buffer(q,32) if abs(a-b)>1e-6 else Point(c).buffer(q,32),p.get('ccw_rotation') or 0,origin=c)
+        for l in A: it.append(('pth',f'pth{i}',l,g))
+    for k,t in enumerate(by('pcb_trace')):
+        for a,b in zip(t['route'],t['route'][1:]):
+            if a['route_type']==b['route_type']=='wire' and a['layer']==b['layer']: it.append(('trace',t['pcb_trace_id'],a['layer'],LineString([(a['x'],a['y']),(b['x'],b['y'])]).buffer(a['width']/2,16)))
+    for p in by('pcb_copper_pour'):
+        s=p.get('brep_shape'); r=lambda r:[(v['x'],v['y']) for v in r['vertices']]
+        it.append(('pour','',p['layer'],Polygon(r(s['outer_ring']),[r(x) for x in s['inner_rings']]) if s else Polygon([(q['x'],q['y']) for q in p['points']])))
+    P=list(range(len(it)))
+    def fd(x):
+        while P[x]!=x:P[x]=P[P[x]];x=P[x]
+        return x
+    T=STRtree([i[3] for i in it]); first={}
+    for a,i in enumerate(it):
+        if i[0] in('via','pth'):
+            if i[1] in first:P[fd(a)]=fd(first[i[1]])
+            first.setdefault(i[1],a)
+        for b in T.query(i[3]):
+            if b>a and it[b][2]==i[2] and i[3].intersects(it[b][3]):P[fd(int(b))]=fd(a)
+    bad=[]
+    for i,v in enumerate(by('pcb_via')):
+        h=Point(v['x'],v['y']).buffer(v['hole_diameter']/2,32)
+        for b in T.query(h.buffer(.2)):
+            o=it[b]
+            if fd(int(b))!=fd(first[f'via{i}']) and o[0]!='via':
+                d=h.distance(o[3])
+                if d<.1995: bad.append((round(d,3),o[2],o[0],o[1],round(v['x'],2),round(v['y'],2)))
+    pp=[]
+    for a,i in enumerate(it):
+        if i[0]!='pad':continue
+        for b in T.query(i[3].buffer(.16)):
+            if b>a and it[b][0]=='pad' and it[b][2]==i[2] and fd(int(b))!=fd(a):
+                d=i[3].distance(it[b][3])
+                if d<.1495:pp.append((round(d,3),i[1],it[b][1]))
+    holes=[(e['x'],e['y'],e['hole_diameter']/2) for e in by('pcb_hole')]
+    close=[(round(math.dist(a[:2],c[:2])-a[2]-c[2],3),a[:2]) for i,a in enumerate(holes) for c in holes[i+1:] if math.dist(a[:2],c[:2])-a[2]-c[2]<.3]
+    for what,found in (('via hole to copper',bad),('pad to pad',pp),('hole to hole',close)):
+        if found: print('  FAIL',f,what,len(found),sorted(found)[:3]); failed+=1
+print('FAILED' if failed else 'JLCPCB spacing: vias, pads and break-off holes pass on the panel and every board'); raise SystemExit(bool(failed))

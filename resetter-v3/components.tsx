@@ -260,11 +260,11 @@ export function Components() {
       mpn="TS-1088-AR02016" pins={["CTRL_3V3", "BOOT"]} />
     <Part schSectionName="processor" name="R19" pcbX={-3.2} pcbY={3.1} schX={21.948} schY={-12.036}
       mpn="0402WGF1001TCE" resistance="1k" pins={["BOOT", "USB_P"]} />
-    <Part schSectionName="processor" name="D4" pcbX={-16.54} pcbY={5.02} schX={15.576} schY={-15.576}
+    <Part schSectionName="processor" name="D4" pcbX={-16.55} pcbY={5.02} schX={15.576} schY={-15.576}
       mpn="KT-0603R" pins={["A_RED", "LED_RED"]} />
     <Part schSectionName="processor" name="R23" pcbX={-16.49} pcbY={6.2} schX={21.24} schY={-15.576}
       mpn="0402WGF1001TCE" resistance="1k" pins={["CTRL_3V3", "A_RED"]} />
-    <Part schSectionName="processor" name="D5" pcbX={-14.01} pcbY={5.02} schX={15.576} schY={-18.408}
+    <Part schSectionName="processor" name="D5" pcbX={-14.015} pcbY={5.02} schX={15.576} schY={-18.408}
       mpn="XL-1608UGC-04" pins={["LED_GREEN", "A_GREEN"]} />
     <Part schSectionName="processor" name="R24" pcbX={-13.96} pcbY={6.2} schX={21.24} schY={-18.408}
       mpn="0402WGF1001TCE" resistance="1k" pins={["CTRL_3V3", "A_GREEN"]} />

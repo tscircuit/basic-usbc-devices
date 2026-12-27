@@ -63,7 +63,7 @@ for a, b in [('J1_P.6', 'R1_P.1'), ('J1_P.12', 'R2_P.1'), ('J1_P.7', 'J1_P.9'), 
              ('U3_P.14', 'U4_P.13'), ('U3_P.16', 'U4_P.3'), ('R8_P.2', 'U4_P.3'), ('R8_P.1', 'U5_P.5'), ('U3_P.2', 'U4_P.10'), ('U3_P.3', 'U4_P.9'), ('U3_P.17', 'U2_P.7'), ('U3_P.18', 'U2_P.8'), ('SW1_P.2', 'U3_P.18'), ('SW1_P.1', 'R6_P.2'), ('R6_P.1', 'U5_P.5'), ('U3_P.4', 'LED1_P.2'), ('LED1_P.1', 'R7_P.2'), ('R7_P.1', 'U5_P.5'), ('R21_P.1', 'U3_P.7'), ('R22_P.1', 'U3_P.7'), ('R23_P.1', 'U3_P.7'), ('J3_P.1', 'J1_P.1'), ('J3_P.2', 'U5_P.5'), ('J3_P.3', 'U4_P.1'), ('J3_P.4', 'U4_P.12')]: same(a, b)
 for hub, y, n in (('U1', 'Y1', 1), ('U2', 'Y2', 2)):
     for a, b in ((f'{hub}_P.3', f'{y}_P.1'), (f'{hub}_P.4', f'{y}_P.3'), (f'{hub}_P.20', f'C{n}2_P.1'), (f'{hub}_P.20', f'C{n}3_P.1'), (f'{hub}_P.19', f'C{n}1_P.1'), (f'C{n}4_P.1', f'{y}_P.1'), (f'C{n}5_P.1', f'{y}_P.3'), (f'{hub}_P.1', f'R{4 if n == 1 else 3}_P.2')): same(a, b)
-for p in ['U1_P.18', 'U1_P.25', 'U2_P.18', 'U2_P.25', 'U3_P.21', 'U4_P.6', 'U4_P.7', 'U4_P.8', 'U5_P.2', 'Q3_P.2', 'Q4_P.2', 'D1_P.2', 'Y1_P.2', 'Y1_P.4', 'Y2_P.2', 'Y2_P.4', 'R1_P.2', 'R2_P.2', 'R9_P.2', 'R10_P.2', *[f'J1_P.{i}' for i in (2, 3, 4, 13, 14)], *[f'C{i}_P.2' for i in (1, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 31, 32, 41, 51, 52, 61, 62)]]: same(p, 'J1_P.1')
+for p in ['U1_P.25', 'U2_P.25', 'U3_P.21', 'U4_P.6', 'U4_P.7', 'U4_P.8', 'U5_P.2', 'Q3_P.2', 'Q4_P.2', 'D1_P.2', 'Y1_P.2', 'Y1_P.4', 'Y2_P.2', 'Y2_P.4', 'R1_P.2', 'R2_P.2', 'R9_P.2', 'R10_P.2', *[f'J1_P.{i}' for i in (2, 3, 4, 13, 14)], *[f'C{i}_P.2' for i in (1, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 31, 32, 41, 51, 52, 61, 62)]]: same(p, 'J1_P.1')
 HUB = {'A': ('U2', 11, 12), 'C': ('U2', 9, 10), 'D': ('U1', 11, 12), 'F': ('U1', 9, 10), 'E': ('U1', 7, 8), 'B': ('U1', 5, 6)}
 MUX = {'D': (1, 12), 'E': (5, 14), 'F': (2, 15), 'G': (4, 11)}; LOAD = {'A': 21, 'B': 22, 'C': 23}
 # ---- chip pins on the boards. The hubs have no free port for Baton. ----
@@ -81,6 +81,7 @@ for t, chip in CHIP.items():
 need(all(len(v) == 1 for v in seen.values()), 'two wires to the boards are joined')
 rails = ['J1_P.1', 'J1_P.15', 'J1_P.6', 'J1_P.12', 'J1_P.7', 'J1_P.8', 'U5_P.5', 'U1_P.20', 'U2_P.20', 'Q1_P.3', 'Q2_P.3', 'Q1_P.1', 'Q2_P.1', 'U1_P.14', 'U1_P.15', 'U4_P.3', 'U4_P.13', 'U4_P.9', 'U4_P.10', 'U3_P.4', 'U3_P.5', 'U3_P.7', 'U3_P.8', 'U3_P.17', 'U3_P.18', 'SW1_P.1', 'U1_P.3', 'U1_P.4', 'U2_P.3', 'U2_P.4', *[f'{h}_P.{x}' for h, m, p in HUB.values() for x in (m, p)], *[f'U4_P.{x}' for v in MUX.values() for x in v]]
 need(len({net[r] for r in rails}) == len(rails), 'two programmer nets are joined')
+for h in ('U1', 'U2'): need(sum(net.get(f'{h}_P.18') == r for r in net.values()) == 1, f'{h} pin 18 must stay open, so the hub is self-powered')
 print(f'{sum(len(CHIP[t]) for t in CHIP)} wires reach the correct chip pins; smallest gap between nets {gap:.3f} mm'); need(gap > .0999, 'spacing')
 # ---- each board alone: the same nets as in its own project ----
 own = {m['tag']: box(m['x'] - m['w']/2, m['y'] - m['h']/2, m['x'] + m['w']/2, m['y'] + m['h']/2) for m in modules}

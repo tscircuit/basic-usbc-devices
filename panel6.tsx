@@ -4,12 +4,12 @@ import { links } from './panel6-links'
 import { Wiring } from './common'
 import { savedRoutes } from './mini-routes'
 import { modules, panelSize } from './panel6-layout'
-const channel = 2.8, bite = 0.5
-export const panelRules = { layers: 4, thickness: 0.8, isViaInPadAllowed: true, minTraceWidth: 0.13, minTraceToPadEdgeClearance: 0.1, minPadEdgeToPadEdgeClearance: 0.12, minViaEdgeToPadEdgeClearance: 0.1, minViaHoleDiameter: 0.3, minViaPadDiameter: 0.45,
+const channel = 2.8, bite = 0.5, tab = 2.2
+export const panelRules = { layers: 4, thickness: 0.8, isViaInPadAllowed: true, minTraceWidth: 0.105, minTraceToPadEdgeClearance: 0.1, minPadEdgeToPadEdgeClearance: 0.12, minViaEdgeToPadEdgeClearance: 0.1, minViaHoleDiameter: 0.3, minViaPadDiameter: 0.45,
   minViaHoleEdgeToViaHoleEdgeClearance: 0.25, minBoardEdgeClearance: 0.25, pcbStyle: { viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }, schMaxTraceDistance: 2, schLayout: { layoutMode: 'none' }, schStyle: { defaultPassiveSize: 'xs' },
   pcbSx: Object.fromEntries(['footprint', 'capacitor', 'resistor'].map(k => [`& ${k} silkscreentext`, { visibility: 'hidden' }])) } as any
-/** JLCPCB wants no break-off holes next to traces, so a tab with copper has a free lane in the middle. */
-const holes = (free: boolean) => free ? [-1.5, -0.75, 0.75, 1.5] : [-1.5, -0.75, 0, 0.75, 1.5]
+/** Hole edges are 0.32 mm apart: JLCPCB moves holes that are closer than 0.3 mm. It also wants no break-off holes next to traces, so a tab with copper has a free lane in the middle. */
+const holes = (free: boolean) => free ? [-1.64, -0.82, 0.82, 1.64] : [-1.64, -0.82, 0, 0.82, 1.64]
 const neck = 2.3
 /** Ground on the free parts of the frame, under the wires. */
 const ground = [[-49.4, -45.3], [-5.8, -45.3], [-5.8, -26.9], [10, -26.9], [10, -44.9], [40.1, -44.9], [40.1, -11.1], [48.2, -11.1], [48.2, 49.4], [49.4, 49.4], [49.4, -49.4], [-49.4, -49.4]].map(([x, y]) => ({ x, y }))
@@ -20,7 +20,7 @@ export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?
     {modules.map(m => {
       const start = m.flush ? -m.w / 2 + neck : -m.w / 2 - channel
       const rect = (key: string, x: number, y: number, width: number, height: number) => <Fragment key={key}><cutout shape="rect" pcbX={m.x + x} pcbY={m.y + y} width={width} height={height} /></Fragment>
-      const gaps = (t: number[]) => [...t, m.h / 2 + 2].map((y, i) => [i ? t[i - 1] + 2 : -m.h / 2, y - 2]).filter(([a, z]) => z > a + 0.01)
+      const gaps = (t: number[]) => [...t, m.h / 2 + tab].map((y, i) => [i ? t[i - 1] + tab : -m.h / 2, y - tab]).filter(([a, z]) => z > a + 0.01)
       const sides = ([[-1, m.left], [1, m.right]] as [number, number[]][]).filter(([s]) => !m.flush || s > 0)
       return <Fragment key={m.tag}>
         {/* Tabs at the top and bottom are 3 mm wide and stand beside the USB socket. */}
@@ -29,7 +29,7 @@ export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?
           {[...t, m.w / 2 + channel + 1.5].map((x, i, all) => [i ? all[i - 1] + 1.5 : start, x - 1.5]).map(([a, z]) => rect(`end${s}_${a}`, (a + z) / 2, s * (m.h / 2 + channel / 2), z - a, channel))}
           {t.flatMap(x => [-0.8, 0.8].map(d => <Fragment key={`${x}_${d}`}><hole diameter={bite} pcbX={m.x + x + d} pcbY={m.y + s * (m.h / 2 + 0.2)} /></Fragment>))}
         </Fragment>)}
-        {m.flush && [[1, -0.7], [1, 0.7], [-1, -0.7], [-1, 0], [-1, 0.7]].map(([s, d]) => <Fragment key={`n${s}_${d}`}><hole diameter={bite} pcbX={m.x - m.w / 2 + neck / 2 + d} pcbY={m.y + s * (m.h / 2 + 0.2)} /></Fragment>)}
+        {m.flush && [[1, -0.7], [1, 0.7], [-1, -0.7], [-1, 0.7]].map(([s, d]) => <Fragment key={`n${s}_${d}`}><hole diameter={bite} pcbX={m.x - m.w / 2 + neck / 2 + d} pcbY={m.y + s * (m.h / 2 + 0.2)} /></Fragment>)}
         {sides.flatMap(([s, t]) => gaps(t).map(([a, z]) => rect(`side${s}_${a}`, s * (m.w / 2 + channel / 2), (a + z) / 2, channel, z - a)))}
         {sides.flatMap(([s, t]) => t.flatMap(y => holes(m.wired === (s < 0 ? 'left' : 'right')).map(d => <Fragment key={`${s}_${y}_${d}`}><hole diameter={bite} pcbX={m.x + s * (m.w / 2 + 0.2)} pcbY={m.y + y + d} /></Fragment>)))}
       </Fragment>

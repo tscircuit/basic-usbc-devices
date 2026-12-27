@@ -292,7 +292,7 @@ export function MiniDisplay({ mini, screenGap, turned = false, autorouter = save
   const spot = (i: number) => ({ x: mini.service.x + (i % mini.service.perRow) * mini.service.dx, y: y(mini.service.y + Math.floor(i / mini.service.perRow) * mini.service.dy) })
   const [drill, clear] = mini.screw === 'M1.6' ? [1.8, 1.2] : [2.2, 1.4]
   return <board name={mini.id} width={turned ? mini.top - bottom : mini.width} height={turned ? mini.width : mini.top - bottom} layers={4} thickness={0.8} fabricatorPreset="jlcpcb_standard"
-    minTraceWidth={0.13} minTraceToPadEdgeClearance={0.1} minPadEdgeToPadEdgeClearance={0.13} minViaEdgeToPadEdgeClearance={0.1} minViaHoleDiameter={0.3} minViaPadDiameter={0.45} minViaHoleEdgeToViaHoleEdgeClearance={0.25} minBoardEdgeClearance={0.25} isViaInPadAllowed
+    minTraceWidth={0.105} minTraceToPadEdgeClearance={0.1} minPadEdgeToPadEdgeClearance={0.13} minViaEdgeToPadEdgeClearance={0.1} minViaHoleDiameter={0.3} minViaPadDiameter={0.45} minViaHoleEdgeToViaHoleEdgeClearance={0.25} minBoardEdgeClearance={0.25} isViaInPadAllowed
     pcbStyle={{ viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }} autorouter={autorouter} schMaxTraceDistance={3} schLayout={{ layoutMode: 'none' }} schStyle={{ defaultPassiveSize: 'xs' }}
     pcbSx={{ '& footprint silkscreentext': hidden, '& capacitor silkscreentext': hidden, '& resistor silkscreentext': hidden, '& testpoint silkscreentext': hidden } as any}>
     <schematicsheet name="sheet" displayName={`${mini.id.toUpperCase()} / ${mini.part}`}>

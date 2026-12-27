@@ -9,15 +9,15 @@ export interface Copper {
 }
 export const copper: Record<string, Copper> = {
   A_GREEN: {
-    anchor: [-13.21, 5.02],
+    anchor: [-13.215, 5.02],
     top: [
-      [0.18, -13.21, 5.02, -13.46, 6.2],
+      [0.18, -13.215, 5.02, -13.46, 6.2],
     ],
   },
   A_RED: {
-    anchor: [-15.74, 5.02],
+    anchor: [-15.75, 5.02],
     top: [
-      [0.18, -15.74, 5.02, -15.99, 6.2],
+      [0.18, -15.75, 5.02, -15.99, 6.2],
     ],
   },
   BLEED: {
