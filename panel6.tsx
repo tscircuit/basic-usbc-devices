@@ -5,7 +5,7 @@ import { Wiring } from './common'
 import { savedRoutes } from './mini-routes'
 import { modules, panelSize } from './panel6-layout'
 const channel = 2.8, bite = 0.5
-export const panelRules = { layers: 4, thickness: 0.8, isViaInPadAllowed: true, minTraceWidth: 0.105, minTraceToPadEdgeClearance: 0.1, minPadEdgeToPadEdgeClearance: 0.12, minViaEdgeToPadEdgeClearance: 0.1, minViaHoleDiameter: 0.3, minViaPadDiameter: 0.45,
+export const panelRules = { layers: 4, thickness: 1.6, isViaInPadAllowed: true, minTraceWidth: 0.105, minTraceToPadEdgeClearance: 0.1, minPadEdgeToPadEdgeClearance: 0.12, minViaEdgeToPadEdgeClearance: 0.1, minViaHoleDiameter: 0.3, minViaPadDiameter: 0.45,
   minViaHoleEdgeToViaHoleEdgeClearance: 0.25, minBoardEdgeClearance: 0.25, pcbStyle: { viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }, schMaxTraceDistance: 2, schLayout: { layoutMode: 'none' }, schStyle: { defaultPassiveSize: 'xs' },
   pcbSx: Object.fromEntries(['footprint', 'capacitor', 'resistor'].map(k => [`& ${k} silkscreentext`, { visibility: 'hidden' }])) } as any
 /** Hole edges are 0.32 mm apart: JLCPCB moves holes that are closer than 0.3 mm. It also wants no break-off holes next to traces, so a tab with copper has a free lane in the middle. */
@@ -54,6 +54,6 @@ export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?
       footprint={<footprint>{links.filter(l => l.tag === tag).map((l, n) => <Fragment key={n}><smtpad layer={l.layer ?? 'bottom'} shape="circle" radius={l.radius ?? 0.7} pcbX={l.x} pcbY={l.y} portHints={[`pin${n + 1}`]} /></Fragment>)}</footprint>} /></Fragment>)}
     <Wiring nets={Object.fromEntries([...new Set(links.map(l => l.net))].map(net => [net, links.filter(l => l.net === net).map(l => `.LINK_${l.tag} > .pin${links.filter(q => q.tag === l.tag).indexOf(l) + 1}`)]))} />
     <SilkText text="PLUG IN ONE USB-C CABLE ABOVE. IT REACHES THE OTHER 7 BOARDS" x={-12} y={-47.4} size={1.3} />
-    <silkscreentext text="USB-C PANEL 6   4 LAYER   0.8 mm" pcbX={0} pcbY={h / 2 - 2.5} fontSize={1.6} />
+    <silkscreentext text="USB-C PANEL 6   4 LAYER   1.6 mm" pcbX={0} pcbY={h / 2 - 2.5} fontSize={1.6} />
   </board>
 }

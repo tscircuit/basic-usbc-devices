@@ -23,9 +23,9 @@ def estimate(path, quantity):
         str(quantity),
         "--assembled",
         str(quantity),
-        # JLCPCB requires Standard assembly for the 0.8 mm build.
+        # JLCPCB lists four layers at 1.6 mm for Economic assembly.
         "--pcba",
-        "standard",
+        "economic",
         "--finish",
         "hasl_lead_free",
         "--json",
@@ -54,7 +54,7 @@ def small_run(elements):
             changed.add(ref)
             part["manufacturer_part_number"] = mpn
             part["supplier_part_numbers"] = {"jlcpcb": [sku]}
-    if lines or changed != {"J3", "Q2"}:
+    if lines or changed != {"Q2"}:
         sys.exit("Unexpected small-run substitutions. Rebuild both BOMs.")
 
 
@@ -66,20 +66,6 @@ def quote(quantity, small=False):
             small_run(elements)
             path.write_text(json.dumps(elements))
         result = estimate(path if small else SOURCE, quantity)
-        if (
-            result.returncode
-            and "No JLCPCB price for 0.8mm FR4; only 1.6mm is priced" in result.stderr
-        ):
-            print(
-                "tsci lacks 0.8 mm FR4 pricing. Estimating at 1.6 mm in a temporary copy. "
-                "Fabricate V3D at 0.8 mm only after engineering review.",
-                file=sys.stderr,
-            )
-            [board] = [e for e in elements if e["type"] == "pcb_board"]
-            assert board["thickness"] == 0.8
-            board["thickness"] = 1.6
-            path.write_text(json.dumps(elements))
-            result = estimate(path, quantity)
     if result.returncode:
         sys.exit(result.stderr)
     price = json.loads(result.stdout)

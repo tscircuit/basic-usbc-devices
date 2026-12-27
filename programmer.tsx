@@ -96,7 +96,7 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
   outPads.forEach(({ net }, i) => add(net, ...pin('J2', i + 1)))
   const used = new Set([1, 21, ...Object.values(mcu)]), power = ['VBUS', V, 'V33_1', 'V33_2', 'VT1', 'VT2'], hidden = { visibility: 'hidden' }
   const small = (name: string, value: string, a: string, b = G) => <Fragment key={name}><Small name={name} value={value} at={place(name)} a={a} b={b} /></Fragment>
-  return <board name="programmer" width={programmerSize.width} height={programmerSize.height} layers={4} thickness={0.8} fabricatorPreset="jlcpcb_standard"
+  return <board name="programmer" width={programmerSize.width} height={programmerSize.height} layers={4} thickness={1.6} fabricatorPreset="jlcpcb_standard"
     minTraceWidth={0.13} minTraceToPadEdgeClearance={0.1} minPadEdgeToPadEdgeClearance={0.13} minViaEdgeToPadEdgeClearance={0.1} minViaHoleDiameter={0.3} minViaPadDiameter={0.45} minViaHoleEdgeToViaHoleEdgeClearance={0.25} minBoardEdgeClearance={0.25} isViaInPadAllowed
     pcbStyle={{ viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }} autorouter={autorouter} schMaxTraceDistance={2} schLayout={{ layoutMode: 'none' }} schStyle={{ defaultPassiveSize: 'xs' }}
     pcbSx={{ '& footprint silkscreentext': hidden, '& capacitor silkscreentext': hidden, '& resistor silkscreentext': hidden } as any} routeRemaining>

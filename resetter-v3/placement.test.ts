@@ -16,8 +16,8 @@ test("both BOMs derive rotations from the selected supplier footprint", () => {
   const small = prepareJlcpcbPlacement(circuit, smallRunParts)
   expect(source(volume.json, "Q2").supplier_part_numbers?.jlcpcb).toEqual(["C20634976"])
   expect(source(small.json, "Q2").supplier_part_numbers?.jlcpcb).toEqual(["C20917"])
-  expect(source(volume.json, "J3").supplier_part_numbers?.jlcpcb).toEqual(["C2988369"])
-  expect(source(small.json, "J3").supplier_part_numbers?.jlcpcb).toEqual(["C963370"])
+  expect(source(volume.json, "J3").supplier_part_numbers?.jlcpcb).toEqual(["C2843967"])
+  expect(source(small.json, "J3").supplier_part_numbers?.jlcpcb).toEqual(["C2843967"])
   for (const { rotations } of [volume, small]) {
     expect(rotations.size).toBe(51)
     expect(rotations.get("U6")).toBe(270)

@@ -190,13 +190,14 @@ assert not findings, f"{len(findings)} physical findings"
 assert len(pads) == 215 and len(source_nets) == 44
 assert len(elements("pcb_via")) == 143
 assert len(elements("pcb_plated_hole")) == 12 and len(elements("pcb_hole")) == 10
-assert len(elements("pcb_solder_paste")) == 193
+# 193 pads and 12 shell legs.
+assert len(elements("pcb_solder_paste")) == 205
 assert all(p["layer"] == "top" for p in elements("pcb_solder_paste"))
 by_ref = {p["name"]: p for p in source_components.values()}
 for ref, mpn, sku in [
-    ("J1", "GT-USB-7010AN", "C963370"),
-    ("J2", "GT-USB-7010AN", "C963370"),
-    ("J3", "GT-USB-7010ASV", "C2988369"),
+    ("J1", "GT-USB-7010C", "C2843967"),
+    ("J2", "GT-USB-7010C", "C2843967"),
+    ("J3", "GT-USB-7010C", "C2843967"),
     ("D1", "ESTVS2200DRVR", "C42400188"),
     ("U6", "USBLC6-4SC6Y-ES", "C19170931"),
     ("Q2", "AO3400", "C20634976"),
@@ -271,7 +272,7 @@ assert (board["width"], board["height"], board["num_layers"], board["thickness"]
     36,
     30,
     4,
-    0.8,
+    1.6,
 )
 parts = [c for c in source_components.values() if c["ftype"] != "simple_test_point"]
 assert len(parts) == 51
@@ -326,22 +327,18 @@ for row in placements:
     assert y * (center.y - float(row["Mid Y"].removesuffix("mm"))) > 0, ref
 
 # Transform the library's two shell-slot rows and signal row back onto
-# the Gerber lands. J3 uses C2988369 for volume and C963370 for small runs.
+# the Gerber lands. All three sockets are C2843967.
 with (ROOT / "output/resetter-v3-small-jlc-cpl.csv").open() as f:
     small_placements = list(csv.DictReader(f))
 assert len(small_placements) == len(placements)
 for volume, small in zip(placements, small_placements):
     ref = volume["Designator"]
     assert small["Designator"] == ref
-    if ref != "J3":
-        assert small == volume
+    assert small == volume
     if ref not in {"J1", "J2", "J3"}:
         continue
     for row in (volume, small):
-        asv = ref == "J3" and row is volume
-        rear, front, contact = (
-            (1.780, -2.400, 2.400) if asv else (1.8075, -2.3725, 2.3725)
-        )
+        rear, front, contact = 1.8075, -2.3725, 2.3725
         angle = math.radians(float(row["Rotation"]))
         dx = float(row["Mid X"].removesuffix("mm"))
         dy = float(row["Mid Y"].removesuffix("mm"))

@@ -4,7 +4,7 @@ A board of its own on USB-C panel 6. It programs the other boards while they are
 
 ![Programmer](../output/programmer-3d.png)
 
-41 x 18.4 mm, 4 layers, 0.8 mm, parts on one side, two M2 holes. It snaps off like the other boards.
+41 x 18.4 mm, 4 layers, 1.6 mm, parts on one side, two M2 holes. It snaps off like the other boards.
 
 On the panel, copper runs from this board through the break-off tabs to every other board. Plug one USB-C cable into it, at the left edge of the panel, and the computer reaches all of them. When a board is snapped off, its wires break at the tab and it works on its own.
 
@@ -14,7 +14,7 @@ Snap the programmer off last. It stays useful after that: plug **J3** programs s
 
 ## Use it after snapping off
 
-J3 is an upright 4-pin JST SH plug, 1.0 mm pitch (BM04B-SRSS-TB). Qwiic and STEMMA QT cables fit. Use a cable with four loose wires on the other end.
+J3 is an upright 4-pin JST SH plug, 1.6 mm pitch (BM04B-SRSS-TB). Qwiic and STEMMA QT cables fit. Use a cable with four loose wires on the other end.
 
 | J3 pin | Line | Pad on the screen board |
 |---|---|---|

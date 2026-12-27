@@ -18,8 +18,7 @@ export const packages: Record<string, Pattern> = {
   "CL05B103KB5NNNC": "0402",
   "CL05B104KO5NNNC": "0402",
   "CL31B225KBHNNNE": "1206",
-  "GT-USB-7010AN": "USBC",
-  "GT-USB-7010ASV": "USBC",
+  "GT-USB-7010C": "USBC",
   "KT-0603R": "LED0603",
   "ARG03BTC1002": "0603",
   "RT0603BRD07174KL": "0603",
@@ -52,8 +51,7 @@ export const supplier: Record<string, string> = {
   "CL05B103KB5NNNC": "C15195",
   "CL05B104KO5NNNC": "C1525",
   "CL31B225KBHNNNE": "C50254",
-  "GT-USB-7010AN": "C963370",
-  "GT-USB-7010ASV": "C2988369",
+  "GT-USB-7010C": "C2843967",
   "KT-0603R": "C2286",
   "ARG03BTC1002": "C309083",
   "RT0603BRD07174KL": "C861163",
@@ -87,8 +85,7 @@ const models: Record<string, [uuid: string, turn: number, x?: number, y?: number
   "CL05B103KB5NNNC": ["32fe2cf9314f444ca2785a33c2db7189", 0, 0, 0, -0.25],
   "CL05B104KO5NNNC": ["32fe2cf9314f444ca2785a33c2db7189", 0, 0, 0, -0.25],
   "CL31B225KBHNNNE": ["c6790e9475e1483991d2c64340b24e96", 0, 0, 0, -0.65],
-  "GT-USB-7010AN": ["b21d4b26239b4251983cacb06d047e3c", 0, 0, 0.035, -0.95],
-  "GT-USB-7010ASV": ["be50d0558ed84d368584cedb268b51a8", 0, 0, -0.275],
+  "GT-USB-7010C": ["42b60503571b424eabcb4e3f60d40b62", 0, 0, -0.225],
   "KT-0603R": ["0da0275bf7a84667bce8747a921fb9e3", 0],
   "ARG03BTC1002": ["6bd5cd867e9542ebae21caaf5d2d4c4d", 270],
   "RT0603BRD07174KL": ["6bd5cd867e9542ebae21caaf5d2d4c4d", 270],
@@ -125,10 +122,9 @@ interface Component extends Position {
   capacitance?: string
 }
 
-// Assembly setup can include a fee per extended feeder. Reuse J1/J2 and a basic
-// bleed FET for small runs. Neither substitution changes a land or a net.
+// Assembly setup can include a fee per extended feeder. Use a basic bleed
+// FET for small runs. It changes no land and no net.
 export const smallRunParts: Record<string, string> = {
-  J3: "GT-USB-7010AN",
   Q2: "AO3400A",
 }
 
@@ -195,9 +191,9 @@ export function Components() {
 
     <schematicsection name="ports" displayName="Source, load and USB 2.0" sectionTitleFontSize={0.38} />
     <Part schSectionName="ports" name="J1" pcbX={14.325} pcbY={-2.5} pcbRotation={90} schX={-24.072} schY={12.036}
-      mpn="GT-USB-7010AN" pins={["GND", "VBUS_IN", "CC1_IN", "DP_IN", "DM_IN", null, "VBUS_IN", "GND", "CC2_IN", "DP_IN", "DM_IN", null, "GND", "GND", "GND", "GND"]} />
+      mpn="GT-USB-7010C" pins={["GND", "VBUS_IN", "CC1_IN", "DP_IN", "DM_IN", null, "VBUS_IN", "GND", "CC2_IN", "DP_IN", "DM_IN", null, "GND", "GND", "GND", "GND"]} />
     <Part schSectionName="ports" name="J2" pcbX={-14.325} pcbY={-2.5} pcbRotation={270} schX={-15.576} schY={12.036}
-      mpn="GT-USB-7010AN" pins={["GND", "VBUS_OUT", "CC1_OUT", "DP_OUT", "DM_OUT", null, "VBUS_OUT", "GND", "CC2_OUT", "DP_OUT", "DM_OUT", null, "GND", "GND", "GND", "GND"]} />
+      mpn="GT-USB-7010C" pins={["GND", "VBUS_OUT", "CC1_OUT", "DP_OUT", "DM_OUT", null, "VBUS_OUT", "GND", "CC2_OUT", "DP_OUT", "DM_OUT", null, "GND", "GND", "GND", "GND"]} />
     <Part schSectionName="ports" name="U2" pcbX={0.65} pcbY={-1.63} schX={-7.08} schY={12.036}
       mpn="TMUX1574PWR" pins={["LINK", "CC_DST_TEST", "CC_JOIN", "CC_DST", null, "DM_IN", "DM_OUT", "GND", "DP_OUT", "DP_IN", null, "CC_SRC", "CC_JOIN", "CC_SRC_TEST", "SW_OFF", "CTRL_4V5"]} />
     <Part schSectionName="ports" name="R6" pcbX={5.55} pcbY={0.35} pcbRotation={270} schX={-0.708} schY={13.452}
@@ -284,7 +280,7 @@ export function Components() {
 
     <schematicsection name="control" displayName="Control port and 4.5 V supply" sectionTitleFontSize={0.38} />
     <Part schSectionName="control" name="J3" pcbX={0} pcbY={11.325} pcbRotation={180} schX={-24.072} schY={-14.868}
-      mpn="GT-USB-7010ASV" pins={["GND", "CTRL_5V", "CTRL_CC1", "USB_P", "USB_N", null, "CTRL_5V", "GND", "CTRL_CC2", "USB_P", "USB_N", null, "GND", "GND", "GND", "GND"]} />
+      mpn="GT-USB-7010C" pins={["GND", "CTRL_5V", "CTRL_CC1", "USB_P", "USB_N", null, "CTRL_5V", "GND", "CTRL_CC2", "USB_P", "USB_N", null, "GND", "GND", "GND", "GND"]} />
     <Part schSectionName="control" name="U6" pcbX={0} pcbY={3.82} pcbRotation={90} schX={-15.576} schY={-12.744}
       mpn="USBLC6-4SC6Y-ES" pins={["USB_N", "GND", "USB_P", "USB_P", "CTRL_5V", "USB_N"]} />
     <Part schSectionName="control" name="U5" pcbX={8.3} pcbY={11.5} pcbRotation={180} schX={-7.788} schY={-12.744}

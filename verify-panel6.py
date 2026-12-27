@@ -5,7 +5,7 @@ from shapely.ops import unary_union
 from shapely import STRtree
 j = json.load(open('output/panel6.circuit.json'))
 b = next(e for e in j if e['type'] == 'pcb_board'); W, H = b['width'], b['height']
-assert b['thickness'] == 0.8 and b['num_layers'] == 4
+assert b['thickness'] == 1.6 and b['num_layers'] == 4
 slots = [Polygon([(p['x'], p['y']) for p in e['points']]) for e in j if e['type'] == 'pcb_cutout']
 holes = [Point(e['x'], e['y']).buffer(e['hole_diameter'] / 2) for e in j if e['type'] == 'pcb_hole']
 body = box(-W / 2, -H / 2, W / 2, H / 2).difference(unary_union(slots + holes))

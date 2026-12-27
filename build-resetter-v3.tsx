@@ -25,8 +25,7 @@ const placements: unknown[][] = [["Designator", "Mid X", "Mid Y", "Layer", "Rota
 // are closer to the contact row. Align the four plated slots and the two
 // locating pegs in local coordinates, then rotate into board coordinates.
 const jlcInwardMm: Record<string, number> = {
-  "GT-USB-7010AN": 1.2975, // C963370
-  "GT-USB-7010ASV": 1.325, // C2988369
+  "GT-USB-7010C": 1.2975, // C2843967
 }
 const jlcPlacements = [placements[0]]
 const smallJlcPlacements = [placements[0]]
@@ -81,13 +80,15 @@ await Bun.write(prefix + "-jlc-cpl.csv", csv(jlcPlacements))
 await Bun.write(prefix + "-small-jlc-cpl.csv", csv(smallJlcPlacements))
 
 // The pinned exporter otherwise requests an inner solder mask film for a
-// buried plane. Keep surface paste off probe pads and solder shell tabs by hand.
+// buried plane. Keep surface paste off probe pads. The four shell
+// legs of each USB socket get paste, so they are soldered in the oven.
 const json = raw.flatMap((e): typeof raw => {
   if (e.type === "pcb_copper_pour" && e.layer.startsWith("inner")) {
     return [{ ...e, covered_with_solder_mask: true }]
   }
   if (e.type !== "pcb_solder_paste") return [e]
-  if (!e.pcb_smtpad_id || !populated.has(e.pcb_component_id ?? "")) return []
+  const shellLeg = !e.pcb_smtpad_id && e.shape === "rotated_pill" && e.layer === "top"
+  if ((!e.pcb_smtpad_id && !shellLeg) || !populated.has(e.pcb_component_id ?? "")) return []
   return [e]
 })
 const findings = json.filter((e) => e.type.endsWith("_error") || e.type.endsWith("_warning"))

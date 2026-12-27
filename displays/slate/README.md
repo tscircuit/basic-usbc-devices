@@ -10,7 +10,7 @@ USB-C board for a 2.0" color IPS screen, made with [tscircuit](https://tscircuit
 |---|---|
 | Screen | [BuyDisplay ER-TFT020-7](https://www.buydisplay.com/color-2-inch-240x320-ips-tft-lcd-display-mcu-8080-interface), 240 x 320, ST7789 |
 | Screen size | 34.6 x 47.8 mm |
-| Board size | 16.6 x 32.6 mm, 4 layers, 0.8 mm thick, parts on one side |
+| Board size | 16.6 x 32.6 mm, 4 layers, 1.6 mm thick, parts on one side |
 | Screen bus | 8-bit parallel. The screen accepts up to 15 MB/s, about 98 full frames a second. Real speed depends on the firmware |
 | Microcontroller | CH32V305GBU6, USB High Speed (480 Mbit/s) |
 | Mounting | two M2 holes |

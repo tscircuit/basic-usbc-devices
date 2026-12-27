@@ -62,7 +62,7 @@ export function ResetterV3Board() {
       width={36}
       height={30}
       layers={4}
-      thickness={0.8}
+      thickness={1.6}
       defaultSolderPasteMargin={0}
       minTraceWidth={0.15}
       minPadEdgeToPadEdgeClearance={0.12}

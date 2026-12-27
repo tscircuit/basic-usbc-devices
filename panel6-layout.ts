@@ -3,7 +3,7 @@
  * The programmer is a board of its own, wired to the other seven through the tabs.
  * Slate, Marquee and Ticker take screens with a plug-in cable. Baton is for testing: its screen is soldered on by hand.
  * Five panels give 10 resetters and 5 of each other board.
- * The resetter needs four layers and 0.8 mm, so the whole panel uses both.
+ * Four layers and 1.6 mm, so JLCPCB can use Economic assembly.
  */
 /** The front edge of the motor driver steps back at its two USB sockets, so they stand 0.35 mm out like the ones of the screen boards. */
 export const motorNotch = { x: 0, w: 27.2, depth: 0.8 }
