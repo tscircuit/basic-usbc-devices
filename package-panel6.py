@@ -1,5 +1,5 @@
 """BOM, pick-and-place and ZIP for panel 6. Usage: package-panel6.py GERBER_DIR OUT_ZIP"""
-import csv, io, json, sys, zipfile
+import csv, io, json, math, sys, zipfile
 from pathlib import Path
 O = Path('output'); gerbers, dest = Path(sys.argv[1]), Path(sys.argv[2])
 j = json.loads((O / 'panel6.circuit.json').read_text())
@@ -9,6 +9,8 @@ small = {'J3': ('GT-USB-7010AN', 'C963370'), 'Q2': ('AO3400A', 'C20917')}
 # Our drawing angle minus the JLCPCB library angle. Other imported parts match.
 library_turn = {'C19268290': -90, 'C11049': 180}
 programmer_turn = {'C2286': 180}
+# From the middle of our footprint to the placement centre in the JLCPCB library, in mm, at 0 degrees.
+library_centre = {'C165948': (0, 0.126), 'C160390': (0, -0.062)}
 checked = {r['Designator']: r for r in csv.DictReader((O / 'resetter-v3-small-jlc-cpl.csv').open())}
 # JLCPCB takes R11_A and R11_B for two types of parts. So the order files use plain numbers:
 # resetter A 101+, resetter B 201+, motor 301+, Slate 401+, Marquee 501+, Ticker 601+, Baton 701+, programmer 801+.
@@ -29,6 +31,7 @@ for e in j:
         # J2 uses the supplier footprint origin, which is not the middle of its pads.
         o = e['footprint_origin'] if ref == 'J2' and name.startswith('display') and e.get('footprint_origin') else e['center']
         x, y, turn = o['x'], o['y'], (e.get('rotation') or 0) + library_turn.get(sku, 0) + (programmer_turn.get(sku, 0) if tag == 'P' else 0)
+        cx, cy = library_centre.get(sku, (0, 0)); t = math.radians(turn); x, y = x + cx * math.cos(t) - cy * math.sin(t), y + cx * math.sin(t) + cy * math.cos(t)
     bom.setdefault(sku, [mpn, []])[1].append(order_name(ref, tag)); got[tag] += 1
     cpl.append([order_name(ref, tag), f'{x:.4f}mm', f'{y:.4f}mm', 'Top', f'{turn % 360:g}'])
 def text(rows):
