@@ -27,12 +27,13 @@ export const outPads: { net: string, x: number, y: number }[] = [
 const at: Record<string, [x: number, y: number, rotation?: number]> = {
   J1: [-15.11, 0, 270], D1: [-10.75, 0, 270], R1: [-11.4, 3.3, 90], R2: [-11.4, -3.3, 90], C1: [-11.4, 5.3, 90],
   U2: [-5.6, 3.4, 90], Y2: [-0.15, 3.4, 90], C24: [-0.15, 0.25, 180], C25: [-0.15, 6.55], R3: [-2.95, -0.2, 270], C21: [-6.95, -0.45], C22: [-6.95, -1.65], C23: [-6.95, -2.85],
-  U1: [6.9, 3.4, 90], Y1: [12.35, 3.4, 90], C14: [12.35, 0.25, 180], C15: [12.35, 6.55], R4: [9.55, -0.2, 270], C11: [5.55, -0.45], C12: [5.55, -1.65], C13: [5.55, -2.85],
+  U1: [5.4, 3.4, 90], Y1: [10.85, 3.4, 90], C14: [10.85, 0.25, 180], C15: [10.85, 6.55], R4: [8.05, -0.2, 270], C11: [4.05, -0.45], C12: [4.05, -1.65], C13: [4.05, -2.85],
   Q1: [-8.9, -5.1], Q3: [-6.5, -5.1], R11: [-8.9, -6.8], R12: [-6.5, -6.8], C61: [-6.4, -8.3],
   SW1: [-13.4, -7.4], R6: [-8.6, -8.3], LED1: [-15, 7.6], R7: [-12.2, 7.6],
   U3: [-1.4, -5.6], C31: [1.4, -4.4, 90], C32: [1.4, -6.8, 90],
   U4: [7.2, -6.3, 90], C41: [2.6, -4.4, 90], R8: [2.6, -6.8, 90], R9: [11.8, -7.6, 90], R10: [11.8, -5.1, 90],
-  U5: [17.6, -0.6], C51: [15.2, -1.2, 90], C52: [18.4, 1.9],
+  U5: [17.4, -1.2], C51: [15, -1.6, 90], C52: [19.75, -1.4, 90],
+  J3: [16.35, 3.4],
   Q2: [14.8, -5.2], Q4: [17.2, -5.2], R13: [14.8, -3.5], R14: [17.2, -6.9], C62: [19.2, -5.3, 90],
   R21: [-7.8, 7.7, 90], R23: [-5.4, 7.7, 90], R22: [15.6, 8.2],
 }
@@ -47,7 +48,7 @@ const sch: Record<string, [x: number, y: number, rotation?: number]> = {
   U5: [3.6, -2.4], C51: [1.4, -4.8, 270], C52: [5.8, -4.8, 270],
   Q1: [9, -2], R11: [7.6, -2, 270], Q3: [9, -5.4], R12: [7.6, -6, 270], C61: [10.4, -2.6, 270],
   Q2: [13.2, -2], R13: [11.8, -2, 270], Q4: [13.2, -5.4], R14: [11.8, -6, 270], C62: [14.6, -2.6, 270],
-  R21: [3, -8.6, 270], R22: [4.2, -8.6, 270], R23: [5.4, -8.6, 270],
+  J3: [17.6, -2.6], R21: [3, -8.6, 270], R22: [4.2, -8.6, 270], R23: [5.4, -8.6, 270],
 }
 const place = (ref: string) => { const [x, y, r = 0] = at[ref], [schX, schY, schRotation] = sch[ref]; return { pcbX: x, pcbY: y, pcbRotation: r, schX, schY, ...(schRotation ? { schRotation } : {}) } }
 const pin = (ref: string, ...p: number[]) => p.map(i => `.${ref} > .pin${i}`)
@@ -85,6 +86,8 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
   add(V, ...pin('U3', 1), ...pin('U4', 16), ...pin('U5', 5)); add(G, ...pin('U3', 21), ...pin('U4', 6, 7, 8), ...pin('U5', 2)); add('VBUS', ...pin('U5', 1, 3))
   add('SWDIO', ...pin('U4', 3)); add('SWCLK', ...pin('U4', 13)); add('S1', ...pin('U4', 9)); add('S0', ...pin('U4', 10))
   add('D_DIO', ...pin('U4', 1)); add('E_DIO', ...pin('U4', 5)); add('F_DIO', ...pin('U4', 2)); add('D_CLK', ...pin('U4', 12)); add('E_CLK', ...pin('U4', 14)); add('F_CLK', ...pin('U4', 15)); add('G_DIO', ...pin('U4', 4)); add('G_CLK', ...pin('U4', 11))
+  // Plug for single boards. It shares the lines of Slate, the board that is picked when S0 and S1 are low.
+  add(G, ...pin('J3', 1)); add(V, ...pin('J3', 2)); add('D_DIO', ...pin('J3', 3)); add('D_CLK', ...pin('J3', 4))
   // Two switches for the power of the boards. Both are on by default, so every board shows up even before U3 has firmware.
   for (const [p, n, i] of [['Q1', 'Q3', 1], ['Q2', 'Q4', 2]] as const) { add(`GATE${i}`, ...pin(p, 1), ...pin(n, 3)); add('VBUS', ...pin(p, 2)); add(`VT${i}`, ...pin(p, 3)); add(`EN${i}`, ...pin(n, 1)); add(G, ...pin(n, 2)) }
   add('BOOT', ...pin('SW1', 1)); add('P_DP', ...pin('SW1', 2)); add('LIT', ...pin('LED1', 1)); add('LAMP', ...pin('LED1', 2))
@@ -121,6 +124,10 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
       <Fet name="Q1" p at={place('Q1')} /><Fet name="Q2" p at={place('Q2')} /><Fet name="Q3" at={place('Q3')} /><Fet name="Q4" at={place('Q4')} />
       <pushbutton name="SW1" {...place('SW1')} manufacturerPartNumber="TS-1088-AR02016" supplierPartNumbers={{ jlcpcb: ['C720477'] }} cadModel={model('C720477', '2e35dca8e7854ed683469f8d54d1ef17')} footprint={<Pads court={[6, 3.4]} pads={[[1, -2.185, 0, 1.23, 1.86], [2, 2.185, 0, 1.23, 1.86]]} />} />
       <led name="LED1" color="red" {...place('LED1')} manufacturerPartNumber="KT-0603R" supplierPartNumbers={{ jlcpcb: ['C2286'] }} cadModel={model('C2286', '0da0275bf7a84667bce8747a921fb9e3', 180)} footprint={<Pads hints={[['anode', 'pos'], ['cathode', 'neg']]} court={[2.7, 1.2]} pads={[[1, -0.75, 0, 0.8, 0.8], [2, 0.75, 0, 0.8, 0.8]]} />} />
+      {/* JST SH, 4 pins, upright. Same plug and pin order as Qwiic cables: ground, 3 V, data, clock. */}
+      <connector name="J3" {...place('J3')} noConnect={['pin5', 'pin6']} manufacturerPartNumber="BM04B-SRSS-TB(LF)(SN)" supplierPartNumbers={{ jlcpcb: ['C160390'] }} cadModel={{ ...model('C160390', '9af647057cdd4d60966c8713812af180'), modelOriginPosition: { x: 1.5, y: -0.432, z: 0 } }}
+        pinLabels={{ pin1: ['GND'], pin2: ['V3'], pin3: ['IO'], pin4: ['CK'], pin5: ['TAB1'], pin6: ['TAB2'] }} pinAttributes={{ pin1: { requiresGround: true } } as any}
+        footprint={<Pads court={[7, 4.4]} pads={[...[0, 1, 2, 3].map(i => [i + 1, i - 1.5, -1.325, 0.6, 1.55] as any), [5, -2.8, 1.2, 1.2, 1.8], [6, 2.8, 1.2, 1.2, 1.8]]} />} />
       {small('R1', '5.1k', 'CC1')}{small('R2', '5.1k', 'CC2')}{small('C1', '1uF', 'VBUS')}
       {[1, 2].map(n => <Fragment key={n}>{small(`C${n}1`, '1uF', 'VBUS')}{small(`C${n}2`, '1uF', `V33_${n}`)}{small(`C${n}3`, '100nF', `V33_${n}`)}{small(`C${n}4`, '33pF/0603', `XO_${n}`)}{small(`C${n}5`, '33pF/0603', `XI_${n}`)}{small(n === 1 ? 'R4' : 'R3', '10k', `V33_${n}`, `OVC_${n}`)}</Fragment>)}
       {small('C31', '100nF', V)}{small('C32', '1uF', V)}{small('R6', '10k', V, 'BOOT')}{small('R7', '1k/0603', V, 'LIT')}
@@ -144,4 +151,5 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
 }
 const art: [text: string | null, side: 'top' | 'bottom', x: number, y: number, size: number][] = [
   [null, 'bottom', -6, 3.8, 6], ['PROGRAMMER', 'bottom', -6, -2.6, 1.8], ['USB-C PANEL 6', 'bottom', -6, -5.2, 1.2], ['PROGRAMMER', 'top', 16.4, -8.5, 1], ['BOOT', 'top', -13.4, -5.4, 0.8],
+  ['G', 'top', 14.5, 0.6, 0.8], ['3V', 'top', 15.7, 0.6, 0.8], ['IO', 'top', 16.95, 0.6, 0.8], ['CK', 'top', 18.2, 0.6, 0.8],
 ]

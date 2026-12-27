@@ -10,7 +10,28 @@ On the panel, copper runs from this board through the break-off tabs to every ot
 
 ![Panel 6](../output/panel6-3d.png)
 
-Snap the programmer off last. After that, its lines are still on the bare pads on its back, one row for each board, so it can be wired to a single board by hand.
+Snap the programmer off last. It stays useful after that: plug **J3** programs single boards again and again.
+
+## Use it after snapping off
+
+J3 is an upright 4-pin JST SH plug, 1.0 mm pitch (BM04B-SRSS-TB). Qwiic and STEMMA QT cables fit. Use a cable with four loose wires on the other end.
+
+| J3 pin | Line | Pad on the screen board |
+|---|---|---|
+| 1 | G, ground | G |
+| 2 | 3V, 3.1 V from the programmer | leave open |
+| 3 | IO, debug data | IO |
+| 4 | CK, debug clock | CK |
+
+1. Plug one USB-C cable into the programmer and one into the screen board.
+2. Connect G, IO and CK to the pads of the same name.
+3. Flash. Repeat with the next board.
+
+Leave 3V open when the board has its own USB-C cable. J3 shares the lines of Slate, so the programmer talks to it without any board select. Do not use J3 while Slate is still on the panel. It fits all chips with these two debug pins: Slate, Marquee, Ticker, Baton and other CH32V and CH32X boards that the firmware supports.
+
+The resetters and the motor driver do not need the programmer. They are flashed through their own USB-C socket.
+
+All other lines are still on the bare pads on the back, one row for each board.
 
 ## How it works
 
