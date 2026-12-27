@@ -4,6 +4,7 @@ import { Wiring } from './common'
 import { SilkLogo, SilkText } from './silk'
 import { Chip, Fet, Pads, Small, model } from './mini-displays'
 import { savedRoutes } from './mini-routes'
+import { programmerStep } from './panel6-layout'
 
 /**
  * Programmer for the seven other boards of USB-C panel 6. It is a board of its own on that panel.
@@ -96,14 +97,17 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
   outPads.forEach(({ net }, i) => add(net, ...pin('J2', i + 1)))
   const used = new Set([1, 21, ...Object.values(mcu)]), power = ['VBUS', V, 'V33_1', 'V33_2', 'VT1', 'VT2'], hidden = { visibility: 'hidden' }
   const small = (name: string, value: string, a: string, b = G) => <Fragment key={name}><Small name={name} value={value} at={place(name)} a={a} b={b} /></Fragment>
-  return <board name="programmer" width={programmerSize.width} height={programmerSize.height} layers={4} thickness={1.6} fabricatorPreset="jlcpcb_standard"
+  const e = programmerSize.width / 2, t = programmerSize.height / 2, s = programmerStep.h / 2, back = -e + programmerStep.depth
+  // The edge steps back at the USB socket, as the socket drawing asks.
+  const outline = [[-e, t], [e, t], [e, -t], [-e, -t], [-e, -s], [back, -s], [back, s], [-e, s]].reverse().map(([x, y]) => ({ x, y }))
+  return <board name="programmer" width={programmerSize.width} height={programmerSize.height} outline={outline} layers={4} thickness={1.6} fabricatorPreset="jlcpcb_standard"
     minTraceWidth={0.13} minTraceToPadEdgeClearance={0.1} minPadEdgeToPadEdgeClearance={0.13} minViaEdgeToPadEdgeClearance={0.1} minViaHoleDiameter={0.3} minViaPadDiameter={0.45} minViaHoleEdgeToViaHoleEdgeClearance={0.25} minBoardEdgeClearance={0.25} isViaInPadAllowed
     pcbStyle={{ viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }} autorouter={autorouter} schMaxTraceDistance={2} schLayout={{ layoutMode: 'none' }} schStyle={{ defaultPassiveSize: 'xs' }}
     pcbSx={{ '& footprint silkscreentext': hidden, '& capacitor silkscreentext': hidden, '& resistor silkscreentext': hidden } as any} routeRemaining>
     <schematicsheet name="programmer_sheet" displayName="PROGRAMMER / one USB-C for all boards of panel 6">
       <copperpour name="GROUND_PLANE" layer="inner1" connectsTo="net.GND" clearance={0.2} boardEdgeMargin={0.4} />
-      {/* The back stays free near the tabs, for the wires to the other boards. */}
-      <copperpour name="GROUND" layer="bottom" connectsTo="net.GND" clearance={0.2} outline={[[-20.1, -8.8], [7, -8.8], [7, 6.4], [-11, 6.4], [-11, 5.4], [-20.1, 5.4]].map(([x, y]) => ({ x, y }))} />
+      {/* The back stays free near the tabs, for the wires to the other boards, and around the screw hole in the corner. */}
+      <copperpour name="GROUND" layer="bottom" connectsTo="net.GND" clearance={0.2} outline={[[-16.9, -8.8], [7, -8.8], [7, 6.4], [-11, 6.4], [-11, 5.4], [-19.8, 5.4], [-19.8, -5.7], [-16.9, -5.7]].map(([x, y]) => ({ x, y }))} />
       {holes.map(([x, y], i) => <Fragment key={i}><hole name={`H${i + 1}`} diameter={2.2} pcbX={x} pcbY={y} /><keepout shape="circle" radius={1.4} pcbX={x} pcbY={y} layers={['top', 'inner1', 'inner2', 'bottom']} /></Fragment>)}
       {Object.keys(wires).map(net => <Fragment key={net}><net name={net} isGroundNet={net === G || undefined} isPowerNet={power.includes(net) || undefined} /></Fragment>)}
       <schematictext text="USB-C  /  one cable to the computer" schX={-14} schY={12.6} fontSize={0.4} />

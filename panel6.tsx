@@ -3,7 +3,7 @@ import { Fragment } from 'react'
 import { links } from './panel6-links'
 import { Wiring } from './common'
 import { savedRoutes } from './mini-routes'
-import { modules, panelSize } from './panel6-layout'
+import { modules, panelSize, programmerStep } from './panel6-layout'
 const channel = 2.8, bite = 0.5
 export const panelRules = { layers: 4, thickness: 1.6, isViaInPadAllowed: true, minTraceWidth: 0.105, minTraceToPadEdgeClearance: 0.1, minPadEdgeToPadEdgeClearance: 0.12, minViaEdgeToPadEdgeClearance: 0.1, minViaHoleDiameter: 0.3, minViaPadDiameter: 0.45,
   minViaHoleEdgeToViaHoleEdgeClearance: 0.25, minBoardEdgeClearance: 0.25, pcbStyle: { viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }, schMaxTraceDistance: 2, schLayout: { layoutMode: 'none' }, schStyle: { defaultPassiveSize: 'xs' },
@@ -16,7 +16,9 @@ const ground = [[-49.4, -45.3], [-5.8, -45.3], [-5.8, -26.9], [10, -26.9], [10, 
 /** The frame around the boards, with the wires from the programmer to the other boards. */
 export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?: any }) {
   const { width: w, height: h } = panelSize
-  return <board name="panel6" {...panelSize} {...panelRules} autorouter={autorouter} routeRemaining>
+  const mid = modules.find(m => m.flush)!.y, s = programmerStep.h / 2, back = -w / 2 + programmerStep.depth
+  const outline = [[-w / 2, h / 2], [w / 2, h / 2], [w / 2, -h / 2], [-w / 2, -h / 2], [-w / 2, mid - s], [back, mid - s], [back, mid + s], [-w / 2, mid + s]].reverse().map(([x, y]) => ({ x, y }))
+  return <board name="panel6" {...panelSize} outline={outline} {...panelRules} autorouter={autorouter} routeRemaining>
     {modules.map(m => {
       const start = m.flush ? -m.w / 2 + neck : -m.w / 2 - channel
       const rect = (key: string, x: number, y: number, width: number, height: number) => <Fragment key={key}><cutout shape="rect" pcbX={m.x + x} pcbY={m.y + y} width={width} height={height} /></Fragment>
@@ -54,6 +56,6 @@ export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?
       footprint={<footprint>{links.filter(l => l.tag === tag).map((l, n) => <Fragment key={n}><smtpad layer={l.layer ?? 'bottom'} shape="circle" radius={l.radius ?? 0.7} pcbX={l.x} pcbY={l.y} portHints={[`pin${n + 1}`]} /></Fragment>)}</footprint>} /></Fragment>)}
     <Wiring nets={Object.fromEntries([...new Set(links.map(l => l.net))].map(net => [net, links.filter(l => l.net === net).map(l => `.LINK_${l.tag} > .pin${links.filter(q => q.tag === l.tag).indexOf(l) + 1}`)]))} />
     <SilkText text="PLUG IN ONE USB-C CABLE ABOVE. IT REACHES THE OTHER 7 BOARDS" x={-12} y={-47.4} size={1.3} />
-    <silkscreentext text="USB-C PANEL 6   4 LAYER   1.6 mm" pcbX={0} pcbY={h / 2 - 2.5} fontSize={1.6} />
+    <silkscreentext text="USB-C PANEL 6   REV B   4 LAYER   1.6 mm" pcbX={0} pcbY={h / 2 - 2.5} fontSize={1.6} />
   </board>
 }

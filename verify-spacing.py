@@ -48,7 +48,7 @@ for f in ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in 
             if fd(int(b))!=fd(first[f'via{i}']) and o[0]!='via':
                 d=h.distance(o[3])
                 if d<.1995: bad.append((round(d,3),o[2],o[0],o[1],round(v['x'],2),round(v['y'],2)))
-    paste=[box(p['x']-p['width']/2,p['y']-p['height']/2,p['x']+p['width']/2,p['y']+p['height']/2) for p in by('pcb_solder_paste') if p.get('layer')=='top' and 'width' in p and 'x' in p]
+    paste=[rotate(box(p['x']-p['width']/2,p['y']-p['height']/2,p['x']+p['width']/2,p['y']+p['height']/2),p.get('ccw_rotation') or 0) for p in by('pcb_solder_paste') if p.get('layer')=='top' and 'width' in p and 'x' in p]
     wet=[(v['x'],v['y']) for v in by('pcb_via') if any(g.distance(Point(v['x'],v['y']))<.17 for g in paste)]
     pp=[]
     for a,i in enumerate(it):

@@ -1,3 +1,4 @@
+import { addLegPaste } from "./leg-paste"
 import { prepareJlcpcbPlacement } from "./resetter-v3/placement"
 import { drawAssembly } from "./resetter-v3/assembly"
 import { Circuit } from "tscircuit"
@@ -82,7 +83,7 @@ await Bun.write(prefix + "-small-jlc-cpl.csv", csv(smallJlcPlacements))
 // The pinned exporter otherwise requests an inner solder mask film for a
 // buried plane. Keep surface paste off probe pads. The four shell
 // legs of each USB socket get paste, so they are soldered in the oven.
-const json = raw.flatMap((e): typeof raw => {
+const json = addLegPaste(raw as any[]).flatMap((e: any): any => {
   if (e.type === "pcb_copper_pour" && e.layer.startsWith("inner")) {
     return [{ ...e, covered_with_solder_mask: true }]
   }

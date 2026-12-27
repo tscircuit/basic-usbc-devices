@@ -7,6 +7,8 @@
  */
 /** The front edge of the motor driver steps back at its two USB sockets, so they stand 0.35 mm out like the ones of the screen boards. */
 export const motorNotch = { x: 0, w: 27.2, depth: 0.8 }
+/** The left edge of the panel steps back at the programmer socket. The board edge then sits 2.12 mm from the front legs. The socket drawing (TYPE-C-31-M-12) asks for 2.11 mm. */
+export const programmerStep = { depth: 0.5, h: 14.4 }
 export const panelSize = { width: 100, height: 100 }
 export interface Module { name: string, tag: string, x: number, y: number, w: number, h: number, left: number[], right: number[], top?: number[], bottom?: number[], wired?: 'left' | 'right' | 'top' | 'bottom', flush?: boolean, notch?: { x: number, w: number, depth: number } }
 // Tabs sit on the side edges, clear of USB sockets. Touching neighbours share them.
