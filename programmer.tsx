@@ -151,5 +151,5 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
 }
 const art: [text: string | null, side: 'top' | 'bottom', x: number, y: number, size: number][] = [
   [null, 'bottom', -6, 3.8, 6], ['PROGRAMMER', 'bottom', -6, -2.6, 1.8], ['USB-C PANEL 6', 'bottom', -6, -5.2, 1.2], ['PROGRAMMER', 'top', 16.4, -8.5, 1], ['BOOT', 'top', -13.4, -5.4, 0.8],
-  ['G', 'top', 14.5, 0.6, 0.8], ['3V', 'top', 15.7, 0.6, 0.8], ['IO', 'top', 16.95, 0.6, 0.8], ['CK', 'top', 18.2, 0.6, 0.8],
+  ['G', 'top', 14.5, 0.75, 0.8], ['3V', 'top', 15.7, 0.75, 0.8], ['IO', 'top', 16.95, 0.75, 0.8], ['CK', 'top', 18.2, 0.75, 0.8],
 ]
