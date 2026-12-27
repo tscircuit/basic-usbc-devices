@@ -58,7 +58,10 @@ for f in ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in 
     close=[(round(math.dist(a[:2],c[:2])-a[2]-c[2],3),a[:2]) for i,a in enumerate(holes) for c in holes[i+1:] if math.dist(a[:2],c[:2])-a[2]-c[2]<.3]
     for what,found in (('via hole to copper',bad),('pad to pad',pp),('hole to hole',close)):
         if found: print('  FAIL',f,what,len(found),sorted(found)[:3]); failed+=1
-for e in json.load(open('output/panel6.circuit.json')):
+panel=json.load(open('output/panel6.circuit.json')); slots=[Polygon([(q['x'],q['y']) for q in e['points']]) for e in panel if e['type']=='pcb_cutout']
+gap=min(g.distance(Point(e['x'],e['y']))-e['hole_diameter']/2 for e in panel if e['type']=='pcb_hole' for g in slots); print(f'break-off holes at least {gap:.2f} mm from the slots')
+if gap<.1: print('  FAIL a hole touches a slot'); failed+=1
+for e in panel:
     if e['type']=='pcb_cutout':
         g=Polygon([(q['x'],q['y']) for q in e['points']]); left=g.difference(g.buffer(-.49,join_style=2).buffer(.4901,join_style=2))
         if left.area>.05: print('  FAIL slot narrower than 1 mm at',[round(v,1) for v in left.bounds]); failed+=1
