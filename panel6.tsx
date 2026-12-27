@@ -4,7 +4,7 @@ import { links } from './panel6-links'
 import { Wiring } from './common'
 import { savedRoutes } from './mini-routes'
 import { modules, panelSize } from './panel6-layout'
-const channel = 2.8, bite = 0.5, tab = 2.2
+const channel = 2.8, bite = 0.5
 export const panelRules = { layers: 4, thickness: 0.8, isViaInPadAllowed: true, minTraceWidth: 0.105, minTraceToPadEdgeClearance: 0.1, minPadEdgeToPadEdgeClearance: 0.12, minViaEdgeToPadEdgeClearance: 0.1, minViaHoleDiameter: 0.3, minViaPadDiameter: 0.45,
   minViaHoleEdgeToViaHoleEdgeClearance: 0.25, minBoardEdgeClearance: 0.25, pcbStyle: { viaHoleDiameter: 0.3, viaPadDiameter: 0.45 }, schMaxTraceDistance: 2, schLayout: { layoutMode: 'none' }, schStyle: { defaultPassiveSize: 'xs' },
   pcbSx: Object.fromEntries(['footprint', 'capacitor', 'resistor'].map(k => [`& ${k} silkscreentext`, { visibility: 'hidden' }])) } as any
@@ -20,7 +20,9 @@ export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?
     {modules.map(m => {
       const start = m.flush ? -m.w / 2 + neck : -m.w / 2 - channel
       const rect = (key: string, x: number, y: number, width: number, height: number) => <Fragment key={key}><cutout shape="rect" pcbX={m.x + x} pcbY={m.y + y} width={width} height={height} /></Fragment>
-      const gaps = (t: number[]) => [...t, m.h / 2 + tab].map((y, i) => [i ? t[i - 1] + tab : -m.h / 2, y - tab]).filter(([a, z]) => z > a + 0.01)
+      // Half the width of a tab at the sides. A slot under 1 mm cannot be milled, so it stays closed.
+      const tab = m.flush ? 2 : 2.2
+      const gaps = (t: number[]) => [...t, m.h / 2 + tab].map((y, i) => [i ? t[i - 1] + tab : -m.h / 2, y - tab]).filter(([a, z]) => z > a + 0.99)
       const sides = ([[-1, m.left], [1, m.right]] as [number, number[]][]).filter(([s]) => !m.flush || s > 0)
       return <Fragment key={m.tag}>
         {/* Tabs at the top and bottom are 3 mm wide and stand beside the USB socket. */}

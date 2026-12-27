@@ -2,6 +2,7 @@
 
 Via hole to copper of another net: 0.2 mm. Pads of different nets: 0.15 mm.
 Break-off holes: 0.3 mm, edge to edge. JLCPCB moves holes that are closer.
+Slots: 1 mm wide.
 """
 import json, math
 from shapely.geometry import Point,LineString,Polygon,box
@@ -57,4 +58,8 @@ for f in ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in 
     close=[(round(math.dist(a[:2],c[:2])-a[2]-c[2],3),a[:2]) for i,a in enumerate(holes) for c in holes[i+1:] if math.dist(a[:2],c[:2])-a[2]-c[2]<.3]
     for what,found in (('via hole to copper',bad),('pad to pad',pp),('hole to hole',close)):
         if found: print('  FAIL',f,what,len(found),sorted(found)[:3]); failed+=1
-print('FAILED' if failed else 'JLCPCB spacing: vias, pads and break-off holes pass on the panel and every board'); raise SystemExit(bool(failed))
+for e in json.load(open('output/panel6.circuit.json')):
+    if e['type']=='pcb_cutout':
+        g=Polygon([(q['x'],q['y']) for q in e['points']]); left=g.difference(g.buffer(-.49,join_style=2).buffer(.4901,join_style=2))
+        if left.area>.05: print('  FAIL slot narrower than 1 mm at',[round(v,1) for v in left.bounds]); failed+=1
+print('FAILED' if failed else 'JLCPCB spacing: vias, pads, slots and break-off holes pass on the panel and every board'); raise SystemExit(bool(failed))
