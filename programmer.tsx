@@ -28,13 +28,13 @@ const at: Record<string, [x: number, y: number, rotation?: number]> = {
   J1: [-15.11, 0, 270], D1: [-10.75, 0, 270], R1: [-11.4, 3.3, 90], R2: [-11.4, -3.3, 90], C1: [-11.4, 5.3, 90],
   U2: [-5.6, 3.4, 90], Y2: [-0.15, 3.4, 90], C24: [-0.15, 0.25, 180], C25: [-0.15, 6.55], R3: [-2.95, -0.2, 270], C21: [-6.95, -0.45], C22: [-6.95, -1.65], C23: [-6.95, -2.85],
   U1: [5.4, 3.4, 90], Y1: [10.85, 3.4, 90], C14: [10.85, 0.25, 180], C15: [10.85, 6.55], R4: [8.05, -0.2, 270], C11: [4.05, -0.45], C12: [4.05, -1.65], C13: [4.05, -2.85],
-  Q1: [-8.9, -5.1], Q3: [-6.5, -5.1], R11: [-8.9, -6.8], R12: [-6.5, -6.8], C61: [-6.4, -8.3],
+  Q1: [-8.9, -5.1], Q3: [-6.5, -5.1], R11: [-8.9, -6.8], R12: [-6.5, -6.8], C61: [-6.4, -8.3], C63: [-10.38, -4.7, 90], R15: [-8.9, -3.4, 270],
   SW1: [-13.4, -7.4], R6: [-8.6, -8.3], LED1: [-15, 7.6], R7: [-12.2, 7.6],
   U3: [-1.4, -5.6], C31: [1.4, -4.4, 90], C32: [1.4, -6.8, 90],
   U4: [7.2, -6.3, 90], C41: [2.6, -4.4, 90], R8: [2.6, -6.8, 90], R9: [11.8, -7.6, 90], R10: [11.8, -5.1, 90],
   U5: [17.4, -1.2], C51: [15, -1.6, 90], C52: [19.75, -1.4, 90],
   J3: [16.35, 3.4],
-  Q2: [14.8, -5.2], Q4: [17.2, -5.2], R13: [14.8, -3.5], R14: [17.2, -6.9], C62: [19.2, -5.3, 90],
+  Q2: [14.8, -5.2], Q4: [17.2, -5.2], R13: [14.8, -3.5], R14: [17.2, -6.9], C62: [19.2, -5.3, 90], C64: [13.1, -2.7, 90], R16: [15.2, -6.5],
   R21: [-7.8, 7.7, 90], R23: [-5.4, 7.7, 90], R22: [15.6, 8.2],
 }
 /** M2 holes. */
@@ -48,6 +48,7 @@ const sch: Record<string, [x: number, y: number, rotation?: number]> = {
   U5: [3.6, -2.4], C51: [1.4, -4.8, 270], C52: [5.8, -4.8, 270],
   Q1: [9, -2], R11: [7.6, -2, 270], Q3: [9, -5.4], R12: [7.6, -6, 270], C61: [10.4, -2.6, 270],
   Q2: [13.2, -2], R13: [11.8, -2, 270], Q4: [13.2, -5.4], R14: [11.8, -6, 270], C62: [14.6, -2.6, 270],
+  C63: [6.3, -2, 270], C64: [16.6, -5.8, 270], R15: [7.6, -4, 270], R16: [11.8, -4, 270],
   J3: [17.6, -2.6], R21: [3, -8.6, 270], R22: [4.2, -8.6, 270], R23: [5.4, -8.6, 270],
 }
 const place = (ref: string) => { const [x, y, r = 0] = at[ref], [schX, schY, schRotation] = sch[ref]; return { pcbX: x, pcbY: y, pcbRotation: r, schX, schY, ...(schRotation ? { schRotation } : {}) } }
@@ -89,8 +90,9 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
   // Plug for single boards. It shares the lines of Slate, the board that is picked when S0 and S1 are low.
   add(G, ...pin('J3', 1)); add(V, ...pin('J3', 2)); add('D_DIO', ...pin('J3', 3)); add('D_CLK', ...pin('J3', 4))
   // Two switches for the power of the boards. Both are on by default, so every board shows up even before U3 has firmware.
-  for (const [p, n, i] of [['Q1', 'Q3', 1], ['Q2', 'Q4', 2]] as const) { add(`GATE${i}`, ...pin(p, 1), ...pin(n, 3)); add('VBUS', ...pin(p, 2)); add(`VT${i}`, ...pin(p, 3)); add(`EN${i}`, ...pin(n, 1)); add(G, ...pin(n, 2)) }
+  for (const [p, n, i] of [['Q1', 'Q3', 1], ['Q2', 'Q4', 2]] as const) { add(`GATE${i}`, ...pin(p, 1)); add('VBUS', ...pin(p, 2)); add(`VT${i}`, ...pin(p, 3)); add(`EN${i}`, ...pin(n, 1)); add(G, ...pin(n, 2)) }
   add('BOOT', ...pin('SW1', 1)); add('P_DP', ...pin('SW1', 2)); add('LIT', ...pin('LED1', 1)); add('LAMP', ...pin('LED1', 2))
+  for (const i of [1, 2]) add(`PULL${i}`, ...pin(`Q${i + 2}`, 3))
   outPads.forEach(({ net }, i) => add(net, ...pin('J2', i + 1)))
   const used = new Set([1, 21, ...Object.values(mcu)]), power = ['VBUS', V, 'V33_1', 'V33_2', 'VT1', 'VT2'], hidden = { visibility: 'hidden' }
   const small = (name: string, value: string, a: string, b = G) => <Fragment key={name}><Small name={name} value={value} at={place(name)} a={a} b={b} /></Fragment>
@@ -135,8 +137,10 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
       {small('C41', '100nF', V)}{small('R8', '5.1k', V, 'SWDIO')}{small('R9', '10k', 'S0')}{small('R10', '10k', 'S1')}
       {small('C51', '1uF', 'VBUS')}{small('C52', '1uF', V)}
       {small('R11', '100k', 'VBUS', 'GATE1')}{small('R12', '10k', V, 'EN1')}{small('R14', '10k', V, 'EN2')}{small('C61', '1uF', 'VT1')}{small('R13', '100k', 'VBUS', 'GATE2')}{small('C62', '1uF', 'VT2')}
-      {/* LOADER high, then power on: the CH552T boards start their USB loader. New chips start it on their own. */}
-      {small('R21', '10k', 'LOADER', 'A_DP')}{small('R22', '10k', 'LOADER', 'B_DP')}{small('R23', '10k', 'LOADER', 'C_DP')}
+      {/* Slow start: the gates follow the 5 V line at plug-in, so the switches stay off, then open over about a millisecond. The screens come after the other boards. */}
+      {small('C63', '1uF', 'VBUS', 'GATE1')}{small('R15', '10k', 'PULL1', 'GATE1')}{small('C64', '1uF', 'VBUS', 'GATE2')}{small('R16', '18k', 'GATE2', 'PULL2')}
+      {/* LOADER high, then power on: the CH552T boards start their USB loader. New chips start it on their own. 5.1k gives 2.3 V against the 15k pull-down of the hub, the chip needs 1.9 V. */}
+      {small('R21', '5.1k', 'LOADER', 'A_DP')}{small('R22', '5.1k', 'LOADER', 'B_DP')}{small('R23', '5.1k', 'LOADER', 'C_DP')}
       <connector name="J2" doNotPlace pcbX={0} pcbY={0} schX={0} schY={-13.4} pinLabels={Object.fromEntries(outPads.map(({ net }, i) => [`pin${i + 1}`, [net]])) as any}
         footprint={<footprint insertionDirection="from_above">
           {outPads.map(({ x, y }, i) => <Fragment key={i}><smtpad layer="bottom" shape="circle" radius={0.6} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={x} pcbY={y} /></Fragment>)}

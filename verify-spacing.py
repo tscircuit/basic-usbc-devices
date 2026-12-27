@@ -2,7 +2,7 @@
 
 Via hole to copper of another net: 0.2 mm. Pads of different nets: 0.15 mm.
 Break-off holes: 0.3 mm, edge to edge. JLCPCB moves holes that are closer.
-Slots: 1 mm wide.
+Slots: 1 mm wide. No via hole in the solder paste of a part.
 """
 import json, math
 from shapely.geometry import Point,LineString,Polygon,box
@@ -47,6 +47,8 @@ for f in ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in 
             if fd(int(b))!=fd(first[f'via{i}']) and o[0]!='via':
                 d=h.distance(o[3])
                 if d<.1995: bad.append((round(d,3),o[2],o[0],o[1],round(v['x'],2),round(v['y'],2)))
+    paste=[box(p['x']-p['width']/2,p['y']-p['height']/2,p['x']+p['width']/2,p['y']+p['height']/2) for p in by('pcb_solder_paste') if p.get('layer')=='top' and 'width' in p and 'x' in p]
+    wet=[(v['x'],v['y']) for v in by('pcb_via') if any(g.distance(Point(v['x'],v['y']))<.17 for g in paste)]
     pp=[]
     for a,i in enumerate(it):
         if i[0]!='pad':continue
@@ -56,7 +58,7 @@ for f in ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in 
                 if d<.1495:pp.append((round(d,3),i[1],it[b][1]))
     holes=[(e['x'],e['y'],e['hole_diameter']/2) for e in by('pcb_hole')]
     close=[(round(math.dist(a[:2],c[:2])-a[2]-c[2],3),a[:2]) for i,a in enumerate(holes) for c in holes[i+1:] if math.dist(a[:2],c[:2])-a[2]-c[2]<.3]
-    for what,found in (('via hole to copper',bad),('pad to pad',pp),('hole to hole',close)):
+    for what,found in (('via in solder paste',wet),('via hole to copper',bad),('pad to pad',pp),('hole to hole',close)):
         if found: print('  FAIL',f,what,len(found),sorted(found)[:3]); failed+=1
 panel=json.load(open('output/panel6.circuit.json')); slots=[Polygon([(q['x'],q['y']) for q in e['points']]) for e in panel if e['type']=='pcb_cutout']
 gap=min(g.distance(Point(e['x'],e['y']))-e['hole_diameter']/2 for e in panel if e['type']=='pcb_hole' for g in slots); print(f'break-off holes at least {gap:.2f} mm from the slots')

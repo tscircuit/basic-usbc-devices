@@ -75,8 +75,8 @@ Both resetters and the motor driver use the same chip, so their loaders look the
 ## Limits
 
 - Not tested on hardware.
-- All boards get power as soon as the cable is plugged in, and all of it comes from that one cable. Use a USB port that gives at least 1 A. The hubs do not measure or limit the current. Measure it on the first panel. Firmware should keep the screen backlights off while the boards are on the panel.
-- The 5 V line of the full panel has about 17 uF of capacitors. The USB guideline is 10 uF at plug-in.
+- Power comes on in two slow steps after plug-in: first the resetters and the motor driver, a few milliseconds later the screens. By calculation each step takes about 0.1 A to charge the capacitors. It is not measured yet. To restart a group, switch it off for at least half a second. All of the power comes from that one cable. Use a USB port that gives at least 1 A. The hubs do not measure or limit the current. Measure it on the first panel. Firmware should keep the screen backlights off while the boards are on the panel.
+- About 4 uF sit directly on the 5 V line at plug-in. The rest of the panel's capacitors are behind the two slow switches.
 - On the panel, the USB wires to Slate and Ticker are long and their impedance is not controlled. High speed may not work there. If so, let the firmware use full speed while on the panel.
 - The board-select firmware is not written yet, and Slate, Marquee, Ticker and Baton have no firmware yet.
 - The programmer project lists CH32X035, CH32V203 and CH32V307 as supported. CH32V305 is not on its list.
