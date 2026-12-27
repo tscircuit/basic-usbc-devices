@@ -105,12 +105,8 @@ def declared(items):
         for q in e['connected_source_port_ids']:
             for n in e['connected_source_net_ids']: out[pins[q]] = label[n]
     return out
-# The USB protection chip D1 ties pins 1 and 6, and pins 3 and 4, inside the part.
+# Copper only. A protection chip never counts as a connection.
 def nets_ok(what, copper_of, nets_of):
-    copper_of = dict(copper_of); d1 = [p.split('.')[0] for p in nets_of if p.split('.')[0] in ('D1', 'D1_C')]
-    if d1 and 'Motor' in what:
-        for x, y in ((1, 6), (3, 4)):
-            keep, drop = copper_of[f'{d1[0]}.{x}'], copper_of[f'{d1[0]}.{y}']; copper_of = {p: keep if r == drop else r for p, r in copper_of.items()}
     groups, roots = {}, {}
     for p, n in nets_of.items():
         if p in copper_of: groups.setdefault(copper_of[p], set()).add(n); roots.setdefault(n, set()).add(copper_of[p])

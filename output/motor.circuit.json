@@ -28943,152 +28943,6 @@
     "route": [
       {
         "route_type": "wire",
-        "x": -9.5999555,
-        "y": -7.0259567999999994,
-        "width": 0.23,
-        "layer": "top",
-        "start_pcb_port_id": "pcb_port_12"
-      },
-      {
-        "route_type": "wire",
-        "x": -11.4,
-        "y": -6.999999999999999,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -11.8,
-        "y": -6.6,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "via",
-        "x": -11.8,
-        "y": -6.6,
-        "from_layer": "top",
-        "to_layer": "bottom"
-      },
-      {
-        "route_type": "wire",
-        "x": -11.8,
-        "y": -6.6,
-        "width": 0.23,
-        "layer": "bottom"
-      },
-      {
-        "route_type": "wire",
-        "x": -11.8,
-        "y": -5.6,
-        "width": 0.23,
-        "layer": "bottom",
-        "is_inside_copper_pour": true,
-        "copper_pour_id": "pcb_copper_pour_3"
-      },
-      {
-        "route_type": "wire",
-        "x": -12.3,
-        "y": -5.1,
-        "width": 0.23,
-        "layer": "bottom"
-      },
-      {
-        "route_type": "via",
-        "x": -12.3,
-        "y": -5.1,
-        "from_layer": "bottom",
-        "to_layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -12.3,
-        "y": -5.1,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -9.2,
-        "y": -5.1,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -8.200000000000001,
-        "y": -4.1,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -7.5,
-        "y": -4.1,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -6.9,
-        "y": -4.699999999999999,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -6.9,
-        "y": -4.999096,
-        "width": 0.23,
-        "layer": "top",
-        "end_pcb_port_id": "pcb_port_17"
-      }
-    ],
-    "is_antenna_trace": false,
-    "source_trace_id": "source_trace_44",
-    "subcircuit_id": "subcircuit_source_group_3",
-    "trace_length": 13.634861545874248
-  },
-  {
-    "type": "pcb_via",
-    "pcb_via_id": "pcb_via_6",
-    "pcb_trace_id": "pcb_trace_22",
-    "x": -11.8,
-    "y": -6.6,
-    "hole_diameter": 0.3,
-    "outer_diameter": 0.6,
-    "layers": [
-      "top",
-      "bottom"
-    ],
-    "from_layer": "top",
-    "to_layer": "bottom",
-    "subcircuit_id": "subcircuit_source_group_3",
-    "subcircuit_connectivity_map_key": "motor_connectivity_net1"
-  },
-  {
-    "type": "pcb_via",
-    "pcb_via_id": "pcb_via_7",
-    "pcb_trace_id": "pcb_trace_22",
-    "x": -12.3,
-    "y": -5.1,
-    "hole_diameter": 0.3,
-    "outer_diameter": 0.6,
-    "layers": [
-      "bottom",
-      "top"
-    ],
-    "from_layer": "bottom",
-    "to_layer": "top",
-    "subcircuit_id": "subcircuit_source_group_3",
-    "subcircuit_connectivity_map_key": "motor_connectivity_net1"
-  },
-  {
-    "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_23",
-    "route": [
-      {
-        "route_type": "wire",
         "x": 2.6,
         "y": 6.625,
         "width": 0.23,
@@ -29215,8 +29069,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_8",
-    "pcb_trace_id": "pcb_trace_23",
+    "pcb_via_id": "pcb_via_6",
+    "pcb_trace_id": "pcb_trace_22",
     "x": -1.7000000000000002,
     "y": 5.700000000000001,
     "hole_diameter": 0.3,
@@ -29232,8 +29086,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_9",
-    "pcb_trace_id": "pcb_trace_23",
+    "pcb_via_id": "pcb_via_7",
+    "pcb_trace_id": "pcb_trace_22",
     "x": -3.5000000000000004,
     "y": 3.6000000000000014,
     "hole_diameter": 0.3,
@@ -29249,7 +29103,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_24",
+    "pcb_trace_id": "pcb_trace_23",
     "route": [
       {
         "route_type": "wire",
@@ -29340,8 +29194,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_10",
-    "pcb_trace_id": "pcb_trace_24",
+    "pcb_via_id": "pcb_via_8",
+    "pcb_trace_id": "pcb_trace_23",
     "x": 6.799999999999999,
     "y": 6.800000000000001,
     "hole_diameter": 0.3,
@@ -29357,8 +29211,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_11",
-    "pcb_trace_id": "pcb_trace_24",
+    "pcb_via_id": "pcb_via_9",
+    "pcb_trace_id": "pcb_trace_23",
     "x": 5.199999999999999,
     "y": 7.5,
     "hole_diameter": 0.3,
@@ -29374,7 +29228,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_25",
+    "pcb_trace_id": "pcb_trace_24",
     "route": [
       {
         "route_type": "wire",
@@ -29451,8 +29305,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_12",
-    "pcb_trace_id": "pcb_trace_25",
+    "pcb_via_id": "pcb_via_10",
+    "pcb_trace_id": "pcb_trace_24",
     "x": 3.1999999999999993,
     "y": -5.799999999999999,
     "hole_diameter": 0.3,
@@ -29468,8 +29322,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_13",
-    "pcb_trace_id": "pcb_trace_25",
+    "pcb_via_id": "pcb_via_11",
+    "pcb_trace_id": "pcb_trace_24",
     "x": 5.1,
     "y": -4.299999999999999,
     "hole_diameter": 0.3,
@@ -29485,7 +29339,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_26",
+    "pcb_trace_id": "pcb_trace_25",
     "route": [
       {
         "route_type": "wire",
@@ -29581,8 +29435,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_14",
-    "pcb_trace_id": "pcb_trace_26",
+    "pcb_via_id": "pcb_via_12",
+    "pcb_trace_id": "pcb_trace_25",
     "x": 10.1,
     "y": -1.3999999999999995,
     "hole_diameter": 0.3,
@@ -29598,8 +29452,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_15",
-    "pcb_trace_id": "pcb_trace_26",
+    "pcb_via_id": "pcb_via_13",
+    "pcb_trace_id": "pcb_trace_25",
     "x": 12.9,
     "y": -1.3999999999999995,
     "hole_diameter": 0.3,
@@ -29615,7 +29469,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_27",
+    "pcb_trace_id": "pcb_trace_26",
     "route": [
       {
         "route_type": "wire",
@@ -29690,8 +29544,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_16",
-    "pcb_trace_id": "pcb_trace_27",
+    "pcb_via_id": "pcb_via_14",
+    "pcb_trace_id": "pcb_trace_26",
     "x": 9.2,
     "y": -3.999999999999999,
     "hole_diameter": 0.3,
@@ -29707,8 +29561,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_17",
-    "pcb_trace_id": "pcb_trace_27",
+    "pcb_via_id": "pcb_via_15",
+    "pcb_trace_id": "pcb_trace_26",
     "x": 11.9,
     "y": -6.699999999999999,
     "hole_diameter": 0.3,
@@ -29724,7 +29578,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_28",
+    "pcb_trace_id": "pcb_trace_27",
     "route": [
       {
         "route_type": "wire",
@@ -29750,7 +29604,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_29",
+    "pcb_trace_id": "pcb_trace_28",
     "route": [
       {
         "route_type": "wire",
@@ -29811,7 +29665,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_30",
+    "pcb_trace_id": "pcb_trace_29",
     "route": [
       {
         "route_type": "wire",
@@ -29837,7 +29691,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_31",
+    "pcb_trace_id": "pcb_trace_30",
     "route": [
       {
         "route_type": "wire",
@@ -29863,7 +29717,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_32",
+    "pcb_trace_id": "pcb_trace_31",
     "route": [
       {
         "route_type": "wire",
@@ -29917,68 +29771,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_33",
-    "route": [
-      {
-        "route_type": "wire",
-        "x": -6.9,
-        "y": -4.999096,
-        "width": 0.23,
-        "layer": "top",
-        "start_pcb_port_id": "pcb_port_17"
-      },
-      {
-        "route_type": "wire",
-        "x": -6.6000000000000005,
-        "y": -4.699999999999999,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -6.6000000000000005,
-        "y": -4.3999999999999995,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -6.300000000000001,
-        "y": -4.1,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -5.5,
-        "y": -4.1,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -3.2,
-        "y": -6.3999999999999995,
-        "width": 0.23,
-        "layer": "top"
-      },
-      {
-        "route_type": "wire",
-        "x": -3.1999937000000003,
-        "y": -7.025855199999999,
-        "width": 0.23,
-        "layer": "top",
-        "end_pcb_port_id": "pcb_port_13"
-      }
-    ],
-    "is_antenna_trace": false,
-    "source_trace_id": "source_trace_44",
-    "subcircuit_id": "subcircuit_source_group_3",
-    "trace_length": 5.826435788658992
-  },
-  {
-    "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_34",
+    "pcb_trace_id": "pcb_trace_32",
     "route": [
       {
         "route_type": "wire",
@@ -30053,7 +29846,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_35",
+    "pcb_trace_id": "pcb_trace_33",
     "route": [
       {
         "route_type": "wire",
@@ -30151,8 +29944,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_18",
-    "pcb_trace_id": "pcb_trace_35",
+    "pcb_via_id": "pcb_via_16",
+    "pcb_trace_id": "pcb_trace_33",
     "x": 10.299999999999999,
     "y": -2.1999999999999993,
     "hole_diameter": 0.3,
@@ -30168,8 +29961,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_19",
-    "pcb_trace_id": "pcb_trace_35",
+    "pcb_via_id": "pcb_via_17",
+    "pcb_trace_id": "pcb_trace_33",
     "x": 15.999999999999998,
     "y": 3.4000000000000004,
     "hole_diameter": 0.3,
@@ -30185,7 +29978,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_36",
+    "pcb_trace_id": "pcb_trace_34",
     "route": [
       {
         "route_type": "wire",
@@ -30215,7 +30008,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_37",
+    "pcb_trace_id": "pcb_trace_35",
     "route": [
       {
         "route_type": "wire",
@@ -30252,6 +30045,137 @@
     "source_trace_id": "source_trace_44",
     "subcircuit_id": "subcircuit_source_group_3",
     "trace_length": 1.8993163014456749
+  },
+  {
+    "type": "pcb_trace",
+    "pcb_trace_id": "pcb_trace_36",
+    "route": [
+      {
+        "route_type": "wire",
+        "x": -6.9,
+        "y": -4.999096,
+        "width": 0.23,
+        "layer": "top",
+        "start_pcb_port_id": "pcb_port_17"
+      },
+      {
+        "route_type": "wire",
+        "x": -6.6000000000000005,
+        "y": -4.699999999999999,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -6.6000000000000005,
+        "y": -4.3999999999999995,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -6.300000000000001,
+        "y": -4.1,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -4.7,
+        "y": -4.1,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -3.2,
+        "y": -5.6,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -3.2,
+        "y": -6.3999999999999995,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -3.1999937000000003,
+        "y": -7.025855199999999,
+        "width": 0.23,
+        "layer": "top",
+        "end_pcb_port_id": "pcb_port_13"
+      }
+    ],
+    "is_antenna_trace": false,
+    "source_trace_id": "source_trace_44",
+    "subcircuit_id": "subcircuit_source_group_3",
+    "trace_length": 6.2950649387605155
+  },
+  {
+    "type": "pcb_trace",
+    "pcb_trace_id": "pcb_trace_37",
+    "route": [
+      {
+        "route_type": "wire",
+        "x": -13.475000000000001,
+        "y": -4.7,
+        "width": 0.23,
+        "layer": "top",
+        "start_pcb_port_id": "pcb_port_32"
+      },
+      {
+        "route_type": "wire",
+        "x": -13.3,
+        "y": -4.499999999999999,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -12.3,
+        "y": -4.499999999999999,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -12.3,
+        "y": -5.1,
+        "width": 0.23,
+        "layer": "top"
+      },
+      {
+        "route_type": "via",
+        "x": -12.3,
+        "y": -5.1,
+        "from_layer": "top",
+        "to_layer": "bottom"
+      }
+    ],
+    "is_antenna_trace": false,
+    "source_trace_id": "source_trace_44",
+    "subcircuit_id": "subcircuit_source_group_3",
+    "trace_length": 3.465753645318368
+  },
+  {
+    "type": "pcb_via",
+    "pcb_via_id": "pcb_via_18",
+    "pcb_trace_id": "pcb_trace_37",
+    "x": -12.3,
+    "y": -5.1,
+    "hole_diameter": 0.3,
+    "outer_diameter": 0.6,
+    "layers": [
+      "top",
+      "bottom"
+    ],
+    "from_layer": "top",
+    "to_layer": "bottom",
+    "subcircuit_id": "subcircuit_source_group_3",
+    "subcircuit_connectivity_map_key": "motor_connectivity_net1"
   },
   {
     "type": "pcb_trace",
@@ -30344,7 +30268,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_20",
+    "pcb_via_id": "pcb_via_19",
     "pcb_trace_id": "pcb_trace_38",
     "x": -8.3,
     "y": -8.2,
@@ -30361,7 +30285,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_21",
+    "pcb_via_id": "pcb_via_20",
     "pcb_trace_id": "pcb_trace_38",
     "x": -7.4,
     "y": -1.5999999999999996,
@@ -30481,7 +30405,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_22",
+    "pcb_via_id": "pcb_via_21",
     "pcb_trace_id": "pcb_trace_39",
     "x": -4.9,
     "y": -5.799999999999999,
@@ -30498,7 +30422,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_23",
+    "pcb_via_id": "pcb_via_22",
     "pcb_trace_id": "pcb_trace_39",
     "x": -7.300000000000001,
     "y": -8.2,
@@ -30611,7 +30535,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_24",
+    "pcb_via_id": "pcb_via_23",
     "pcb_trace_id": "pcb_trace_40",
     "x": -8.600000000000001,
     "y": -9,
@@ -30628,7 +30552,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_25",
+    "pcb_via_id": "pcb_via_24",
     "pcb_trace_id": "pcb_trace_40",
     "x": -12.600000000000001,
     "y": -3.8999999999999995,
@@ -30939,7 +30863,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_26",
+    "pcb_via_id": "pcb_via_25",
     "pcb_trace_id": "pcb_trace_47",
     "x": -9.8,
     "y": 8.900000000000002,
@@ -30956,7 +30880,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_27",
+    "pcb_via_id": "pcb_via_26",
     "pcb_trace_id": "pcb_trace_47",
     "x": -7.1000000000000005,
     "y": 8.900000000000002,
@@ -31273,7 +31197,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_28",
+    "pcb_via_id": "pcb_via_27",
     "pcb_trace_id": "pcb_trace_51",
     "x": -3.9000000000000004,
     "y": 10.7,
@@ -31290,7 +31214,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_29",
+    "pcb_via_id": "pcb_via_28",
     "pcb_trace_id": "pcb_trace_51",
     "x": -10.5,
     "y": -1.299999999999999,
@@ -31459,7 +31383,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_30",
+    "pcb_via_id": "pcb_via_29",
     "pcb_trace_id": "pcb_trace_52",
     "x": -1.8000000000000007,
     "y": -0.3999999999999986,
@@ -31476,7 +31400,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_31",
+    "pcb_via_id": "pcb_via_30",
     "pcb_trace_id": "pcb_trace_52",
     "x": 10.200000000000001,
     "y": 8.5,
@@ -31608,7 +31532,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_32",
+    "pcb_via_id": "pcb_via_31",
     "pcb_trace_id": "pcb_trace_54",
     "x": -1.8000000000000007,
     "y": -0.3999999999999986,
@@ -31625,7 +31549,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_33",
+    "pcb_via_id": "pcb_via_32",
     "pcb_trace_id": "pcb_trace_54",
     "x": -3.4000000000000004,
     "y": -1.4999999999999991,
@@ -32039,7 +31963,7 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_34",
+    "pcb_via_id": "pcb_via_33",
     "pcb_trace_id": "pcb_trace_62",
     "x": -8.35,
     "y": -1.6999999999999993,
@@ -32057,6 +31981,77 @@
   {
     "type": "pcb_trace",
     "pcb_trace_id": "pcb_trace_63",
+    "route": [
+      {
+        "route_type": "wire",
+        "x": -9.35,
+        "y": -2.95,
+        "width": 0.2,
+        "layer": "bottom",
+        "start_pcb_port_id": "pcb_port_66"
+      },
+      {
+        "route_type": "wire",
+        "x": -8.95,
+        "y": -3.3499999999999996,
+        "width": 0.2,
+        "layer": "bottom"
+      },
+      {
+        "route_type": "wire",
+        "x": -8.95,
+        "y": -4.999999999999999,
+        "width": 0.2,
+        "layer": "bottom"
+      },
+      {
+        "route_type": "via",
+        "x": -8.95,
+        "y": -4.999999999999999,
+        "from_layer": "bottom",
+        "to_layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -8.95,
+        "y": -4.999999999999999,
+        "width": 0.2,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -7.84996,
+        "y": -4.999096,
+        "width": 0.2,
+        "layer": "top",
+        "end_pcb_port_id": "pcb_port_16"
+      }
+    ],
+    "is_antenna_trace": false,
+    "source_trace_id": "source_trace_83",
+    "subcircuit_id": "subcircuit_source_group_3",
+    "trace_length": 4.915725796397485
+  },
+  {
+    "type": "pcb_via",
+    "pcb_via_id": "pcb_via_34",
+    "pcb_trace_id": "pcb_trace_63",
+    "x": -8.95,
+    "y": -4.999999999999999,
+    "hole_diameter": 0.3,
+    "outer_diameter": 0.6,
+    "layers": [
+      "bottom",
+      "top"
+    ],
+    "from_layer": "bottom",
+    "to_layer": "top",
+    "subcircuit_id": "subcircuit_source_group_3",
+    "subcircuit_connectivity_map_key": "motor_connectivity_net18"
+  },
+  {
+    "type": "pcb_trace",
+    "pcb_trace_id": "pcb_trace_64",
     "route": [
       {
         "route_type": "wire",
@@ -32110,7 +32105,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_64",
+    "pcb_trace_id": "pcb_trace_65",
     "route": [
       {
         "route_type": "wire",
@@ -32143,7 +32138,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_65",
+    "pcb_trace_id": "pcb_trace_66",
     "route": [
       {
         "route_type": "wire",
@@ -32176,7 +32171,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_66",
+    "pcb_trace_id": "pcb_trace_67",
     "route": [
       {
         "route_type": "wire",
@@ -32216,7 +32211,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_67",
+    "pcb_trace_id": "pcb_trace_68",
     "route": [
       {
         "route_type": "wire",
@@ -32285,7 +32280,7 @@
   {
     "type": "pcb_via",
     "pcb_via_id": "pcb_via_35",
-    "pcb_trace_id": "pcb_trace_67",
+    "pcb_trace_id": "pcb_trace_68",
     "x": -6.25,
     "y": -0.4499999999999993,
     "hole_diameter": 0.3,
@@ -32301,7 +32296,78 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_68",
+    "pcb_trace_id": "pcb_trace_69",
+    "route": [
+      {
+        "route_type": "wire",
+        "x": -6.2,
+        "y": 0.65,
+        "width": 0.2,
+        "layer": "bottom",
+        "start_pcb_port_id": "pcb_port_65"
+      },
+      {
+        "route_type": "wire",
+        "x": -5.2,
+        "y": -0.34999999999999964,
+        "width": 0.2,
+        "layer": "bottom"
+      },
+      {
+        "route_type": "wire",
+        "x": -5.2,
+        "y": -4.949999999999999,
+        "width": 0.2,
+        "layer": "bottom"
+      },
+      {
+        "route_type": "via",
+        "x": -5.2,
+        "y": -4.949999999999999,
+        "from_layer": "bottom",
+        "to_layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -5.2,
+        "y": -4.949999999999999,
+        "width": 0.2,
+        "layer": "top"
+      },
+      {
+        "route_type": "wire",
+        "x": -5.95004,
+        "y": -4.999096,
+        "width": 0.2,
+        "layer": "top",
+        "end_pcb_port_id": "pcb_port_18"
+      }
+    ],
+    "is_antenna_trace": false,
+    "source_trace_id": "source_trace_89",
+    "subcircuit_id": "subcircuit_source_group_3",
+    "trace_length": 8.365858703923282
+  },
+  {
+    "type": "pcb_via",
+    "pcb_via_id": "pcb_via_36",
+    "pcb_trace_id": "pcb_trace_69",
+    "x": -5.2,
+    "y": -4.949999999999999,
+    "hole_diameter": 0.3,
+    "outer_diameter": 0.6,
+    "layers": [
+      "bottom",
+      "top"
+    ],
+    "from_layer": "bottom",
+    "to_layer": "top",
+    "subcircuit_id": "subcircuit_source_group_3",
+    "subcircuit_connectivity_map_key": "motor_connectivity_net19"
+  },
+  {
+    "type": "pcb_trace",
+    "pcb_trace_id": "pcb_trace_70",
     "route": [
       {
         "route_type": "wire",
@@ -32383,8 +32449,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_36",
-    "pcb_trace_id": "pcb_trace_68",
+    "pcb_via_id": "pcb_via_37",
+    "pcb_trace_id": "pcb_trace_70",
     "x": -1.8000000000000007,
     "y": -2.799999999999999,
     "hole_diameter": 0.3,
@@ -32400,8 +32466,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_37",
-    "pcb_trace_id": "pcb_trace_68",
+    "pcb_via_id": "pcb_via_38",
+    "pcb_trace_id": "pcb_trace_70",
     "x": -4.1000000000000005,
     "y": -1.0999999999999996,
     "hole_diameter": 0.3,
@@ -32417,7 +32483,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_69",
+    "pcb_trace_id": "pcb_trace_71",
     "route": [
       {
         "route_type": "wire",
@@ -32506,8 +32572,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_38",
-    "pcb_trace_id": "pcb_trace_69",
+    "pcb_via_id": "pcb_via_39",
+    "pcb_trace_id": "pcb_trace_71",
     "x": 5.199999999999999,
     "y": -8.2,
     "hole_diameter": 0.3,
@@ -32523,8 +32589,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_39",
-    "pcb_trace_id": "pcb_trace_69",
+    "pcb_via_id": "pcb_via_40",
+    "pcb_trace_id": "pcb_trace_71",
     "x": 7.5,
     "y": -5.3999999999999995,
     "hole_diameter": 0.3,
@@ -32540,7 +32606,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_70",
+    "pcb_trace_id": "pcb_trace_72",
     "route": [
       {
         "route_type": "wire",
@@ -32622,8 +32688,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_40",
-    "pcb_trace_id": "pcb_trace_70",
+    "pcb_via_id": "pcb_via_41",
+    "pcb_trace_id": "pcb_trace_72",
     "x": 8.2,
     "y": -8.2,
     "hole_diameter": 0.3,
@@ -32639,8 +32705,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_41",
-    "pcb_trace_id": "pcb_trace_70",
+    "pcb_via_id": "pcb_via_42",
+    "pcb_trace_id": "pcb_trace_72",
     "x": 8.5,
     "y": -5.299999999999999,
     "hole_diameter": 0.3,
@@ -32656,7 +32722,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_71",
+    "pcb_trace_id": "pcb_trace_73",
     "route": [
       {
         "route_type": "wire",
@@ -32682,7 +32748,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_72",
+    "pcb_trace_id": "pcb_trace_74",
     "route": [
       {
         "route_type": "wire",
@@ -32715,7 +32781,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_73",
+    "pcb_trace_id": "pcb_trace_75",
     "route": [
       {
         "route_type": "wire",
@@ -32755,7 +32821,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_74",
+    "pcb_trace_id": "pcb_trace_76",
     "route": [
       {
         "route_type": "wire",
@@ -32795,7 +32861,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_75",
+    "pcb_trace_id": "pcb_trace_77",
     "route": [
       {
         "route_type": "wire",
@@ -32842,7 +32908,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_76",
+    "pcb_trace_id": "pcb_trace_78",
     "route": [
       {
         "route_type": "wire",
@@ -32959,8 +33025,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_42",
-    "pcb_trace_id": "pcb_trace_76",
+    "pcb_via_id": "pcb_via_43",
+    "pcb_trace_id": "pcb_trace_78",
     "x": 9.2,
     "y": -5.799999999999999,
     "hole_diameter": 0.3,
@@ -32976,8 +33042,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_43",
-    "pcb_trace_id": "pcb_trace_76",
+    "pcb_via_id": "pcb_via_44",
+    "pcb_trace_id": "pcb_trace_78",
     "x": 5.299999999999999,
     "y": -5.799999999999999,
     "hole_diameter": 0.3,
@@ -32993,7 +33059,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_77",
+    "pcb_trace_id": "pcb_trace_79",
     "route": [
       {
         "route_type": "wire",
@@ -33040,7 +33106,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_78",
+    "pcb_trace_id": "pcb_trace_80",
     "route": [
       {
         "route_type": "wire",
@@ -33101,7 +33167,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_79",
+    "pcb_trace_id": "pcb_trace_81",
     "route": [
       {
         "route_type": "wire",
@@ -33134,7 +33200,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_80",
+    "pcb_trace_id": "pcb_trace_82",
     "route": [
       {
         "route_type": "wire",
@@ -33202,7 +33268,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_81",
+    "pcb_trace_id": "pcb_trace_83",
     "route": [
       {
         "route_type": "wire",
@@ -33326,8 +33392,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_44",
-    "pcb_trace_id": "pcb_trace_81",
+    "pcb_via_id": "pcb_via_45",
+    "pcb_trace_id": "pcb_trace_83",
     "x": -2.9000000000000004,
     "y": 4.600000000000001,
     "hole_diameter": 0.3,
@@ -33343,8 +33409,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_45",
-    "pcb_trace_id": "pcb_trace_81",
+    "pcb_via_id": "pcb_via_46",
+    "pcb_trace_id": "pcb_trace_83",
     "x": 8.4,
     "y": -0.7999999999999989,
     "hole_diameter": 0.3,
@@ -33360,7 +33426,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_82",
+    "pcb_trace_id": "pcb_trace_84",
     "route": [
       {
         "route_type": "wire",
@@ -33400,7 +33466,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_83",
+    "pcb_trace_id": "pcb_trace_85",
     "route": [
       {
         "route_type": "wire",
@@ -33496,8 +33562,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_46",
-    "pcb_trace_id": "pcb_trace_83",
+    "pcb_via_id": "pcb_via_47",
+    "pcb_trace_id": "pcb_trace_85",
     "x": -6,
     "y": 4.700000000000001,
     "hole_diameter": 0.3,
@@ -33513,8 +33579,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_47",
-    "pcb_trace_id": "pcb_trace_83",
+    "pcb_via_id": "pcb_via_48",
+    "pcb_trace_id": "pcb_trace_85",
     "x": 5.5,
     "y": -1,
     "hole_diameter": 0.3,
@@ -33530,7 +33596,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_84",
+    "pcb_trace_id": "pcb_trace_86",
     "route": [
       {
         "route_type": "wire",
@@ -33563,7 +33629,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_85",
+    "pcb_trace_id": "pcb_trace_87",
     "route": [
       {
         "route_type": "wire",
@@ -33603,7 +33669,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_86",
+    "pcb_trace_id": "pcb_trace_88",
     "route": [
       {
         "route_type": "wire",
@@ -33685,8 +33751,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_48",
-    "pcb_trace_id": "pcb_trace_86",
+    "pcb_via_id": "pcb_via_49",
+    "pcb_trace_id": "pcb_trace_88",
     "x": -1.8000000000000007,
     "y": 2.8000000000000007,
     "hole_diameter": 0.3,
@@ -33702,8 +33768,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_49",
-    "pcb_trace_id": "pcb_trace_86",
+    "pcb_via_id": "pcb_via_50",
+    "pcb_trace_id": "pcb_trace_88",
     "x": 1.9000000000000004,
     "y": 0,
     "hole_diameter": 0.3,
@@ -33719,7 +33785,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_87",
+    "pcb_trace_id": "pcb_trace_89",
     "route": [
       {
         "route_type": "wire",
@@ -33815,8 +33881,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_50",
-    "pcb_trace_id": "pcb_trace_87",
+    "pcb_via_id": "pcb_via_51",
+    "pcb_trace_id": "pcb_trace_89",
     "x": 9.5,
     "y": -0.5,
     "hole_diameter": 0.3,
@@ -33832,8 +33898,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_51",
-    "pcb_trace_id": "pcb_trace_87",
+    "pcb_via_id": "pcb_via_52",
+    "pcb_trace_id": "pcb_trace_89",
     "x": 10.999999999999998,
     "y": -2.799999999999999,
     "hole_diameter": 0.3,
@@ -33849,7 +33915,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_88",
+    "pcb_trace_id": "pcb_trace_90",
     "route": [
       {
         "route_type": "wire",
@@ -33980,8 +34046,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_52",
-    "pcb_trace_id": "pcb_trace_88",
+    "pcb_via_id": "pcb_via_53",
+    "pcb_trace_id": "pcb_trace_90",
     "x": -1.7000000000000002,
     "y": 7.699999999999999,
     "hole_diameter": 0.3,
@@ -33997,8 +34063,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_53",
-    "pcb_trace_id": "pcb_trace_88",
+    "pcb_via_id": "pcb_via_54",
+    "pcb_trace_id": "pcb_trace_90",
     "x": 10.6,
     "y": 0.9000000000000004,
     "hole_diameter": 0.3,
@@ -34014,7 +34080,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_89",
+    "pcb_trace_id": "pcb_trace_91",
     "route": [
       {
         "route_type": "wire",
@@ -34208,8 +34274,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_54",
-    "pcb_trace_id": "pcb_trace_89",
+    "pcb_via_id": "pcb_via_55",
+    "pcb_trace_id": "pcb_trace_91",
     "x": -8,
     "y": 4.300000000000001,
     "hole_diameter": 0.3,
@@ -34225,8 +34291,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_55",
-    "pcb_trace_id": "pcb_trace_89",
+    "pcb_via_id": "pcb_via_56",
+    "pcb_trace_id": "pcb_trace_91",
     "x": -9.4,
     "y": 2.1000000000000014,
     "hole_diameter": 0.3,
@@ -34242,8 +34308,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_56",
-    "pcb_trace_id": "pcb_trace_89",
+    "pcb_via_id": "pcb_via_57",
+    "pcb_trace_id": "pcb_trace_91",
     "x": -4.300000000000001,
     "y": 4.600000000000001,
     "hole_diameter": 0.3,
@@ -34259,8 +34325,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_57",
-    "pcb_trace_id": "pcb_trace_89",
+    "pcb_via_id": "pcb_via_58",
+    "pcb_trace_id": "pcb_trace_91",
     "x": 9,
     "y": 2.200000000000001,
     "hole_diameter": 0.3,
@@ -34276,7 +34342,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_90",
+    "pcb_trace_id": "pcb_trace_92",
     "route": [
       {
         "route_type": "wire",
@@ -34323,7 +34389,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_91",
+    "pcb_trace_id": "pcb_trace_93",
     "route": [
       {
         "route_type": "wire",
@@ -34419,7 +34485,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_92",
+    "pcb_trace_id": "pcb_trace_94",
     "route": [
       {
         "route_type": "wire",
@@ -34487,7 +34553,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_93",
+    "pcb_trace_id": "pcb_trace_95",
     "route": [
       {
         "route_type": "wire",
@@ -34611,8 +34677,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_58",
-    "pcb_trace_id": "pcb_trace_93",
+    "pcb_via_id": "pcb_via_59",
+    "pcb_trace_id": "pcb_trace_95",
     "x": 2.9000000000000004,
     "y": 10.3,
     "hole_diameter": 0.3,
@@ -34628,8 +34694,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_59",
-    "pcb_trace_id": "pcb_trace_93",
+    "pcb_via_id": "pcb_via_60",
+    "pcb_trace_id": "pcb_trace_95",
     "x": 11.9,
     "y": 4,
     "hole_diameter": 0.3,
@@ -34645,7 +34711,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_94",
+    "pcb_trace_id": "pcb_trace_96",
     "route": [
       {
         "route_type": "wire",
@@ -34678,7 +34744,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_95",
+    "pcb_trace_id": "pcb_trace_97",
     "route": [
       {
         "route_type": "wire",
@@ -34732,7 +34798,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_96",
+    "pcb_trace_id": "pcb_trace_98",
     "route": [
       {
         "route_type": "wire",
@@ -34779,7 +34845,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_97",
+    "pcb_trace_id": "pcb_trace_99",
     "route": [
       {
         "route_type": "wire",
@@ -34861,7 +34927,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_98",
+    "pcb_trace_id": "pcb_trace_100",
     "route": [
       {
         "route_type": "wire",
@@ -34908,7 +34974,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_99",
+    "pcb_trace_id": "pcb_trace_101",
     "route": [
       {
         "route_type": "wire",
@@ -35011,8 +35077,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_60",
-    "pcb_trace_id": "pcb_trace_99",
+    "pcb_via_id": "pcb_via_61",
+    "pcb_trace_id": "pcb_trace_101",
     "x": 3.299999999999999,
     "y": 4.100000000000001,
     "hole_diameter": 0.3,
@@ -35028,8 +35094,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_61",
-    "pcb_trace_id": "pcb_trace_99",
+    "pcb_via_id": "pcb_via_62",
+    "pcb_trace_id": "pcb_trace_101",
     "x": 3.5,
     "y": 0.8000000000000007,
     "hole_diameter": 0.3,
@@ -35045,7 +35111,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_100",
+    "pcb_trace_id": "pcb_trace_102",
     "route": [
       {
         "route_type": "wire",
@@ -35078,7 +35144,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_101",
+    "pcb_trace_id": "pcb_trace_103",
     "route": [
       {
         "route_type": "wire",
@@ -35125,7 +35191,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_102",
+    "pcb_trace_id": "pcb_trace_104",
     "route": [
       {
         "route_type": "wire",
@@ -35207,8 +35273,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_62",
-    "pcb_trace_id": "pcb_trace_102",
+    "pcb_via_id": "pcb_via_63",
+    "pcb_trace_id": "pcb_trace_104",
     "x": -6.4,
     "y": 8.400000000000002,
     "hole_diameter": 0.3,
@@ -35224,8 +35290,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_63",
-    "pcb_trace_id": "pcb_trace_102",
+    "pcb_via_id": "pcb_via_64",
+    "pcb_trace_id": "pcb_trace_104",
     "x": -9.9,
     "y": 10.8,
     "hole_diameter": 0.3,
@@ -35241,7 +35307,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_103",
+    "pcb_trace_id": "pcb_trace_105",
     "route": [
       {
         "route_type": "wire",
@@ -35288,7 +35354,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_104",
+    "pcb_trace_id": "pcb_trace_106",
     "route": [
       {
         "route_type": "wire",
@@ -35370,8 +35436,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_64",
-    "pcb_trace_id": "pcb_trace_104",
+    "pcb_via_id": "pcb_via_65",
+    "pcb_trace_id": "pcb_trace_106",
     "x": -7.300000000000001,
     "y": -0.5999999999999996,
     "hole_diameter": 0.3,
@@ -35387,8 +35453,8 @@
   },
   {
     "type": "pcb_via",
-    "pcb_via_id": "pcb_via_65",
-    "pcb_trace_id": "pcb_trace_104",
+    "pcb_via_id": "pcb_via_66",
+    "pcb_trace_id": "pcb_trace_106",
     "x": -2.6000000000000005,
     "y": 11,
     "hole_diameter": 0.3,
@@ -35404,7 +35470,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_105",
+    "pcb_trace_id": "pcb_trace_107",
     "route": [
       {
         "route_type": "wire",
@@ -35437,7 +35503,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_106",
+    "pcb_trace_id": "pcb_trace_108",
     "route": [
       {
         "route_type": "wire",
@@ -35463,7 +35529,7 @@
   },
   {
     "type": "pcb_trace",
-    "pcb_trace_id": "pcb_trace_107",
+    "pcb_trace_id": "pcb_trace_109",
     "route": [
       {
         "route_type": "wire",
@@ -37051,6 +37117,586 @@
         {
           "vertices": [
             {
+              "x": -7.3,
+              "y": -8.7
+            },
+            {
+              "x": -7.20245483899194,
+              "y": -8.690392640201614
+            },
+            {
+              "x": -7.108658283817455,
+              "y": -8.661939766255648
+            },
+            {
+              "x": -7.022214883490197,
+              "y": -8.615734806151272
+            },
+            {
+              "x": -6.946446609406725,
+              "y": -8.553553390593276
+            },
+            {
+              "x": -6.884265193848729,
+              "y": -8.477785116509803
+            },
+            {
+              "x": -6.83806023374436,
+              "y": -8.391341716182545
+            },
+            {
+              "x": -6.816348553463586,
+              "y": -8.319767898323118
+            },
+            {
+              "x": -6.7944150891285835,
+              "y": -8.331491579260156
+            },
+            {
+              "x": -6.625581289814517,
+              "y": -8.382706752362907
+            },
+            {
+              "x": -6.45,
+              "y": -8.4
+            },
+            {
+              "x": -6.274418710185483,
+              "y": -8.382706752362907
+            },
+            {
+              "x": -6.105584910871416,
+              "y": -8.331491579260156
+            },
+            {
+              "x": -5.949986790282361,
+              "y": -8.248322651072293
+            },
+            {
+              "x": -5.81360389693211,
+              "y": -8.136396103067897
+            },
+            {
+              "x": -5.7016773489277135,
+              "y": -8.000013209717638
+            },
+            {
+              "x": -5.618508420739844,
+              "y": -7.844415089128583
+            },
+            {
+              "x": -5.567293247637093,
+              "y": -7.675581289814517
+            },
+            {
+              "x": -5.55,
+              "y": -7.5
+            },
+            {
+              "x": -5.567293247637093,
+              "y": -7.324418710185483
+            },
+            {
+              "x": -5.618508420739844,
+              "y": -7.155584910871417
+            },
+            {
+              "x": -5.682784494632475,
+              "y": -7.035332834591858
+            },
+            {
+              "x": -4.943197115512781,
+              "y": -6.295745455472164
+            },
+            {
+              "x": -4.9,
+              "y": -6.3
+            },
+            {
+              "x": -4.80245483899194,
+              "y": -6.290392640201613
+            },
+            {
+              "x": -4.7086582838174555,
+              "y": -6.261939766255639
+            },
+            {
+              "x": -4.622214883490197,
+              "y": -6.2157348061512705
+            },
+            {
+              "x": -4.546446609406725,
+              "y": -6.1535533905932756
+            },
+            {
+              "x": -4.484265193848729,
+              "y": -6.077785116509802
+            },
+            {
+              "x": -4.438060233744361,
+              "y": -5.991341716182545
+            },
+            {
+              "x": -4.409607359798387,
+              "y": -5.89754516100806
+            },
+            {
+              "x": -4.4,
+              "y": -5.8
+            },
+            {
+              "x": -4.409607359798387,
+              "y": -5.702454838991932
+            },
+            {
+              "x": -4.438060233744361,
+              "y": -5.608658283817455
+            },
+            {
+              "x": -4.484265193848729,
+              "y": -5.522214883490197
+            },
+            {
+              "x": -4.546446609406725,
+              "y": -5.446446609406725
+            },
+            {
+              "x": -4.622214883490197,
+              "y": -5.384265193848729
+            },
+            {
+              "x": -4.7086582838174555,
+              "y": -5.338060233744353
+            },
+            {
+              "x": -4.80245483899194,
+              "y": -5.309607359798386
+            },
+            {
+              "x": -4.848319122257635,
+              "y": -5.305090122175574
+            },
+            {
+              "x": -4.8464466094067244,
+              "y": -5.303553390593275
+            },
+            {
+              "x": -4.7842651938487295,
+              "y": -5.227785116509803
+            },
+            {
+              "x": -4.738060233744361,
+              "y": -5.141341716182545
+            },
+            {
+              "x": -4.709607359798387,
+              "y": -5.047545161008068
+            },
+            {
+              "x": -4.7,
+              "y": -4.95
+            },
+            {
+              "x": -4.709607359798387,
+              "y": -4.852454838991933
+            },
+            {
+              "x": -4.738060233744361,
+              "y": -4.758658283817455
+            },
+            {
+              "x": -4.7842651938487295,
+              "y": -4.672214883490198
+            },
+            {
+              "x": -4.8464466094067244,
+              "y": -4.5964466094067244
+            },
+            {
+              "x": -4.9,
+              "y": -4.552496477569863
+            },
+            {
+              "x": -4.9,
+              "y": -0.35
+            },
+            {
+              "x": -4.905764415879034,
+              "y": -0.291472903395161
+            },
+            {
+              "x": -4.9228361402466145,
+              "y": -0.2351949702904746
+            },
+            {
+              "x": -4.950559116309233,
+              "y": -0.18332893009411544
+            },
+            {
+              "x": -4.987867965644039,
+              "y": -0.13786796564403175
+            },
+            {
+              "x": -5.390387661586165,
+              "y": 0.26465173029809447
+            },
+            {
+              "x": -5.368508420739844,
+              "y": 0.3055849108714163
+            },
+            {
+              "x": -5.317293247637093,
+              "y": 0.4744187101854831
+            },
+            {
+              "x": -5.3,
+              "y": 0.65
+            },
+            {
+              "x": -5.317293247637093,
+              "y": 0.825581289814517
+            },
+            {
+              "x": -5.368508420739844,
+              "y": 0.9944150891285837
+            },
+            {
+              "x": -5.4516773489277135,
+              "y": 1.1500132097176388
+            },
+            {
+              "x": -5.56360389693211,
+              "y": 1.2863961030678899
+            },
+            {
+              "x": -5.699986790282361,
+              "y": 1.3983226510722935
+            },
+            {
+              "x": -5.855584910871416,
+              "y": 1.4814915792601555
+            },
+            {
+              "x": -6.024418710185483,
+              "y": 1.532706752362907
+            },
+            {
+              "x": -6.2,
+              "y": 1.55
+            },
+            {
+              "x": -6.375581289814517,
+              "y": 1.532706752362907
+            },
+            {
+              "x": -6.5444150891285835,
+              "y": 1.4814915792601555
+            },
+            {
+              "x": -6.700013209717639,
+              "y": 1.3983226510722935
+            },
+            {
+              "x": -6.83639610306789,
+              "y": 1.2863961030678899
+            },
+            {
+              "x": -6.948322651072293,
+              "y": 1.1500132097176388
+            },
+            {
+              "x": -7,
+              "y": 1.0533316900037677
+            },
+            {
+              "x": -7,
+              "y": 6.175735931288078
+            },
+            {
+              "x": -2.6689454018999266,
+              "y": 10.506790529388145
+            },
+            {
+              "x": -2.6,
+              "y": 10.5
+            },
+            {
+              "x": -2.50245483899194,
+              "y": 10.509607359798387
+            },
+            {
+              "x": -2.4086582838174553,
+              "y": 10.53806023374436
+            },
+            {
+              "x": -2.3222148834901972,
+              "y": 10.58426519384873
+            },
+            {
+              "x": -2.2464466094067244,
+              "y": 10.646446609406725
+            },
+            {
+              "x": -2.184265193848729,
+              "y": 10.722214883490198
+            },
+            {
+              "x": -2.1380602337443606,
+              "y": 10.808658283817454
+            },
+            {
+              "x": -2.1096073597983866,
+              "y": 10.90245483899194
+            },
+            {
+              "x": -2.1,
+              "y": 11
+            },
+            {
+              "x": -2.1096073597983866,
+              "y": 11.097545161008068
+            },
+            {
+              "x": -2.1380602337443606,
+              "y": 11.191341716182546
+            },
+            {
+              "x": -2.184265193848729,
+              "y": 11.277785116509802
+            },
+            {
+              "x": -2.2464466094067244,
+              "y": 11.353553390593275
+            },
+            {
+              "x": -2.3222148834901972,
+              "y": 11.41573480615127
+            },
+            {
+              "x": -2.4086582838174553,
+              "y": 11.461939766255647
+            },
+            {
+              "x": -2.50245483899194,
+              "y": 11.490392640201621
+            },
+            {
+              "x": -2.6,
+              "y": 11.5
+            },
+            {
+              "x": -2.6975451610080676,
+              "y": 11.490392640201621
+            },
+            {
+              "x": -2.791341716182545,
+              "y": 11.461939766255647
+            },
+            {
+              "x": -2.8777851165098025,
+              "y": 11.41573480615127
+            },
+            {
+              "x": -2.9535533905932754,
+              "y": 11.353553390593275
+            },
+            {
+              "x": -3.0157348061512708,
+              "y": 11.277785116509802
+            },
+            {
+              "x": -3.061939766255647,
+              "y": 11.191341716182546
+            },
+            {
+              "x": -3.0903926402016135,
+              "y": 11.097545161008068
+            },
+            {
+              "x": -3.1,
+              "y": 11
+            },
+            {
+              "x": -3.093209470611848,
+              "y": 10.931054598100081
+            },
+            {
+              "x": -3.4082742840000613,
+              "y": 10.615989784711868
+            },
+            {
+              "x": -3.4,
+              "y": 10.7
+            },
+            {
+              "x": -3.4096073597983865,
+              "y": 10.797545161008067
+            },
+            {
+              "x": -3.4380602337443604,
+              "y": 10.891341716182545
+            },
+            {
+              "x": -3.4842651938487292,
+              "y": 10.977785116509803
+            },
+            {
+              "x": -3.5464466094067246,
+              "y": 11.053553390593276
+            },
+            {
+              "x": -3.6222148834901975,
+              "y": 11.115734806151272
+            },
+            {
+              "x": -3.708658283817455,
+              "y": 11.161939766255648
+            },
+            {
+              "x": -3.80245483899194,
+              "y": 11.190392640201614
+            },
+            {
+              "x": -3.9,
+              "y": 11.2
+            },
+            {
+              "x": -3.9975451610080674,
+              "y": 11.190392640201614
+            },
+            {
+              "x": -4.091341716182545,
+              "y": 11.161939766255648
+            },
+            {
+              "x": -4.177785116509803,
+              "y": 11.115734806151272
+            },
+            {
+              "x": -4.253553390593275,
+              "y": 11.053553390593276
+            },
+            {
+              "x": -4.285193340567708,
+              "y": 11.015
+            },
+            {
+              "x": -7.269522727852479,
+              "y": 11.015
+            },
+            {
+              "x": -7.877261363926239,
+              "y": 11.622738636073768
+            },
+            {
+              "x": -7.924995376598828,
+              "y": 11.661912927875303
+            },
+            {
+              "x": -7.979454718805,
+              "y": 11.691022052741058
+            },
+            {
+              "x": -8.038546548564918,
+              "y": 11.708947363327018
+            },
+            {
+              "x": -8.1,
+              "y": 11.715
+            },
+            {
+              "x": -10.2,
+              "y": 11.715
+            },
+            {
+              "x": -10.26145345143508,
+              "y": 11.708947363327018
+            },
+            {
+              "x": -10.320545281195,
+              "y": 11.691022052741058
+            },
+            {
+              "x": -10.375004623401173,
+              "y": 11.661912927875303
+            },
+            {
+              "x": -10.422738636073761,
+              "y": 11.622738636073768
+            },
+            {
+              "x": -10.72273863607376,
+              "y": 11.322738636073769
+            },
+            {
+              "x": -10.761912927875303,
+              "y": 11.27500462340118
+            },
+            {
+              "x": -10.791022052741058,
+              "y": 11.220545281195006
+            },
+            {
+              "x": -10.808947363327018,
+              "y": 11.161453451435081
+            },
+            {
+              "x": -10.815,
+              "y": 11.1
+            },
+            {
+              "x": -10.815,
+              "y": -0.914806659432292
+            },
+            {
+              "x": -10.853553390593275,
+              "y": -0.9464466094067245
+            },
+            {
+              "x": -10.91573480615127,
+              "y": -1.0222148834901974
+            },
+            {
+              "x": -10.961939766255647,
+              "y": -1.1086582838174552
+            },
+            {
+              "x": -10.990392640201621,
+              "y": -1.2024548389919325
+            },
+            {
+              "x": -11,
+              "y": -1.3
+            },
+            {
+              "x": -10.990392640201621,
+              "y": -1.39754516100806
+            },
+            {
+              "x": -10.961939766255647,
+              "y": -1.4913417161825449
+            },
+            {
+              "x": -10.91573480615127,
+              "y": -1.5777851165098027
+            },
+            {
+              "x": -10.853553390593275,
+              "y": -1.6535533905932753
+            },
+            {
+              "x": -10.777785116509802,
+              "y": -1.715734806151271
+            },
+            {
+              "x": -10.691341716182546,
+              "y": -1.7619397662556395
+            },
+            {
+              "x": -10.597545161008068,
+              "y": -1.7903926402016133
+            },
+            {
               "x": -10.5,
               "y": -1.8
             },
@@ -37791,372 +38437,204 @@
               "y": -0.17074203548030556
             },
             {
-              "x": -5.699986790282361,
-              "y": -0.09832265107229352
+              "x": -5.8146517302980945,
+              "y": -0.15961233841382713
             },
             {
-              "x": -5.56360389693211,
-              "y": 0.01360389693211019
+              "x": -5.5,
+              "y": -0.474264068711929
             },
             {
-              "x": -5.4516773489277135,
-              "y": 0.1499867902823612
+              "x": -5.5,
+              "y": -4.552496477569855
             },
             {
-              "x": -5.368508420739844,
-              "y": 0.3055849108714163
+              "x": -5.553553390593275,
+              "y": -4.5964466094067244
             },
             {
-              "x": -5.317293247637093,
-              "y": 0.4744187101854831
+              "x": -5.615734806151271,
+              "y": -4.672214883490198
             },
             {
-              "x": -5.3,
-              "y": 0.65
+              "x": -5.661939766255647,
+              "y": -4.758658283817455
             },
             {
-              "x": -5.317293247637093,
-              "y": 0.825581289814517
+              "x": -5.690392640201614,
+              "y": -4.852454838991933
             },
             {
-              "x": -5.368508420739844,
-              "y": 0.9944150891285837
+              "x": -5.7,
+              "y": -4.95
             },
             {
-              "x": -5.4516773489277135,
-              "y": 1.1500132097176388
+              "x": -5.690392640201614,
+              "y": -5.047545161008068
             },
             {
-              "x": -5.56360389693211,
-              "y": 1.2863961030678899
+              "x": -5.661939766255647,
+              "y": -5.141341716182545
             },
             {
-              "x": -5.699986790282361,
-              "y": 1.3983226510722935
+              "x": -5.615734806151271,
+              "y": -5.227785116509803
             },
             {
-              "x": -5.855584910871416,
-              "y": 1.4814915792601555
+              "x": -5.553553390593275,
+              "y": -5.303553390593275
             },
             {
-              "x": -6.024418710185483,
-              "y": 1.532706752362907
+              "x": -5.477785116509803,
+              "y": -5.365734806151271
             },
             {
-              "x": -6.2,
-              "y": 1.55
+              "x": -5.391341716182545,
+              "y": -5.41193976625564
             },
             {
-              "x": -6.375581289814517,
-              "y": 1.532706752362907
+              "x": -5.297545161008068,
+              "y": -5.440392640201614
             },
             {
-              "x": -6.5444150891285835,
-              "y": 1.4814915792601555
+              "x": -5.251680877742357,
+              "y": -5.4449098778244185
             },
             {
-              "x": -6.700013209717639,
-              "y": 1.3983226510722935
+              "x": -5.253553390593275,
+              "y": -5.446446609406725
             },
             {
-              "x": -6.83639610306789,
-              "y": 1.2863961030678899
+              "x": -5.315734806151271,
+              "y": -5.522214883490197
             },
             {
-              "x": -6.948322651072293,
-              "y": 1.1500132097176388
+              "x": -5.361939766255647,
+              "y": -5.608658283817455
             },
             {
-              "x": -7,
-              "y": 1.0533316900037677
+              "x": -5.390392640201613,
+              "y": -5.702454838991932
             },
             {
-              "x": -7,
-              "y": 6.175735931288078
+              "x": -5.4,
+              "y": -5.8
             },
             {
-              "x": -2.6689454018999266,
-              "y": 10.506790529388145
+              "x": -5.395745455472164,
+              "y": -5.8431971155127655
             },
             {
-              "x": -2.6,
-              "y": 10.5
+              "x": -6.194181330596231,
+              "y": -6.641632990636833
             },
             {
-              "x": -2.50245483899194,
-              "y": 10.509607359798387
+              "x": -6.274418710185483,
+              "y": -6.617293247637093
             },
             {
-              "x": -2.4086582838174553,
-              "y": 10.53806023374436
+              "x": -6.45,
+              "y": -6.6
             },
             {
-              "x": -2.3222148834901972,
-              "y": 10.58426519384873
+              "x": -6.625581289814517,
+              "y": -6.617293247637093
             },
             {
-              "x": -2.2464466094067244,
-              "y": 10.646446609406725
+              "x": -6.7944150891285835,
+              "y": -6.668508420739845
             },
             {
-              "x": -2.184265193848729,
-              "y": 10.722214883490198
+              "x": -6.950013209717639,
+              "y": -6.751677348927706
             },
             {
-              "x": -2.1380602337443606,
-              "y": 10.808658283817454
+              "x": -7.08639610306789,
+              "y": -6.86360389693211
             },
             {
-              "x": -2.1096073597983866,
-              "y": 10.90245483899194
+              "x": -7.198322651072293,
+              "y": -6.999986790282361
             },
             {
-              "x": -2.1,
-              "y": 11
+              "x": -7.281491579260155,
+              "y": -7.155584910871417
             },
             {
-              "x": -2.1096073597983866,
-              "y": 11.097545161008068
+              "x": -7.332706752362907,
+              "y": -7.324418710185483
             },
             {
-              "x": -2.1380602337443606,
-              "y": 11.191341716182546
+              "x": -7.35,
+              "y": -7.5
             },
             {
-              "x": -2.184265193848729,
-              "y": 11.277785116509802
+              "x": -7.332706752362907,
+              "y": -7.675581289814517
             },
             {
-              "x": -2.2464466094067244,
-              "y": 11.353553390593275
+              "x": -7.324565473948337,
+              "y": -7.702419488003306
             },
             {
-              "x": -2.3222148834901972,
-              "y": 11.41573480615127
+              "x": -7.397545161008067,
+              "y": -7.709607359798387
             },
             {
-              "x": -2.4086582838174553,
-              "y": 11.461939766255647
+              "x": -7.491341716182545,
+              "y": -7.738060233744353
             },
             {
-              "x": -2.50245483899194,
-              "y": 11.490392640201621
+              "x": -7.577785116509802,
+              "y": -7.7842651938487295
             },
             {
-              "x": -2.6,
-              "y": 11.5
+              "x": -7.6535533905932756,
+              "y": -7.8464466094067244
             },
             {
-              "x": -2.6975451610080676,
-              "y": 11.490392640201621
+              "x": -7.7157348061512705,
+              "y": -7.922214883490198
             },
             {
-              "x": -2.791341716182545,
-              "y": 11.461939766255647
+              "x": -7.761939766255647,
+              "y": -8.008658283817455
             },
             {
-              "x": -2.8777851165098025,
-              "y": 11.41573480615127
+              "x": -7.790392640201613,
+              "y": -8.102454838991932
             },
             {
-              "x": -2.9535533905932754,
-              "y": 11.353553390593275
+              "x": -7.8,
+              "y": -8.2
             },
             {
-              "x": -3.0157348061512708,
-              "y": 11.277785116509802
+              "x": -7.790392640201613,
+              "y": -8.297545161008067
             },
             {
-              "x": -3.061939766255647,
-              "y": 11.191341716182546
+              "x": -7.761939766255647,
+              "y": -8.391341716182545
             },
             {
-              "x": -3.0903926402016135,
-              "y": 11.097545161008068
+              "x": -7.7157348061512705,
+              "y": -8.477785116509803
             },
             {
-              "x": -3.1,
-              "y": 11
+              "x": -7.6535533905932756,
+              "y": -8.553553390593276
             },
             {
-              "x": -3.093209470611848,
-              "y": 10.931054598100081
+              "x": -7.577785116509802,
+              "y": -8.615734806151272
             },
             {
-              "x": -3.4082742840000613,
-              "y": 10.615989784711868
+              "x": -7.491341716182545,
+              "y": -8.661939766255648
             },
             {
-              "x": -3.4,
-              "y": 10.7
-            },
-            {
-              "x": -3.4096073597983865,
-              "y": 10.797545161008067
-            },
-            {
-              "x": -3.4380602337443604,
-              "y": 10.891341716182545
-            },
-            {
-              "x": -3.4842651938487292,
-              "y": 10.977785116509803
-            },
-            {
-              "x": -3.5464466094067246,
-              "y": 11.053553390593276
-            },
-            {
-              "x": -3.6222148834901975,
-              "y": 11.115734806151272
-            },
-            {
-              "x": -3.708658283817455,
-              "y": 11.161939766255648
-            },
-            {
-              "x": -3.80245483899194,
-              "y": 11.190392640201614
-            },
-            {
-              "x": -3.9,
-              "y": 11.2
-            },
-            {
-              "x": -3.9975451610080674,
-              "y": 11.190392640201614
-            },
-            {
-              "x": -4.091341716182545,
-              "y": 11.161939766255648
-            },
-            {
-              "x": -4.177785116509803,
-              "y": 11.115734806151272
-            },
-            {
-              "x": -4.253553390593275,
-              "y": 11.053553390593276
-            },
-            {
-              "x": -4.285193340567708,
-              "y": 11.015
-            },
-            {
-              "x": -7.269522727852479,
-              "y": 11.015
-            },
-            {
-              "x": -7.877261363926239,
-              "y": 11.622738636073768
-            },
-            {
-              "x": -7.924995376598828,
-              "y": 11.661912927875303
-            },
-            {
-              "x": -7.979454718805,
-              "y": 11.691022052741058
-            },
-            {
-              "x": -8.038546548564918,
-              "y": 11.708947363327018
-            },
-            {
-              "x": -8.1,
-              "y": 11.715
-            },
-            {
-              "x": -10.2,
-              "y": 11.715
-            },
-            {
-              "x": -10.26145345143508,
-              "y": 11.708947363327018
-            },
-            {
-              "x": -10.320545281195,
-              "y": 11.691022052741058
-            },
-            {
-              "x": -10.375004623401173,
-              "y": 11.661912927875303
-            },
-            {
-              "x": -10.422738636073761,
-              "y": 11.622738636073768
-            },
-            {
-              "x": -10.72273863607376,
-              "y": 11.322738636073769
-            },
-            {
-              "x": -10.761912927875303,
-              "y": 11.27500462340118
-            },
-            {
-              "x": -10.791022052741058,
-              "y": 11.220545281195006
-            },
-            {
-              "x": -10.808947363327018,
-              "y": 11.161453451435081
-            },
-            {
-              "x": -10.815,
-              "y": 11.1
-            },
-            {
-              "x": -10.815,
-              "y": -0.914806659432292
-            },
-            {
-              "x": -10.853553390593275,
-              "y": -0.9464466094067245
-            },
-            {
-              "x": -10.91573480615127,
-              "y": -1.0222148834901974
-            },
-            {
-              "x": -10.961939766255647,
-              "y": -1.1086582838174552
-            },
-            {
-              "x": -10.990392640201621,
-              "y": -1.2024548389919325
-            },
-            {
-              "x": -11,
-              "y": -1.3
-            },
-            {
-              "x": -10.990392640201621,
-              "y": -1.39754516100806
-            },
-            {
-              "x": -10.961939766255647,
-              "y": -1.4913417161825449
-            },
-            {
-              "x": -10.91573480615127,
-              "y": -1.5777851165098027
-            },
-            {
-              "x": -10.853553390593275,
-              "y": -1.6535533905932753
-            },
-            {
-              "x": -10.777785116509802,
-              "y": -1.715734806151271
-            },
-            {
-              "x": -10.691341716182546,
-              "y": -1.7619397662556395
-            },
-            {
-              "x": -10.597545161008068,
-              "y": -1.7903926402016133
+              "x": -7.397545161008067,
+              "y": -8.690392640201614
             }
           ]
         },
@@ -41075,24 +41553,80 @@
               "y": -3.85
             },
             {
-              "x": -9.174418710185483,
-              "y": -3.832706752362907
+              "x": -9.25,
+              "y": -3.8401508596642837
             },
             {
-              "x": -9.005584910871416,
-              "y": -3.7814915792601558
+              "x": -9.25,
+              "y": -4.602496477569863
             },
             {
-              "x": -8.849986790282362,
-              "y": -3.6983226510722935
+              "x": -9.303553390593276,
+              "y": -4.646446609406724
             },
             {
-              "x": -8.71360389693211,
-              "y": -3.58639610306789
+              "x": -9.365734806151272,
+              "y": -4.722214883490198
+            },
+            {
+              "x": -9.411939766255648,
+              "y": -4.808658283817455
+            },
+            {
+              "x": -9.440392640201614,
+              "y": -4.9024548389919325
+            },
+            {
+              "x": -9.45,
+              "y": -5
+            },
+            {
+              "x": -9.440392640201614,
+              "y": -5.0975451610080595
+            },
+            {
+              "x": -9.411939766255648,
+              "y": -5.191341716182545
+            },
+            {
+              "x": -9.365734806151272,
+              "y": -5.277785116509802
+            },
+            {
+              "x": -9.303553390593276,
+              "y": -5.353553390593276
+            },
+            {
+              "x": -9.227785116509803,
+              "y": -5.415734806151271
+            },
+            {
+              "x": -9.141341716182545,
+              "y": -5.4619397662556395
+            },
+            {
+              "x": -9.047545161008067,
+              "y": -5.490392640201613
+            },
+            {
+              "x": -8.95,
+              "y": -5.5
+            },
+            {
+              "x": -8.852454838991932,
+              "y": -5.490392640201613
+            },
+            {
+              "x": -8.758658283817455,
+              "y": -5.4619397662556395
+            },
+            {
+              "x": -8.672214883490197,
+              "y": -5.415734806151271
             },
             {
               "x": -8.62,
-              "y": -3.4723394246473385
+              "y": -5.372883158705272
             },
             {
               "x": -8.62,
@@ -41904,318 +42438,6 @@
             },
             {
               "x": 8.102454838991932,
-              "y": -8.690392640201614
-            }
-          ]
-        },
-        {
-          "vertices": [
-            {
-              "x": -7.3,
-              "y": -8.7
-            },
-            {
-              "x": -7.20245483899194,
-              "y": -8.690392640201614
-            },
-            {
-              "x": -7.108658283817455,
-              "y": -8.661939766255648
-            },
-            {
-              "x": -7.022214883490197,
-              "y": -8.615734806151272
-            },
-            {
-              "x": -6.946446609406725,
-              "y": -8.553553390593276
-            },
-            {
-              "x": -6.884265193848729,
-              "y": -8.477785116509803
-            },
-            {
-              "x": -6.83806023374436,
-              "y": -8.391341716182545
-            },
-            {
-              "x": -6.816348553463586,
-              "y": -8.319767898323118
-            },
-            {
-              "x": -6.7944150891285835,
-              "y": -8.331491579260156
-            },
-            {
-              "x": -6.625581289814517,
-              "y": -8.382706752362907
-            },
-            {
-              "x": -6.45,
-              "y": -8.4
-            },
-            {
-              "x": -6.274418710185483,
-              "y": -8.382706752362907
-            },
-            {
-              "x": -6.105584910871416,
-              "y": -8.331491579260156
-            },
-            {
-              "x": -5.949986790282361,
-              "y": -8.248322651072293
-            },
-            {
-              "x": -5.81360389693211,
-              "y": -8.136396103067897
-            },
-            {
-              "x": -5.7016773489277135,
-              "y": -8.000013209717638
-            },
-            {
-              "x": -5.618508420739844,
-              "y": -7.844415089128583
-            },
-            {
-              "x": -5.567293247637093,
-              "y": -7.675581289814517
-            },
-            {
-              "x": -5.55,
-              "y": -7.5
-            },
-            {
-              "x": -5.567293247637093,
-              "y": -7.324418710185483
-            },
-            {
-              "x": -5.618508420739844,
-              "y": -7.155584910871417
-            },
-            {
-              "x": -5.682784494632475,
-              "y": -7.035332834591858
-            },
-            {
-              "x": -4.943197115512781,
-              "y": -6.295745455472164
-            },
-            {
-              "x": -4.9,
-              "y": -6.3
-            },
-            {
-              "x": -4.80245483899194,
-              "y": -6.290392640201613
-            },
-            {
-              "x": -4.7086582838174555,
-              "y": -6.261939766255639
-            },
-            {
-              "x": -4.622214883490197,
-              "y": -6.2157348061512705
-            },
-            {
-              "x": -4.546446609406725,
-              "y": -6.1535533905932756
-            },
-            {
-              "x": -4.484265193848729,
-              "y": -6.077785116509802
-            },
-            {
-              "x": -4.438060233744361,
-              "y": -5.991341716182545
-            },
-            {
-              "x": -4.409607359798387,
-              "y": -5.89754516100806
-            },
-            {
-              "x": -4.4,
-              "y": -5.8
-            },
-            {
-              "x": -4.409607359798387,
-              "y": -5.702454838991932
-            },
-            {
-              "x": -4.438060233744361,
-              "y": -5.608658283817455
-            },
-            {
-              "x": -4.484265193848729,
-              "y": -5.522214883490197
-            },
-            {
-              "x": -4.546446609406725,
-              "y": -5.446446609406725
-            },
-            {
-              "x": -4.622214883490197,
-              "y": -5.384265193848729
-            },
-            {
-              "x": -4.7086582838174555,
-              "y": -5.338060233744353
-            },
-            {
-              "x": -4.80245483899194,
-              "y": -5.309607359798386
-            },
-            {
-              "x": -4.9,
-              "y": -5.3
-            },
-            {
-              "x": -4.997545161008067,
-              "y": -5.309607359798386
-            },
-            {
-              "x": -5.091341716182545,
-              "y": -5.338060233744353
-            },
-            {
-              "x": -5.177785116509803,
-              "y": -5.384265193848729
-            },
-            {
-              "x": -5.253553390593275,
-              "y": -5.446446609406725
-            },
-            {
-              "x": -5.315734806151271,
-              "y": -5.522214883490197
-            },
-            {
-              "x": -5.361939766255647,
-              "y": -5.608658283817455
-            },
-            {
-              "x": -5.390392640201613,
-              "y": -5.702454838991932
-            },
-            {
-              "x": -5.4,
-              "y": -5.8
-            },
-            {
-              "x": -5.395745455472164,
-              "y": -5.8431971155127655
-            },
-            {
-              "x": -6.194181330596231,
-              "y": -6.641632990636833
-            },
-            {
-              "x": -6.274418710185483,
-              "y": -6.617293247637093
-            },
-            {
-              "x": -6.45,
-              "y": -6.6
-            },
-            {
-              "x": -6.625581289814517,
-              "y": -6.617293247637093
-            },
-            {
-              "x": -6.7944150891285835,
-              "y": -6.668508420739845
-            },
-            {
-              "x": -6.950013209717639,
-              "y": -6.751677348927706
-            },
-            {
-              "x": -7.08639610306789,
-              "y": -6.86360389693211
-            },
-            {
-              "x": -7.198322651072293,
-              "y": -6.999986790282361
-            },
-            {
-              "x": -7.281491579260155,
-              "y": -7.155584910871417
-            },
-            {
-              "x": -7.332706752362907,
-              "y": -7.324418710185483
-            },
-            {
-              "x": -7.35,
-              "y": -7.5
-            },
-            {
-              "x": -7.332706752362907,
-              "y": -7.675581289814517
-            },
-            {
-              "x": -7.324565473948337,
-              "y": -7.702419488003306
-            },
-            {
-              "x": -7.397545161008067,
-              "y": -7.709607359798387
-            },
-            {
-              "x": -7.491341716182545,
-              "y": -7.738060233744353
-            },
-            {
-              "x": -7.577785116509802,
-              "y": -7.7842651938487295
-            },
-            {
-              "x": -7.6535533905932756,
-              "y": -7.8464466094067244
-            },
-            {
-              "x": -7.7157348061512705,
-              "y": -7.922214883490198
-            },
-            {
-              "x": -7.761939766255647,
-              "y": -8.008658283817455
-            },
-            {
-              "x": -7.790392640201613,
-              "y": -8.102454838991932
-            },
-            {
-              "x": -7.8,
-              "y": -8.2
-            },
-            {
-              "x": -7.790392640201613,
-              "y": -8.297545161008067
-            },
-            {
-              "x": -7.761939766255647,
-              "y": -8.391341716182545
-            },
-            {
-              "x": -7.7157348061512705,
-              "y": -8.477785116509803
-            },
-            {
-              "x": -7.6535533905932756,
-              "y": -8.553553390593276
-            },
-            {
-              "x": -7.577785116509802,
-              "y": -8.615734806151272
-            },
-            {
-              "x": -7.491341716182545,
-              "y": -8.661939766255648
-            },
-            {
-              "x": -7.397545161008067,
               "y": -8.690392640201614
             }
           ]
