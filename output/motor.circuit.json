@@ -1163,14 +1163,14 @@
     "source_component_id": "source_component_10",
     "ftype": "simple_resistor",
     "name": "R3",
-    "manufacturer_part_number": "0603WAF1002T5E",
+    "manufacturer_part_number": "0603WAF2001T5E",
     "supplier_part_numbers": {
       "jlcpcb": [
-        "C25804"
+        "C22975"
       ]
     },
-    "resistance": 10000,
-    "display_resistance": "10kΩ",
+    "resistance": 2000,
+    "display_resistance": "2kΩ",
     "are_pins_interchangeable": true,
     "source_group_id": "source_group_3"
   },
@@ -5743,7 +5743,7 @@
     "is_box_with_pins": true,
     "symbol_name": "boxresistor_right",
     "schematic_sheet_id": "schematic_sheet_0",
-    "symbol_display_value": "10kΩ",
+    "symbol_display_value": "2kΩ",
     "schematic_group_id": "schematic_group_3"
   },
   {
@@ -35752,8 +35752,8 @@
     },
     "pcb_component_id": "pcb_component_10",
     "source_component_id": "source_component_10",
-    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
-    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {

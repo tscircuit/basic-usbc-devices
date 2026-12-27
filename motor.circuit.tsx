@@ -67,7 +67,7 @@ function Control() {
       noConnect={['pin6','pin11','pin12','pin16','pin17']} />
     <C name="C3" value="1uF" x={-0.9} y={1.25} rotation={90} schX={-6.75} schY={3.12} a={logic} />
     <C name="C4" value="100nF" x={-1.65} y={-1.8} schX={-3.75} schY={3.12} a="net.V33" />
-    <R name="R3" value="10k" x={-2.65} y={-4} schX={-3.75} schY={0} a="net.V33" b="net.BOOT" />
+    <R name="R3" value="2k" x={-2.65} y={-4} schX={-3.75} schY={0} a="net.V33" b="net.BOOT" />
     {[1,2].map(i => <testpoint key={i} name={'TP'+i} doNotPlace footprintVariant="pad"
       footprint={<footprint><smtpad shape="circle" radius={0.5} portHints={['pin1']} noSolderPaste /></footprint>}
       padDiameter={1} pcbX={-3.2-i*1.5} pcbY={-1.35} schX={-1.6+i*1.6} schY={0} />)}

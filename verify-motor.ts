@@ -58,6 +58,8 @@ const ohms = (ref: string) => of('source_component').find(c => c.name === ref).r
 // Same ADC counts as the 91k/10k divider at 3.3 V that the firmware was written for.
 assert.ok(Math.abs((ohms('R4') + ohms('R5')) / ohms('R5') * 4.5 / (10.1 * 3.3) - 1) < 0.02)
 assert.ok(Math.abs(4.5 * ohms('R11') / (ohms('R10') + ohms('R11')) - 1.65) < 0.05)
+// BOOT must pass 2.4 V against a 15k pull-down in the host.
+assert.ok(3.14 * 14.25 / (14.25 + ohms('R3') / 1000) > 2.4)
 
 const files = assemblyFiles(circuit)
 assert.equal(files.bom, read('-bom.csv'))

@@ -139,8 +139,8 @@ export function ProgrammerBoard({ autorouter = savedRoutes('programmer') }: { au
       {small('R11', '100k', 'VBUS', 'GATE1')}{small('R12', '10k', V, 'EN1')}{small('R14', '10k', V, 'EN2')}{small('C61', '1uF', 'VT1')}{small('R13', '100k', 'VBUS', 'GATE2')}{small('C62', '1uF', 'VT2')}
       {/* Slow start: the gates follow the 5 V line at plug-in, so the switches stay off, then open over about a millisecond. The screens come after the other boards. */}
       {small('C63', '1uF', 'VBUS', 'GATE1')}{small('R15', '10k', 'PULL1', 'GATE1')}{small('C64', '1uF', 'VBUS', 'GATE2')}{small('R16', '18k', 'GATE2', 'PULL2')}
-      {/* LOADER high, then power on: the CH552T boards start their USB loader. New chips start it on their own. 5.1k gives 2.3 V against the 15k pull-down of the hub, the chip needs 1.9 V. */}
-      {small('R21', '5.1k', 'LOADER', 'A_DP')}{small('R22', '5.1k', 'LOADER', 'B_DP')}{small('R23', '5.1k', 'LOADER', 'C_DP')}
+      {/* LOADER high, then power on: the CH552T boards start their USB loader. New chips start it on their own. 3.3k gives 2.54 V against the 15k pull-down of the hub (2.4 V in the worst case). The CH552T needs 2.4 V in 5 V mode. */}
+      {small('R21', '3.3k', 'LOADER', 'A_DP')}{small('R22', '3.3k', 'LOADER', 'B_DP')}{small('R23', '3.3k', 'LOADER', 'C_DP')}
       <connector name="J2" doNotPlace pcbX={0} pcbY={0} schX={0} schY={-13.4} pinLabels={Object.fromEntries(outPads.map(({ net }, i) => [`pin${i + 1}`, [net]])) as any}
         footprint={<footprint insertionDirection="from_above">
           {outPads.map(({ x, y }, i) => <Fragment key={i}><smtpad layer="bottom" shape="circle" radius={0.6} noSolderPaste portHints={[`pin${i + 1}`]} pcbX={x} pcbY={y} /></Fragment>)}

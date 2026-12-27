@@ -94,15 +94,15 @@
     {
       "code": "C25804",
       "mpn": "0603WAF1002T5E",
-      "refs": "R3,R9,R11",
+      "refs": "R9,R11",
       "package": "0603",
-      "qty": 3,
+      "qty": 2,
       "stock": 34740326,
       "unit": "0.0017",
       "minimum": 20,
       "loss": 10,
-      "buy5": 25,
-      "cost5": "0.0425",
+      "buy5": 20,
+      "cost5": "0.0340",
       "url": "https://jlcpcb.com/partdetail/C25804"
     },
     {
@@ -206,15 +206,15 @@
     {
       "code": "C22975",
       "mpn": "0603WAF2001T5E",
-      "refs": "R8,R12,R13,R15,R16",
+      "refs": "R3,R8,R12,R13,R15,R16",
       "package": "0603",
-      "qty": 5,
+      "qty": 6,
       "stock": 6380988,
       "unit": "0.0016",
       "minimum": 20,
       "loss": 10,
-      "buy5": 35,
-      "cost5": "0.0560",
+      "buy5": 40,
+      "cost5": "0.0640",
       "url": "https://jlcpcb.com/partdetail/C22975"
     },
     {
@@ -330,6 +330,6 @@
       "url": "https://jlcpcb.com/partdetail/C21190"
     }
   ],
-  "installed": "2.9549",
-  "procurement5": "17.1186"
+  "installed": "2.9548",
+  "procurement5": "17.1181"
 }
