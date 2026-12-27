@@ -35286,18 +35286,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_2",
     "source_component_id": "source_component_2",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23186.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23186.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35310,18 +35311,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 90
+      "z": 180
     },
     "pcb_component_id": "pcb_component_3",
     "source_component_id": "source_component_3",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23186.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23186.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35363,14 +35365,15 @@
     },
     "pcb_component_id": "pcb_component_5",
     "source_component_id": "source_component_5",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C15849.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C15849.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35387,14 +35390,15 @@
     },
     "pcb_component_id": "pcb_component_6",
     "source_component_id": "source_component_6",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C15849.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C15849.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35436,14 +35440,15 @@
     },
     "pcb_component_id": "pcb_component_8",
     "source_component_id": "source_component_8",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C14663.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C14663.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35460,14 +35465,15 @@
     },
     "pcb_component_id": "pcb_component_9",
     "source_component_id": "source_component_9",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C15849.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C15849.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35480,18 +35486,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_10",
     "source_component_id": "source_component_10",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35558,14 +35565,15 @@
     },
     "pcb_component_id": "pcb_component_19",
     "source_component_id": "source_component_19",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C15849.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C15849.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35603,18 +35611,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 90
+      "z": 180
     },
     "pcb_component_id": "pcb_component_21",
     "source_component_id": "source_component_21",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23263.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23263.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35627,18 +35636,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 90
+      "z": 180
     },
     "pcb_component_id": "pcb_component_22",
     "source_component_id": "source_component_22",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35655,14 +35665,15 @@
     },
     "pcb_component_id": "pcb_component_23",
     "source_component_id": "source_component_23",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C14663.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C14663.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35675,18 +35686,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_24",
     "source_component_id": "source_component_24",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23162.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23162.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35699,18 +35711,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_25",
     "source_component_id": "source_component_25",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23162.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23162.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35777,14 +35790,15 @@
     },
     "pcb_component_id": "pcb_component_28",
     "source_component_id": "source_component_28",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C14663.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C14663.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35801,14 +35815,15 @@
     },
     "pcb_component_id": "pcb_component_29",
     "source_component_id": "source_component_29",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C14663.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C14663.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35825,14 +35840,15 @@
     },
     "pcb_component_id": "pcb_component_30",
     "source_component_id": "source_component_30",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C51205.obj?uuid=c6790e9475e1483991d2c64340b24e96&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C51205.step?uuid=c6790e9475e1483991d2c64340b24e96&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap1206_nonpolarized"
+      "z": -0.65
+    }
   },
   {
     "type": "cad_component",
@@ -35849,14 +35865,15 @@
     },
     "pcb_component_id": "pcb_component_31",
     "source_component_id": "source_component_31",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C77571.obj?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C77571.step?uuid=ac9b32e974bc448eab36b1293f859dcb&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
-      "z": 0
-    },
-    "footprinter_string": "cap0603_nonpolarized"
+      "z": -0.4
+    }
   },
   {
     "type": "cad_component",
@@ -35869,18 +35886,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 90
+      "z": 180
     },
     "pcb_component_id": "pcb_component_32",
     "source_component_id": "source_component_32",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35893,18 +35911,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_33",
     "source_component_id": "source_component_33",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35917,18 +35936,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_34",
     "source_component_id": "source_component_34",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35941,18 +35961,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_35",
     "source_component_id": "source_component_35",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C25804.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35965,18 +35986,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_36",
     "source_component_id": "source_component_36",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -35989,18 +36011,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 90
+      "z": 180
     },
     "pcb_component_id": "pcb_component_37",
     "source_component_id": "source_component_37",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -36038,18 +36061,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_39",
     "source_component_id": "source_component_39",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22962.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22962.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -36087,18 +36111,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_41",
     "source_component_id": "source_component_41",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "cad_component",
@@ -36136,18 +36161,19 @@
     "rotation": {
       "x": 0,
       "y": 0,
-      "z": 0
+      "z": 90
     },
     "pcb_component_id": "pcb_component_43",
     "source_component_id": "source_component_43",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C22975.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
       "x": 0,
       "y": 0,
       "z": 0
-    },
-    "footprinter_string": "res0603"
+    }
   },
   {
     "type": "pcb_copper_pour",

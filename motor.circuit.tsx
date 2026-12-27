@@ -1,5 +1,5 @@
 import type { TraceProps } from '@tscircuit/props'
-import { boardRules, R, C } from './common'
+import { boardRules, R, C, smallModel } from './common'
 import { TYPE_C_31_M_12 as UsbC } from './imports/C165948'
 import { USBLC6_2SC6 } from './imports/C2687116'
 import { CH552T } from './imports/C111367'
@@ -86,11 +86,11 @@ function Power() {
     <HUSB238_002DD name="U2" pcbX={7.1} pcbY={-3.1} schX={6} schY={6.24} noConnect={['pin2','pin3','pin10']} />
     <C name="C5" value="1uF" x={4.3} y={-4.3} rotation={90} schX={9.75} schY={6.24} a={vm} />
     <SMBJ22A name="D2" pcbX={14.7} pcbY={-4.5} pcbRotation={90} schX={12.75} schY={6.24} />
-    <resistor name="R4" resistance="91k" footprint="0603" manufacturerPartNumber="0603WAF9103T5E"
+    <resistor name="R4" resistance="91k" footprint="0603" cadModel={smallModel('C23263', 'R0603')} manufacturerPartNumber="0603WAF9103T5E"
       supplierPartNumbers={{jlcpcb:['C23263']}} pcbX={1.8} pcbY={-3.3} pcbRotation={90} schX={9.75} schY={3.12} />
     <R name="R5" value="10k" x={1.05} y={0} rotation={90} schX={12.75} schY={3.12} a="net.VMON" b={ground} />
     <C name="C6" value="100nF" x={-0.05} y={3.6} schX={12.75} schY={0} a="net.VMON" />
-    {[6,7].map(i => <resistor key={i} name={'R'+i} resistance="4.7k" footprint="0603"
+    {[6,7].map(i => <resistor key={i} name={'R'+i} resistance="4.7k" footprint="0603" cadModel={smallModel('C23162', 'R0603')}
       manufacturerPartNumber="0603WAF4701T5E" supplierPartNumbers={{jlcpcb:['C23162']}}
       pcbX={-11.5} pcbY={i===6?5.6:3.6} schX={i===6?2.5:6} schY={3.12} />)}
   </>
@@ -103,9 +103,9 @@ function Bridge() {
     <KF350_3_5_2P name="J3" pcbX={6.7} pcbY={11.3} pcbRotation={180} schX={12.75} schY={-3.9} />
     <C name="C7" value="100nF" x={2.6} y={5.8} rotation={90} schX={9.75} schY={-3.12} a={vm} />
     <C name="C8" value="100nF" x={2.6} y={2.4} rotation={90} schX={9.75} schY={-5.46} a="net.VCP" b={vm} />
-    <capacitor name="C9" capacitance="4.7uF" footprint="1206" pcbX={-0.3} pcbY={6.65}
+    <capacitor name="C9" capacitance="4.7uF" footprint="1206" cadModel={smallModel('C51205', 'C1206')} pcbX={-0.3} pcbY={6.65}
       pcbRotation={90} schX={12.75} schY={-6.24} manufacturerPartNumber="CL31B475KBHNNNE" supplierPartNumbers={{jlcpcb:['C51205']}} />
-    <capacitor name="C10" capacitance="22nF" footprint="0603" pcbX={5.5} pcbY={0.6} pcbRotation={180}
+    <capacitor name="C10" capacitance="22nF" footprint="0603" cadModel={smallModel('C77571', 'C0603')} pcbX={5.5} pcbY={0.6} pcbRotation={180}
       schX={9.75} schY={-7.8} manufacturerPartNumber="0603B223K500NT" supplierPartNumbers={{jlcpcb:['C77571']}} />
     <R name="R8" value="2k" x={10} y={-4} rotation={90} schX={0} schY={-3.12} a="net.WAKE" b={ground} />
     <R name="R9" value="10k" x={14.8} y={0.3} schX={0} schY={-5.46} a={logic} b="net.FAULT_N" />

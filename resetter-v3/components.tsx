@@ -64,6 +64,44 @@ export const supplier: Record<string, string> = {
   "XL-1608UGC-04": "C965804"
 }
 
+// Real JLCPCB (EasyEDA) 3D model of each part: id, turn against our land pattern, and the model point that sits on the part center.
+const models: Record<string, [uuid: string, turn: number, x?: number, y?: number, z?: number]> = {
+  "0402WGF1001TCE": ["026a4a15ab5c4a92ac0e421d6d013717", 0],
+  "0402WGF1802TCE": ["026a4a15ab5c4a92ac0e421d6d013717", 0],
+  "0402WGF2201TCE": ["026a4a15ab5c4a92ac0e421d6d013717", 0],
+  "0402WGF2202TCE": ["026a4a15ab5c4a92ac0e421d6d013717", 0],
+  "0402WGF5101TCE": ["026a4a15ab5c4a92ac0e421d6d013717", 0],
+  "0603WAF5600T5E": ["6bd5cd867e9542ebae21caaf5d2d4c4d", 270],
+  "FRC2512F6800TS": ["311a5ea298274ff3b9740151e78a7465", 0],
+  "AO3400": ["cefd4596db214da394d9632b2b88f8f2", 90],
+  "AO3400A": ["d777607a152f4f3aac9bb0d0c14ed6fd", 0],
+  "0402B222K500NT": ["32fe2cf9314f444ca2785a33c2db7189", 0, 0, 0, -0.25],
+  "CH552T": ["f8ba5b4174b9490d8c445fbe2ed40b80", 180],
+  "CL05A105KA5NQNC": ["32fe2cf9314f444ca2785a33c2db7189", 0, 0, 0, -0.25],
+  "CL05B103KB5NNNC": ["32fe2cf9314f444ca2785a33c2db7189", 0, 0, 0, -0.25],
+  "CL05B104KO5NNNC": ["32fe2cf9314f444ca2785a33c2db7189", 0, 0, 0, -0.25],
+  "CL31B225KBHNNNE": ["c6790e9475e1483991d2c64340b24e96", 0, 0, 0, -0.65],
+  "GT-USB-7010AN": ["b21d4b26239b4251983cacb06d047e3c", 0, 0, 0.892, -0.95],
+  "GT-USB-7010ASV": ["be50d0558ed84d368584cedb268b51a8", 0, 0, 0.865],
+  "KT-0603R": ["0da0275bf7a84667bce8747a921fb9e3", 0],
+  "ARG03BTC1002": ["6bd5cd867e9542ebae21caaf5d2d4c4d", 270],
+  "RT0603BRD07174KL": ["6bd5cd867e9542ebae21caaf5d2d4c4d", 270],
+  "SS54": ["16f5f0e72b3e4f43a77ecac0b819c7f8", 0],
+  "TMUX1072DGSR": ["854098f5cce54b6caab82164a7d3deef", 180],
+  "TMUX1574PWR": ["534f03d8fe164fbab551f91e5a792e30", 180],
+  "TPS259474LRPWR": ["262834a5342148ebb2da8f3848ec58ce", 0],
+  "TS-1088-AR02016": ["2e35dca8e7854ed683469f8d54d1ef17", 0],
+  "ESTVS2200DRVR": ["a5261195e68540a795b112c2b6cb8be5", 270],
+  "USBLC6-4SC6Y-ES": ["222e8593009c495bb3d3af0c08fa5e6a", 0],
+  "XC6206P332MR-G": ["cefd4596db214da394d9632b2b88f8f2", 90],
+  "XL-1608UGC-04": ["6f130ed341a94a9faf4a4c2e249f3fd3", 0],
+}
+const cadModel = (mpn: string) => {
+  const [uuid, turn, x = 0, y = 0, z = 0] = models[mpn]
+  const file = "https://modelcdn.tscircuit.com/easyeda_models/assets/" + supplier[mpn]
+  return { objUrl: file + ".obj?uuid=" + uuid, stepUrl: file + ".step?uuid=" + uuid, pcbRotationOffset: turn, modelOriginPosition: { x, y, z } } as any
+}
+
 interface Position {
   schSectionName: string
   name: string
@@ -120,6 +158,7 @@ function Part({ mpn, pins, resistance, capacitance, ...position }: Component) {
   const props = {
     ...position, manufacturerPartNumber: mpn, connections,
     supplierPartNumbers: { jlcpcb: [supplier[mpn]] },
+    cadModel: cadModel(mpn),
     footprint: <PatternPads pattern={pattern} anodeFirst={pin1IsAnode} />,
   }
   if (resistance) return <resistor {...props} resistance={resistance} />
