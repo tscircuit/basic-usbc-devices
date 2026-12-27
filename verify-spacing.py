@@ -2,6 +2,7 @@
 
 Via hole to copper of another net: 0.2 mm. Pads of different nets: 0.15 mm.
 Break-off holes: 0.3 mm, edge to edge. JLCPCB moves holes that are closer.
+Holes of parts and slots to via holes: 0.25 mm. Screw holes to copper: 0.2 mm (0.17 mm for the pegs in the USB socket footprints of JLCPCB).
 Slots: 1 mm wide. No via hole in the solder paste of a part.
 """
 import json, math
@@ -58,7 +59,19 @@ for f in ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in 
                 if d<.1495:pp.append((round(d,3),i[1],it[b][1]))
     holes=[(e['x'],e['y'],e['hole_diameter']/2) for e in by('pcb_hole')]
     close=[(round(math.dist(a[:2],c[:2])-a[2]-c[2],3),a[:2]) for i,a in enumerate(holes) for c in holes[i+1:] if math.dist(a[:2],c[:2])-a[2]-c[2]<.3]
-    for what,found in (('via in solder paste',wet),('via hole to copper',bad),('pad to pad',pp),('hole to hole',close)):
+    drill=[]
+    for p in by('pcb_plated_hole'):
+        w=p.get('hole_width') or p['hole_diameter']; t=p.get('hole_height') or p['hole_diameter']; q=min(w,t)/2; c=(p['x'],p['y'])
+        drill.append(rotate(LineString([(c[0]-w/2+q,c[1]-t/2+q),(c[0]+w/2-q,c[1]+t/2-q)]).buffer(q,32) if abs(w-t)>1e-6 else Point(c).buffer(q,32),p.get('ccw_rotation') or 0,origin=c))
+    drill+=[Point(x,y).buffer(r,32) for x,y,r in holes]
+    touch=[(round(d,3),(round(v['x'],2),round(v['y'],2))) for v in by('pcb_via') for g in drill for d in [g.distance(Point(v['x'],v['y']))-v['hole_diameter']/2] if d<.25]
+    peg=[]
+    for x,y,r in holes:
+        h=Point(x,y).buffer(r,64); lim=.17 if r<.35 else .1985
+        for b in T.query(h.buffer(.2)):
+            d=h.distance(it[b][3])
+            if d<lim: peg.append((round(d,3),it[b][0],it[b][2],round(x,2),round(y,2)))
+    for what,found in (('via hole touches another hole',touch),('screw hole to copper',peg),('via in solder paste',wet),('via hole to copper',bad),('pad to pad',pp),('hole to hole',close)):
         if found: print('  FAIL',f,what,len(found),sorted(found)[:3]); failed+=1
 panel=json.load(open('output/panel6.circuit.json')); slots=[Polygon([(q['x'],q['y']) for q in e['points']]) for e in panel if e['type']=='pcb_cutout']
 gap=min(g.distance(Point(e['x'],e['y']))-e['hole_diameter']/2 for e in panel if e['type']=='pcb_hole' for g in slots); print(f'break-off holes at least {gap:.2f} mm from the slots')

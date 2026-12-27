@@ -5,7 +5,7 @@ import { copper } from "./resetter-v3/routing"
 import { createRouter } from "./resetter-v3/router"
 
 const polygon = (...points: [number, number][]) => points.map(([x, y]) => ({ x, y }))
-const fill = { boardEdgeMargin: 0.3, clearance: 0.18, coveredWithSolderMask: true, useThermalReliefs: false }
+const fill = { boardEdgeMargin: 0.3, clearance: 0.21, coveredWithSolderMask: true, useThermalReliefs: false }
 function Planes() {
   return (
     <>
