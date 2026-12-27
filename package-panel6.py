@@ -36,7 +36,7 @@ def text(rows):
 B = text([['Comment', 'Designator', 'Footprint', 'JLCPCB Part #', 'Quantity']] + [[m, ','.join(sorted(r)), '', k, len(r)] for k, (m, r) in sorted(bom.items())])
 P = text([['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation']] + sorted(cpl))
 placed = [r[0] for r in cpl]; assert len(placed) == len(set(placed)) and sorted(placed) == sorted(x for _, r in bom.values() for x in r)
-want = {'A': 50, 'B': 50}; assert all(got[t] == n for t, n in want.items()), got
+want = {'A': 51, 'B': 51}; assert all(got[t] == n for t, n in want.items()), got
 (O / 'panel6-bom.csv').write_text(B); (O / 'panel6-cpl.csv').write_text(P)
 dest.unlink(missing_ok=True)
 with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:

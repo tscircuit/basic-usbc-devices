@@ -1,6 +1,5 @@
 {
   "C11702": "topside_left",
-  "C25762": "topside_left",
   "C25879": "topside_left",
   "C25768": "topside_left",
   "C25905": "topside_left",
@@ -26,6 +25,9 @@
   "C720477": "topside_left",
   "C42400188": "bottomside_left",
   "C19170931": "rightside_bottom",
-  "C5446": "rightside_bottom",
-  "C965804": "topside_left"
+  "C965804": "topside_left",
+  "C25771": "topside_left",
+  "C25900": "topside_left",
+  "C25792": "topside_left",
+  "C66350": "bottomside_left"
 }

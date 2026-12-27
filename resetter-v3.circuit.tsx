@@ -19,7 +19,7 @@ function Planes() {
       <copperpour
         name="Logic"
         layer="inner2"
-        connectsTo="net.CTRL_3V3"
+        connectsTo="net.CTRL_4V5"
         {...fill}
         outline={polygon([-17.7, 14.7], [17.7, 14.7], [17.7, 0.5], [-17.7, 0.5])}
       />

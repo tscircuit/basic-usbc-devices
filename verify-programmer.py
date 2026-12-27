@@ -67,7 +67,7 @@ for p in ['U1_P.25', 'U2_P.25', 'U3_P.21', 'U4_P.6', 'U4_P.7', 'U4_P.8', 'U5_P.2
 HUB = {'A': ('U2', 11, 12), 'C': ('U2', 9, 10), 'D': ('U1', 11, 12), 'F': ('U1', 9, 10), 'E': ('U1', 7, 8), 'B': ('U1', 5, 6)}
 MUX = {'D': (1, 12), 'E': (5, 14), 'F': (2, 15), 'G': (4, 11)}; LOAD = {'A': 21, 'B': 22, 'C': 23}
 # ---- chip pins on the boards. The hubs have no free port for Baton. ----
-CHIP = {'A': dict(DM='U3.15', DP='U3.14', VBUS='J3.2', GND='J3.1'), 'C': dict(DM='U1.15', DP='U1.14', VBUS='U4.3', GND='U1.18'), 'D': dict(DM='U1.27', DP='U1.28', DIO='U1.19', CLK='U1.22', VBUS='U2.1', GND='U1.29'), 'E': dict(DM='U1.17', DP='U1.18', DIO='U1.14', CLK='U1.16', VBUS='U2.1', GND='U1.21')}
+CHIP = {'A': dict(DM='U3.15', DP='U3.14', VBUS='J3.2', GND='J3.1'), 'C': dict(DM='U1.15', DP='U1.14', VBUS='U4.1', GND='U1.18'), 'D': dict(DM='U1.27', DP='U1.28', DIO='U1.19', CLK='U1.22', VBUS='U2.1', GND='U1.29'), 'E': dict(DM='U1.17', DP='U1.18', DIO='U1.14', CLK='U1.16', VBUS='U2.1', GND='U1.21')}
 CHIP['B'], CHIP['F'] = CHIP['A'], CHIP['D']; CHIP['G'] = {k: v for k, v in CHIP['D'].items() if k not in ('DM', 'DP')}; name = dict(A='Resetter A', B='Resetter B', C='Motor driver', D='Slate', E='Marquee', F='Ticker', G='Baton', P='Programmer')
 seen = {}
 for t, chip in CHIP.items():

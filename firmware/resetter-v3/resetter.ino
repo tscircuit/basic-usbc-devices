@@ -1,4 +1,4 @@
-// V3D. Direct USB CDC on J3, 12 MHz internal clock, 3.3 V supply.
+// V3D. Direct USB CDC on J3, 12 MHz internal clock, 4.5 V supply.
 #include <string.h>
 #include "pins.h"
 #include "control.h"
@@ -10,7 +10,8 @@ static bool reject_line, pg;
 static uint16_t vin, vout;
 
 // The CH552 ADC uses VCC. Discard the first sample after switching channels.
-// Four readings, 8 bits each. VBUS divider 18k/2.2k, CC divider 22k/22k.
+// Four readings, 8 bits each. The scales are for 18k/2.2k and 22k/22k at 3.3 V.
+// 27k/4.7k and 22k/47k at 4.5 V give the same counts within 1%. CC_DST is ratiometric.
 static uint16_t read_mv(uint8_t pin, uint16_t scale) {
     uint16_t sum = 0;
     (void)analogRead(pin);

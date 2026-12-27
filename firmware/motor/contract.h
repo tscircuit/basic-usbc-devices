@@ -27,7 +27,8 @@ static uint8_t contractOK(uint8_t code, uint8_t status, uint8_t attach) {
 }
 
 static uint8_t railOK(uint8_t volts, uint8_t adc) {
-  // 91k / 10k divider, VCC = 3.3 V, 8-bit ADC. Allow about +/- 8%.
+  // 82k / 13k divider, VCC = 4.5 V, 8-bit ADC. Same counts as 91k / 10k at
+  // 3.3 V within 1.4%. Allow about +/- 8%.
   uint16_t scaled = (uint16_t)adc * 13;
   return volts && scaled >= (uint16_t)volts * 92 && scaled <= (uint16_t)volts * 108;
 }

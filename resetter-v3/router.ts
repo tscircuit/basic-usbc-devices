@@ -44,7 +44,7 @@ export function createRouter() {
             // An escape into an internal plane ends at its through via. The
             // standalone via owns the drill and all four physical annuli.
             const plane =
-              net === "GND" ? "inner1" : ["CTRL_3V3", "VBUS_IN", "VBUS_OUT"].includes(net) ? "inner2" : null
+              net === "GND" ? "inner1" : ["CTRL_4V5", "VBUS_IN", "VBUS_OUT"].includes(net) ? "inner2" : null
             if (layer === "top" && plane) {
               for (const end of [path[0], point]) {
                 const hole = group.vias?.find(([vx, vy]) => Math.hypot(vx - end.x, vy - end.y) < 0.001)

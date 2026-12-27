@@ -70,7 +70,7 @@ for (const part of parts) {
   jlcPlacements.push(jlcRow(mpn, rotations.get(part.name)))
   smallJlcPlacements.push(jlcRow(smallRunParts[part.name] ?? mpn, smallRotations.get(part.name)))
 }
-if (populated.size !== 50) throw new Error("Check population for V3")
+if (populated.size !== 51) throw new Error("Check population for V3")
 for (const [suffix, bom] of [["-bom", volume], ["-small-bom", small]] as const) {
   const rows = [...bom].map(([mpn, { refs, value }]) =>
     [mpn, packages[mpn], value, refs.join(","), refs.length, supplier[mpn]])

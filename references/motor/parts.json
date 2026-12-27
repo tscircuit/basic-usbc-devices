@@ -1,7 +1,8 @@
 {
   "catalogDates": [
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-27"
   ],
   "currency": "USD",
   "assembly": "SMT plus wave soldering for J3, Economic and Standard",
@@ -17,7 +18,7 @@
       "minimum": 2,
       "loss": 0,
       "buy5": 10,
-      "cost5": "1.860",
+      "cost5": "1.8600",
       "url": "https://jlcpcb.com/partdetail/C165948"
     },
     {
@@ -45,27 +46,13 @@
       "minimum": 20,
       "loss": 10,
       "buy5": 20,
-      "cost5": "0.0300",
+      "cost5": "0.0440",
       "url": "https://jlcpcb.com/partdetail/C23186"
-    },
-    {
-      "code": "C5446",
-      "mpn": "XC6206P332MR-G",
-      "refs": "U4",
-      "package": "SOT-23-3L",
-      "qty": 1,
-      "stock": 882817,
-      "unit": "0.1262",
-      "minimum": 5,
-      "loss": 2,
-      "buy5": 7,
-      "cost5": "0.8834",
-      "url": "https://jlcpcb.com/partdetail/C5446"
     },
     {
       "code": "C15849",
       "mpn": "CL10A105KB8NNNC",
-      "refs": "C1,C2,C4,C5",
+      "refs": "C1,C2,C3,C5",
       "package": "0603",
       "qty": 4,
       "stock": 8969287,
@@ -93,7 +80,7 @@
     {
       "code": "C14663",
       "mpn": "CC0603KRX7R9BB104",
-      "refs": "C3,C6,C7,C8",
+      "refs": "C4,C6,C7,C8",
       "package": "0603",
       "qty": 4,
       "stock": 17693013,
@@ -107,15 +94,15 @@
     {
       "code": "C25804",
       "mpn": "0603WAF1002T5E",
-      "refs": "R3,R5,R9,R10,R11",
+      "refs": "R3,R9,R11",
       "package": "0603",
-      "qty": 5,
+      "qty": 3,
       "stock": 34740326,
       "unit": "0.0017",
       "minimum": 20,
       "loss": 10,
-      "buy5": 35,
-      "cost5": "0.0595",
+      "buy5": 25,
+      "cost5": "0.0425",
       "url": "https://jlcpcb.com/partdetail/C25804"
     },
     {
@@ -145,20 +132,6 @@
       "buy5": 9,
       "cost5": "0.3663",
       "url": "https://jlcpcb.com/partdetail/C353375"
-    },
-    {
-      "code": "C23265",
-      "mpn": "0603WAF9102T5E",
-      "refs": "R4",
-      "package": "0603",
-      "qty": 1,
-      "stock": 185180,
-      "unit": "0.0015",
-      "minimum": 20,
-      "loss": 10,
-      "buy5": 20,
-      "cost5": "0.0300",
-      "url": "https://jlcpcb.com/partdetail/C23265"
     },
     {
       "code": "C23162",
@@ -259,20 +232,6 @@
       "url": "https://jlcpcb.com/partdetail/C2293"
     },
     {
-      "code": "C22962",
-      "mpn": "0603WAF2200T5E",
-      "refs": "R14",
-      "package": "0603",
-      "qty": 1,
-      "stock": 2296700,
-      "unit": "0.0016",
-      "minimum": 20,
-      "loss": 10,
-      "buy5": 20,
-      "cost5": "0.0320",
-      "url": "https://jlcpcb.com/partdetail/C22962"
-    },
-    {
       "code": "C2287",
       "mpn": "KT-0603Y",
       "refs": "LED2",
@@ -299,8 +258,78 @@
       "buy5": 20,
       "cost5": "0.1520",
       "url": "https://jlcpcb.com/partdetail/C2286"
+    },
+    {
+      "code": "C66350",
+      "mpn": "TLV70245DBVR",
+      "refs": "U4",
+      "package": "SOT-23-5",
+      "qty": 1,
+      "stock": 21343,
+      "unit": "0.2703",
+      "minimum": 5,
+      "loss": 2,
+      "buy5": 7,
+      "cost5": "1.8921",
+      "url": "https://jlcpcb.com/partdetail/C66350"
+    },
+    {
+      "code": "C23254",
+      "mpn": "0603WAF8202T5E",
+      "refs": "R4",
+      "package": "0603",
+      "qty": 1,
+      "stock": 579838,
+      "unit": "0.0022",
+      "minimum": 20,
+      "loss": 10,
+      "buy5": 20,
+      "cost5": "0.0440",
+      "url": "https://jlcpcb.com/partdetail/C23254"
+    },
+    {
+      "code": "C22797",
+      "mpn": "0603WAF1302T5E",
+      "refs": "R5",
+      "package": "0603",
+      "qty": 1,
+      "stock": 624418,
+      "unit": "0.0016",
+      "minimum": 20,
+      "loss": 10,
+      "buy5": 20,
+      "cost5": "0.0320",
+      "url": "https://jlcpcb.com/partdetail/C22797"
+    },
+    {
+      "code": "C25810",
+      "mpn": "0603WAF1802T5E",
+      "refs": "R10",
+      "package": "0603",
+      "qty": 1,
+      "stock": 765575,
+      "unit": "0.0016",
+      "minimum": 20,
+      "loss": 10,
+      "buy5": 20,
+      "cost5": "0.0320",
+      "url": "https://jlcpcb.com/partdetail/C25810"
+    },
+    {
+      "code": "C21190",
+      "mpn": "0603WAF1001T5E",
+      "refs": "R14",
+      "package": "0603",
+      "qty": 1,
+      "stock": 30753609,
+      "unit": "0.0015",
+      "minimum": 20,
+      "loss": 10,
+      "buy5": 20,
+      "cost5": "0.0300",
+      "url": "https://jlcpcb.com/partdetail/C21190"
     }
   ],
-  "installed": "2.8090",
-  "procurement5": "16.0369"
+  "installed": "2.9549",
+  "procurement5": "17.1186"
 }

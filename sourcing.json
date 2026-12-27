@@ -297,17 +297,6 @@
       "stock_checked_at": "2026-11-09T01:07:14.919198+00:00"
     },
     {
-      "lcsc": "C23265",
-      "mpn": "0603WAF9102T5E",
-      "package": "0603",
-      "url": "https://jlcpcb.com/partdetail/C23265",
-      "assembly": "Economic and Standard",
-      "note": "Motor driver R4; stock not reserved",
-      "class": "Extended Part",
-      "available_order_quantity": 185180,
-      "stock_checked_at": "2026-12-27T17:20:00+00:00"
-    },
-    {
       "lcsc": "C23971",
       "mpn": "CH341T",
       "package": "SSOP-20-208mil",
@@ -788,6 +777,50 @@
       "assembly_evidence": "SMT Assembly PCBA Type Economic and Standard",
       "available_order_quantity": 19065448,
       "stock_checked_at": "2026-12-23T16:46:00+00:00"
+    },
+    {
+      "lcsc": "C66350",
+      "mpn": "TLV70245DBVR",
+      "package": "SOT-23-5",
+      "url": "https://jlcpcb.com/partdetail/C66350",
+      "assembly": "Economic and Standard",
+      "note": "Motor driver; stock not reserved",
+      "class": "Extended Part",
+      "available_order_quantity": 21343,
+      "stock_checked_at": "2026-12-27T18:10:00+00:00"
+    },
+    {
+      "lcsc": "C22797",
+      "mpn": "0603WAF1302T5E",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C22797",
+      "assembly": "Economic and Standard",
+      "note": "Motor driver; stock not reserved",
+      "class": "Basic Part",
+      "available_order_quantity": 624418,
+      "stock_checked_at": "2026-12-27T18:10:00+00:00"
+    },
+    {
+      "lcsc": "C25810",
+      "mpn": "0603WAF1802T5E",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C25810",
+      "assembly": "Economic and Standard",
+      "note": "Motor driver; stock not reserved",
+      "class": "Basic Part",
+      "available_order_quantity": 765575,
+      "stock_checked_at": "2026-12-27T18:10:00+00:00"
+    },
+    {
+      "lcsc": "C23254",
+      "mpn": "0603WAF8202T5E",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C23254",
+      "assembly": "Economic and Standard",
+      "note": "Motor driver; stock not reserved",
+      "class": "Basic Part",
+      "available_order_quantity": 579838,
+      "stock_checked_at": "2026-12-27T18:10:00+00:00"
     }
   ],
   "external_items": [

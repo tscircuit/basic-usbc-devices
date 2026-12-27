@@ -19,7 +19,7 @@ test("both BOMs derive rotations from the selected supplier footprint", () => {
   expect(source(volume.json, "J3").supplier_part_numbers?.jlcpcb).toEqual(["C2988369"])
   expect(source(small.json, "J3").supplier_part_numbers?.jlcpcb).toEqual(["C963370"])
   for (const { rotations } of [volume, small]) {
-    expect(rotations.size).toBe(50)
+    expect(rotations.size).toBe(51)
     expect(rotations.get("U6")).toBe(270)
     expect(rotations.get("Q2")).toBe(180)
   }
