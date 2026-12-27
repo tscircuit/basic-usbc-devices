@@ -128,9 +128,18 @@ The build also verifies power and USB pin connectivity, distinct CC resistors an
 
 ## Computer connection
 
+### Linux setup
+
+Create a Python virtual environment and install the host dependencies:
+
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r host/requirements.txt
+```
+
+Run the digital reader using the appropriate USB port path:
+
+```sh
 .venv/bin/python host/digital.py limit /dev/serial/by-path/YOUR_USB_PORT
 .venv/bin/python host/digital.py button /dev/serial/by-path/BUTTON_PORT
 .venv/bin/python host/digital.py toggle /dev/serial/by-path/TOGGLE_PORT
@@ -138,9 +147,42 @@ python3 -m venv .venv
 .venv/bin/python host/position.py /dev/serial/by-path/POSITION_PORT --minimum 0 --maximum 255
 ```
 
-On Windows use `COM3`, etc. and install the WCH CH340 driver if needed. CH340C does not provide a programmed unique serial number in this design: identify multiple boards by their USB port path, not an assumed stable ttyUSB number. The reader emits JSON on changes and a heartbeat every 250 ms; consumers should reject stale data.
+The CH340C does not provide a programmed unique serial number in this design. If multiple boards are connected, identify them by their USB port path rather than assuming a stable `ttyUSB` number.
 
-For the distance reader on Linux, install the [CH341 I²C driver](https://github.com/gschorcht/i2c-ch341-usb), enable `i2c-dev`, and locate its bus using `i2cdetect -l`. Grant the user access to that specific adapter. It uses the CH341 parallel driver, not the CH340 serial driver. The reader's register transfers fit within the driver's 26-byte transfer limit.
+The reader emits JSON on changes and a heartbeat every 250 ms; consumers should reject stale data.
+
+### Windows setup
+
+The digital reader can be used on Windows with a pyserial-compatible environment.
+
+Create a virtual environment and install the host dependencies:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r host/requirements.txt
+```
+
+To find the device's COM port:
+
+1. Connect the USB-C board to your computer.
+2. Open Windows Device Manager.
+3. Expand **Ports (COM & LPT)**.
+4. Note the COM port assigned to the device, such as `COM3`.
+5. If the device does not appear, install the WCH CH340 driver and reconnect it.
+
+Run the digital reader using the assigned COM port:
+
+```powershell
+.\.venv\Scripts\python.exe host\digital.py limit COM3
+```
+
+Replace `COM3` with the port shown in Device Manager. You can use `button` or `toggle` instead of `limit` for the other supported inputs.
+
+The distance reader is currently implemented for Linux and is not covered by these Windows instructions.
+
+### Distance reader on Linux
+
+Install the [CH341 I²C driver](https://github.com/gschorcht/i2c-ch341-usb), enable `i2c-dev`, and locate its bus using `i2cdetect -l`. Grant the user access to that specific adapter. It uses the CH341 parallel driver, not the CH340 serial driver. The reader's register transfers fit within the driver's 26-byte transfer limit.
 
 ```sh
 .venv/bin/python host/distance.py --bus 3 --trip-mm 50 --release-mm 55
