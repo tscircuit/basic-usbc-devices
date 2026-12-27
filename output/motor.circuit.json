@@ -14879,7 +14879,7 @@
     "subcircuit_id": "subcircuit_source_group_3",
     "do_not_place": false,
     "obstructs_within_bounds": true,
-    "is_allowed_to_be_off_board": false,
+    "is_allowed_to_be_off_board": true,
     "cable_insertion_center": {
       "x": -6.3999999999999995,
       "y": -15.251602528000063
@@ -15319,7 +15319,7 @@
     "subcircuit_id": "subcircuit_source_group_3",
     "do_not_place": false,
     "obstructs_within_bounds": true,
-    "is_allowed_to_be_off_board": false,
+    "is_allowed_to_be_off_board": true,
     "cable_insertion_center": {
       "x": 6.3999999999999995,
       "y": -15.251602528000063
@@ -16087,6 +16087,40 @@
     "num_layers": 2,
     "width": 36,
     "height": 30,
+    "outline": [
+      {
+        "x": -18,
+        "y": 15
+      },
+      {
+        "x": 18,
+        "y": 15
+      },
+      {
+        "x": 18,
+        "y": -15
+      },
+      {
+        "x": 13.6,
+        "y": -15
+      },
+      {
+        "x": 13.6,
+        "y": -14.2
+      },
+      {
+        "x": -13.6,
+        "y": -14.2
+      },
+      {
+        "x": -13.6,
+        "y": -15
+      },
+      {
+        "x": -18,
+        "y": -15
+      }
+    ],
     "material": "fr4",
     "min_trace_width": 0.2,
     "min_via_hole_diameter": 0.3,
@@ -36581,20 +36615,12 @@
       "outer_ring": {
         "vertices": [
           {
-            "x": 13.11972242593088,
-            "y": -14.4
+            "x": 12.286237433483437,
+            "y": -13.6
           },
           {
-            "x": -13.11972242593088,
-            "y": -14.4
-          },
-          {
-            "x": -13.077732277639232,
-            "y": -14.37755579813789
-          },
-          {
-            "x": -12.60796897832171,
-            "y": -13.992031021678299
+            "x": -12.286237433483437,
+            "y": -13.6
           },
           {
             "x": -12.222444201862112,
@@ -36907,14 +36933,6 @@
           {
             "x": 12.222444201862112,
             "y": -13.522267722360768
-          },
-          {
-            "x": 12.6079689783217,
-            "y": -13.992031021678299
-          },
-          {
-            "x": 13.077732277639232,
-            "y": -14.37755579813789
           }
         ]
       },

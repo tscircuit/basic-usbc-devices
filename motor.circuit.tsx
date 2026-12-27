@@ -9,6 +9,7 @@ import { DRV8876PWPR } from './imports/C575551'
 import { KF350_3_5_2P } from './imports/C474892'
 import { SMBJ22A } from './imports/C353375'
 import { KT_0603R } from './imports/C2286'
+import { motorNotch } from './panel6-layout'
 import { KT_0603Y } from './imports/C2287'
 import { KT_0805B } from './imports/C2293'
 import { M3Mounts } from './mounts-m3'
@@ -54,7 +55,7 @@ const ground = 'net.GND', logic = 'net.VCC', vm = 'net.VM'
 function Control() {
   return <>
     <schematictext text="USB control   /   5 V to 4.5 V" schX={-7.5} schY={9.36} fontSize={0.45} />
-    <UsbC name="J1" pcbX={-6.4} pcbY={-9.2} schX={-12.75} schY={6.24}
+    <UsbC name="J1" allowOffBoard pcbX={-6.4} pcbY={-9.2} schX={-12.75} schY={6.24}
       noConnect={['pin5','pin11']} pinAttributes={{pin15:{providesPower:true}, pin16:{providesPower:true}}} />
     <USBLC6_2SC6 name="D1" pcbX={-6.9} pcbY={-3.85} schX={-8.62} schY={6.24}
       internallyConnectedPins={[['pin1','pin6'],['pin3','pin4']]} />
@@ -82,7 +83,7 @@ function Control() {
 function Power() {
   return <>
     <schematictext text="USB PD sink   /   5, 9, 12, 15 or 20 V" schX={7.5} schY={9.36} fontSize={0.45} />
-    <UsbC name="J2" pcbX={6.4} pcbY={-9.2} schX={1.5} schY={6.24}
+    <UsbC name="J2" allowOffBoard pcbX={6.4} pcbY={-9.2} schX={1.5} schY={6.24}
       noConnect={['pin5','pin7','pin8','pin9','pin10','pin11']}
       pinAttributes={{pin15:{providesPower:true},pin16:{providesPower:true}}} />
     <HUSB238_002DD name="U2" pcbX={7.1} pcbY={-3.1} schX={6} schY={6.24} noConnect={['pin2','pin3','pin10']} />
@@ -134,8 +135,12 @@ function Indicators() {
   </>
 }
 
+// The front edge steps back at the USB sockets, so a cable plug never meets the board.
+const n = motorNotch.w / 2, step = -15 + motorNotch.depth
+const outline = [[-18,15],[18,15],[18,-15],[n,-15],[n,step],[-n,step],[-n,-15],[-18,-15]].map(([x,y]) => ({x,y}))
+
 export function MotorBoard() {
-  return <board {...boardRules} width={36} height={30} name="motor" routeRemaining={false}
+  return <board {...boardRules} width={36} height={30} outline={outline} name="motor" routeRemaining={false}
     schLayout={{layoutMode:'none'}} schMaxTraceDistance={0.5} schStyle={{defaultPassiveSize:'xs'}}
     pcbSx={{'& footprint silkscreentext':{visibility:'hidden'},'& capacitor silkscreentext':{visibility:'hidden'},
       '& resistor silkscreentext':{visibility:'hidden'},'& testpoint silkscreentext':{visibility:'hidden'}}}>

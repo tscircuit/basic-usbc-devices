@@ -32,6 +32,7 @@ export function PanelFrame({ autorouter = savedRoutes('panel6') }: { autorouter?
           {[...t, m.w / 2 + channel + 1.5].map((x, i, all) => [i ? all[i - 1] + 1.5 : start, x - 1.5]).map(([a, z]) => rect(`end${s}_${a}`, (a + z) / 2, s * (m.h / 2 + channel / 2), z - a, channel))}
           {t.flatMap(x => [-0.8, 0.8].map(d => <Fragment key={`${x}_${d}`}><hole diameter={bite} pcbX={m.x + x + d} pcbY={m.y + s * (m.h / 2 + 0.2)} /></Fragment>))}
         </Fragment>)}
+        {m.notch && rect('notch', m.notch.x, -m.h / 2 + m.notch.depth / 2 - 0.05, m.notch.w, m.notch.depth + 0.1)}
         {m.flush && [[1, -0.7], [1, 0.7], [-1, -0.7], [-1, 0.7]].map(([s, d]) => <Fragment key={`n${s}_${d}`}><hole diameter={bite} pcbX={m.x - m.w / 2 + neck / 2 + d} pcbY={m.y + s * (m.h / 2 + 0.2)} /></Fragment>)}
         {sides.flatMap(([s, t]) => gaps(t).map(([a, z]) => rect(`side${s}_${a}`, s * (m.w / 2 + channel / 2), (a + z) / 2, channel, z - a)))}
         {sides.flatMap(([s, t]) => t.flatMap(y => holes(m.wired === (s < 0 ? 'left' : 'right'), m.flush ? 0.805 : 0.82).filter(d => !(m.flush && y + d > 6)).map(d => <Fragment key={`${s}_${y}_${d}`}><hole diameter={bite} pcbX={m.x + s * (m.w / 2 + 0.2)} pcbY={m.y + y + d} /></Fragment>)))}
