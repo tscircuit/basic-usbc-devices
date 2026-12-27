@@ -41,7 +41,7 @@
       "package": "0603",
       "qty": 2,
       "stock": 11092359,
-      "unit": "0.0015",
+      "unit": "0.0022",
       "minimum": 20,
       "loss": 10,
       "buy5": 20,
@@ -147,18 +147,18 @@
       "url": "https://jlcpcb.com/partdetail/C353375"
     },
     {
-      "code": "C23263",
-      "mpn": "0603WAF9103T5E",
+      "code": "C23265",
+      "mpn": "0603WAF9102T5E",
       "refs": "R4",
       "package": "0603",
       "qty": 1,
-      "stock": 74579,
+      "stock": 185180,
       "unit": "0.0015",
       "minimum": 20,
       "loss": 10,
       "buy5": 20,
       "cost5": "0.0300",
-      "url": "https://jlcpcb.com/partdetail/C23263"
+      "url": "https://jlcpcb.com/partdetail/C23265"
     },
     {
       "code": "C23162",

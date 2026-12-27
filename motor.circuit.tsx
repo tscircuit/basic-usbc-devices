@@ -86,8 +86,8 @@ function Power() {
     <HUSB238_002DD name="U2" pcbX={7.1} pcbY={-3.1} schX={6} schY={6.24} noConnect={['pin2','pin3','pin10']} />
     <C name="C5" value="1uF" x={4.3} y={-4.3} rotation={90} schX={9.75} schY={6.24} a={vm} />
     <SMBJ22A name="D2" pcbX={14.7} pcbY={-4.5} pcbRotation={90} schX={12.75} schY={6.24} />
-    <resistor name="R4" resistance="91k" footprint="0603" cadModel={smallModel('C23263', 'R0603')} manufacturerPartNumber="0603WAF9103T5E"
-      supplierPartNumbers={{jlcpcb:['C23263']}} pcbX={1.8} pcbY={-3.3} pcbRotation={90} schX={9.75} schY={3.12} />
+    <resistor name="R4" resistance="91k" footprint="0603" cadModel={smallModel('C23265', 'R0603')} manufacturerPartNumber="0603WAF9102T5E"
+      supplierPartNumbers={{jlcpcb:['C23265']}} pcbX={1.8} pcbY={-3.3} pcbRotation={90} schX={9.75} schY={3.12} />
     <R name="R5" value="10k" x={1.05} y={0} rotation={90} schX={12.75} schY={3.12} a="net.VMON" b={ground} />
     <C name="C6" value="100nF" x={-0.05} y={3.6} schX={12.75} schY={0} a="net.VMON" />
     {[6,7].map(i => <resistor key={i} name={'R'+i} resistance="4.7k" footprint="0603" cadModel={smallModel('C23162', 'R0603')}

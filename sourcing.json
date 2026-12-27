@@ -138,7 +138,7 @@
       "assembly": "Economic and Standard",
       "note": "Catalog checked 2026-11-08; stock not reserved.",
       "mpn": "AFC07-S50ECC-00",
-      "package": "SMD,P=0.5mm,Surface Mount\uff0cRight Angle",
+      "package": "SMD,P=0.5mm,Surface Mount，Right Angle",
       "class": "Extended Part",
       "available_order_quantity": 9977,
       "stock_checked_at": "2026-11-09T01:07:11.217662+00:00"
@@ -252,7 +252,7 @@
     {
       "lcsc": "C22962",
       "mpn": "0603WAF2200T5E",
-      "value": "220\u03a9",
+      "value": "220Ω",
       "package": "0603",
       "class": "Basic Part",
       "url": "https://jlcpcb.com/partdetail/C22962",
@@ -264,7 +264,7 @@
     {
       "lcsc": "C22975",
       "mpn": "0603WAF2001T5E",
-      "value": "2k\u03a9",
+      "value": "2kΩ",
       "package": "0603",
       "class": "Basic Part",
       "url": "https://jlcpcb.com/partdetail/C22975",
@@ -276,7 +276,7 @@
     {
       "lcsc": "C23186",
       "mpn": "0603WAF5101T5E",
-      "value": "5.1k\u03a9",
+      "value": "5.1kΩ",
       "package": "0603",
       "class": "Basic Part",
       "url": "https://jlcpcb.com/partdetail/C23186",
@@ -295,6 +295,17 @@
       "class": "Extended Part",
       "available_order_quantity": 164518,
       "stock_checked_at": "2026-11-09T01:07:14.919198+00:00"
+    },
+    {
+      "lcsc": "C23265",
+      "mpn": "0603WAF9102T5E",
+      "package": "0603",
+      "url": "https://jlcpcb.com/partdetail/C23265",
+      "assembly": "Economic and Standard",
+      "note": "Motor driver R4; stock not reserved",
+      "class": "Extended Part",
+      "available_order_quantity": 185180,
+      "stock_checked_at": "2026-12-27T17:20:00+00:00"
     },
     {
       "lcsc": "C23971",
@@ -335,7 +346,7 @@
     {
       "lcsc": "C25804",
       "mpn": "0603WAF1002T5E",
-      "value": "10k\u03a9",
+      "value": "10kΩ",
       "package": "0603",
       "class": "Basic Part",
       "url": "https://jlcpcb.com/partdetail/C25804",
@@ -513,7 +524,7 @@
       "lcsc": "C470399",
       "mpn": "RK09K1130D62",
       "package": "Plugin",
-      "value": "10k\u03a9",
+      "value": "10kΩ",
       "class": "Extended Part",
       "url": "https://jlcpcb.com/partdetail/C470399",
       "assembly": "Economic and Standard",
@@ -536,7 +547,7 @@
     {
       "lcsc": "C496154",
       "mpn": "1MS1T1B1M1QES-5",
-      "package": "\u63d2\u4ef6,12.7x6.9mm",
+      "package": "插件,12.7x6.9mm",
       "value": null,
       "class": "Extended Part",
       "url": "https://jlcpcb.com/partdetail/C496154",
@@ -596,7 +607,7 @@
       "lcsc": "C2681582",
       "mpn": "JL010",
       "value": null,
-      "package": "\u63d2\u4ef6,12.8x5.7mm",
+      "package": "插件,12.8x5.7mm",
       "class": "Extended Part",
       "url": "https://jlcpcb.com/partdetail/C2681582",
       "assembly": "Economic and Standard",

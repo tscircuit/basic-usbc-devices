@@ -1838,10 +1838,10 @@
     "source_component_id": "source_component_21",
     "ftype": "simple_resistor",
     "name": "R4",
-    "manufacturer_part_number": "0603WAF9103T5E",
+    "manufacturer_part_number": "0603WAF9102T5E",
     "supplier_part_numbers": {
       "jlcpcb": [
-        "C23263"
+        "C23265"
       ]
     },
     "resistance": 91000,
@@ -35615,8 +35615,8 @@
     },
     "pcb_component_id": "pcb_component_21",
     "source_component_id": "source_component_21",
-    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23263.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
-    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23263.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_obj_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23265.obj?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
+    "model_step_url": "https://modelcdn.tscircuit.com/easyeda_models/assets/C23265.step?uuid=6bd5cd867e9542ebae21caaf5d2d4c4d&cachebust_origin=",
     "model_origin_alignment": "center_of_component_on_board_surface",
     "anchor_alignment": "center_of_component_on_board_surface",
     "model_origin_position": {
