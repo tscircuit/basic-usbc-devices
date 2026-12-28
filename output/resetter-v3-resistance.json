@@ -1,14 +1,14 @@
 {
   "0.125": {
-    "VBUS_IN": 3.313,
-    "VBUS_OUT": 3.375,
-    "GND": 2.91,
-    "loop_mohm": 9.598
+    "VBUS_IN": 3.302,
+    "VBUS_OUT": 3.394,
+    "GND": 2.972,
+    "loop_mohm": 9.668
   },
   "0.09": {
-    "VBUS_IN": 3.378,
-    "VBUS_OUT": 3.426,
-    "GND": 2.846,
-    "loop_mohm": 9.65
+    "VBUS_IN": 3.333,
+    "VBUS_OUT": 3.401,
+    "GND": 2.886,
+    "loop_mohm": 9.62
   }
 }

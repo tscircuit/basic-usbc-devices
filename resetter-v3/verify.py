@@ -134,6 +134,8 @@ def root(i):
     return i
 
 
+# Bare pads on the back for flashing with spring pins. They are never soldered.
+spring_pads = {"TP7.1", "TP8.1", "TP9.1", "TP10.1"}
 minimum = math.inf
 tree = STRtree([m[2] for m in metal])
 for i, (left, n1, a, faces) in enumerate(metal):
@@ -144,6 +146,7 @@ for i, (left, n1, a, faces) in enumerate(metal):
         distance = a.distance(b)
         if (
             left in pads
+            and left not in spring_pads
             and right.startswith("pcb_via_")
             and distance < rules["clearance_mm"] - 1e-5
         ):
@@ -184,16 +187,17 @@ for issue in findings:
 assert not findings, f"{len(findings)} physical findings"
 
 # Check the port roles, the two independent CC paths and the firmware board file.
-assert len(pads) == 207 and len(source_nets) == 43
-assert len(elements("pcb_via")) == 138
+assert len(pads) == 215 and len(source_nets) == 44
+assert len(elements("pcb_via")) == 143
 assert len(elements("pcb_plated_hole")) == 12 and len(elements("pcb_hole")) == 10
-assert len(elements("pcb_solder_paste")) == 189
+# 193 pads and 12 shell legs.
+assert len(elements("pcb_solder_paste")) == 205
 assert all(p["layer"] == "top" for p in elements("pcb_solder_paste"))
 by_ref = {p["name"]: p for p in source_components.values()}
 for ref, mpn, sku in [
-    ("J1", "GT-USB-7010AN", "C963370"),
-    ("J2", "GT-USB-7010AN", "C963370"),
-    ("J3", "GT-USB-7010ASV", "C2988369"),
+    ("J1", "GT-USB-7010C", "C2843967"),
+    ("J2", "GT-USB-7010C", "C2843967"),
+    ("J3", "GT-USB-7010C", "C2843967"),
     ("D1", "ESTVS2200DRVR", "C42400188"),
     ("U6", "USBLC6-4SC6Y-ES", "C19170931"),
     ("Q2", "AO3400", "C20634976"),
@@ -202,6 +206,12 @@ for ref, mpn, sku in [
     assert by_ref[ref]["supplier_part_numbers"]["jlcpcb"] == [sku]
 for ref in ("R6", "R7"):
     assert by_ref[ref]["resistance"] == 22000
+# The ADC reference is the 4.5 V rail. These dividers keep the counts the
+# firmware was written for (18k/2.2k and 22k/22k at 3.3 V) within 1%.
+for top, bottom, scale in [("R2", "R3", 30300), ("R4", "R5", 30300), ("R26", "R27", 6600)]:
+    a, b = by_ref[top]["resistance"], by_ref[bottom]["resistance"]
+    assert abs((a + b) / b * 4500 / scale - 1) < 0.01, (top, bottom)
+assert by_ref["R28"]["resistance"] == by_ref["R29"]["resistance"] == by_ref["R30"]["resistance"] == 22000
 for ref in ("C5", "C27", "C28"):
     assert abs(by_ref[ref]["capacitance"] - 2.2e-9) < 1e-15
 
@@ -223,19 +233,24 @@ for ref, bus, cc1, cc2, dp, dm in [
 assert_pins("U1", "POWER_EN OV PG POWER_EN VBUS_IN VBUS_OUT RAMP GND ILIM -")
 assert_pins(
     "U2",
-    "LINK CC_DST_TEST CC_JOIN CC_DST - DM_IN DM_OUT GND DP_OUT DP_IN - CC_SRC CC_JOIN CC_SRC_TEST SW_OFF CTRL_3V3",
+    "LINK CC_DST_TEST CC_JOIN CC_DST - DM_IN DM_OUT GND DP_OUT DP_IN - CC_SRC CC_JOIN CC_SRC_TEST SW_OFF CTRL_4V5",
 )
 assert_pins(
     "U3",
-    "SENSE_IN CC_SRC_ADC CC_DST_ADC PROBE BLEED - POWER_EN SENSE_OUT LED_RED LED_GREEN LINK SW_OFF PG USB_P USB_N SEL_DST SEL_SRC GND CTRL_3V3 CTRL_3V3",
+    "SENSE_IN CC_SRC_ADC CC_DST_ADC PROBE BLEED - POWER_EN SENSE_OUT LED_RED LED_GREEN LINK SW_OFF PG USB_P USB_N SEL_DST SEL_SRC GND CTRL_4V5 V33",
 )
-# XC6206 in SOT-23 is 1 VSS, 2 VOUT, 3 VIN.
-assert_pins("U5", "GND CTRL_3V3 CTRL_5V")
-assert_pins("C9", "GND CTRL_3V3")
+# TLV70245 in SOT-23-5 is 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT.
+assert_pins("U5", "CTRL_5V GND CTRL_5V - CTRL_4V5")
+# Flash writes need the CH552T in 5 V mode. V33 is then an output with its own
+# capacitor and must never touch the supply.
+assert_pins("C15", "GND V33")
+assert_pins("C16", "CTRL_4V5 GND")
+assert sorted(k for k, net in pads.items() if net == "V33") == ["C15.2", "SW1.1", "U3.20"]
+assert_pins("C9", "GND CTRL_4V5")
 assert_pins("C10", "CTRL_5V GND")
 assert_pins("U6", "USB_N GND USB_P USB_P CTRL_5V USB_N")
 assert_pins(
-    "U7", "SEL_SRC CC2_IN GND CC2_OUT SEL_DST CC_DST CC1_OUT CTRL_3V3 CC1_IN CC_SRC"
+    "U7", "SEL_SRC CC2_IN GND CC2_OUT SEL_DST CC_DST CC1_OUT CTRL_4V5 CC1_IN CC_SRC"
 )
 assert_pins("R30", "PROBE CC_DST_TEST")
 assert_pins("Q2", "BLEED GND BLEED_N")
@@ -244,21 +259,23 @@ assert_pins("D3", "GND VBUS_OUT")
 assert_pins("D4", "A_RED LED_RED")
 assert_pins("D5", "LED_GREEN A_GREEN")
 assert_pins("R8", "POWER_EN GND")
-assert_pins("R6", "CTRL_3V3 SW_OFF")
+assert_pins("R6", "CTRL_4V5 SW_OFF")
 assert_pins("R12", "BLEED GND")
 assert_pins("R13", "BLEED_N VBUS_OUT")
-assert_pins("SW1", "CTRL_3V3 BOOT")
+assert_pins("SW1", "V33 BOOT")
 assert_pins("R19", "BOOT USB_P")
+for ref, net in zip(("TP7", "TP8", "TP9", "TP10"), ("CTRL_5V", "GND", "USB_P", "USB_N")):
+    assert_pins(ref, net)
 
 [board] = elements("pcb_board")
 assert (board["width"], board["height"], board["num_layers"], board["thickness"]) == (
     36,
     30,
     4,
-    0.8,
+    1.6,
 )
 parts = [c for c in source_components.values() if c["ftype"] != "simple_test_point"]
-assert len(parts) == 50
+assert len(parts) == 51
 assert all(c.get("supplier_part_numbers", {}).get("jlcpcb") for c in parts)
 locations = json.loads((ROOT / "resetter-v3/supplier-pin1.json").read_text())
 fitted = {e["source_component_id"]: e for e in elements("pcb_component") if not e.get("do_not_place")}
@@ -290,7 +307,7 @@ library_corner = {
     "U1": (-1, 1),
     "U2": (-1, -1),
     "U3": (-1, -1),
-    "U5": (1, -1),
+    "U5": (-1, -1),
     "U6": (1, -1),
     "U7": (-1, -1),
     "Q2": (1, -1),
@@ -310,22 +327,18 @@ for row in placements:
     assert y * (center.y - float(row["Mid Y"].removesuffix("mm"))) > 0, ref
 
 # Transform the library's two shell-slot rows and signal row back onto
-# the Gerber lands. J3 uses C2988369 for volume and C963370 for small runs.
+# the Gerber lands. All three sockets are C2843967.
 with (ROOT / "output/resetter-v3-small-jlc-cpl.csv").open() as f:
     small_placements = list(csv.DictReader(f))
 assert len(small_placements) == len(placements)
 for volume, small in zip(placements, small_placements):
     ref = volume["Designator"]
     assert small["Designator"] == ref
-    if ref != "J3":
-        assert small == volume
+    assert small == volume
     if ref not in {"J1", "J2", "J3"}:
         continue
     for row in (volume, small):
-        asv = ref == "J3" and row is volume
-        rear, front, contact = (
-            (1.780, -2.400, 2.400) if asv else (1.8075, -2.3725, 2.3725)
-        )
+        rear, front, contact = 1.8075, -2.3725, 2.3725
         angle = math.radians(float(row["Rotation"]))
         dx = float(row["Mid X"].removesuffix("mm"))
         dy = float(row["Mid Y"].removesuffix("mm"))

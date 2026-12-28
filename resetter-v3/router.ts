@@ -27,7 +27,7 @@ export function createRouter() {
       if (!connection || matched.has(connection.name)) throw new Error("Check placement and routing for " + net)
       matched.add(connection.name)
       const id = connection.source_trace_id ?? connection.name
-      for (const layer of ["top", "bottom"] as const) {
+      for (const layer of ["top", "inner2", "bottom"] as const) {
         for (const [width, ...coords] of group[layer] ?? []) {
           if (coords.length < 4 || coords.length % 2) throw new Error("Invalid path for " + net)
           // End a trace at every intermediate land so both PCB ports are explicit.
@@ -44,7 +44,7 @@ export function createRouter() {
             // An escape into an internal plane ends at its through via. The
             // standalone via owns the drill and all four physical annuli.
             const plane =
-              net === "GND" ? "inner1" : ["CTRL_3V3", "VBUS_IN", "VBUS_OUT"].includes(net) ? "inner2" : null
+              net === "GND" ? "inner1" : ["CTRL_4V5", "VBUS_IN", "VBUS_OUT"].includes(net) ? "inner2" : null
             if (layer === "top" && plane) {
               for (const end of [path[0], point]) {
                 const hole = group.vias?.find(([vx, vy]) => Math.hypot(vx - end.x, vy - end.y) < 0.001)

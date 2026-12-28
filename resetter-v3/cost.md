@@ -1,5 +1,7 @@
 # USB-C resetter V3D R3 assembly costs
 
+> These estimates are from before R4: 0.8 mm board, Standard assembly and the GT-USB-7010AN/ASV sockets. The board is now 1.6 mm with GT-USB-7010C on all three ports, and the helper prices Economic assembly.
+
 **All parts in both BOMs had stock at the time of the [JLCPCB check](supplier-prices.csv).** Both use the revised ElecSuper D1 footprint and 50 placements. J1 and J2 remain 5 A connectors. The [small-run BOM](../output/resetter-v3-small-bom.csv) repeats that connector on J3 and uses AO3400A on Q2. The [volume BOM](../output/resetter-v3-bom.csv) uses the 3 A control connector and AO3400. See the [assembly notes](README.md#assembly-choice).
 
 ## Quantity comparison

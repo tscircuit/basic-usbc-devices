@@ -14,6 +14,10 @@ const resistors={
  '10k':['C25804','0603WAF1002T5E'],
  '220':['C22962','0603WAF2200T5E'],
  '2k':['C22975','0603WAF2001T5E'],
+ '1k':['C21190','0603WAF1001T5E'],
+ '13k':['C22797','0603WAF1302T5E'],
+ '18k':['C25810','0603WAF1802T5E'],
+ '82k':['C23254','0603WAF8202T5E'],
 } as const
 const capacitors={
  '100nF':['C14663','CC0603KRX7R9BB104'],
@@ -21,13 +25,19 @@ const capacitors={
  '4.7uF':['C19666','CL10A475KO8NNNC'],
  '33pF':['C1663','CL10C330JB8NNNC'],
 } as const
+/** Real JLCPCB (EasyEDA) 3D models for the small parts. */
+export const smallModel = (id: string, kind: 'R0603' | 'C0603' | 'C1206') => {
+ const [uuid, turn, z] = { R0603: ['6bd5cd867e9542ebae21caaf5d2d4c4d', 90, 0], C0603: ['ac9b32e974bc448eab36b1293f859dcb', 0, -0.4], C1206: ['c6790e9475e1483991d2c64340b24e96', 0, -0.65] }[kind] as [string, number, number]
+ const file = `https://modelcdn.tscircuit.com/easyeda_models/assets/${id}`
+ return { objUrl: `${file}.obj?uuid=${uuid}`, stepUrl: `${file}.step?uuid=${uuid}`, pcbRotationOffset: turn, modelOriginPosition: { x: 0, y: 0, z } } as any
+}
 export function R({name,value,x,y,a,b,rotation=0,schX,schY}:{schX?:number,schY?:number,name:string,value:keyof typeof resistors,x:number,y:number,a:string,b:string,rotation?:number}){
  const [id,mpn]=resistors[value]
- return <resistor name={name} resistance={value} footprint="0603" pcbX={x} pcbY={y} pcbRotation={rotation} schX={schX} schY={schY} supplierPartNumbers={{jlcpcb:[id]}} manufacturerPartNumber={mpn} connections={{pin1:a,pin2:b}} />
+ return <resistor name={name} resistance={value} footprint="0603" cadModel={smallModel(id, 'R0603')} pcbX={x} pcbY={y} pcbRotation={rotation} schX={schX} schY={schY} supplierPartNumbers={{jlcpcb:[id]}} manufacturerPartNumber={mpn} connections={{pin1:a,pin2:b}} />
 }
 export function C({name,value,x,y,a,b='net.GND',rotation=0,schX,schY}:{schX?:number,schY?:number,name:string,value:keyof typeof capacitors,x:number,y:number,a:string,b?:string,rotation?:number}){
  const [id,mpn]=capacitors[value]
- return <capacitor name={name} capacitance={value} footprint="0603" pcbX={x} pcbY={y} pcbRotation={rotation} schX={schX} schY={schY} supplierPartNumbers={{jlcpcb:[id]}} manufacturerPartNumber={mpn} connections={{pin1:a,pin2:b}} />
+ return <capacitor name={name} capacitance={value} footprint="0603" cadModel={smallModel(id, 'C0603')} pcbX={x} pcbY={y} pcbRotation={rotation} schX={schX} schY={schY} supplierPartNumbers={{jlcpcb:[id]}} manufacturerPartNumber={mpn} connections={{pin1:a,pin2:b}} />
 }
 export function Wiring({nets}:{nets:Record<string,string[]>}){
  return <>{Object.entries(nets).flatMap(([net,pins])=>pins.map(pin=><trace name={`${net}_${pin.replace(/[^a-zA-Z0-9]/g,'')}`} key={pin} from={pin} to={`net.${net}`} />))}</>

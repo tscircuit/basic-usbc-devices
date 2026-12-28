@@ -1,3 +1,4 @@
+import { addLegPaste } from "./leg-paste"
 import { prepareJlcpcbPlacement } from "./resetter-v3/placement"
 import { drawAssembly } from "./resetter-v3/assembly"
 import { Circuit } from "tscircuit"
@@ -25,8 +26,7 @@ const placements: unknown[][] = [["Designator", "Mid X", "Mid Y", "Layer", "Rota
 // are closer to the contact row. Align the four plated slots and the two
 // locating pegs in local coordinates, then rotate into board coordinates.
 const jlcInwardMm: Record<string, number> = {
-  "GT-USB-7010AN": 1.2975, // C963370
-  "GT-USB-7010ASV": 1.325, // C2988369
+  "GT-USB-7010C": 1.2975, // C2843967
 }
 const jlcPlacements = [placements[0]]
 const smallJlcPlacements = [placements[0]]
@@ -70,7 +70,7 @@ for (const part of parts) {
   jlcPlacements.push(jlcRow(mpn, rotations.get(part.name)))
   smallJlcPlacements.push(jlcRow(smallRunParts[part.name] ?? mpn, smallRotations.get(part.name)))
 }
-if (populated.size !== 50) throw new Error("Check population for V3")
+if (populated.size !== 51) throw new Error("Check population for V3")
 for (const [suffix, bom] of [["-bom", volume], ["-small-bom", small]] as const) {
   const rows = [...bom].map(([mpn, { refs, value }]) =>
     [mpn, packages[mpn], value, refs.join(","), refs.length, supplier[mpn]])
@@ -81,13 +81,15 @@ await Bun.write(prefix + "-jlc-cpl.csv", csv(jlcPlacements))
 await Bun.write(prefix + "-small-jlc-cpl.csv", csv(smallJlcPlacements))
 
 // The pinned exporter otherwise requests an inner solder mask film for a
-// buried plane. Keep surface paste off probe pads and solder shell tabs by hand.
-const json = raw.flatMap((e): typeof raw => {
+// buried plane. Keep surface paste off probe pads. The four shell
+// legs of each USB socket get paste, so they are soldered in the oven.
+const json = addLegPaste(raw as any[]).flatMap((e: any): any => {
   if (e.type === "pcb_copper_pour" && e.layer.startsWith("inner")) {
     return [{ ...e, covered_with_solder_mask: true }]
   }
   if (e.type !== "pcb_solder_paste") return [e]
-  if (!e.pcb_smtpad_id || !populated.has(e.pcb_component_id ?? "")) return []
+  const shellLeg = !e.pcb_smtpad_id && e.shape === "rotated_pill" && e.layer === "top"
+  if ((!e.pcb_smtpad_id && !shellLeg) || !populated.has(e.pcb_component_id ?? "")) return []
   return [e]
 })
 const findings = json.filter((e) => e.type.endsWith("_error") || e.type.endsWith("_warning"))

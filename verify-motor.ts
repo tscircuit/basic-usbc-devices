@@ -27,10 +27,12 @@ function expect(net: string, pins: string) {
 
 // The control cable must never supply the motor. Check the complete pin
 // sets, including the capacitor voltage domains and the rail divider.
-expect('VUSB', 'J1.15 J1.16 U4.3 D1.5 C1.1')
+expect('VUSB', 'J1.15 J1.16 U4.1 U4.3 D1.5 C1.1 TP3.1')
 expect('VM', 'J2.15 J2.16 U2.1 U3.11 D2.1 C5.1 C7.1 C8.2 C9.1 R4.1')
 expect('VMON', 'U1.2 R4.2 R5.1 C6.1')
-expect('VCC', 'U4.2 U1.19 U1.20 R3.1 R6.1 R7.1 R9.1 R10.1 R14.1 R15.1 R16.1 U3.7 C2.1 C3.1 C4.1')
+expect('VCC', 'U4.5 U1.19 R6.1 R7.1 R9.1 R10.1 R14.1 R15.1 R16.1 U3.7 C2.1 C3.1')
+// 5 V mode: V33 is an output of the CH552T and must never touch its supply.
+expect('V33', 'U1.20 C4.1 R3.1')
 expect('CC1', 'J1.6 R1.1')
 expect('CC2', 'J1.12 R2.1')
 expect('PD_CC1', 'J2.6 U2.4')
@@ -48,9 +50,16 @@ expect('MOTOR_B', 'U3.10 J3.2')
 expect('NO_PD', 'U1.7 LED1.2')
 expect('CONTRACT', 'U1.8 LED2.2')
 expect('DRIVER', 'U1.13 LED3.2')
-for (const pin of 'U2.8 U2.9 U2.11 U3.9 U3.15 U3.16 U3.17 R5.2 R8.2 R11.2 R12.2 R13.2'.split(' ')) {
+for (const pin of 'U4.2 U2.8 U2.9 U2.11 U3.9 U3.15 U3.16 U3.17 R5.2 R8.2 R11.2 R12.2 R13.2'.split(' ')) {
   assert.ok(nets.get('GND')?.includes(pin), pin)
 }
+
+const ohms = (ref: string) => of('source_component').find(c => c.name === ref).resistance
+// Same ADC counts as the 91k/10k divider at 3.3 V that the firmware was written for.
+assert.ok(Math.abs((ohms('R4') + ohms('R5')) / ohms('R5') * 4.5 / (10.1 * 3.3) - 1) < 0.02)
+assert.ok(Math.abs(4.5 * ohms('R11') / (ohms('R10') + ohms('R11')) - 1.65) < 0.05)
+// BOOT must pass 2.4 V against a 15k pull-down in the host.
+assert.ok(3.14 * 14.25 / (14.25 + ohms('R3') / 1000) > 2.4)
 
 const files = assemblyFiles(circuit)
 assert.equal(files.bom, read('-bom.csv'))

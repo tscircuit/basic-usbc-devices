@@ -29,8 +29,8 @@ def bom(suffix):
                 raise ValueError(f"Check designators for {sku}")
             refs.update(names)
             parts[sku] = (row["MPN"], len(names))
-    if len(refs) != 50:
-        raise ValueError("Expected 50 placements")
+    if len(refs) != 51:
+        raise ValueError("Expected 51 placements")
     return parts
 
 

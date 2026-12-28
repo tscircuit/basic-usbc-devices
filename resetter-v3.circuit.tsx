@@ -5,7 +5,7 @@ import { copper } from "./resetter-v3/routing"
 import { createRouter } from "./resetter-v3/router"
 
 const polygon = (...points: [number, number][]) => points.map(([x, y]) => ({ x, y }))
-const fill = { boardEdgeMargin: 0.3, clearance: 0.18, coveredWithSolderMask: true, useThermalReliefs: false }
+const fill = { boardEdgeMargin: 0.3, clearance: 0.21, coveredWithSolderMask: true, useThermalReliefs: false }
 function Planes() {
   return (
     <>
@@ -19,7 +19,7 @@ function Planes() {
       <copperpour
         name="Logic"
         layer="inner2"
-        connectsTo="net.CTRL_3V3"
+        connectsTo="net.CTRL_4V5"
         {...fill}
         outline={polygon([-17.7, 14.7], [17.7, 14.7], [17.7, 0.5], [-17.7, 0.5])}
       />
@@ -62,7 +62,7 @@ export function ResetterV3Board() {
       width={36}
       height={30}
       layers={4}
-      thickness={0.8}
+      thickness={1.6}
       defaultSolderPasteMargin={0}
       minTraceWidth={0.15}
       minPadEdgeToPadEdgeClearance={0.12}

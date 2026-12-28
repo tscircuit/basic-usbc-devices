@@ -10,7 +10,7 @@ const printed=Object.fromEntries((easy as any).dataStr.shape.filter((s:string)=>
 }))
 if(printed.GND!==1||printed.Vout!==2||printed.Vin!==3)throw new Error(`Unexpected C5446 symbol pinout ${JSON.stringify(printed)}`)
 
-const boards=process.argv.slice(2).length?process.argv.slice(2):['display','distance','motor','resetter','panel','panel2','panel3','panel4']
+const boards=process.argv.slice(2).length?process.argv.slice(2):['display','distance','resetter','panel','panel2','panel3','panel4']
 const input=/^(.*_)?(VBUS|VUSB|VBUS_CTRL)$/,output=/^(.*_)?(V3V3|VCC)$/,ground=/^(.*_)?GND$/
 let failed=false
 for(const name of boards){
