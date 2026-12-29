@@ -19,9 +19,9 @@ def archive(files):
     return stream.getvalue()
 
 files = {"panel7-C2-fabrication.zip": archive({n:(out/"panel7-gerbers"/n).read_bytes() for n in layers})}
-for item in ("panel7-bom.csv","panel7-cpl.csv","panel7-manual.csv","overview.png","panel7.layout.json"):
+for item in ("panel7-bom.csv","panel7-cpl.csv","panel7-manual.csv","panel7.layout.json"):
     files[item] = (out/item).read_bytes()
-for item in ("README.md","FIRST-ARTICLE.md","footprints.csv"):
+for item in ("README.md","preview.png"):
     files[item] = Path(item).read_bytes()
 files["SHA256SUMS"] = "".join(f"{sha256(d).hexdigest()}  {n}\n" for n,d in sorted(files.items())).encode()
 path = out/"panel7-C2-pilot.zip"

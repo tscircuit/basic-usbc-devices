@@ -11,8 +11,5 @@ fi
 python3 cli-export.py "$temp/panel7.zip"
 python3 package-panel.py
 sh check.sh --building
-python3 proof.py
-bun overview.ts
-python3 review.py
 python3 manufacturing.py
 python3 manufacturing.py --check

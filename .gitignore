@@ -30,3 +30,4 @@ output/position.unrouted.json
 output/position.net-map.json
 output/resetter-v3-test
 output/resetter-v3-io-test
+/panel7/output/

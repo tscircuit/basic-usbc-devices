@@ -23,7 +23,7 @@ const footprints:Record<string,number[][]>={
  PW16:Array.from({length:16},(_,i)=>[i+1,i<8?-2.8625:2.8625,(i<8?3.5-i:i-11.5)*.65,1.475,.4]),
  FN6:[[1,-.85,.65,1.2,.4],[2,-.95,0,1,.4],[3,-.95,-.65,1,.4],[4,.95,-.65,1,.4],[5,.95,0,1,.4],[6,.95,.65,1,.4]],
  PW14:Array.from({length:14},(_,i)=>[i+1,i<7?-2.8625:2.8625,(i<7?3-i:i-10)*.65,1.475,.4]),
- // SparkFun Qwiic MLX90632 top view. Pad 6 is the grounded exposed pad.
+ // MLX90632 top view. Pad 6 is the grounded exposed pad.
  FIR6:[[1,-1,-1.5,.3,1],[2,-.5,-1.5,.3,1],[3,0,-1.5,.3,1],
        [4,.5,-1.5,.3,1],[5,1,-1.5,.3,1],[6,0,.25,2.3,2]],
  // C79815 top view. The two supply pins are tied together in 3.3 V mode.

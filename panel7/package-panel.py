@@ -53,9 +53,9 @@ with (out / "placement.csv").open() as source:
         bom[mpn, sku].append(designator)
         x, y = float(row["X mm"]), float(row["Y mm"])
         if sku == "C165948":
-            y += .126  # same socket and library origin as Panel 6
+            y += .126  # USB socket library offset
         if sku == "C7541116":
-            y -= .375  # Align pins 1-5 with the extended SparkFun lands.
+            y -= .375  # Align pins 1-5 with the extended lands.
         rotation = (int(row["Rotation deg"]) + turn.get(sku, 0)) % 360
         cpl.append([designator, f"{x:.4f}mm", f"{y:.4f}mm", "Top", rotation])
 
