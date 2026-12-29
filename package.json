@@ -17,7 +17,6 @@
     "build:motor": "bun build.tsx motor && bun export-module.ts motor && bun render.ts motor",
     "build:relay": "bun build.tsx relay && bun export-module.ts relay && bun render.ts relay",
     "build:resetter": "bun build-resetter.ts && bun export-module.ts resetter && bun render.ts resetter",
-    "build:panel7": "cd panel7 && mkdir -p output && bun build.tsx && sh export.sh",
     "build:panel4": "bun export.tsx panel4 && bun make-viewer.ts panel4 && bun verify-panel4.ts && bun render.ts panel4",
     "check:sourcing": "python3 audit-bom.py && python3 verify-relay.py",
     "brand": "bun refresh-branding.ts",

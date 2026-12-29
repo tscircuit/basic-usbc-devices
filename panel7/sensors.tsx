@@ -30,7 +30,7 @@ const footprints:Record<string,number[][]>={
  // C79815 top view. The two supply pins are tied together in 3.3 V mode.
  SOIC8:Array.from({length:8},(_,i)=>[i+1,(i<4?i-1.5:5.5-i)*1.27,i<4?-2.7051:2.7051,.5684,1.9502]),
 }
-export function Module({id}:{id:string}){
+export function SensorBoard({id, pcbX=0, pcbY=0}:{id:string, pcbX?:number, pcbY?:number}){
  const [mpn,fp,h,signals,address,sy]=parts[id]
  const dy=(30-h)/2
  const tall=h>30
@@ -52,7 +52,7 @@ export function Module({id}:{id:string}){
  }
  const cap=(name:string,x:number,y:number,v='100nF',a='V3V3',b='GND')=><capacitor cadModel={cadModel(v)} name={name} footprint="0603" capacitance={v} pcbX={x} pcbY={dy+y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
  const res=(name:string,x:number,y:number,v:string,a:string,b:string)=><resistor cadModel={cadModel(v)} name={name} footprint="0603" resistance={v} pcbX={x} pcbY={dy+y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
- return <board {...boardRules} name={id} height={h} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
+ return <board {...boardRules} name={id} pcbX={pcbX} pcbY={pcbY} height={h} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
  <schematicsheet name={id+'_sheet'} displayName={'USB-C '+mpn} sheetSize="A4">
  <UsbInput compactDistance offset={dy}/><Mounts height={h}/><net name="V3V3"/>
  <CH341T name="U1" pcbX={0} pcbY={dy}/>
