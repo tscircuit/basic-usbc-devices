@@ -28,11 +28,15 @@ c.add(<board width={148} height={93} name="panel7" layers={2} thickness={1.6}>
 {holes.map(([x,y],i)=><hole diameter={.5} pcbX={x} pcbY={y}/>)}
 {[[-1,1],[1,1],[-1,-1]].map(([s,t],i)=><hole diameter={2} pcbX={71.5*s} pcbY={44*t}/>)}
 {[[-1,1],[1,1],[1,-1]].map(([s,t],i)=><fiducial key={i} name={'FID'+i} padDiameter={1} pcbX={64*s} pcbY={42.65*t}/>)}
-<silkscreentext text="PANEL 7   /   USB-C SENSORS   /   C1   /   ENGINEERING SAMPLE" pcbY={44} fontSize={1.2}/>
+<silkscreentext text="PANEL 7   /   USB-C SENSORS   /   C2   /   ENGINEERING SAMPLE" pcbY={44} fontSize={1.2}/>
 </board>)
 await c.renderUntilSettled()
 const result:any[]=c.getCircuitJson()
 assert(!result.some(e=>e.type.endsWith('_error')))
+// The rail has only fiducial pads here. Expose 1 mm copper with a 2 mm mask opening.
+const fiducials=result.filter(e=>e.type==='pcb_smtpad')
+assert(fiducials.length===3 && fiducials.every(p=>p.shape==='circle' && p.radius===.5))
+for(const pad of fiducials)pad.is_covered_with_solder_mask=false
 merged.forEach(([ring],i)=>result.push({type:'pcb_cutout',pcb_cutout_id:'slot_'+i,shape:'polygon',points:ring.slice(0,-1).map(([x,y])=>({x,y}))}))
 const bom=['Module,Reference,Part,Value,Sourcing ID,X mm,Y mm,Rotation deg']
 for(const m of mods){
@@ -50,8 +54,9 @@ for(const m of mods){
  return typeof v==='string'&&/_ids?$/.test(key)?m.id+'_'+v:v
  }
  for(const e of items){
- // Single-sided stencil, as on Panel 6.
- if(e.type==="pcb_solder_paste" && e.layer==="bottom")continue
+ // Generate the single top stencil directly from SMD lands. USB shield
+ // stakes and wired holes are soldered after reflow.
+ if(e.type==='pcb_solder_paste')continue
  if(/^(pcb_board|pcb_stackup|source_board|source_project_metadata|schematic|cad_)|warning$|_error$/.test(e.type))continue
  const n=move(e)
  if(n.type==='source_component'){
@@ -60,6 +65,28 @@ for(const m of mods){
  n.name+='_'+m.id
  }
  result.push(n)
+ if(n.type==='pcb_smtpad'){
+   assert(n.layer==='top')
+   const paste={type:'pcb_solder_paste',layer:'top',pcb_smtpad_id:n.pcb_smtpad_id,
+     pcb_component_id:n.pcb_component_id,subcircuit_id:n.subcircuit_id,
+     pcb_solder_paste_id:'paste_'+n.pcb_smtpad_id,shape:n.shape,x:n.x,y:n.y}
+   if(n.shape==='polygon'){
+     // The four USB power and ground lands are rectangular polygons.
+     const xs=n.points.map((p:any)=>p.x),ys=n.points.map((p:any)=>p.y)
+     const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys)
+     assert(Math.abs(w-.6)<.001 && Math.abs(h-1.3)<.001)
+     result.push({...paste,shape:'rect',x:Math.min(...xs)+w/2,y:Math.min(...ys)+h/2,width:.57,height:1.235})
+   }else if(m.id==='infrared' && n.width===2.3 && n.height===2){
+     // Four windows, 66% coverage on the MLX90632 exposed pad.
+     for(const dx of [-.575,.575])for(const dy of [-.5,.5])
+       result.push({...paste,pcb_solder_paste_id:paste.pcb_solder_paste_id+'_'+result.length,
+         x:n.x+dx,y:n.y+dy,width:.95,height:.8})
+   }else{
+     assert(['rect','pill'].includes(n.shape))
+     result.push({...paste,width:n.width*.95,height:n.height*.95,
+       ...(n.shape==='pill'?{radius:n.radius*.95}:{})})
+   }
+ }
  }
 }
 await Bun.write('output/placement.csv',bom.join('\n'))

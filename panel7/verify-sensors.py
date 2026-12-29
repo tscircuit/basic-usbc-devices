@@ -1,4 +1,4 @@
-"""Check C1 sensor identities, expander assignments and rendered board errors."""
+"""Check C2 sensor identities, expander assignments and rendered board errors."""
 import json
 from pathlib import Path
 
@@ -54,4 +54,4 @@ for board, part in expected.items():
         actual = {p['pin_number']: nets.get(p.get(key), '-') for p in items
                   if p['type'] == 'source_port' and p['source_component_id'] == cid}
         assert actual == dict(enumerate(assignment.split(), 1)), (board, ref, actual)
-print('C1 lineup, USB, regulator and sensor pin assignments and module error checks passed')
+print('C2 lineup, USB, regulator and sensor pin assignments and module error checks passed')

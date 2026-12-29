@@ -1,6 +1,6 @@
-# Panel 7 · USB-C sensors · C1
+# Panel 7 · USB-C sensors · C2
 
-Engineering prototype for review. Open [the offline viewer](output/review.html), select any module and switch between PCB and schematic. The assembly drawing uses illustrative bodies over exported pad and trace geometry. The physical connectivity reports cover the individual board designs. Gerbers and assembly tables are supplied for engineering review. Confirm part orientation, sourcing and electrical performance before ordering.
+**First-article candidate.** [Download the pilot package](output/panel7-C2-pilot.zip) and follow the [assembly and bench checklist](FIRST-ARTICLE.md). Volume release is pending physical qualification. Open [the offline viewer](output/review.html), select any module and switch between PCB and schematic. The assembly drawing uses illustrative bodies over exported pad and trace geometry. The physical connectivity reports cover the individual board designs. Gerbers and assembly tables are supplied for engineering review. Confirm part orientation, sourcing and electrical performance before ordering.
 
 ## Mechanical design
 
@@ -35,7 +35,7 @@ Check USB enumeration, permitted draw and inrush before using the 100 mA-per-por
 
 ## Build and check
 
-Use Bun and Python 3 with Shapely 2.x. From the repository root run
+Use Node.js 22 or newer, Bun and Python 3 with Shapely 2.x. From the repository root run
 
 ```sh
 bun install --frozen-lockfile
@@ -44,6 +44,14 @@ bun run check:panel7
 ```
 
 The repository’s `bun run check` includes this check. Run `bun run build:panel7` to reroute all ten modules and regenerate the panel, Gerbers, drawings and viewer. To re-export the checked-in routes only, run `(cd panel7 && sh export.sh)`. The Gerber exporter writes creation timestamps. Compare geometry when reviewing regenerated files.
+
+## Manufacturing export
+
+The pilot ZIP contains the fabrication ZIP, machine BOM, CPL, manual parts list, panel map, assembly illustration, supplier references, first-article instructions and SHA256SUMS. Check the extracted files with `sha256sum -c SHA256SUMS`. The inner ZIP is the only CAM upload. Exclude F_Fab from the upload to keep the mechanical drawing separate from the routing layer.
+
+From this directory, `sh export.sh` uses the repository-installed `tsci export output/panel7.circuit.json -f gerbers`. The CLI emits unverified generic placement tables. We use the Gerbers and drills and generate the order tables separately. The export joins each split G85 slot command and restores the rounded end coordinate from its matched slot before verifying the resulting drill file.
+
+[Supplier package references](footprints.csv) record the EasyEDA component library for each JLC order code, queried at `https://easyeda.com/api/products/{SKU}/components?version=6.4.19.5`. The last four columns contain the first two pad centers in millimeters relative to the library origin, Y up (B8 and A5 for USB). CPL corrections relative to library zero are 180° for BMI270 and TMAG5273, 270° for INA260 and MAX31856, and −0.375 mm in Y for MLX90632. The independent pad-pair check allows 0.09 mm center deviation for ICs and connectors and 0.19 mm for generic 0603 lands. Check the assembler’s actual library preview before accepting rotations.
 
 ## Review files
 

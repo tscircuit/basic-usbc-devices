@@ -12,7 +12,7 @@ def dot(x,y,r,c):add(f'<circle cx="{x}" cy="{-y}" r="{r}" fill="{c}"/>')
 def text(x,y,t,s=1,c='white',a='middle'):add(f'<text x="{x}" y="{-y}" fill="{c}" font-size="{s}" font-weight="bold" text-anchor="{a}">{t}</text>')
 rect(0,0,164,126,bg)
 text(-74,54,'Panel 7   /   USB-C sensors',4.7,ink,'start')
-text(74,55,'C1    •    ASSEMBLY STUDY',2,green,'end')
+text(74,55,'C2    •    ASSEMBLY STUDY',2,green,'end')
 text(74,51.8,'148 × 93 mm   /   2 layers   /   1.6 mm FR-4',1.6,green,'end')
 rect(0,0,148,93,green,.2)
 for e in j:
@@ -28,7 +28,7 @@ for e in j:
   if x==None:continue
   if 'width' in e:rect(x,y,e['width'],e['height'],gold if not e.get('is_covered_with_solder_mask') else '#388469')
   else:dot(x,y,e.get('radius',.5),gold)
-text(0,43.45,'PANEL 7     /     USB-C SENSORS     /     C1     /     ENGINEERING SAMPLE',1.35)
+text(0,43.45,'PANEL 7     /     USB-C SENSORS     /     C2     /     ENGINEERING SAMPLE',1.35)
 dims=[(3,3),(6.8,2.35),(3,2.5),(2.9,1.6),(2.4,2),(12,12),(9.9,3.9),(4.4,5),(4.9,3.9),(4.4,5)]
 for i,m in enumerate(mods):
  x,y=m['x'],m['y']

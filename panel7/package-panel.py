@@ -27,6 +27,10 @@ parts = {
     "R100": ("0603WAF1000T5E", "C22775"),
     "R10000": ("0603WAF1002T5E", "C25804"),
 }
+with open("footprints.csv") as file:
+    footprints = {row["SKU"]: row for row in csv.DictReader(file)}
+# Counterclockwise correction from the supplier footprint to the PCB.
+turn = {"C2836813": 180, "C3716049": 180, "C2155885": -90, "C2653162": -90}
 bom = defaultdict(list)
 cpl, manual = [], []
 with (out / "placement.csv").open() as source:
@@ -37,17 +41,23 @@ with (out / "placement.csv").open() as source:
         designator = ref[0] + str(100 * (modules.index(board) + 1) + int(ref[1:]))
         mpn, sku = row["Part"], row["Sourcing ID"]
         if mpn in ("TCS34725", "AM312"):
-            manual.append([designator, board, mpn, ref])
+            manual.append([designator, board, mpn, ref, row["X mm"], row["Y mm"],
+                           "Pin 1 upper left, optical face up" if board == "color"
+                           else "3V3 OUT GND left to right, elevate above capacitors"])
             continue
         if not sku:
             key = ref[0] + str(float(row["Value"])).removesuffix(".0") if row["Value"] else mpn
             mpn, sku = parts[key]
         assert sku and mpn
+        assert footprints[sku]["MPN"] == mpn, (sku, mpn)
         bom[mpn, sku].append(designator)
         x, y = float(row["X mm"]), float(row["Y mm"])
         if sku == "C165948":
             y += .126  # same socket and library origin as Panel 6
-        cpl.append([designator, f"{x:.4f}mm", f"{y:.4f}mm", "Top", row["Rotation deg"]])
+        if sku == "C7541116":
+            y -= .375  # Align pins 1-5 with the extended SparkFun lands.
+        rotation = (int(row["Rotation deg"]) + turn.get(sku, 0)) % 360
+        cpl.append([designator, f"{x:.4f}mm", f"{y:.4f}mm", "Top", rotation])
 
 refs = [row[0] for row in cpl]
 assert len(refs) == len(set(refs)) and sorted(refs) == sorted(r for group in bom.values() for r in group)
@@ -64,7 +74,7 @@ def write(name, header, rows):
         path.write_text(f.getvalue())
 
 write("bom", "Comment,Designator,Footprint,JLCPCB Part #,Quantity",
-      [[m, ",".join(sorted(group)), "", s, len(group)] for (m,s),group in sorted(bom.items())])
+      [[m, ",".join(sorted(group)), footprints[s]["Package"], s, len(group)] for (m,s),group in sorted(bom.items())])
 write("cpl", "Designator,Mid X,Mid Y,Layer,Rotation", sorted(cpl))
-write("manual", "Designator,Module,Part,Local reference", manual)
+write("manual", "Designator,Module,Part,Local reference,X mm,Y mm,Assembly (USB down)", manual)
 print(len(cpl), "candidate placements,", len(bom), "order codes,", len(manual), "separate parts")
