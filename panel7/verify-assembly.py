@@ -98,3 +98,38 @@ for e in data:
 assert not paste and windows.keys() == pads.keys()
 assert Counter(windows.values()) == {1:861, 4:1}
 print("3 exposed fiducials and 865 stencil apertures on 862 surface lands verified")
+
+# Test the CAM strokes against mask openings, including USB polygon lands.
+# Use the enclosing rectangle for obround pads to leave a conservative margin.
+from shapely import STRtree
+from shapely.geometry import LineString, Point, Polygon, box
+
+openings = []
+for (x,y), (kind, dims) in flashes("F_Mask"):
+    if kind == "C":
+        openings.append(Point(x,y).buffer(dims[0]/2))
+    else:
+        assert kind in ("O","R")
+        w,h = dims
+        openings.append(box(x-w/2,y-h/2,x+w/2,y+h/2))
+for region in re.findall(r"G36\*(.*?)G37\*", (cam/"F_Mask.gbr").read_text(), re.S):
+    openings.append(Polygon([(int(x)/1e6,int(y)/1e6)
+                             for x,y in re.findall(r"X(-?\d+)Y(-?\d+)D0[12]",region)]))
+assert len(openings) == 1180
+tree = STRtree(openings)
+silk = (cam/"F_SilkScreen.gbr").read_text()
+widths = dict(re.findall(r"%ADD(\d+)C,([.\d]+)\*%",silk))
+count = 0
+for line in silk.splitlines():
+    if match := re.fullmatch(r"D(\d+)\*",line):
+        width = float(widths[match[1]])
+    if match := re.fullmatch(r"X(-?\d+)Y(-?\d+)D0([12])\*",line):
+        point = int(match[1])/1e6, int(match[2])/1e6
+        if match[3] == "1":
+            segment = LineString([previous,point])
+            hits = tree.query(segment,predicate="dwithin",distance=width/2+.10)
+            assert len(hits)==0, ("silk within 0.10 mm of mask opening",point,openings[hits[0]].bounds)
+            count += 1
+        previous = point
+assert count == silk.count("D01*") > 0 and "D03*" not in silk and "G36*" not in silk
+print(count, "legend strokes clear of",len(openings),"mask openings")

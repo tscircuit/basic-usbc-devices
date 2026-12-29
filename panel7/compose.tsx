@@ -53,12 +53,31 @@ for(const m of mods){
  }
  return typeof v==='string'&&/_ids?$/.test(key)?m.id+'_'+v:v
  }
+ const sourceNames=new Map(items.filter(e=>e.type==='source_component').map(e=>[e.source_component_id,e.name]))
+ const designators=new Map(items.filter(e=>e.type==='pcb_component').map(e=>[e.pcb_component_id,sourceNames.get(e.source_component_id)]))
  for(const e of items){
  // Generate the single top stencil directly from SMD lands. USB shield
  // stakes and wired holes are soldered after reflow.
  if(e.type==='pcb_solder_paste')continue
  if(/^(pcb_board|pcb_stackup|source_board|source_project_metadata|schematic|cad_)|warning$|_error$/.test(e.type))continue
+ // Keep reference text and optional component outlines off exposed pads.
+ const ref=designators.get(e.pcb_component_id)
+ if(e.type==='pcb_silkscreen_path' && (ref==='C7' || (m.id==='pir'&&ref==='C10')))continue
  const n=move(e)
+ if(n.type==='pcb_silkscreen_text'){
+   const originY=m.y+(30-m.h)/2
+   const anchors:Record<string,number[]>={U2:[-10.95,0],D1:[5.85,-3.1],U4:[m.id==='pir'?8:10,12]}
+   if(anchors[n.text]){
+     const [x,y]=anchors[n.text]
+     n.anchor_position={x:m.x+x,y:originY+y}
+     n.font_size=.72
+   }
+ }
+ if(n.type==='pcb_silkscreen_path' && ref==='Y1' && n.route.length===3){
+   // Short pin-one bar between the crystal and C7.
+   n.route=n.route.slice(0,2)
+   n.route[1].x=m.x+8.25
+ }
  if(n.type==='source_component'){
  const pc=items.find(p=>p.type==='pcb_component'&&p.source_component_id===e.source_component_id)
  if(pc)bom.push([m.id,n.name,n.manufacturer_part_number||n.ftype,n.resistance??n.capacitance??'',n.supplier_part_numbers?.jlcpcb?.[0]??'',(pc.center.x+m.x).toFixed(4),(pc.center.y+m.y).toFixed(4),pc.rotation].join(','))
