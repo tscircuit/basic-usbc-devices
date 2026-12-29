@@ -10,22 +10,21 @@ export const parts:Record<string,[string,string,number,string,string,number]>={
  light:['VEML7700','VEML',30,'SCL V3V3 GND SDA','10',10],
  motion:['BMI270','BMI270',30,'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA','68',10],
  field:['TMAG5273A1','SOT23-6_DBV_TEX',30,'SCL GND GND V3V3 - SDA','35',10],
- gesture:['APDS-9960','APDS-9960',30,'SDA - IR IR V3V3 GND SCL V3V3','39',10],
- touch:['AT42QT1010-MA','UDFN/USON_8_PAD',44,'SNS - - GND OUT GND V3V3 SNSK -','41',12],
+ color:['TCS34725','FN6',30,'V3V3 SCL GND - - SDA','29',10],
+ pir:['AM312','HDR',44,'V3V3 OUT GND','41',21],
  weight:['NAU7802','SO16',44,'AVDD AM AP GND GND CAP GND GND GND - - - SCL SDA V3V3 AVDD','2A',15],
  power:['INA260','PW16',44,'IN IN IN GND GND GND - SDA SCL V3V3 GND LOAD - LOAD LOAD LOAD','40',15],
  co2:['SCD41','SCD4X',44,'- - - - - GND V3V3 - SCL SDA - - - - - - - - V3V3 GND GND','62',17],
- thermal:['MLX90640','IR4',44,'SDA V3V3 GND SCL','33',17]
+ thermocouple:['MAX31856','PW14',44,'GND TCNEG TN TP V3V3 - - V3V3 CS SCK MISO MOSI - GND','41',15]
 }
 const footprints:Record<string,number[][]>={
  ...pads,
  VEML:[1,2,3,4].map(i=>[i,(i-2.5)*1.27,0,.7,1.6]),
  PW16:Array.from({length:16},(_,i)=>[i+1,i<8?-2.8625:2.8625,(i<8?3.5-i:i-11.5)*.65,1.475,.4]),
- IR4:[ [1,-1.117,2.698,.85],[2,-1.117,-2.698,.85],[3,1.117,-2.698,1],[4,1.117,2.698,.85] ],
+ FN6:[[1,-.85,.65,1.2,.4],[2,-.95,0,1,.4],[3,-.95,-.65,1,.4],[4,.95,-.65,1,.4],[5,.95,0,1,.4],[6,.95,.65,1,.4]],
+ PW14:Array.from({length:14},(_,i)=>[i+1,i<7?-2.8625:2.8625,(i<7?3-i:i-10)*.65,1.475,.4]),
  LDO:[[1,-1.3,.95,1.1,.6],[2,-1.3,0,1.1,.6],[3,-1.3,-.95,1.1,.6],[4,1.3,-.95,1.1,.6],[5,1.3,.95,1.1,.6]],
- PAD:[[1,0,0,10,10]]
 }
-footprints['UDFN/USON_8_PAD'].push([9,0,0,1.3,.8])
 export function Module({id}:{id:string}){
  const [mpn,fp,h,signals,address,sy]=parts[id]
  const dy=(30-h)/2
@@ -36,13 +35,13 @@ export function Module({id}:{id:string}){
  if(geo.length!==nets.length)throw Error(part)
  const labels=Object.fromEntries(nets.map((n,i)=>['pin'+(i+1),[(n==='-'?'NC':n)+'_'+(i+1)]]))
  const attributes=Object.fromEntries(nets.map((n,i)=>['pin'+(i+1), n==='GND'?{requiresGround:true}:n==='V3V3'?(land==='LDO'?{providesPower:true,providesVoltage:3.3}:{requiresPower:true}):n==='VBUS'?{requiresPower:true}:{}]))
- const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+(l?w:2)/2),land==='IR4'?5.1:land==='SCD4X'?5.1:land==='VEML'?3.5:0)+.15
- const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+(l||2)/2),land==='IR4'?5.1:land==='SCD4X'?5.1:land==='VEML'?2:0)+.15
+ const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+(l?w:2)/2),land==='SCD4X'?5.1:land==='VEML'?3.5:0)+.15
+ const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+(l||2)/2),land==='SCD4X'?5.1:land==='VEML'?2:0)+.15
  return <chip pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={dy+y} pinLabels={labels}
  connections={Object.fromEntries(nets.flatMap((n,i)=>n==='-'?[]:[['pin'+(i+1),'net.'+n]]))}
  noConnect={nets.flatMap((n,i)=>n==='-'?['pin'+(i+1)]:[])}
  footprint={<footprint><courtyardoutline outline={[{x:-cw,y:-ch},{x:cw,y:-ch},{x:cw,y:ch},{x:-cw,y:ch}]}/>{geo.map(([k,a,b,w,l])=>l?
- <smtpad portHints={['pin'+k]} pcbX={a} pcbY={b} shape="rect" width={w} height={l} coveredWithSolderMask={land==='PAD'} noSolderPaste={land==='PAD'||(land==='UDFN/USON_8_PAD'&&k===9)}/>:
+ <smtpad portHints={['pin'+k]} pcbX={a} pcbY={b} shape="rect" width={w} height={l}/>:
  <platedhole portHints={['pin'+k]} shape="circle" pcbX={a} pcbY={b} holeDiameter={w} outerDiameter={land==='HDR'?2:1.65}/>)}</footprint>}/>
  }
  const cap=(name:string,x:number,y:number,v='100nF',a='V3V3',b='GND')=><capacitor name={name} footprint="0603" capacitance={v} pcbX={x} pcbY={dy+y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
@@ -51,7 +50,7 @@ export function Module({id}:{id:string}){
  <schematicsheet name={id+'_sheet'} displayName={'USB-C '+mpn} sheetSize="A4">
  <UsbInput compactDistance offset={dy}/><Mounts height={h}/><net name="V3V3"/>
  <CH341T name="U1" pcbX={0} pcbY={dy}/>
- {['co2','gesture'].includes(id)?chip('U2','AP2112K-3.3','LDO',-8.5,0,'VBUS GND VBUS - V3V3'):<XC6206P332MR_G name="U2" pcbX={-8.5} pcbY={dy} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>}
+ {id==='co2'?chip('U2','AP2112K-3.3','LDO',-8.5,0,'VBUS GND VBUS - V3V3'):<XC6206P332MR_G name="U2" pcbX={-8.5} pcbY={dy} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>}
  <X322512MSB4SI name="Y1" loadCapacitance="20pF" pcbX={7} pcbY={dy} pcbRotation={90}/>
  <C name="C2" value="1uF" x={-8} y={dy+3} a="net.VBUS"/>
  <C name="C3" value="1uF" x={-8} y={dy+5.5} a="net.V3V3"/>
@@ -70,13 +69,22 @@ export function Module({id}:{id:string}){
  <trace name="CRYSTAL_2" from=".C6 > .pin1" to=".Y1 > .pin3" pcbPathRelativeTo=".C6 > .pin1" pcbPath={[{x:-0.825,y:-1.9}]}/>
  <trace name="CRYSTAL_3" from=".C7 > .pin1" to=".Y1 > .pin1" pcbPathRelativeTo=".C7 > .pin1" pcbPath={[{x:-1.95,y:0}]}/>
  {chip('U3',mpn,fp,0,sy,signals)}
- {!tall&&<>{cap('C8',id==='light'?-5.4:-4.5,10,id==='gesture'?'1uF':'100nF')}{cap('C9',id==='light'?5.4:4.5,10,id==='gesture'?'4.7uF':'100nF')}</>}
+ {!tall&&<>{cap('C8',id==='light'?-5.4:-4.5,10,'100nF')}{cap('C9',id==='light'?5.4:4.5,10,id==='color'?'1uF':'100nF')}</>}
  {id==='co2'&&<>{cap('C8',-7,14)}{cap('C9',-7,16,'4.7uF')}</>}
- {id==='thermal'&&cap('C8',-2,11)}
- {id==='touch'&&<>
- <TCA9536DGKR name="U4" pcbX={-7} pcbY={dy+14} noConnect={['pin2','pin3','pin5']} connections={{pin1:'net.OUT',pin4:'net.GND',pin8:'net.V3V3',pin6:'net.SCL',pin7:'net.SDA'}}/>
- {cap('C8',0,9,'10nF','SNS','SNSK')}{cap('C9',-7,10)}{cap('C10',3.5,13)}
- {res('R6',0,15,'10k','SNS','TOUCH')}{chip('E1','Touch electrode','PAD',0,21.5,'TOUCH')}
+ {id==='pir'&&<>
+ <TCA9536DGKR name="U4" pcbX={5} pcbY={dy+12} noConnect={['pin2','pin3','pin5']} connections={{pin1:'net.OUT',pin4:'net.GND',pin8:'net.V3V3',pin6:'net.SCL',pin7:'net.SDA'}}/>
+ {cap('C8',5,16)}{cap('C9',0,18,'4.7uF')}{cap('C10',4,19)}
+ <silkscreentext text="3V3 OUT GND" pcbY={dy+23.5} fontSize={.75}/>
+ </>}
+ {id==='thermocouple'&&<>
+ {/* Software SPI via TCA9536. Preload CS high before enabling outputs. */}
+ <TCA9536DGKR name="U4" pcbX={7} pcbY={dy+12} connections={{pin1:'net.CS',pin2:'net.SCK',pin3:'net.MISO',pin4:'net.GND',pin5:'net.MOSI',pin6:'net.SCL',pin7:'net.SDA',pin8:'net.V3V3'}}/>
+ {cap('C8',7,16)}{cap('C9',-5.5,13)}{cap('C10',3,11)}
+ {res('R6',7,18,'10k','V3V3','CS')}
+ {res('R7',-6,21,'100','TCNEG','TN')}{res('R8',-2,21,'100','TCPOS','TP')}
+ {cap('C11',-6,17,'10nF','TN')}{cap('C12',-4,19,'100nF','TN','TP')}{cap('C13',0,19,'10nF','TP')}
+ {chip('J2','Probe leads','HDR',-2,24,'TCNEG TCPOS')}
+ <silkscreentext text="T-  T+" pcbX={-2} pcbY={dy+26} fontSize={.72}/>
  </>}
  {id==='power'&&<>{cap('C8',6,14)}{chip('J2','Wire pads','HDR',0,23,'IN LOAD GND')}<silkscreentext text="IN OUT GND" pcbY={dy+25.3} fontSize={.72}/></>}
  {id==='weight'&&<>

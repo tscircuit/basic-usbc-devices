@@ -4,8 +4,8 @@
   "closestMm": [
     0.12757437193088497,
     "top",
-    "XO",
-    "VBUS"
+    "VBUS",
+    "XO"
   ],
   "shorts": [],
   "checkedNets": 22,

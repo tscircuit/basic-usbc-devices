@@ -12,7 +12,7 @@ def dot(x,y,r,c):add(f'<circle cx="{x}" cy="{-y}" r="{r}" fill="{c}"/>')
 def text(x,y,t,s=1,c='white',a='middle'):add(f'<text x="{x}" y="{-y}" fill="{c}" font-size="{s}" font-weight="bold" text-anchor="{a}">{t}</text>')
 rect(0,0,164,126,bg)
 text(-74,54,'Panel 7   /   USB-C sensors',4.7,ink,'start')
-text(74,55,'A0    •    ASSEMBLY STUDY',2,green,'end')
+text(74,55,'B0    •    ASSEMBLY STUDY',2,green,'end')
 text(74,51.8,'148 × 93 mm   /   2 layers   /   1.6 mm FR-4',1.6,green,'end')
 rect(0,0,148,93,green,.2)
 for e in j:
@@ -28,23 +28,23 @@ for e in j:
   if x==None:continue
   if 'width' in e:rect(x,y,e['width'],e['height'],gold if not e.get('is_covered_with_solder_mask') else '#388469')
   else:dot(x,y,e.get('radius',.5),gold)
-text(0,43.45,'PANEL 7     /     USB-C SENSORS     /     A0     /     ENGINEERING SAMPLE',1.35)
-dims=[(2.5,2.5),(6.8,2.35),(3,2.5),(2.9,1.6),(2.4,3.94),(2,1.5),(9.9,3.9),(4.4,5),(10.1,10.1),(9.3,9.3)]
+text(0,43.45,'PANEL 7     /     USB-C SENSORS     /     B0     /     ENGINEERING SAMPLE',1.35)
+dims=[(2.5,2.5),(6.8,2.35),(3,2.5),(2.9,1.6),(2.4,2),(12,12),(9.9,3.9),(4.4,5),(10.1,10.1),(4.4,5)]
 for i,m in enumerate(mods):
  x,y=m['x'],m['y']
  text(x,y+m['h']/2-1.1,m['id'].upper(),1.14)
  text(x,y-m['h']/2-1.85,m['mpn'],1.4,ink)
  items=read(m['id']+'.circuit.json')
  names={e['source_component_id']:e['name'] for e in items if e['type']=='source_component'}
- for e in items:
+ for e in sorted(items,key=lambda item:i==5 and names.get(item.get('source_component_id'))=='U3'):
   if e['type']!='pcb_component':continue
   n=names[e['source_component_id']]
   a=x+e['center']['x'];b=y+e['center']['y']
-  if n in ('J2','E1'):continue
+  if n=='J2':continue
   if n[0] in 'RC':rect(a,b,1.6,.81,'#ba9668' if n[0]=='C' else ink);continue
   w,h={'J1':(9,7.2),'Y1':(2.5,3.2),'U1':(7.2,5.3),'U2':(1.7,2.9),'U3':dims[i],'U4':(3,3),'D1':(1.7,2.9)}[n]
-  if n=='U3' and i==9:
-   for r,c in [(4.65,silver),(4,ink),(3.6,'#829297'),(2.65,ink),(1.65,'#344858')]:dot(a,b,r,c)
+  if n=='U3' and i==5:
+   for r,c in [(6,ink),(5.7,silver),(5.15,'#e5eceb'),(3.65,'#f8fafa')]:dot(a,b,r,c)
    continue
   if n=='J1':b=y-m['h']/2+3.35
   rect(a,b,w,h,silver if n in ('J1','Y1') or n=='U3' and i in (0,8) else ink,.22)
@@ -53,7 +53,7 @@ for i,m in enumerate(mods):
   if n=='U3' and i==8:dot(a,b,4,'#a39762');dot(a,b,3.25,'#efe4ba')
   if n=='U3' and i==0:dot(a+.6,b,.26,ink)
   if n=='U3' and i in (1,4):dot(a,b,.65,'#5b6672')
- if i==5:add(f'<circle cx="{x}" cy="{-y-14.5}" r="3.9" fill="none" stroke="white" stroke-width=".2"/>')
+ if i==9:text(x-2,y+18.7,'T-    T+',.83)
 text(-74,-53,'01–05    24 × 30 mm',1.95,green,'start')
 text(-74,-57,'06–10    24 × 44 mm',1.95,green,'start')
 text(74,-53,'USB-C to I²C   /   Separate boards before use',1.85,ink,'end')

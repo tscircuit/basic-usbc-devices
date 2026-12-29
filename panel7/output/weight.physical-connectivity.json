@@ -4,8 +4,8 @@
   "closestMm": [
     0.12748456869019575,
     "top",
-    "CC1",
-    "VBUS"
+    "VBUS",
+    "CC1"
   ],
   "shorts": [],
   "checkedNets": 31,

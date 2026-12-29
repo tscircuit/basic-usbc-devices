@@ -75,7 +75,7 @@ def audit(name):
  # Detect unintended contact and find the closest unrelated copper on each layer.
  close=[]
  for layer in stack:
-  copper={net:unary_union([g for n,l,g in shapes if n==net and l==layer]) for net in {n for n,l,g in shapes if l==layer}}
+  copper={net:unary_union([g for n,l,g in shapes if n==net and l==layer]) for net in sorted({n for n,l,g in shapes if l==layer})}
   for i,(n,g) in enumerate(copper.items()):
    for m,k in list(copper.items())[:i]:
     close.append((g.distance(k),layer,labels.get(n,n),labels.get(m,m)))

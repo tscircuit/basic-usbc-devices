@@ -36,17 +36,17 @@
     "h": 30
   },
   {
-    "id": "gesture",
-    "mpn": "APDS-9960",
-    "address": "0x39",
+    "id": "color",
+    "mpn": "TCS34725",
+    "address": "0x29",
     "x": 54,
     "y": 23.5,
     "w": 24,
     "h": 30
   },
   {
-    "id": "touch",
-    "mpn": "AT42QT1010-MA",
+    "id": "pir",
+    "mpn": "AM312",
     "address": "0x41",
     "x": -54,
     "y": -16.5,
@@ -81,9 +81,9 @@
     "h": 44
   },
   {
-    "id": "thermal",
-    "mpn": "MLX90640",
-    "address": "0x33",
+    "id": "thermocouple",
+    "mpn": "MAX31856",
+    "address": "0x41",
     "x": 54,
     "y": -16.5,
     "w": 24,
