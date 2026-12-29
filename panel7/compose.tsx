@@ -59,7 +59,7 @@ for(const m of mods){
  // Generate the single top stencil directly from SMD lands. USB shield
  // stakes and wired holes are soldered after reflow.
  if(e.type==='pcb_solder_paste')continue
- if(/^(pcb_board|pcb_stackup|source_board|source_project_metadata|schematic|cad_)|warning$|_error$/.test(e.type))continue
+ if(/^(pcb_board|pcb_stackup|source_board|source_project_metadata|schematic)|warning$|_error$/.test(e.type))continue
  // Keep reference text and optional component outlines off exposed pads.
  const ref=designators.get(e.pcb_component_id)
  if(e.type==='pcb_silkscreen_path' && (ref==='C7' || (m.id==='pir'&&ref==='C10')))continue

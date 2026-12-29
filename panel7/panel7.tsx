@@ -1,3 +1,4 @@
+import {cadModel} from './cad'
 import { CH341T } from '../imports/C23971'
 import { XC6206P332MR_G } from '../imports/C5446'
 import { X322512MSB4SI } from '../imports/C9002'
@@ -42,15 +43,15 @@ export function Module({id}:{id:string}){
  const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+(l?w:2)/2),land==='VEML'?3.5:0)+.15
  const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+(l||2)/2),land==='VEML'?2:0)+.15
  const Part = name === "J2" ? "connector" : "chip"
- return <Part pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={dy+y} pinLabels={labels}
+ return <Part cadModel={cadModel(part)} pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={dy+y} pinLabels={labels}
  connections={Object.fromEntries(nets.flatMap((n,i)=>n==='-'?[]:[['pin'+(i+1),'net.'+n]]))}
  noConnect={nets.flatMap((n,i)=>n==='-'?['pin'+(i+1)]:[])}
  footprint={<footprint insertionDirection={name==="J2"?"from_above":undefined}><courtyardoutline outline={[{x:-cw,y:-ch},{x:cw,y:-ch},{x:cw,y:ch},{x:-cw,y:ch}]}/>{geo.map(([k,a,b,w,l])=>l?
  <smtpad portHints={['pin'+k]} pcbX={a} pcbY={b} shape="rect" width={w} height={l}/>:
  <platedhole portHints={['pin'+k]} shape="circle" pcbX={a} pcbY={b} holeDiameter={w} outerDiameter={land==='HDR'?2:1.65}/>)}</footprint>}/>
  }
- const cap=(name:string,x:number,y:number,v='100nF',a='V3V3',b='GND')=><capacitor name={name} footprint="0603" capacitance={v} pcbX={x} pcbY={dy+y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
- const res=(name:string,x:number,y:number,v:string,a:string,b:string)=><resistor name={name} footprint="0603" resistance={v} pcbX={x} pcbY={dy+y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
+ const cap=(name:string,x:number,y:number,v='100nF',a='V3V3',b='GND')=><capacitor cadModel={cadModel(v)} name={name} footprint="0603" capacitance={v} pcbX={x} pcbY={dy+y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
+ const res=(name:string,x:number,y:number,v:string,a:string,b:string)=><resistor cadModel={cadModel(v)} name={name} footprint="0603" resistance={v} pcbX={x} pcbY={dy+y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
  return <board {...boardRules} name={id} height={h} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
  <schematicsheet name={id+'_sheet'} displayName={'USB-C '+mpn} sheetSize="A4">
  <UsbInput compactDistance offset={dy}/><Mounts height={h}/><net name="V3V3"/>

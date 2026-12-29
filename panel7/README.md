@@ -2,7 +2,7 @@
 
 Ten independent CH341T USB-to-I²C boards on a 148 × 93 mm, two-layer, 1.6 mm FR-4 panel. Each board has four M2 mounting holes. Separate the boards before connecting USB.
 
-![Panel 7 in 3D with illustrative component bodies](preview.png)
+![Panel 7 in 3D. The AM312 and TCS34725 are illustrative.](preview.png)
 
 | Top row · 24 × 30 mm | Bottom row · 24 × 44 mm |
 |---|---|

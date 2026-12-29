@@ -36,13 +36,21 @@ for e in data:
 
 placements = rows(out / "panel7-cpl.csv")
 assert len(placements) == len(sku) == 213 and set(sku.values()) == set(refs)
+origins = {components[e["pcb_component_id"]]: e.get("footprint_origin", e["center"])
+           for e in data if e["type"] == "pcb_component"}
+models = {components[e["pcb_component_id"]]: e for e in data if e["type"] == "cad_component"}
 for row in placements:
     ref = row["Designator"]
     board, index = divmod(int(ref[1:]), 100)
     key = f"{ref[0]}{index}_{layout[board-1]['id']}"
+    model = models[key]
+    for fmt in ("obj", "step"):
+        assert f"/{sku[ref]}.{fmt}?" in model[f"model_{fmt}_url"], (key, fmt)
     package = refs[sku[ref]]
     angle = radians(float(row["Rotation"]))
     cx, cy = (float(row[k].removesuffix("mm")) for k in ("Mid X", "Mid Y"))
+    position = model["position"]
+    assert dist((origins[key]["x"], origins[key]["y"]), (position["x"], position["y"])) < .001, key
     for j in (1, 2):
         x, y = float(package[f"X{j}"]), float(package[f"Y{j}"])
         target = cx+x*cos(angle)-y*sin(angle), cy+x*sin(angle)+y*cos(angle)
