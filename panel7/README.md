@@ -18,6 +18,8 @@ The two 0x41 addresses belong to TCA9536 expanders on separate boards. PIR uses 
 
 ## Assembly
 
+Use the checked-in Gerbers and placements for revision C2. A fresh autoroute will lose the manual via, stencil and silkscreen adjustments.
+
 Confirm the 0.115 mm minimum copper gap, USB routing, stencil and component rotations with the assembler. Supply U503 (TCS34725) before reflow. Solder the USB shield stakes and elevated U603 (AM312) after reflow. Verify PIR polarity before fitting.
 
 Fit a separate rotor magnet, load cell and ungrounded thermocouple as needed. Verify power draw, USB enumeration and measurements on first articles before volume production. The INA260 board has no validated load rating. Never connect mains.

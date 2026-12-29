@@ -1,9 +1,12 @@
 import { parts, SensorBoard } from './panel7/sensors'
 
 export const panelSize = { width: 148, height: 93 }
-export const modules = Object.entries(parts).map(([id, part], i) => ({
-  id, x: 27 * (i % 5 - 2), y: i < 5 ? 23.5 : -16.5, w: 24, h: part[2],
-}))
+const rows = [{ y: 23.5, h: 30 }, { y: -16.5, h: 44 }]
+export const modules = rows.flatMap(({ y, h }) =>
+  Object.entries(parts)
+    .filter(([, part]) => part.h === h)
+    .map(([id], i) => ({ id, x: 27 * (i - 2), y, w: 24, h }))
+)
 
 export default function Panel7() {
   return <panel name="panel7" {...panelSize} layoutMode="none" panelizationMethod="none">
@@ -16,7 +19,7 @@ export function PanelFrame() {
     <schematicsheet name="mechanical_frame" />
     {[-40, 7, 40].map(y =>
       <cutout name={`channel_${y}`} shape="rect" pcbX={0} pcbY={y} width={138} height={3} />)}
-    {[modules[0], modules[5]].flatMap(({y, h}) => {
+    {rows.flatMap(({y, h}) => {
       const a = h / 4
       const slots = [[-h/2, -a-2.2], [-a+2.2, a-2.2], [a+2.2, h/2]]
       return [-67.5, -40.5, -13.5, 13.5, 40.5, 67.5].flatMap(x =>
