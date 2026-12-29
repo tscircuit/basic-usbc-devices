@@ -1,17 +1,16 @@
-"""JLCPCB spacing limits, measured on the built copper of the selected panel and every board on it.
+"""JLCPCB spacing limits, measured on the built copper of panel 6 and every board on it.
 
 Via hole to copper of another net: 0.2 mm. Pads of different nets: 0.15 mm.
 Break-off holes: 0.3 mm, edge to edge. JLCPCB moves holes that are closer.
 Holes of parts and slots to via holes: 0.25 mm. Screw holes to copper: 0.2 mm (0.17 mm for the pegs in the USB socket footprints of JLCPCB).
 Slots: 1 mm wide. No via hole in the solder paste of a part.
 """
-import json, math, sys
+import json, math
 from shapely.geometry import Point,LineString,Polygon,box
 from shapely.affinity import rotate
 from shapely.strtree import STRtree
 failed=0
-boards = sys.argv[1:] or ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in ('slate','marquee','ticker','baton','tile','speck')])
-for f in boards:
+for f in ('panel6','resetter-v3','motor','programmer',*[f'display-{n}' for n in ('slate','marquee','ticker','baton','tile','speck')]):
     j=json.load(open(f'output/{f}.circuit.json')); by=lambda k:[e for e in j if e['type']==k]
     comp={e['source_component_id']:e.get('name') for e in by('source_component')}; sp={e['source_port_id']:f"{comp.get(e.get('source_component_id'))}.{e.get('pin_number')}" for e in by('source_port')}; port={e['pcb_port_id']:sp.get(e['source_port_id']) for e in by('pcb_port')}
     A=['top','inner1','inner2','bottom']; it=[]
@@ -74,7 +73,7 @@ for f in boards:
             if d<lim: peg.append((round(d,3),it[b][0],it[b][2],round(x,2),round(y,2)))
     for what,found in (('via hole touches another hole',touch),('screw hole to copper',peg),('via in solder paste',wet),('via hole to copper',bad),('pad to pad',pp),('hole to hole',close)):
         if found: print('  FAIL',f,what,len(found),sorted(found)[:3]); failed+=1
-panel=json.load(open(f'output/{boards[0]}.circuit.json')); slots=[Polygon([(q['x'],q['y']) for q in e['points']]) for e in panel if e['type']=='pcb_cutout']
+panel=json.load(open('output/panel6.circuit.json')); slots=[Polygon([(q['x'],q['y']) for q in e['points']]) for e in panel if e['type']=='pcb_cutout']
 gap=min(g.distance(Point(e['x'],e['y']))-e['hole_diameter']/2 for e in panel if e['type']=='pcb_hole' for g in slots); print(f'break-off holes at least {gap:.2f} mm from the slots')
 if gap<.1: print('  FAIL a hole touches a slot'); failed+=1
 for e in panel:

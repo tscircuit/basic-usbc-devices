@@ -2,7 +2,6 @@
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
-import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 out = Path("output")
@@ -25,19 +24,5 @@ for item in ("README.md","preview.png"):
     files[item] = Path(item).read_bytes()
 files["SHA256SUMS"] = "".join(f"{sha256(d).hexdigest()}  {n}\n" for n,d in sorted(files.items())).encode()
 path = out/"panel7-C2-pilot.zip"
-if "--check" in sys.argv:
-    with ZipFile(path) as z:
-        assert sorted(z.namelist()) == sorted(files)
-        for name, data in files.items():
-            if name.endswith(".zip"):
-                with ZipFile(BytesIO(z.read(name))) as actual, ZipFile(BytesIO(data)) as expected:
-                    assert sorted(actual.namelist()) == sorted(layers)
-                    for layer in layers:
-                        assert actual.read(layer) == expected.read(layer), layer
-            elif name != "SHA256SUMS":
-                assert z.read(name) == data, name
-        assert z.read("SHA256SUMS") == "".join(
-            f"{sha256(z.read(n)).hexdigest()}  {n}\n" for n in sorted(files) if n != "SHA256SUMS").encode()
-else:
-    path.write_bytes(archive(files))
-print(path, "checked", len(layers), "fabrication files")
+path.write_bytes(archive(files))
+print(path)

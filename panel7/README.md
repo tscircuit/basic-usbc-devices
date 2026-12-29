@@ -18,11 +18,10 @@ The two 0x41 addresses belong to TCA9536 expanders on separate boards. PIR uses 
 
 ```sh
 bun install --frozen-lockfile
-python3 -m pip install -r requirements-routing.txt
 bun run build:panel7
 ```
 
-Run from the repository root. The build uses `tsci export` and checks the layout, copper, drills, stencil and placements. The CI artifact includes the CAM ZIP, BOM, placements and manual assembly list. Run `bun run check:panel7` to recheck a local build.
+Run from the repository root with Bun, Node.js and Python 3 installed. The build uses `tsci export` and writes the schematics and `panel7-C2-pilot.zip` to `panel7/output/`. The ZIP contains the fabrication files, BOM, placements and manual assembly list.
 
 ## Assembly
 

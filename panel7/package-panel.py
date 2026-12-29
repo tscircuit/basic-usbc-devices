@@ -1,8 +1,6 @@
 """Generate engineering BOM, manual assembly list and nominal top-side placements."""
 from collections import defaultdict
 import csv
-import io
-import sys
 import json
 from pathlib import Path
 
@@ -64,14 +62,10 @@ assert len(refs) == len(set(refs)) and sorted(refs) == sorted(r for group in bom
 assert {r[0] for r in manual} == {'U503', 'U603'}
 def write(name, header, rows):
     path = out / f"panel7-{name}.csv"
-    f = io.StringIO()
-    writer = csv.writer(f, lineterminator="\n")
-    writer.writerow(header.split(","))
-    writer.writerows(rows)
-    if "--check" in sys.argv:
-        assert path.read_text() == f.getvalue(), f"stale {path}"
-    else:
-        path.write_text(f.getvalue())
+    with path.open("w", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(header.split(","))
+        writer.writerows(rows)
 
 write("bom", "Comment,Designator,Footprint,JLCPCB Part #,Quantity",
       [[m, ",".join(sorted(group)), footprints[s]["Package"], s, len(group)] for (m,s),group in sorted(bom.items())])

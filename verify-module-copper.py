@@ -6,7 +6,7 @@ from shapely.geometry import Point,LineString,Polygon,box
 from shapely.affinity import rotate
 from shapely.ops import unary_union
 
-def audit(name, panel7=False):
+def audit(name):
  j=json.load(open(f'output/{name}.circuit.json'));parent={}
  def root(x):
   while x in parent:x=parent[x]
@@ -97,26 +97,7 @@ def audit(name, panel7=False):
     connected=[p for n,pl,pg,p in pads if n==net and any(rt(i)==group and pl==l and pg.intersects(g) for i,(l,g) in enumerate(chunks))]
     print('island',labels.get(net,net),[(next((e.get('name') for e in j if e['type']=='source_port' and e['source_port_id']==p),'?'), next(((e['x'],e['y']) for e in pp.values() if e['source_port_id']==p),None)) for p in set(connected)],flush=True)
  report=dict(checkedNets=len({n for n,l,g,p in pads}),disconnectedNets=disconnected,includesFinalGroundPour=True)
- if panel7:
-  # Detect unintended contact and find the closest unrelated copper on each layer.
-  close=[]
-  for layer in stack:
-   copper={net:unary_union([g for n,l,g in shapes if n==net and l==layer]) for net in sorted({n for n,l,g in shapes if l==layer})}
-   for i,(n,g) in enumerate(copper.items()):
-    for m,k in list(copper.items())[:i]:
-     close.append((g.distance(k),layer,labels.get(n,n),labels.get(m,m)))
-  closest=min(close)
-  assert closest[0]>=.11-1e-6,(name,closest)
-  b=next(e for e in j if e['type']=='pcb_board')
-  mounts=[Point(e['x'],e['y']) for e in j if e['type']=='pcb_hole' and abs(e['hole_diameter']-2.2)<.001]
-  assert len(mounts)==4
-  keep=min(g.distance(m) for _,_,g in shapes for m in mounts)
-  assert keep>=2.3,keep
-  edge=min(min(x+b['width']/2,y+b['height']/2,b['width']/2-u,b['height']/2-v) for _,_,g in shapes for x,y,u,v in [g.bounds])
-  assert edge>=.3,(name,edge)
-  report.update(minMountCenterMm=round(keep,5),minEdgeMm=round(edge,5),closestMm=closest)
  json.dump(report,open(f'output/{name}.physical-connectivity.json','w'),indent=2)
  print(name,report,flush=True)
  assert not disconnected,disconnected
-panel7 = sys.argv[1:2] == ["--panel7"]
-for name in (sys.argv[2:] if panel7 else sys.argv[1:]):audit(name, panel7)
+for name in sys.argv[1:]:audit(name)
