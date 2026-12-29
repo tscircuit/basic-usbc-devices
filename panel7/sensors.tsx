@@ -54,7 +54,8 @@ export function SensorBoard({id, pcbX=0, pcbY=0}:{id:string, pcbX?:number, pcbY?
  const res=(name:string,x:number,y:number,v:string,a:string,b:string)=><resistor cadModel={cadModel(v)} name={name} footprint="0603" resistance={v} pcbX={x} pcbY={dy+y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
  return <board {...boardRules} name={id} pcbX={pcbX} pcbY={pcbY} height={h} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
  <schematicsheet name={id+'_sheet'} displayName={'USB-C '+mpn} sheetSize="A4">
- <UsbInput compactDistance offset={dy}/><Mounts height={h}/><net name="V3V3"/>
+ <group pcbY={dy}><UsbInput compactDistance /></group>
+ <Mounts height={h}/><net name="V3V3"/>
  <CH341T name="U1" pcbX={0} pcbY={dy}/>
  {<XC6206P332MR_G name="U2" pcbX={-8.5} pcbY={dy} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>}
  <X322512MSB4SI name="Y1" loadCapacitance="20pF" pcbX={7} pcbY={dy} pcbRotation={90}/>
