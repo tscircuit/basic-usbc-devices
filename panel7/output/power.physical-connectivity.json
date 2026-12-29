@@ -1,0 +1,14 @@
+{
+  "minMountCenterMm": 2.32719,
+  "minEdgeMm": 0.54117,
+  "closestMm": [
+    0.11647039962890872,
+    "top",
+    "DM",
+    "XI"
+  ],
+  "shorts": [],
+  "checkedNets": 26,
+  "disconnectedNets": {},
+  "includesFinalGroundPour": true
+}

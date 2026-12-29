@@ -1,0 +1,24 @@
+[
+  {
+    "type": "source_component_pins_underspecified_warning",
+    "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_0",
+    "source_component_id": "source_component_23",
+    "source_port_ids": [
+      "source_port_98"
+    ],
+    "subcircuit_id": "subcircuit_source_group_0",
+    "warning_type": "source_component_pins_underspecified_warning",
+    "message": "All pins on E1 are underspecified (no pinAttributes set)"
+  },
+  {
+    "type": "source_component_pins_underspecified_warning",
+    "source_component_pins_underspecified_warning_id": "source_component_pins_underspecified_warning_source_component_23",
+    "warning_type": "source_component_pins_underspecified_warning",
+    "message": "All pins on E1 are underspecified (no pinAttributes set)",
+    "source_component_id": "source_component_23",
+    "source_port_ids": [
+      "source_port_98"
+    ],
+    "subcircuit_id": "subcircuit_source_group_0"
+  }
+]

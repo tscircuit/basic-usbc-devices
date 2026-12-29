@@ -1,5 +1,7 @@
 # Basic USB-C devices
 
+[Panel 7](panel7/README.md) adds ten USB-C sensor prototypes for engineering review. [View the panel layout](panel7/output/overview.png).
+
 Ten compact USB-C boards, including a computer-powered four-port USB 2.0 hub, plus a standalone USB-C relay, electromagnet, USB PD motor driver and 7.5-inch e-paper controller, designed in tscircuit. The six original input modules, buzzer and relay are 24 × 30 mm with the same 19 × 25 mm mounting pattern. The display adapter is 32 × 42 mm and retains that pattern; the hub and resetter have separate mounting patterns. The distance board is 29% smaller in area than the previous 28 × 36 mm revision, using a CH341T SSOP20 instead of CH341A SOP28.
 
 | Board | Interface | Host reading |
