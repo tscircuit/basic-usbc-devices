@@ -12,7 +12,7 @@ def dot(x,y,r,c):add(f'<circle cx="{x}" cy="{-y}" r="{r}" fill="{c}"/>')
 def text(x,y,t,s=1,c='white',a='middle'):add(f'<text x="{x}" y="{-y}" fill="{c}" font-size="{s}" font-weight="bold" text-anchor="{a}">{t}</text>')
 rect(0,0,164,126,bg)
 text(-74,54,'Panel 7   /   USB-C sensors',4.7,ink,'start')
-text(74,55,'B0    •    ASSEMBLY STUDY',2,green,'end')
+text(74,55,'C0    •    ASSEMBLY STUDY',2,green,'end')
 text(74,51.8,'148 × 93 mm   /   2 layers   /   1.6 mm FR-4',1.6,green,'end')
 rect(0,0,148,93,green,.2)
 for e in j:
@@ -28,8 +28,8 @@ for e in j:
   if x==None:continue
   if 'width' in e:rect(x,y,e['width'],e['height'],gold if not e.get('is_covered_with_solder_mask') else '#388469')
   else:dot(x,y,e.get('radius',.5),gold)
-text(0,43.45,'PANEL 7     /     USB-C SENSORS     /     B0     /     ENGINEERING SAMPLE',1.35)
-dims=[(2.5,2.5),(6.8,2.35),(3,2.5),(2.9,1.6),(2.4,2),(12,12),(9.9,3.9),(4.4,5),(10.1,10.1),(4.4,5)]
+text(0,43.45,'PANEL 7     /     USB-C SENSORS     /     C0     /     ENGINEERING SAMPLE',1.35)
+dims=[(2,2),(6.8,2.35),(3,2.5),(2.9,1.6),(2.4,2),(12,12),(9.9,3.9),(4.4,5),(4.9,3.9),(4.4,5)]
 for i,m in enumerate(mods):
  x,y=m['x'],m['y']
  text(x,y+m['h']/2-1.1,m['id'].upper(),1.14)
@@ -47,11 +47,14 @@ for i,m in enumerate(mods):
    for r,c in [(6,ink),(5.7,silver),(5.15,'#e5eceb'),(3.65,'#f8fafa')]:dot(a,b,r,c)
    continue
   if n=='J1':b=y-m['h']/2+3.35
-  rect(a,b,w,h,silver if n in ('J1','Y1') or n=='U3' and i in (0,8) else ink,.22)
+  rect(a,b,w,h,silver if n in ('J1','Y1') else ink,.22)
   if n=='J1':rect(a,b-3.03,8.5,.63,'#536067');rect(a,b+.6,3,1.4,'#abb7bb')
   if n=='U1':text(a,b-.31,'CH341T',.97,silver);dot(a-2.9,b-1.92,.23,silver)
-  if n=='U3' and i==8:dot(a,b,4,'#a39762');dot(a,b,3.25,'#efe4ba')
-  if n=='U3' and i==0:dot(a+.6,b,.26,ink)
+  if n=='U3' and i==8:
+   text(a,b-.32,'AS5600',.86,silver)
+   for dx in (-4,4):text(a+dx,b-.42,'+',1.2)
+   dot(a-1.9,b-1.35,.21,silver)
+  if n=='U3' and i==0:dot(a,b,.63,'#898ad1')
   if n=='U3' and i in (1,4):dot(a,b,.65,'#5b6672')
  if i==9:text(x-2,y+18.7,'T-    T+',.83)
 text(-74,-53,'01–05    24 × 30 mm',1.95,green,'start')

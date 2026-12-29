@@ -2,13 +2,13 @@
   "minMountCenterMm": 2.32719,
   "minEdgeMm": 0.6,
   "closestMm": [
-    0.12757437193088497,
+    0.11675367552531925,
     "top",
-    "VBUS",
-    "XO"
+    "V3V3",
+    "SCL"
   ],
   "shorts": [],
-  "checkedNets": 22,
+  "checkedNets": 24,
   "disconnectedNets": {},
   "includesFinalGroundPour": true
 }

@@ -1,8 +1,8 @@
 [
   {
-    "id": "weather",
-    "mpn": "BME280",
-    "address": "0x76",
+    "id": "uv",
+    "mpn": "LTR-390UV-01",
+    "address": "0x53",
     "x": -54,
     "y": 23.5,
     "w": 24,
@@ -72,9 +72,9 @@
     "h": 44
   },
   {
-    "id": "co2",
-    "mpn": "SCD41",
-    "address": "0x62",
+    "id": "angle",
+    "mpn": "AS5600-ASOM",
+    "address": "0x36",
     "x": 27,
     "y": -16.5,
     "w": 24,

@@ -6,7 +6,7 @@ import {boardRules,UsbInput,R,C,Wiring,Mounts} from '../common'
 import pads from './pads.json'
 // Coordinates relative to the bridge. The USB edge is always at -15 mm.
 export const parts:Record<string,[string,string,number,string,string,number]>={
- weather:['BME280','LGA-8-2.5X2.5',30,'GND V3V3 SDA SCL GND V3V3 GND V3V3','76',10],
+ uv:['LTR-390UV-01','UV6',30,'V3V3 - GND SCL - SDA','53',10],
  light:['VEML7700','VEML',30,'SCL V3V3 GND SDA','10',10],
  motion:['BMI270','BMI270',30,'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA','68',10],
  field:['TMAG5273A1','SOT23-6_DBV_TEX',30,'SCL GND GND V3V3 - SDA','35',10],
@@ -14,7 +14,7 @@ export const parts:Record<string,[string,string,number,string,string,number]>={
  pir:['AM312','HDR',44,'V3V3 OUT GND','41',21],
  weight:['NAU7802','SO16',44,'AVDD AM AP GND GND CAP GND GND GND - - - SCL SDA V3V3 AVDD','2A',15],
  power:['INA260','PW16',44,'IN IN IN GND GND GND - SDA SCL V3V3 GND LOAD - LOAD LOAD LOAD','40',15],
- co2:['SCD41','SCD4X',44,'- - - - - GND V3V3 - SCL SDA - - - - - - - - V3V3 GND GND','62',17],
+ angle:['AS5600-ASOM','SOIC8',44,'V3V3 V3V3 - GND - SDA SCL GND','36',20],
  thermocouple:['MAX31856','PW14',44,'GND TCNEG TN TP V3V3 - - V3V3 CS SCK MISO MOSI - GND','41',15]
 }
 const footprints:Record<string,number[][]>={
@@ -23,7 +23,11 @@ const footprints:Record<string,number[][]>={
  PW16:Array.from({length:16},(_,i)=>[i+1,i<8?-2.8625:2.8625,(i<8?3.5-i:i-11.5)*.65,1.475,.4]),
  FN6:[[1,-.85,.65,1.2,.4],[2,-.95,0,1,.4],[3,-.95,-.65,1,.4],[4,.95,-.65,1,.4],[5,.95,0,1,.4],[6,.95,.65,1,.4]],
  PW14:Array.from({length:14},(_,i)=>[i+1,i<7?-2.8625:2.8625,(i<7?3-i:i-10)*.65,1.475,.4]),
- LDO:[[1,-1.3,.95,1.1,.6],[2,-1.3,0,1.1,.6],[3,-1.3,-.95,1.1,.6],[4,1.3,-.95,1.1,.6],[5,1.3,.95,1.1,.6]],
+ // LTR-390UV-01, optical side up, pin 1 at upper left.
+ UV6:[[1,-.9,.65,.65,.3],[2,-.9,0,.65,.3],[3,-.9,-.65,.65,.3],
+      [4,.9,-.65,.65,.3],[5,.9,0,.65,.3],[6,.9,.65,.65,.3]],
+ // C79815 top view. The two supply pins are tied together in 3.3 V mode.
+ SOIC8:Array.from({length:8},(_,i)=>[i+1,(i<4?i-1.5:5.5-i)*1.27,i<4?-2.7051:2.7051,.5684,1.9502]),
 }
 export function Module({id}:{id:string}){
  const [mpn,fp,h,signals,address,sy]=parts[id]
@@ -34,9 +38,9 @@ export function Module({id}:{id:string}){
  const geo=land==='HDR'?nets.map((_,i)=>[i+1,(i-(nets.length-1)/2)*2.54,0,1.1]):footprints[land]
  if(geo.length!==nets.length)throw Error(part)
  const labels=Object.fromEntries(nets.map((n,i)=>['pin'+(i+1),[(n==='-'?'NC':n)+'_'+(i+1)]]))
- const attributes=Object.fromEntries(nets.map((n,i)=>['pin'+(i+1), n==='GND'?{requiresGround:true}:n==='V3V3'?(land==='LDO'?{providesPower:true,providesVoltage:3.3}:{requiresPower:true}):n==='VBUS'?{requiresPower:true}:{}]))
- const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+(l?w:2)/2),land==='SCD4X'?5.1:land==='VEML'?3.5:0)+.15
- const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+(l||2)/2),land==='SCD4X'?5.1:land==='VEML'?2:0)+.15
+ const attributes=Object.fromEntries(nets.map((n,i)=>['pin'+(i+1), n==='GND'?{requiresGround:true}:n==='V3V3'?{requiresPower:true}:n==='VBUS'?{requiresPower:true}:{}]))
+ const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+(l?w:2)/2),land==='VEML'?3.5:0)+.15
+ const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+(l||2)/2),land==='VEML'?2:0)+.15
  const Part = name === "J2" ? "connector" : "chip"
  return <Part pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={dy+y} pinLabels={labels}
  connections={Object.fromEntries(nets.flatMap((n,i)=>n==='-'?[]:[['pin'+(i+1),'net.'+n]]))}
@@ -51,7 +55,7 @@ export function Module({id}:{id:string}){
  <schematicsheet name={id+'_sheet'} displayName={'USB-C '+mpn} sheetSize="A4">
  <UsbInput compactDistance offset={dy}/><Mounts height={h}/><net name="V3V3"/>
  <CH341T name="U1" pcbX={0} pcbY={dy}/>
- {id==='co2'?chip('U2','AP2112K-3.3','LDO',-8.5,0,'VBUS GND VBUS - V3V3'):<XC6206P332MR_G name="U2" pcbX={-8.5} pcbY={dy} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>}
+ {<XC6206P332MR_G name="U2" pcbX={-8.5} pcbY={dy} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>}
  <X322512MSB4SI name="Y1" loadCapacitance="20pF" pcbX={7} pcbY={dy} pcbRotation={90}/>
  <C name="C2" value="1uF" x={-8} y={dy+3} a="net.VBUS"/>
  <C name="C3" value="1uF" x={-8} y={dy+5.5} a="net.V3V3"/>
@@ -70,8 +74,13 @@ export function Module({id}:{id:string}){
  <trace name="CRYSTAL_2" from=".C6 > .pin1" to=".Y1 > .pin3" pcbPathRelativeTo=".C6 > .pin1" pcbPath={[{x:-0.825,y:-1.9}]}/>
  <trace name="CRYSTAL_3" from=".C7 > .pin1" to=".Y1 > .pin1" pcbPathRelativeTo=".C7 > .pin1" pcbPath={[{x:-1.95,y:0}]}/>
  {chip('U3',mpn,fp,0,sy,signals)}
- {!tall&&<>{cap('C8',id==='light'?-5.4:-4.5,10,'100nF')}{cap('C9',id==='light'?5.4:4.5,10,id==='color'?'1uF':'100nF')}</>}
- {id==='co2'&&<>{cap('C8',-7,14)}{cap('C9',-7,16,'4.7uF')}</>}
+ {!tall&&<>{cap('C8',id==='light'?-5.4:id==='uv'?-3.3:-4.5,10,'100nF')}{cap('C9',id==='light'?5.4:4.5,10,id==='color'?'1uF':'100nF')}</>}
+ {id==='angle'&&<>
+   {cap('C8',-2,15.1)}{cap('C9',1.5,15.1,'1uF')}
+   <silkscreentext text="+" pcbX={-4} pcbY={sy+dy} fontSize={1.2}/>
+   <silkscreentext text="+" pcbX={4} pcbY={sy+dy} fontSize={1.2}/>
+   <silkscreentext text="MAGNET AXIS" pcbY={sy+dy+5} fontSize={.73}/>
+ </>}
  {id==='pir'&&<>
  <TCA9536DGKR name="U4" pcbX={5} pcbY={dy+12} noConnect={['pin2','pin3','pin5']} connections={{pin1:'net.OUT',pin4:'net.GND',pin8:'net.V3V3',pin6:'net.SCL',pin7:'net.SDA'}}/>
  {cap('C8',5,16)}{cap('C9',0,18,'4.7uF')}{cap('C10',4,19)}

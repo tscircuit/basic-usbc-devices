@@ -11,15 +11,13 @@ modules = [m["id"] for m in json.loads((out / "panel7.layout.json").read_text())
 # Candidate order codes, not a live stock guarantee. Existing imported parts
 # already carry supplier IDs. Keep the alternate sensor package suffixes explicit.
 parts = {
-    "BME280": ("BME280", "C92489"),
     "VEML7700": ("VEML7700-TT", "C1850416"),
     "BMI270": ("BMI270", "C2836813"),
     "TMAG5273A1": ("TMAG5273A1QDBVR", "C3716049"),
     "NAU7802": ("NAU7802SGI", "C2614351"),
     "INA260": ("INA260AIPWR", "C2155885"),
-    "SCD41": ("SCD41-D-R2", "C3659294"),
+    "AS5600-ASOM": ("AS5600-ASOM", "C79815"),
     "MAX31856": ("MAX31856MUD+T", "C2653162"),
-    "AP2112K-3.3": ("AP2112K-3.3TRG1", "C51118"),
     "C1e-08": ("0603B103K500NT", "C57112"),
     "C1e-07": ("CC0603KRX7R9BB104", "C14663"),
     "C1e-06": ("CL10A105KB8NNNC", "C15849"),
@@ -37,7 +35,7 @@ with (out / "placement.csv").open() as source:
             continue
         designator = ref[0] + str(100 * (modules.index(board) + 1) + int(ref[1:]))
         mpn, sku = row["Part"], row["Sourcing ID"]
-        if mpn in ("TCS34725", "AM312"):
+        if mpn in ("LTR-390UV-01", "TCS34725", "AM312"):
             manual.append([designator, board, mpn, ref])
             continue
         if not sku:
@@ -52,7 +50,7 @@ with (out / "placement.csv").open() as source:
 
 refs = [row[0] for row in cpl]
 assert len(refs) == len(set(refs)) and sorted(refs) == sorted(r for group in bom.values() for r in group)
-assert len(manual) == 2
+assert {r[0] for r in manual} == {'U103', 'U503', 'U603'}
 def write(name, header, rows):
     path = out / f"panel7-{name}.csv"
     f = io.StringIO()
