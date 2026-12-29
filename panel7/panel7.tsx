@@ -6,7 +6,7 @@ import {boardRules,UsbInput,R,C,Wiring,Mounts} from '../common'
 import pads from './pads.json'
 // Coordinates relative to the bridge. The USB edge is always at -15 mm.
 export const parts:Record<string,[string,string,number,string,string,number]>={
- uv:['LTR-390UV-01','UV6',30,'V3V3 - GND SCL - SDA','53',10],
+ infrared:['MLX90632','FIR6',30,'SDA V3V3 GND SCL ADDR GND','3B',10],
  light:['VEML7700','VEML',30,'SCL V3V3 GND SDA','10',10],
  motion:['BMI270','BMI270',30,'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA','68',10],
  field:['TMAG5273A1','SOT23-6_DBV_TEX',30,'SCL GND GND V3V3 - SDA','35',10],
@@ -23,9 +23,9 @@ const footprints:Record<string,number[][]>={
  PW16:Array.from({length:16},(_,i)=>[i+1,i<8?-2.8625:2.8625,(i<8?3.5-i:i-11.5)*.65,1.475,.4]),
  FN6:[[1,-.85,.65,1.2,.4],[2,-.95,0,1,.4],[3,-.95,-.65,1,.4],[4,.95,-.65,1,.4],[5,.95,0,1,.4],[6,.95,.65,1,.4]],
  PW14:Array.from({length:14},(_,i)=>[i+1,i<7?-2.8625:2.8625,(i<7?3-i:i-10)*.65,1.475,.4]),
- // LTR-390UV-01, optical side up, pin 1 at upper left.
- UV6:[[1,-.9,.65,.65,.3],[2,-.9,0,.65,.3],[3,-.9,-.65,.65,.3],
-      [4,.9,-.65,.65,.3],[5,.9,0,.65,.3],[6,.9,.65,.65,.3]],
+ // SparkFun Qwiic MLX90632 top view. Pad 6 is the grounded exposed pad.
+ FIR6:[[1,-1,-1.5,.3,1],[2,-.5,-1.5,.3,1],[3,0,-1.5,.3,1],
+       [4,.5,-1.5,.3,1],[5,1,-1.5,.3,1],[6,0,.25,2.3,2]],
  // C79815 top view. The two supply pins are tied together in 3.3 V mode.
  SOIC8:Array.from({length:8},(_,i)=>[i+1,(i<4?i-1.5:5.5-i)*1.27,i<4?-2.7051:2.7051,.5684,1.9502]),
 }
@@ -73,8 +73,9 @@ export function Module({id}:{id:string}){
  <trace name="CRYSTAL_1" from=".U1 > .pin10" to=".Y1 > .pin1" pcbPathRelativeTo=".U1 > .pin10" pcbPath={[{x:4.2,y:-3.482086},{x:7.85,y:-3.482086}]}/>
  <trace name="CRYSTAL_2" from=".C6 > .pin1" to=".Y1 > .pin3" pcbPathRelativeTo=".C6 > .pin1" pcbPath={[{x:-0.825,y:-1.9}]}/>
  <trace name="CRYSTAL_3" from=".C7 > .pin1" to=".Y1 > .pin1" pcbPathRelativeTo=".C7 > .pin1" pcbPath={[{x:-1.95,y:0}]}/>
+ {id==='infrared'&&res('R6',3.6,9,'10k','V3V3','ADDR')}
  {chip('U3',mpn,fp,0,sy,signals)}
- {!tall&&<>{cap('C8',id==='light'?-5.4:id==='uv'?-3.3:-4.5,10,'100nF')}{cap('C9',id==='light'?5.4:4.5,10,id==='color'?'1uF':'100nF')}</>}
+ {!tall&&<>{cap('C8',id==='light'?-5.4:id==='infrared'?-3.6:-4.5,10,'100nF')}{cap('C9',id==='light'?5.4:4.5,id==='infrared'?11:10,id==='color'?'1uF':'100nF')}</>}
  {id==='angle'&&<>
    {cap('C8',-2,15.1)}{cap('C9',1.5,15.1,'1uF')}
    <silkscreentext text="+" pcbX={-4} pcbY={sy+dy} fontSize={1.2}/>

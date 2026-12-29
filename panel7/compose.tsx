@@ -28,7 +28,7 @@ c.add(<board width={148} height={93} name="panel7" layers={2} thickness={1.6}>
 {holes.map(([x,y],i)=><hole diameter={.5} pcbX={x} pcbY={y}/>)}
 {[[-1,1],[1,1],[-1,-1]].map(([s,t],i)=><hole diameter={2} pcbX={71.5*s} pcbY={44*t}/>)}
 {[[-1,1],[1,1],[1,-1]].map(([s,t],i)=><fiducial key={i} name={'FID'+i} padDiameter={1} pcbX={64*s} pcbY={42.65*t}/>)}
-<silkscreentext text="PANEL 7   /   USB-C SENSORS   /   C0   /   ENGINEERING SAMPLE" pcbY={44} fontSize={1.2}/>
+<silkscreentext text="PANEL 7   /   USB-C SENSORS   /   C1   /   ENGINEERING SAMPLE" pcbY={44} fontSize={1.2}/>
 </board>)
 await c.renderUntilSettled()
 const result:any[]=c.getCircuitJson()

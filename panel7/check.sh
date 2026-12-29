@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-set -- uv light motion field color pir weight power angle thermocouple
+set -- infrared light motion field color pir weight power angle thermocouple
 python3 verify-sensors.py
 python3 verify-module-copper.py "$@"
 bun ../verify-regulator.ts panel7

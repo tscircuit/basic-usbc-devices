@@ -1,8 +1,8 @@
 [
   {
-    "id": "uv",
-    "mpn": "LTR-390UV-01",
-    "address": "0x53",
+    "id": "infrared",
+    "mpn": "MLX90632",
+    "address": "0x3B",
     "x": -54,
     "y": 23.5,
     "w": 24,

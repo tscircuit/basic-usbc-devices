@@ -1,4 +1,4 @@
-# Panel 7 · USB-C sensors · C0
+# Panel 7 · USB-C sensors · C1
 
 Engineering prototype for review. Open [the offline viewer](output/review.html), select any module and switch between PCB and schematic. The assembly drawing uses illustrative bodies over exported pad and trace geometry. The physical connectivity reports cover the individual board designs. Gerbers and assembly tables are supplied for engineering review. Confirm part orientation, sourcing and electrical performance before ordering.
 
@@ -12,7 +12,7 @@ Each USB-C receptacle feeds an independent CH341T USB to I²C bridge with 12 MHz
 
 | Board | Device | Address | Bring-up and review |
 |---|---|---|---|
-| UV | LTR-390UV-01 | 0x53 | Read part ID 0xB2 from 0x06. Select UV mode and validate counts under a UV-transmitting window. |
+| Infrared | MLX90632 | 0x3B | Non-contact surface temperature. Read the factory calibration coefficients and compensate for target emissivity. |
 | Light | VEML7700 | 0x10 | Verify package orientation, optical aperture and gain. |
 | Motion | BMI270 | 0x68 | Verify ID 0x24 and upload Bosch configuration before sampling. |
 | Field | TMAG5273A1 | 0x35 | Use nonmagnetic fixtures and measure offsets. |
@@ -25,9 +25,9 @@ Each USB-C receptacle feeds an independent CH341T USB to I²C bridge with 12 MHz
 
 The PIR and thermocouple addresses refer to their GPIO expanders on separate USB buses. On the thermocouple board P0 is active-low chip select, P1 is SCK, P2 is MISO and P3 is MOSI. Preload output register 0x01 with 0x01, then set configuration register 0x03 to 0x04. Use host-driven SPI mode 1, MSB first. Keep P3 in GPIO mode. Poll the MAX31856 status registers because DRDY and FAULT are unconnected. The host driver and bench validation are pending.
 
-### UV and shaft angle
+### Infrared and shaft angle
 
-On the 24 × 30 mm UV board, provide a clear optical path to U3, 5 mm below the top edge. Many ordinary plastics attenuate UV. The LTR390 alternates between ambient and UV measurements under software control. Calibrate gain, integration time and cover transmission before reporting UV index. The interrupt pin is unused.
+On the 24 × 30 mm infrared board, keep an unobstructed view from U3, 5 mm below the top edge. Ordinary glass blocks long-wave infrared. Fill the field of view with the target and allow the board to reach thermal equilibrium. Compare readings with a known surface temperature. R6 pulls ADDR high through 10 kΩ. Review paste coverage on the grounded exposed pad with the assembler.
 
 On the 24 × 44 mm angle board, the rotation axis passes through U3 midway between the two + marks, 9 mm below the top edge and 12 mm from either side. Fit a separate diametrically magnetized rotor magnet and use nonmagnetic hardware. Pins 1 and 2 share 3.3 V, DIR is grounded, and OUT and PGO are open. At register 0x0B check MD set and ML/MH clear. Read registers 0x0C and 0x0D and convert the low 12 bits to degrees by multiplying by 360/4096. No OTP programming is required.
 
@@ -52,7 +52,7 @@ The repository’s `bun run check` includes this check. Run `bun run build:panel
 - [Candidate BOM](output/panel7-bom.csv), [nominal top-side placements](output/panel7-cpl.csv) and [separately sourced parts](output/panel7-manual.csv)
 - [Local references and nominal design centers](output/placement.csv). The coordinate origin is the panel center, positive Y up. Resistance is in ohms and capacitance in farads.
 
-The BOM uses the board position times 100 plus its local component number. For example, U703 is U3 on board 7. The 211 placements use 23 candidate order codes from the original imports and [JLC Search](https://jlcsearch.tscircuit.com/). The USB socket uses Panel 6’s 0.126 mm library offset. Check all rotations, land patterns and current stock in the assembly preview. The LTR-390UV-01, TCS34725 and AM312 require separate sourcing. Plan placement of both optical ICs before printing the stencil. J2 on the weight, power and thermocouple boards is a set of wire holes. The external probe, rotor magnet and load cell are separate.
+The BOM uses the board position times 100 plus its local component number. For example, U703 is U3 on board 7. The 213 placements use 24 candidate order codes from the original imports and [JLC Search](https://jlcsearch.tscircuit.com/). The USB socket uses Panel 6’s 0.126 mm library offset. Check all rotations, land patterns and current stock in the assembly preview. The TCS34725 and AM312 require separate sourcing. Plan placement of the color IC before printing the stencil. J2 on the weight, power and thermocouple boards is a set of wire holes. The external probe, rotor magnet and load cell are separate.
 
 ## What the checks cover
 
@@ -70,7 +70,7 @@ Adapted from [tscircuit/basic-usbc-devices](https://github.com/tscircuit/basic-u
 
 - [Adafruit TCS34725 breakout](https://github.com/adafruit/Adafruit-TCS34725-Color-Sensor-Breakout-PCB)
 - [Adafruit MAX31856 breakout](https://github.com/adafruit/Adafruit-MAX31856-PCB) and [MAX31856 data sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX31856.pdf)
-- [Adafruit LTR390 layout and pinout](https://github.com/adafruit/Adafruit-LTR390-PCB)
+- [SparkFun MLX90632 hardware](https://github.com/sparkfunX/Qwiic_NonContact_Thermo_MLX90632) and [reference software](https://github.com/sparkfun/SparkFun_MLX90632_Arduino_Library)
 - [Qwiic_Scale](https://github.com/sparkfun/Qwiic_Scale)
 - [SparkFun_Ambient_Light_Sensor-VEML7700](https://github.com/sparkfun/SparkFun_Ambient_Light_Sensor-VEML7700)
 - [SparkFun_Qwiic_6DoF_BMI270](https://github.com/sparkfun/SparkFun_Qwiic_6DoF_BMI270)

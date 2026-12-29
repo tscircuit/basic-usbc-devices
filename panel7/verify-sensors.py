@@ -1,17 +1,17 @@
-"""Check C0 sensor identities, expander assignments and rendered board errors."""
+"""Check C1 sensor identities, expander assignments and rendered board errors."""
 import json
 from pathlib import Path
 
 output = Path('output')
 expected = {
-    'uv': 'LTR-390UV-01', 'light': 'VEML7700', 'motion': 'BMI270',
+    'infrared': 'MLX90632', 'light': 'VEML7700', 'motion': 'BMI270',
     'field': 'TMAG5273A1', 'color': 'TCS34725', 'pir': 'AM312',
     'weight': 'NAU7802', 'power': 'INA260', 'angle': 'AS5600-ASOM',
     'thermocouple': 'MAX31856',
 }
 # Indexed by physical pin number, starting at one. A dash denotes no net.
 pins = {
-    'uv': {'U3': 'V3V3 - GND SCL - SDA'},
+    'infrared': {'U3': 'SDA V3V3 GND SCL ADDR GND', 'R6': 'V3V3 ADDR'},
     'light': {'U3': 'SCL V3V3 GND SDA'},
     'motion': {'U3': 'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA'},
     'field': {'U3': 'SCL GND GND V3V3 - SDA'},
@@ -32,8 +32,8 @@ pins = {
 layout = json.loads((output / 'panel7.layout.json').read_text())
 assert [(m['id'], m['mpn']) for m in layout] == list(expected.items())
 for m in layout:
-    if m['id'] in ('uv','angle'):
-        assert m['address'] == {'uv':'0x53','angle':'0x36'}[m['id']]
+    if m['id'] in ('infrared','angle'):
+        assert m['address'] == {'infrared':'0x3B','angle':'0x36'}[m['id']]
 for board, part in expected.items():
     items = json.loads((output / f'{board}.circuit.json').read_text())
     checks = json.loads((output / f'{board}.checks.json').read_text())
@@ -54,4 +54,4 @@ for board, part in expected.items():
         actual = {p['pin_number']: nets.get(p.get(key), '-') for p in items
                   if p['type'] == 'source_port' and p['source_component_id'] == cid}
         assert actual == dict(enumerate(assignment.split(), 1)), (board, ref, actual)
-print('C0 lineup, USB, regulator and sensor pin assignments and module error checks passed')
+print('C1 lineup, USB, regulator and sensor pin assignments and module error checks passed')
