@@ -37,10 +37,11 @@ export function Module({id}:{id:string}){
  const attributes=Object.fromEntries(nets.map((n,i)=>['pin'+(i+1), n==='GND'?{requiresGround:true}:n==='V3V3'?(land==='LDO'?{providesPower:true,providesVoltage:3.3}:{requiresPower:true}):n==='VBUS'?{requiresPower:true}:{}]))
  const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+(l?w:2)/2),land==='SCD4X'?5.1:land==='VEML'?3.5:0)+.15
  const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+(l||2)/2),land==='SCD4X'?5.1:land==='VEML'?2:0)+.15
- return <chip pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={dy+y} pinLabels={labels}
+ const Part = name === "J2" ? "connector" : "chip"
+ return <Part pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={dy+y} pinLabels={labels}
  connections={Object.fromEntries(nets.flatMap((n,i)=>n==='-'?[]:[['pin'+(i+1),'net.'+n]]))}
  noConnect={nets.flatMap((n,i)=>n==='-'?['pin'+(i+1)]:[])}
- footprint={<footprint><courtyardoutline outline={[{x:-cw,y:-ch},{x:cw,y:-ch},{x:cw,y:ch},{x:-cw,y:ch}]}/>{geo.map(([k,a,b,w,l])=>l?
+ footprint={<footprint insertionDirection={name==="J2"?"from_above":undefined}><courtyardoutline outline={[{x:-cw,y:-ch},{x:cw,y:-ch},{x:cw,y:ch},{x:-cw,y:ch}]}/>{geo.map(([k,a,b,w,l])=>l?
  <smtpad portHints={['pin'+k]} pcbX={a} pcbY={b} shape="rect" width={w} height={l}/>:
  <platedhole portHints={['pin'+k]} shape="circle" pcbX={a} pcbY={b} holeDiameter={w} outerDiameter={land==='HDR'?2:1.65}/>)}</footprint>}/>
  }

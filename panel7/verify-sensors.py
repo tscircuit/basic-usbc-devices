@@ -11,6 +11,15 @@ expected = {
 }
 # Indexed by physical pin number, starting at one. A dash denotes no net.
 pins = {
+    'weather': {'U3': 'GND V3V3 SDA SCL GND V3V3 GND V3V3'},
+    'light': {'U3': 'SCL V3V3 GND SDA'},
+    'motion': {'U3': 'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA'},
+    'field': {'U3': 'SCL GND GND V3V3 - SDA'},
+    'weight': {'U3': 'AVDD AM AP GND GND CAP GND GND GND - - - SCL SDA V3V3 AVDD',
+               'J2': 'AVDD GND MINUS PLUS'},
+    'power': {'U3': 'IN IN IN GND GND GND - SDA SCL V3V3 GND LOAD - LOAD LOAD LOAD',
+              'J2': 'IN LOAD GND'},
+    'co2': {'U3': '- - - - - GND V3V3 - SCL SDA - - - - - - - - V3V3 GND GND'},
     'color': {'U3': 'V3V3 SCL GND - - SDA'},
     'pir': {'U3': 'V3V3 OUT GND', 'U4': 'OUT - - GND - SCL SDA V3V3'},
     'thermocouple': {
@@ -25,15 +34,21 @@ assert [(m['id'], m['mpn']) for m in layout] == list(expected.items())
 for board, part in expected.items():
     items = json.loads((output / f'{board}.circuit.json').read_text())
     checks = json.loads((output / f'{board}.checks.json').read_text())
-    errors = [e for e in items + checks if e['type'].endswith('_error')]
+    errors = checks + [e for e in items if e["type"].endswith(("_error", "_warning"))]
     assert not errors, (board, errors[:2])
     components = {c['name']: c for c in items if c['type'] == 'source_component'}
     assert components['U3']['manufacturer_part_number'] == part, board
     key = 'subcircuit_connectivity_map_key'
     nets = {e[key]: e['name'] for e in items if e['type'] == 'source_net'}
-    for ref, assignment in pins.get(board, {}).items():
+    common = {
+        'J1': 'GND GND GND GND - CC1 DM DP DM DP - CC2 GND GND VBUS VBUS',
+        'D1': 'DP GND DM DM VBUS DP',
+        'U1': 'MODE - - - - V3V3 DP DM XI XO GND GND V3V3 - SDA SCL - - - V3V3',
+        'U2': 'VBUS GND VBUS - V3V3' if board == 'co2' else 'GND V3V3 VBUS',
+    }
+    for ref, assignment in (common | pins[board]).items():
         cid = components[ref]['source_component_id']
         actual = {p['pin_number']: nets.get(p.get(key), '-') for p in items
                   if p['type'] == 'source_port' and p['source_component_id'] == cid}
         assert actual == dict(enumerate(assignment.split(), 1)), (board, ref, actual)
-print('B0 lineup, replacement sensor pin assignments and module error checks passed')
+print('B0 lineup, USB, regulator and sensor pin assignments and module error checks passed')

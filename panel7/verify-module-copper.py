@@ -1,5 +1,5 @@
 """Audit physical connectivity of a finished Circuit JSON, including pours.
-Run: python3 verify-module-copper.py display buzzer resetter
+Run: python3 verify-module-copper.py weight thermocouple
 """
 import json,sys,math
 from shapely.geometry import Point,LineString,Polygon,box
@@ -80,6 +80,7 @@ def audit(name):
    for m,k in list(copper.items())[:i]:
     close.append((g.distance(k),layer,labels.get(n,n),labels.get(m,m)))
  closest=min(close)
+ assert closest[0]>=.11-1e-6,(name,closest)
  shorts=[r for r in close if r[0]<1e-6]
  disconnected={}
  for net in {n for n,l,g,p in pads}:
@@ -111,6 +112,7 @@ def audit(name):
  keep=min(g.distance(m) for _,_,g in shapes for m in mounts)
  assert keep>=2.3,keep
  edge=min(min(x+b['width']/2,y+b['height']/2,b['width']/2-u,b['height']/2-v) for _,_,g in shapes for x,y,u,v in [g.bounds])
+ assert edge>=.3,(name,edge)
  report=dict(minMountCenterMm=round(keep,5),minEdgeMm=round(edge,5),closestMm=closest,shorts=shorts,checkedNets=len({n for n,l,g,p in pads}),disconnectedNets=disconnected,includesFinalGroundPour=True)
  json.dump(report,open(f'output/{name}.physical-connectivity.json','w'),indent=2)
  print(name,report,flush=True)

@@ -1,6 +1,6 @@
 # Panel 7 · USB-C sensors · B0
 
-Engineering prototype for review. Open [the offline viewer](output/review.html), select any module and switch between PCB and schematic. The assembly drawing uses illustrative bodies over exported pad and trace geometry. The physical connectivity reports cover the individual board designs. No fabrication files are released.
+Engineering prototype for review. Open [the offline viewer](output/review.html), select any module and switch between PCB and schematic. The assembly drawing uses illustrative bodies over exported pad and trace geometry. The physical connectivity reports cover the individual board designs. Gerbers and assembly tables are supplied for engineering review. Confirm part orientation, sourcing and electrical performance before ordering.
 
 ## Mechanical design
 
@@ -27,24 +27,36 @@ The PIR and thermocouple addresses refer to their GPIO expanders on separate USB
 
 Do not assume compatibility with the previous 100 mA-per-port hub. Check USB enumeration, permitted draw and inrush before starting a CO₂ measurement cycle. A regulator rating alone does not establish a host power budget.
 
-## Verification and remaining work
+## Build and check
 
-The physical checker builds copper shapes from pads, vias, traces and ground pours. It tests per-net pad connectivity, same-layer contact across different nets and mounting clearance. It does not establish datasheet correctness or manufacturability. See output/*.checks.json for raw tscircuit diagnostics and output/*.physical-connectivity.json for geometry measurements. Wire holes J2 use a generic chip footprint, which triggers connector orientation, reference and power metadata warnings. Repeated entries come from both render and independent checks.
-
-Review the 0.115 mm minimum observed copper gap near the USB/crystal routes against fab limits. Rework USB differential routing, return paths, crystal spacing and decoupling with a chosen stackup. Complete supplier selection and land-pattern verification, pin-one and polarity marking, mask/paste and assembly DFM, schematic annotation and prototype tests. The CSV is a placement review aid with ohms and farads, panel-centered mm coordinates, positive Y upward and partially populated JLCPCB IDs. It is unsuitable for direct assembly upload.
-
-## Build
-
-Use Bun with the included lockfile and Python 3 with Shapely 2.x. From the repository root run
+Use Bun and Python 3 with Shapely 2.x. From the repository root run
 
 ```sh
 bun install --frozen-lockfile
-cd panel7
-bun build.tsx
-sh check.sh
+python3 -m pip install -r requirements-routing.txt
+bun run check:panel7
 ```
 
-The first build reroutes modules and can take several minutes. To inspect the delivered routes, run only the last command after installing dependencies. The scripts recheck physical nets and regenerate the panel, drawings and HTML. Review warning and error files after any reroute.
+The repository’s `bun run check` includes this check. Run `bun run build:panel7` to reroute all ten modules and regenerate the panel, Gerbers, drawings and viewer. To re-export the checked-in routes only, run `(cd panel7 && sh export.sh)`. The Gerber exporter writes creation timestamps. Compare geometry when reviewing regenerated files.
+
+## Review files
+
+- [Panel PCB](output/panel7.svg) and [assembly illustration](output/overview.png)
+- [Gerbers and drills](output/panel7-gerbers) with one top stencil and an empty bottom paste layer
+- [Candidate BOM](output/panel7-bom.csv), [nominal top-side placements](output/panel7-cpl.csv) and [separately sourced parts](output/panel7-manual.csv)
+- [Local references and nominal design centers](output/placement.csv). The coordinate origin is the panel center, positive Y up. Resistance is in ohms and capacitance in farads.
+
+The BOM uses the board position times 100 plus its local component number. For example, U703 is U3 on board 7. The 212 placements use 25 candidate order codes from the original imports and [JLC Search](https://jlcsearch.tscircuit.com/). The USB socket uses Panel 6’s 0.126 mm library offset. Check all rotations, land patterns and current stock in the assembly preview. The TCS34725 and AM312 require separate sourcing. Decide how to populate the color IC before printing its stencil. J2 on the weight, power and thermocouple boards is a set of wire holes. The external probe and load cell are separate.
+
+## What the checks cover
+
+- All ten module reports must be free of warnings and errors. The pin checks cover USB input, bridge, regulator, sensor, expander and wire connections. The shared XC6206 check follows the physical pads on the composed panel.
+- Per-module copper checks include the final ground pour, minimum 0.11 mm between unrelated nets, 0.30 mm to the board edge and 2.30 mm from mounting hole centers. The smallest observed unrelated-net gap is 0.115 mm. The VBUS via adjustment on weight and thermocouple moves the drill away from the USB locating peg and clears the bottom pour.
+- The shared spacing check runs on the modules and the panel. The export test checks the 15 cutouts, continuous frame, board outlines, empty bottom stencil and every plated and non-plated drill against the circuit data.
+
+## Before ordering
+
+Review USB differential routing, return paths, crystal spacing, pin-one markings, mask and paste, component orientation and enclosure fit. Bench-test power draw, sensor readings and cold-junction accuracy. The INA260 board has no validated load rating. These checks establish geometry and connectivity only. Host sensor software remains separate work.
 
 ## Sources
 

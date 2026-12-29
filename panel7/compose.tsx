@@ -50,6 +50,8 @@ for(const m of mods){
  return typeof v==='string'&&/_ids?$/.test(key)?m.id+'_'+v:v
  }
  for(const e of items){
+ // Single-sided stencil, as on Panel 6.
+ if(e.type==="pcb_solder_paste" && e.layer==="bottom")continue
  if(/^(pcb_board|pcb_stackup|source_board|source_project_metadata|schematic|cad_)|warning$|_error$/.test(e.type))continue
  const n=move(e)
  if(n.type==='source_component'){
