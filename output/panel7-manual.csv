@@ -1,3 +1,2 @@
 Designator,Module,Part,Local reference,X mm,Y mm,Assembly (USB down)
-U503,color,TCS34725,U3,54.0000,33.5000,"Pin 1 upper left, optical face up"
-U603,pir,AM312,U3,-54.0000,-2.5000,"3V3 OUT GND left to right, elevate above capacitors"
+U303,color,TCS34725,U3,25.0000,30.5000,"Pin 1 upper left, optical face up"
