@@ -138,7 +138,40 @@ python3 -m venv .venv
 .venv/bin/python host/position.py /dev/serial/by-path/POSITION_PORT --minimum 0 --maximum 255
 ```
 
-On Windows use `COM3`, etc. and install the WCH CH340 driver if needed. CH340C does not provide a programmed unique serial number in this design: identify multiple boards by their USB port path, not an assumed stable ttyUSB number. The reader emits JSON on changes and a heartbeat every 250 ms; consumers should reject stale data.
+### Windows setup
+
+The host programs for the digital boards run on Windows 10 and 11 through pyserial; the distance reader is Linux-only (see below). Install Python 3 from [python.org](https://www.python.org/downloads/windows/) if needed, then create the virtual environment from the repository root. The commands below use PowerShell.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r host\requirements.txt
+```
+
+Find the board's port. In Device Manager it appears under **Ports (COM & LPT)** as `USB-SERIAL CH340 (COMx)`; from PowerShell:
+
+```powershell
+Get-CimInstance Win32_PnPEntity | Where-Object Name -match 'COM\d+' | Select-Object Name
+.venv\Scripts\python -m serial.tools.list_ports
+```
+
+Windows 10 and 11 usually install a driver automatically. If the device shows instead as `USB2.0-Serial` under **Other devices**, or no COM port appears, unplug the board, install the official WCH [CH341SER.EXE](https://www.wch-ic.com/download/file?id=65) driver (it covers the CH340 and CH341 families; the CH340C here enumerates as `VID_1A86&PID_7523`), then plug the board back in.
+
+Run a host program by passing the COM port in place of the Linux device path:
+
+```powershell
+.venv\Scripts\python host\digital.py limit COM3
+.venv\Scripts\python host\digital.py button COM4
+.venv\Scripts\python host\digital.py toggle COM5
+.venv\Scripts\python host\position.py COM6 --minimum 0 --maximum 255
+```
+
+Common problems:
+
+- `could not open port 'COM3': Access is denied`. Another program holds the port (a second host instance, a serial monitor, or an IDE); close it, or unplug and replug the board.
+- `could not open port 'COM3': The system cannot find the file specified`. The port number changed; list the ports again. A CH340C does not provide a programmed unique serial number in this design, so with several identical boards identify the right entry by unplugging the board and seeing which `COM` name disappears.
+- `ModuleNotFoundError: No module named 'serial'`. The command ran outside the virtual environment; use `.venv\Scripts\python` as above.
+
+After the port opens, the reader emits JSON on changes and a heartbeat every 250 ms; consumers should reject stale data.
 
 For the distance reader on Linux, install the [CH341 I²C driver](https://github.com/gschorcht/i2c-ch341-usb), enable `i2c-dev`, and locate its bus using `i2cdetect -l`. Grant the user access to that specific adapter. It uses the CH341 parallel driver, not the CH340 serial driver. The reader's register transfers fit within the driver's 26-byte transfer limit.
 
