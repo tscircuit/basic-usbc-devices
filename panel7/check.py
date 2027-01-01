@@ -20,7 +20,7 @@ def rows(name):
 bom = [d for r in rows("bom") for d in r["Designator"].split(",")]
 assert all(len(r["Designator"].split(",")) == int(r["Quantity"]) for r in rows("bom"))
 assert sorted(bom) == sorted(r["Designator"] for r in rows("cpl"))
-assert len(set(bom)) == len(bom) == 119 and "U303" in bom
+assert len(set(bom)) == len(bom) == 121 and "U303" in bom
 assert all(r["Layer"] == "Top" for r in rows("cpl"))
 assert all(r["Designator"] != "U303" for r in rows("manual"))
 assert any(r["Designator"] == "U303" and r["JLCPCB Part #"] == "C509073" for r in rows("bom"))
@@ -86,7 +86,7 @@ panel = outline.difference(union_all(slots))
 assert len(panel.interiors) == 11
 np = drill("drill_npth")
 ph = drill("drill-L1-L2")
-assert len(np) == 159 and len(ph) == 208
+assert len(np) == 159 and len(ph) == 213
 assert sum(hasattr(o, "x1") for o in ph) == 24
 holes = render(np)
 plated_centers = [ink(o).centroid for o in ph if o.aperture.diameter > 0.7]
@@ -105,7 +105,7 @@ for x, y in itertools.product((-20.5, 0, 20.5), (-13.75, 13.75)):
                 and o.aperture.diameter == 0.5
                 for o in np
             )
-assert len(layer("F_Paste")) == 492 and not layer("B_Paste")
+assert len(layer("F_Paste")) == 496 and not layer("B_Paste")
 paste = render(layer("F_Paste"))
 mask = render(layer("F_Mask"))
 assert paste.difference(mask).area < 0.001
@@ -245,7 +245,7 @@ pins = {
     )
     for p in records("source_port")
 }
-for module in ["motion", "field", "color", "proximity", "power", "angle"]:
+for module in ["motion", "field", "color", "proximity", "infrared", "gas"]:
     for name, connections in {
         "DP": [("J1", 8), ("J1", 10), ("D1", 1), ("D1", 6), ("U1", 7)],
         "DM": [("J1", 7), ("J1", 9), ("D1", 3), ("D1", 4), ("U1", 8)],
@@ -259,13 +259,24 @@ for module in ["motion", "field", "color", "proximity", "power", "angle"]:
             if n["name"] == name and n["source_net_id"].startswith(module + "_")
         ]
         assert all(pins[(ref + "_" + module, pin)] == net for ref, pin in connections)
-for i, name in enumerate(["GND", "SDA", "SCL", "V3V3"], 1):
-    (net,) = [n["subcircuit_connectivity_map_key"] for n in records("source_net")
-              if n["name"] == name and n["source_net_id"].startswith("color_")]
-    assert pins[("U3_color", i)] == net
+# Check sensor and supply connections, including the SGP41 RC filter.
+for module, ref, signals in [
+    ("color", "U3", "GND SDA SCL V3V3"),
+    ("infrared", "U3", "SDA V3V3 GND SCL GND GND"),
+    ("gas", "U3", "FILTERED GND SDA GND V3V3 SCL GND"),
+    ("gas", "R6", "V3V3 FILTERED"),
+    ("gas", "C8", "FILTERED GND"),
+    ("gas", "C9", "V3V3 GND"),
+]:
+    for i, name in enumerate(signals.split(), 1):
+        (net,) = [n["subcircuit_connectivity_map_key"] for n in records("source_net")
+                  if n["name"] == name and n["source_net_id"].startswith(module + "_")]
+        assert pins[(ref + "_" + module, i)] == net
+for ref, code in [("U503", "C7541116"), ("U603", "C3659325"), ("R606", "C23164")]:
+    assert any(r["Designator"] == ref and r["JLCPCB Part #"] == code for r in rows("bom"))
 for side in "FB":
     assert render(layer(side + "_SilkScreen")).disjoint(render(layer(side + "_Mask")))
-assert len(ports) == 519 and len(records("pcb_component")) == 120
+assert len(ports) == 509 and len(records("pcb_component")) == 121
 for s, t in [(-1, 1), (1, 1), (-1, -1)]:
     assert any(
         o.x == s * 27 and o.y == t * 32.15 and o.aperture.diameter == 2 for o in np

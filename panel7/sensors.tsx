@@ -1,11 +1,10 @@
 import { TYPE_C_31_M_12 } from '../imports/C165948'
 import { USBLC6_2SC6 } from '../imports/C7519'
-import { Fragment } from 'react'
 import {cadModel} from './cad'
 import { CH341T } from '../imports/C23971'
 import { XC6206P332MR_G } from '../imports/C5446'
 import { X322512MSB4SI } from '../imports/C9002'
-import {boardRules,R,C,Wiring,Mounts} from '../common'
+import {boardRules,R,C,Wiring,Mounts,smallModel} from '../common'
 // Coordinates relative to the bridge. The USB edge is always at -15 mm.
 export const boardSize = { width: 18.5, height: 25.5 }
 export const parts: Record<string, { mpn: string, fp: string, signals: string, sy: number }> = {
@@ -13,8 +12,8 @@ export const parts: Record<string, { mpn: string, fp: string, signals: string, s
  field: { mpn: 'TMAG5273A1', fp: 'SOT23-6_DBV_TEX', signals: 'SCL GND GND V3V3 - SDA', sy: 8.65 },
  color: { mpn: 'VEML3328', fp: 'VEML3328', signals: 'GND SDA SCL V3V3', sy: 8.65 },
  proximity: { mpn: 'VCNL4040M3OE', fp: 'VCNL8', signals: 'GND IRK V3V3 V3V3 IRK - SDA SCL', sy: 8.55 },
- power: { mpn: 'INA260', fp: 'PW16', signals: 'IN IN IN GND GND GND - SDA SCL V3V3 GND LOAD - LOAD LOAD LOAD', sy: 7.6 },
- angle: { mpn: 'AS5600-ASOM', fp: 'SOIC8', signals: 'V3V3 V3V3 - GND - SDA SCL GND', sy: 7.55 },
+ infrared: { mpn: 'MLX90632SLD-DCB-000-RE', fp: 'FIR6', signals: 'SDA V3V3 GND SCL GND GND', sy: 8.25 },
+ gas: { mpn: 'SGP41-D-R4', fp: 'DFN7', signals: 'FILTERED GND SDA GND V3V3 SCL GND', sy: 8.75 },
 }
 
 // Pads are numbered counterclockwise. The second half is rotated 180°.
@@ -22,12 +21,6 @@ function opposingPads(first: number[][]) {
  const second = first.map(([x, y, w, h]) => [-x, -y, w, h])
  return [...first, ...second].map((pad, i) => [i + 1, ...pad])
 }
-function tssop(pins: number) {
- const n = pins / 2
- return opposingPads(Array.from({ length: n }, (_, i) =>
-   [-2.8625, ((n - 1) / 2 - i) * 0.65, 1.475, 0.4]))
-}
-
 const footprints: Record<string, number[][]> = {
  BMI270: opposingPads([
    ...[0.75, 0.25, -0.25, -0.75].map(y => [-1.1625, y, 0.475, 0.25]),
@@ -35,49 +28,41 @@ const footprints: Record<string, number[][]> = {
  ]),
  'SOT23-6_DBV_TEX': opposingPads([0.95, 0, -0.95].map(y => [-1.3653, y, 0.9779, 0.5588])),
  VCNL8: opposingPads([-1.6124, -0.5375, 0.5375, 1.6124].map(x => [x, -1.0381, 0.602, 1.126])),
- PW16: tssop(16),
+ // MLX90632 pin 5 selects 0x3A. Pad 6 is the grounded thermal pad.
+ FIR6: [[1,-1,-1.5,.3,1],[2,-.5,-1.5,.3,1],[3,0,-1.5,.3,1],
+        [4,.5,-1.5,.3,1],[5,1,-1.5,.3,1],[6,0,.25,2.3,2]],
+ DFN7: [...opposingPads([.8,0,-.8].map(y=>[-1.1375,y,.585,.448])),
+        [7,0,0,1.25,1.65]],
  VEML3328: [
    [1,-1, .35,.9,.35], [2,-1,-.35,.9,.35],
    [3,.95,-.35,1,.35], [4,1,.35,.9,.35],
  ],
- // C79815 top view. The two supply pins are tied together in 3.3 V mode.
- SOIC8: opposingPads([-1.5, -0.5, 0.5, 1.5].map(i => [i * 1.27, -2.7051, 0.5684, 1.9502])),
 }
 export function SensorBoard({id, pcbX=0, pcbY=0}:{id:string, pcbX?:number, pcbY?:number}){
  const { mpn, fp, signals, sy } = parts[id]
  const h = boardSize.height
- const dense = id === 'angle' || id === 'power'
- const power=id==='power'
+ const dense = id === 'gas' || id === 'infrared'
+
  function chip(name:string,part:string,land:string,x:number,y:number,assignment:string){
    const nets=assignment.split(' ')
-   const geo=land==='HDR'?[[1,-4.68,1.56,.8],[2,4.68,1.56,.8],[3,-4.68,-1.56,.8]]:footprints[land]
+   const geo=footprints[land]
+   const sku: Record<string,string> = {VEML3328:'C509073',FIR6:'C7541116',DFN7:'C3659325'}
    if(geo.length!==nets.length)throw Error(part)
    const labels=Object.fromEntries(nets.map((n,i)=>['pin'+(i+1),[(n==='-'?'NC':n)+'_'+(i+1)]]))
    const attributes=Object.fromEntries(nets.map((n,i)=>['pin'+(i+1), n==='GND'?{requiresGround:true}:n==='V3V3'?{requiresPower:true}:{}]))
-   const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+(l?w:1.45)/2))+.15
-   const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+(l||1.45)/2))+.15
-   const Part = name === "J2" ? "connector" : "chip"
-   return <Part supplierPartNumbers={land==="VEML3328"?{jlcpcb:["C509073"]}:undefined} cadModel={cadModel(part)} pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={y} pcbRotation={land==="SOIC8"?90:0} pinLabels={labels}
+   const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+w/2))+.15
+   const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+l/2))+.15
+   return <chip supplierPartNumbers={sku[land]?{jlcpcb:[sku[land]]}:undefined} cadModel={cadModel(part)} pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={y} pinLabels={labels}
    connections={Object.fromEntries(nets.flatMap((n,i)=>n==='-'?[]:[['pin'+(i+1),'net.'+n]]))}
    noConnect={nets.flatMap((n,i)=>n==='-'?['pin'+(i+1)]:[])}
-   footprint={<footprint insertionDirection={name==="J2"?"from_above":undefined}>{land!=="HDR"&&<courtyardoutline outline={[{x:-cw,y:-ch},{x:cw,y:-ch},{x:cw,y:ch},{x:-cw,y:ch}]}/>}{geo.map(([k,a,b,w,l])=>
-   <Fragment key={k}>
-     {!l && <courtyardoutline outline={Array.from({length:24}, (_,i) => ({
-       x:a+.81*Math.cos(i*Math.PI/12), y:b+.81*Math.sin(i*Math.PI/12)
-     }))}/>}
-     {l ?
-     <smtpad portHints={['pin'+k]} pcbX={a} pcbY={b} shape="rect" width={w} height={l}/>:
-     <platedhole portHints={['pin'+k]} shape="circle" pcbX={a} pcbY={b} holeDiameter={w} outerDiameter={1.45}/>}
-   </Fragment>)}</footprint>}/>
+   footprint={<footprint>
+     <courtyardoutline outline={[{x:-cw,y:-ch},{x:cw,y:-ch},{x:cw,y:ch},{x:-cw,y:ch}]}/>
+     {geo.map(([k,a,b,w,l])=>
+       <smtpad portHints={['pin'+k]} pcbX={a} pcbY={b} shape="rect" width={w} height={l}/>)}
+   </footprint>}/>
  }
- // The vertical 0603 parts use the same lands with a 0.15 mm courtyard.
- const cap=(name:string,x:number,y:number,v='100nF',rotation=0)=><capacitor cadModel={cadModel(v)} name={name}
-   footprint={dense ? <footprint>
-     <smtpad portHints={["pin1"]} pcbX={-.825} pcbY={0} shape="rect" width={.8} height={.95}/>
-     <smtpad portHints={["pin2"]} pcbX={.825} pcbY={0} shape="rect" width={.8} height={.95}/>
-     <courtyardoutline outline={[{x:-1.375,y:-.625},{x:1.375,y:-.625},{x:1.375,y:.625},{x:-1.375,y:.625}]}/>
-   </footprint> : "0603"}
-   capacitance={v} pcbRotation={rotation} pcbX={x} pcbY={y} connections={{pin1:'net.V3V3',pin2:'net.GND'}}/>
+ const cap=(name:string,x:number,y:number,v='100nF')=><capacitor cadModel={cadModel(v)} name={name}
+   footprint="0603" capacitance={v} pcbX={x} pcbY={y} connections={{pin1:'net.V3V3',pin2:'net.GND'}}/>
  return <board {...boardRules} name={id} pcbX={pcbX} pcbY={pcbY} {...boardSize} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
  <schematicsheet name={id+'_sheet'} displayName={'USB-C '+mpn} sheetSize="A4">
  {/* Preserve the 15 mm mounting pitch on the narrower boards. */}
@@ -117,16 +102,17 @@ export function SensorBoard({id, pcbX=0, pcbY=0}:{id:string, pcbX?:number, pcbY?
      <C name="C9" value="4.7uF" x={3.6} y={8.5} a="net.V3V3"/>
      <silkscreentext text="IR" pcbX={3.8} pcbY={9.8} fontSize={.6}/>
    </>}
-   {id==='angle'&&<>
-     {cap('C8',-4.52,7.3,'100nF',90)}{cap('C9',4.52,7.3,'1uF',90)}
-     <silkscreentext text="+" layer="bottom" pcbX={0} pcbY={sy} fontSize={1.6}/>
+   {id==='infrared'&&<>
+     {cap('C8',-3.6,8.45)}
+     {cap('C9',3.6,8.45)}
    </>}
-   {power&&<>
-     {cap('C8',4.52,6.7,'100nF',90)}
-     {chip('J2','Wire pads','HDR',0,7.8,'IN LOAD GND')}
-     <silkscreentext text="IN" layer="bottom" pcbX={-3} pcbY={9.36} fontSize={.7}/>
-     <silkscreentext text="OUT" layer="bottom" pcbX={2.9} pcbY={9.36} fontSize={.7}/>
-     <silkscreentext text="GND" layer="bottom" pcbX={-2.9} pcbY={6.2} fontSize={.7}/>
+   {id==='gas'&&<>
+     <net name="FILTERED"/>
+     <resistor name="R6" resistance="4.7" footprint="0603" pcbX={-2.3} pcbY={6}
+       cadModel={smallModel('C23164','R0603')} supplierPartNumbers={{jlcpcb:['C23164']}}
+       manufacturerPartNumber="0603WAF470KT5E" connections={{pin1:'net.V3V3',pin2:'net.FILTERED'}}/>
+     <C name="C8" value="1uF" x={-3.6} y={8.45} rotation={180} a="net.FILTERED"/>
+     <C name="C9" value="1uF" x={3.6} y={8.45} a="net.V3V3"/>
    </>}
  </group>
  {!dense && id!=='proximity' && <silkscreentext text={id==='motion'?'IMU':id==='color'?'RGB':'FIELD'} pcbX={-3.6} pcbY={h/2-0.73} fontSize={.72}/>}
