@@ -6,12 +6,12 @@ import { X322512MSB4SI } from '../imports/C9002'
 import {boardRules,UsbInput,R,C,Wiring,Mounts} from '../common'
 // Coordinates relative to the bridge. The USB edge is always at -15 mm.
 export const parts: Record<string, { mpn: string, fp: string, h: number, signals: string, sy: number }> = {
- motion: { mpn: 'BMI270', fp: 'BMI270', h: 28, signals: 'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA', sy: 10 },
- field: { mpn: 'TMAG5273A1', fp: 'SOT23-6_DBV_TEX', h: 28, signals: 'SCL GND GND V3V3 - SDA', sy: 10 },
- color: { mpn: 'TCS34725', fp: 'FN6', h: 28, signals: 'V3V3 SCL GND - - SDA', sy: 10 },
- weight: { mpn: 'NAU7802', fp: 'SO16', h: 36, signals: 'AVDD AM AP GND GND CAP GND GND GND - - - SCL SDA V3V3 AVDD', sy: 12.5 },
- power: { mpn: 'INA260', fp: 'PW16', h: 36, signals: 'IN IN IN GND GND GND - SDA SCL V3V3 GND LOAD - LOAD LOAD LOAD', sy: 12.5 },
- angle: { mpn: 'AS5600-ASOM', fp: 'SOIC8', h: 36, signals: 'V3V3 V3V3 - GND - SDA SCL GND', sy: 13 },
+ motion: { mpn: 'BMI270', fp: 'BMI270', h: 26, signals: 'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA', sy: 9 },
+ field: { mpn: 'TMAG5273A1', fp: 'SOT23-6_DBV_TEX', h: 26, signals: 'SCL GND GND V3V3 - SDA', sy: 9 },
+ color: { mpn: 'TCS34725', fp: 'FN6', h: 26, signals: 'V3V3 SCL GND - - SDA', sy: 9 },
+ proximity: { mpn: 'VCNL4040M3OE', fp: 'VCNL8', h: 32, signals: 'GND IRK V3V3 V3V3 IRK - SDA SCL', sy: 12 },
+ power: { mpn: 'INA260', fp: 'PW16', h: 32, signals: 'IN IN IN GND GND GND - SDA SCL V3V3 GND LOAD - LOAD LOAD LOAD', sy: 11.2 },
+ angle: { mpn: 'AS5600-ASOM', fp: 'SOIC8', h: 32, signals: 'V3V3 V3V3 - GND - SDA SCL GND', sy: 11.6 },
 }
 
 // Pads are numbered counterclockwise. The second half is rotated 180°.
@@ -30,8 +30,8 @@ const footprints: Record<string, number[][]> = {
    ...[0.75, 0.25, -0.25, -0.75].map(y => [-1.1625, y, 0.475, 0.25]),
    ...[-0.5, 0, 0.5].map(x => [x, -0.9125, 0.25, 0.475]),
  ]),
- SO16: opposingPads([-4.445, -3.175, -1.905, -0.635, 0.635, 1.905, 3.175, 4.445].map(x => [x, -2.8, 0.6, 1.2])),
  'SOT23-6_DBV_TEX': opposingPads([0.95, 0, -0.95].map(y => [-1.3653, y, 0.9779, 0.5588])),
+ VCNL8: opposingPads([-1.6124, -0.5375, 0.5375, 1.6124].map(x => [x, -1.0381, 0.602, 1.126])),
  PW16: tssop(16),
  FN6:[[1,-.85,.65,1.2,.4],[2,-.95,0,1,.4],[3,-.95,-.65,1,.4],[4,.95,-.65,1,.4],[5,.95,0,1,.4],[6,.95,.65,1,.4]],
  // C79815 top view. The two supply pins are tied together in 3.3 V mode.
@@ -59,47 +59,46 @@ export function SensorBoard({id, pcbX=0, pcbY=0}:{id:string, pcbX?:number, pcbY?
    </Fragment>)}</footprint>}/>
  }
  const cap=(name:string,x:number,y:number,v='100nF',a='V3V3',b='GND')=><capacitor cadModel={cadModel(v)} name={name} footprint="0603" capacitance={v} pcbX={x} pcbY={y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
- const res=(name:string,x:number,y:number,v:string,a:string,b:string)=><resistor cadModel={cadModel(v)} name={name} footprint="0603" resistance={v} pcbX={x} pcbY={y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
- return <board {...boardRules} name={id} pcbX={pcbX} pcbY={pcbY} width={22} height={h} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
+ return <board {...boardRules} name={id} pcbX={pcbX} pcbY={pcbY} width={20} height={h} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
  <schematicsheet name={id+'_sheet'} displayName={'USB-C '+mpn} sheetSize="A4">
- <Mounts width={22} height={h}/><net name="V3V3"/>
+ <Mounts width={20} height={h}/><net name="V3V3"/>
  <group pcbY={(30 - h) / 2}>
    <UsbInput compactDistance />
    <CH341T name="U1" pcbX={0} pcbY={0}/>
-   <XC6206P332MR_G name="U2" pcbX={-8.5} pcbY={0} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>
+   <XC6206P332MR_G name="U2" pcbX={-7.5} pcbY={0} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>
    <X322512MSB4SI name="Y1" loadCapacitance="20pF" pcbX={7} pcbY={0} pcbRotation={90}/>
    <C name="C2" value="1uF" x={-8} y={3} a="net.VBUS"/>
-   <C name="C3" value="1uF" x={-8} y={5.5} a="net.V3V3"/>
+   <C name="C3" value="1uF" x={-8} y={5} a="net.V3V3"/>
    <C name="C4" value="100nF" x={-3} y={6} a="net.V3V3"/>
    <C name="C5" value="100nF" x={1} y={6.5} a="net.V3V3"/>
    <C name="C6" value="33pF" x={5.5} y={3} a="net.XI"/>
-   <C name="C7" value="33pF" x={9.3} y={-2.8} a="net.XO"/>
-   <R name="R3" value="2k" x={-6.4} y={7.2} a="net.MODE" b="net.GND"/>
+   <C name="C7" value="33pF" x={8.35} y={-2.8} a="net.XO"/>
+   <R name="R3" value="2k" x={-7} y={-3} a="net.MODE" b="net.GND"/>
    <R name="R4" value="2k" x={4.5} y={6} a="net.V3V3" b="net.SDA"/>
-   <R name="R5" value="2k" x={8} y={6} a="net.V3V3" b="net.SCL"/>
+   <R name="R5" value="2k" x={8} y={5.1} a="net.V3V3" b="net.SCL"/>
    <Wiring nets={{MODE:['.U1 > .pin1'],GND:['.U1 > .pin11','.U1 > .pin12','.Y1 > .pin2','.Y1 > .pin4'],
    V3V3:['.U1 > .pin6','.U1 > .pin13','.U1 > .pin20'],DP:['.U1 > .pin7'],DM:['.U1 > .pin8'],XI:['.U1 > .pin9','.Y1 > .pin3'],XO:['.U1 > .pin10','.Y1 > .pin1'],
    SDA:['.U1 > .pin15'],SCL:['.U1 > .pin16']}}/>
    <trace name="CRYSTAL_0" from=".U1 > .pin9" to=".Y1 > .pin3" pcbPathRelativeTo=".U1 > .pin9" pcbPath={[{x:2.275078,y:-1.7},{x:4.5,y:-1.7},{x:4.5,y:1.1}]}/>
    <trace name="CRYSTAL_1" from=".U1 > .pin10" to=".Y1 > .pin1" pcbPathRelativeTo=".U1 > .pin10" pcbPath={[{x:4.2,y:-3.482086},{x:7.85,y:-3.482086}]}/>
    <trace name="CRYSTAL_2" from=".C6 > .pin1" to=".Y1 > .pin3" pcbPathRelativeTo=".C6 > .pin1" pcbPath={[{x:-0.825,y:-1.9}]}/>
-   <trace name="CRYSTAL_3" from=".C7 > .pin1" to=".Y1 > .pin1" pcbPathRelativeTo=".C7 > .pin1" pcbPath={[{x:-1.45,y:0}]}/>
+   <trace name="CRYSTAL_3" from=".C7 > .pin1" to=".Y1 > .pin1" pcbPathRelativeTo=".C7 > .pin1" pcbPath={[{x:-0.5,y:0}]}/>
    {chip('U3',mpn,fp,0,sy,signals)}
-   {!tall&&<>{cap('C8',-4.5,10)}{cap('C9',4.5,10,id==='color'?'1uF':'100nF')}</>}
+   {!tall&&<>{cap('C8',-3.6,8.8)}{cap('C9',3.6,8.8,id==='color'?'1uF':'100nF')}</>}
+   {id==='proximity'&&<>
+     {/* Tie pins 2 and 5 for the integrated IR emitter. Poll over I2C. */}
+     {cap('C8',1.4,9)}
+     <C name="C9" value="4.7uF" x={4} y={11} a="net.V3V3"/>
+     <silkscreentext text="P7 PROX" pcbY={15.6} fontSize={.8}/>
+   </>}
    {id==='angle'&&<>
-     {cap('C8',-2,8.3)}{cap('C9',1.5,8.3,'1uF')}
+     {cap('C8',-4.9,9)}{cap('C9',4.9,9,'1uF')}
      <silkscreentext text="+" pcbX={-4} pcbY={sy} fontSize={1.2}/>
      <silkscreentext text="+" pcbX={4} pcbY={sy} fontSize={1.2}/>
-     <silkscreentext text="MAGNET AXIS" pcbY={sy+5} fontSize={.73}/>
+     <silkscreentext text="MAGNET AXIS" pcbY={sy+4.5} fontSize={.73}/>
    </>}
-   {id==='power'&&<>{cap('C8',5.6,12)}{chip('J2','Wire pads','HDR',0,17.5,'IN LOAD GND')}<silkscreentext text="IN OUT GND" pcbY={19.5} fontSize={.72}/></>}
-   {id==='weight'&&<>
-   {cap('C8',-3,8.1,'100nF','AM','AP')}{cap('C9',-7.6,12.7,'1uF','AVDD')}{cap('C10',2,8.1,'100nF','CAP')}{cap('C11',6.5,14)}
-   {cap('C12',-7.6,14.5,'100nF','AVDD')}
-   {res('R6',-7.6,9.1,'47','AM','MINUS')}{res('R7',-7.6,10.9,'47','AP','PLUS')}
-   {chip('J2','Wire pads','HDR',0,17.5,'AVDD GND MINUS PLUS')}<silkscreentext text="E+ E- A- A+" pcbY={19.5} fontSize={.75}/>
-   </>}
+   {id==='power'&&<>{cap('C8',5.5,10)}{chip('J2','Wire pads','HDR',0,15,'IN LOAD GND')}<silkscreentext text="IN OUT GND" pcbY={16.45} fontSize={.55}/></>}
  </group>
- {(!tall || id==='angle') && <silkscreentext text={id==='field'?'FIELD':'P7 '+id.toUpperCase()} pcbX={id==='field'?-4.2:0} pcbY={h/2-1} fontSize={.83}/>}
+ {!tall && <silkscreentext text={id==='motion'?'IMU':id==='color'?'RGB':'FIELD'} pcbX={-3.6} pcbY={h/2-0.95} fontSize={.72}/>}
  </schematicsheet></board>
 }
