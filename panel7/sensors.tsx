@@ -1,9 +1,11 @@
+import { TYPE_C_31_M_12 } from '../imports/C165948'
+import { USBLC6_2SC6 } from '../imports/C7519'
 import { Fragment } from 'react'
 import {cadModel} from './cad'
 import { CH341T } from '../imports/C23971'
 import { XC6206P332MR_G } from '../imports/C5446'
 import { X322512MSB4SI } from '../imports/C9002'
-import {boardRules,UsbInput,R,C,Wiring,Mounts} from '../common'
+import {boardRules,R,C,Wiring,Mounts} from '../common'
 // Coordinates relative to the bridge. The USB edge is always at -15 mm.
 export const parts: Record<string, { mpn: string, fp: string, h: number, signals: string, sy: number }> = {
  motion: { mpn: 'BMI270', fp: 'BMI270', h: 26, signals: 'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA', sy: 9 },
@@ -59,28 +61,35 @@ export function SensorBoard({id, pcbX=0, pcbY=0}:{id:string, pcbX?:number, pcbY?
    </Fragment>)}</footprint>}/>
  }
  const cap=(name:string,x:number,y:number,v='100nF',a='V3V3',b='GND')=><capacitor cadModel={cadModel(v)} name={name} footprint="0603" capacitance={v} pcbX={x} pcbY={y} connections={{pin1:'net.'+a,pin2:'net.'+b}}/>
- return <board {...boardRules} name={id} pcbX={pcbX} pcbY={pcbY} width={20} height={h} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
+ return <board {...boardRules} name={id} pcbX={pcbX} pcbY={pcbY} width={18.5} height={h} minTraceWidth={0.15} minTraceToPadEdgeClearance={0.12} minPadEdgeToPadEdgeClearance={0.12}>
  <schematicsheet name={id+'_sheet'} displayName={'USB-C '+mpn} sheetSize="A4">
+ {/* Preserve the 15 mm mounting pitch on the narrower boards. */}
  <Mounts width={20} height={h}/><net name="V3V3"/>
  <group pcbY={(30 - h) / 2}>
-   <UsbInput compactDistance />
+   <copperpour name="GROUND" layer="bottom" connectsTo="net.GND" clearance={0.2} boardEdgeMargin={0.6}/><net name="VBUS"/><net name="GND"/>
+   <TYPE_C_31_M_12 name="J1" pcbX={0} pcbY={-9.2} pcbRotation={0} noConnect={["pin5","pin11"]} pinAttributes={{pin13:{requiresGround:true},pin14:{requiresGround:true},pin15:{providesPower:true,providesVoltage:5},pin16:{providesPower:true,providesVoltage:5}}}/>
+   <USBLC6_2SC6 name="D1" pcbX={7.25} pcbY={-6} pinAttributes={{pin1:{},pin2:{requiresGround:true},pin3:{},pin4:{},pin5:{requiresPower:true},pin6:{}}} internallyConnectedPins={[["pin1","pin6"],["pin3","pin4"]]}/>
+   <R name="R1" value="5.1k" x={-7.25} y={-7.3} a="net.CC1" b="net.GND" />
+   <R name="R2" value="5.1k" x={7.25} y={-8.8} a="net.CC2" b="net.GND" />
+   <C name="C1" value="1uF" x={-7.25} y={-5.3} a="net.VBUS"/>
+   <Wiring nets={{CC1:['.J1 > .pin6'],CC2:['.J1 > .pin12'],GND:['.J1 > .pin1','.J1 > .pin2','.J1 > .pin3','.J1 > .pin4','.J1 > .pin13','.J1 > .pin14','.D1 > .pin2'],VBUS:['.J1 > .pin15','.J1 > .pin16','.D1 > .pin5'],DP:['.J1 > .pin8','.J1 > .pin10','.D1 > .pin1','.D1 > .pin6'],DM:['.J1 > .pin7','.J1 > .pin9','.D1 > .pin3','.D1 > .pin4']}}/>
    <CH341T name="U1" pcbX={0} pcbY={0}/>
-   <XC6206P332MR_G name="U2" pcbX={-7.5} pcbY={0} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>
+   <XC6206P332MR_G name="U2" pcbX={-6.9} pcbY={0} connections={{pin1:'net.GND',pin2:'net.V3V3',pin3:'net.VBUS'}}/>
    <X322512MSB4SI name="Y1" loadCapacitance="20pF" pcbX={7} pcbY={0} pcbRotation={90}/>
-   <C name="C2" value="1uF" x={-8} y={3} a="net.VBUS"/>
-   <C name="C3" value="1uF" x={-8} y={5} a="net.V3V3"/>
+   <C name="C2" value="1uF" x={-7.25} y={3} a="net.VBUS"/>
+   <C name="C3" value="1uF" x={-7.25} y={5} a="net.V3V3"/>
    <C name="C4" value="100nF" x={-3} y={6} a="net.V3V3"/>
    <C name="C5" value="100nF" x={1} y={6.5} a="net.V3V3"/>
    <C name="C6" value="33pF" x={5.5} y={3} a="net.XI"/>
-   <C name="C7" value="33pF" x={8.35} y={-2.8} a="net.XO"/>
+   <C name="C7" value="33pF" x={7.5} y={-2.8} a="net.XO"/>
    <R name="R3" value="2k" x={-7} y={-3} a="net.MODE" b="net.GND"/>
-   <R name="R4" value="2k" x={4.5} y={6} a="net.V3V3" b="net.SDA"/>
-   <R name="R5" value="2k" x={8} y={5.1} a="net.V3V3" b="net.SCL"/>
+   <R name="R4" value="2k" x={4} y={6} a="net.V3V3" b="net.SDA"/>
+   <R name="R5" value="2k" x={7.25} y={5.1} a="net.V3V3" b="net.SCL"/>
    <Wiring nets={{MODE:['.U1 > .pin1'],GND:['.U1 > .pin11','.U1 > .pin12','.Y1 > .pin2','.Y1 > .pin4'],
    V3V3:['.U1 > .pin6','.U1 > .pin13','.U1 > .pin20'],DP:['.U1 > .pin7'],DM:['.U1 > .pin8'],XI:['.U1 > .pin9','.Y1 > .pin3'],XO:['.U1 > .pin10','.Y1 > .pin1'],
    SDA:['.U1 > .pin15'],SCL:['.U1 > .pin16']}}/>
    <trace name="CRYSTAL_0" from=".U1 > .pin9" to=".Y1 > .pin3" pcbPathRelativeTo=".U1 > .pin9" pcbPath={[{x:2.275078,y:-1.7},{x:4.5,y:-1.7},{x:4.5,y:1.1}]}/>
-   <trace name="CRYSTAL_1" from=".U1 > .pin10" to=".Y1 > .pin1" pcbPathRelativeTo=".U1 > .pin10" pcbPath={[{x:4.2,y:-3.482086},{x:7.85,y:-3.482086}]}/>
+   <trace name="CRYSTAL_1" from=".U1 > .pin10" to=".Y1 > .pin1" pcbPathRelativeTo=".U1 > .pin10" pcbPath={[{x:4.2,y:-3.482086},{x:7,y:-3.482086}]}/>
    <trace name="CRYSTAL_2" from=".C6 > .pin1" to=".Y1 > .pin3" pcbPathRelativeTo=".C6 > .pin1" pcbPath={[{x:-0.825,y:-1.9}]}/>
    <trace name="CRYSTAL_3" from=".C7 > .pin1" to=".Y1 > .pin1" pcbPathRelativeTo=".C7 > .pin1" pcbPath={[{x:-0.5,y:0}]}/>
    {chip('U3',mpn,fp,0,sy,signals)}
