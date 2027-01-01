@@ -1,2 +1,4 @@
 Designator,Module,Part,Local reference,X mm,Y mm,Assembly (USB down)
-U303,color,TCS34725,U3,20.5000,24.6500,"Pin 1 upper left, optical face up"
+U303,color,TCS34725,U3,20.5000,24.6500,"Separate supply required BEFORE reflow. TCS34725FN, pin 1 upper left, optical face up. Use the six included stencil apertures. No substitute"
+J101 J201 J301 J401 J501 J601,all,TYPE-C-31-M-12,J1,,,"Bodies in automated BOM. Hand solder four grounded shell stakes per USB after reflow. Inspect all 24 slots."
+J502,power,Wire pads,J2,0,-3.7000,"No header. After reflow fit three wires through 0.8 mm finished holes. IN upper left, OUT upper right, GND lower left. No load rating."
