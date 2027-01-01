@@ -1,7 +1,7 @@
 import { parts, SensorBoard } from './panel7/sensors'
 
-export const panelSize = { width: 73.5, height: 74 }
-const rows = [{ y: 17, h: 26 }, { y: -14, h: 32 }]
+export const panelSize = { width: 73.5, height: 71.5 }
+const rows = [{ y: 16, h: 25.5 }, { y: -13.75, h: 30 }]
 export const modules = rows.flatMap(({ y, h }) =>
   Object.entries(parts)
     .filter(([, part]) => part.h === h)
@@ -17,7 +17,7 @@ export default function Panel7() {
 export function PanelFrame() {
   return <board {...panelSize} layers={2} thickness={1.6}>
     <schematicsheet name="mechanical_frame" />
-    {[-31, 3, 31].map(y =>
+    {[-29.75, 2.25, 29.75].map(y =>
       <cutout name={`channel_${y}`} shape="rect" pcbX={0} pcbY={y} width={63.5} height={2} />)}
     {rows.flatMap(({y, h}) => {
       const a = h / 4
@@ -31,9 +31,9 @@ export function PanelFrame() {
         <hole name={`bite_${id}_${side}_${tab}_${i}`} diameter={0.5}
           pcbX={x+side*9.45} pcbY={y+tab+i*0.82} />))))}
     {[[-1,1],[1,1],[-1,-1]].map(([s,t],i) =>
-      <hole name={`TOOL${i+1}`} diameter={2} pcbX={34.25*s} pcbY={34.5*t} />)}
+      <hole name={`TOOL${i+1}`} diameter={2} pcbX={34.25*s} pcbY={33.25*t} />)}
     {[[-1,1],[1,1],[1,-1]].map(([s,t],i) =>
-      <fiducial name={`FID${i+1}`} padDiameter={1} pcbX={28*s} pcbY={33.4*t} />)}
-    <silkscreentext text="PANEL 7   /   USB-C SENSORS   /   D3   /   ENGINEERING SAMPLE" pcbY={34.5} fontSize={1} />
+      <fiducial name={`FID${i+1}`} padDiameter={1} pcbX={28*s} pcbY={32.15*t} />)}
+    <silkscreentext text="PANEL 7   /   USB-C SENSORS   /   D4   /   ENGINEERING SAMPLE" pcbY={33.25} fontSize={1} />
   </board>
 }
