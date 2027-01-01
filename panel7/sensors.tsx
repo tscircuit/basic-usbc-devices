@@ -11,7 +11,7 @@ export const boardSize = { width: 18.5, height: 25.5 }
 export const parts: Record<string, { mpn: string, fp: string, signals: string, sy: number }> = {
  motion: { mpn: 'BMI270', fp: 'BMI270', signals: 'GND - - - V3V3 GND GND V3V3 - - - V3V3 SCL SDA', sy: 8.65 },
  field: { mpn: 'TMAG5273A1', fp: 'SOT23-6_DBV_TEX', signals: 'SCL GND GND V3V3 - SDA', sy: 8.65 },
- color: { mpn: 'TCS34725', fp: 'FN6', signals: 'V3V3 SCL GND - - SDA', sy: 8.65 },
+ color: { mpn: 'VEML3328', fp: 'VEML3328', signals: 'GND SDA SCL V3V3', sy: 8.65 },
  proximity: { mpn: 'VCNL4040M3OE', fp: 'VCNL8', signals: 'GND IRK V3V3 V3V3 IRK - SDA SCL', sy: 8.55 },
  power: { mpn: 'INA260', fp: 'PW16', signals: 'IN IN IN GND GND GND - SDA SCL V3V3 GND LOAD - LOAD LOAD LOAD', sy: 7.6 },
  angle: { mpn: 'AS5600-ASOM', fp: 'SOIC8', signals: 'V3V3 V3V3 - GND - SDA SCL GND', sy: 7.55 },
@@ -36,7 +36,10 @@ const footprints: Record<string, number[][]> = {
  'SOT23-6_DBV_TEX': opposingPads([0.95, 0, -0.95].map(y => [-1.3653, y, 0.9779, 0.5588])),
  VCNL8: opposingPads([-1.6124, -0.5375, 0.5375, 1.6124].map(x => [x, -1.0381, 0.602, 1.126])),
  PW16: tssop(16),
- FN6:[[1,-.85,.65,1.2,.4],[2,-.95,0,1,.4],[3,-.95,-.65,1,.4],[4,.95,-.65,1,.4],[5,.95,0,1,.4],[6,.95,.65,1,.4]],
+ VEML3328: [
+   [1,-1, .35,.9,.35], [2,-1,-.35,.9,.35],
+   [3,.95,-.35,1,.35], [4,1,.35,.9,.35],
+ ],
  // C79815 top view. The two supply pins are tied together in 3.3 V mode.
  SOIC8: opposingPads([-1.5, -0.5, 0.5, 1.5].map(i => [i * 1.27, -2.7051, 0.5684, 1.9502])),
 }
@@ -54,7 +57,7 @@ export function SensorBoard({id, pcbX=0, pcbY=0}:{id:string, pcbX?:number, pcbY?
    const cw=Math.max(...geo.map(([,a,,w,l])=>Math.abs(a)+(l?w:1.45)/2))+.15
    const ch=Math.max(...geo.map(([,,b,,l])=>Math.abs(b)+(l||1.45)/2))+.15
    const Part = name === "J2" ? "connector" : "chip"
-   return <Part cadModel={cadModel(part)} pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={y} pcbRotation={land==="SOIC8"?90:0} pinLabels={labels}
+   return <Part supplierPartNumbers={land==="VEML3328"?{jlcpcb:["C509073"]}:undefined} cadModel={cadModel(part)} pinAttributes={attributes} name={name} manufacturerPartNumber={part} pcbX={x} pcbY={y} pcbRotation={land==="SOIC8"?90:0} pinLabels={labels}
    connections={Object.fromEntries(nets.flatMap((n,i)=>n==='-'?[]:[['pin'+(i+1),'net.'+n]]))}
    noConnect={nets.flatMap((n,i)=>n==='-'?['pin'+(i+1)]:[])}
    footprint={<footprint insertionDirection={name==="J2"?"from_above":undefined}>{land!=="HDR"&&<courtyardoutline outline={[{x:-cw,y:-ch},{x:cw,y:-ch},{x:cw,y:ch},{x:-cw,y:ch}]}/>}{geo.map(([k,a,b,w,l])=>
@@ -107,7 +110,7 @@ export function SensorBoard({id, pcbX=0, pcbY=0}:{id:string, pcbX?:number, pcbY?
    <trace name="CRYSTAL_2" from=".C6 > .pin1" to=".Y1 > .pin3" pcbPathRelativeTo=".C6 > .pin1" pcbPath={[{x:dense?-2.525:-0.825,y:-1.9}]}/>
    <trace name="CRYSTAL_3" from=".C7 > .pin1" to=".Y1 > .pin1" pcbPathRelativeTo=".C7 > .pin1" pcbPath={[{x:-0.5,y:0}]}/>
    {chip('U3',mpn,fp,0,sy,signals)}
-   {!dense && id!=='proximity'&&<>{cap('C8',-3.6,8.45)}{cap('C9',3.6,8.45,id==='color'?'1uF':'100nF')}</>}
+   {!dense && id!=='proximity'&&<>{cap('C8',-3.6,8.45,id==='color'?'1uF':'100nF')}{cap('C9',3.6,8.45)}</>}
    {id==='proximity'&&<>
      {/* Tie pins 2 and 5 for the integrated IR emitter. Poll over I2C. */}
      {cap('C8',-3.6,8.5)}

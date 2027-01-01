@@ -34,6 +34,6 @@ export function PanelFrame() {
       <hole name={`TOOL${i+1}`} diameter={2} pcbX={27*s} pcbY={32.15*t} />)}
     {[[-1,1],[1,1],[1,-1]].map(([s,t],i) =>
       <fiducial name={`FID${i+1}`} padDiameter={1} pcbX={32.9*s} pcbY={32.15*t} />)}
-    <silkscreentext text="PANEL 7   /   USB-C SENSORS   /   D6   /   ENGINEERING SAMPLE" pcbY={32.15} fontSize={1} />
+    <silkscreentext text="PANEL 7   /   USB-C SENSORS   /   D7   /   ENGINEERING SAMPLE" pcbY={32.15} fontSize={1} />
   </board>
 }
