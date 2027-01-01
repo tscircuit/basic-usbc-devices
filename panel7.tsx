@@ -1,12 +1,10 @@
-import { parts, SensorBoard } from './panel7/sensors'
+import { boardSize, parts, SensorBoard } from './panel7/sensors'
 
-export const panelSize = { width: 73.5, height: 71.5 }
-const rows = [{ y: 16, h: 25.5 }, { y: -13.75, h: 30 }]
-export const modules = rows.flatMap(({ y, h }) =>
-  Object.entries(parts)
-    .filter(([, part]) => part.h === h)
-    .map(([id], i) => ({ id, x: 20.5 * (i - 1), y, w: 18.5, h }))
-)
+export const panelSize = { width: 73.5, height: 67 }
+const rows = [13.75, -13.75]
+export const modules = Object.keys(parts).map((id, i) => ({
+  id, x: 20.5 * (i % 3 - 1), y: rows[Math.floor(i / 3)], w: boardSize.width, h: boardSize.height
+}))
 
 export default function Panel7() {
   return <panel name="panel7" {...panelSize} layoutMode="none" panelizationMethod="none">
@@ -17,9 +15,10 @@ export default function Panel7() {
 export function PanelFrame() {
   return <board {...panelSize} layers={2} thickness={1.6}>
     <schematicsheet name="mechanical_frame" />
-    {[-29.75, 2.25, 29.75].map(y =>
+    {[-27.5, 0, 27.5].map(y =>
       <cutout name={`channel_${y}`} shape="rect" pcbX={0} pcbY={y} width={63.5} height={2} />)}
-    {rows.flatMap(({y, h}) => {
+    {rows.flatMap(y => {
+      const h = boardSize.height
       const a = h / 4
       const slots = [[-h/2, -a-2.2], [-a+2.2, a-2.2], [a+2.2, h/2]]
       return [-30.75, -10.25, 10.25, 30.75].flatMap(x =>
@@ -31,9 +30,9 @@ export function PanelFrame() {
         <hole name={`bite_${id}_${side}_${tab}_${i}`} diameter={0.5}
           pcbX={x+side*9.45} pcbY={y+tab+i*0.82} />))))}
     {[[-1,1],[1,1],[-1,-1]].map(([s,t],i) =>
-      <hole name={`TOOL${i+1}`} diameter={2} pcbX={34.25*s} pcbY={33.25*t} />)}
+      <hole name={`TOOL${i+1}`} diameter={2} pcbX={34.25*s} pcbY={31*t} />)}
     {[[-1,1],[1,1],[1,-1]].map(([s,t],i) =>
-      <fiducial name={`FID${i+1}`} padDiameter={1} pcbX={28*s} pcbY={32.15*t} />)}
-    <silkscreentext text="PANEL 7   /   USB-C SENSORS   /   D4   /   ENGINEERING SAMPLE" pcbY={33.25} fontSize={1} />
+      <fiducial name={`FID${i+1}`} padDiameter={1} pcbX={28*s} pcbY={29.9*t} />)}
+    <silkscreentext text="PANEL 7   /   USB-C SENSORS   /   D5   /   ENGINEERING SAMPLE" pcbY={31} fontSize={1} />
   </board>
 }
