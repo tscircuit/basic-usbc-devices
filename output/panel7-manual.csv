@@ -1,0 +1,2 @@
+Designator,Module,Part,Local reference,X mm,Y mm,Assembly (USB down)
+J101 J201 J301 J401 J501 J601,all,TYPE-C-31-M-12,J1,,,Bodies in automated BOM. Hand solder four grounded shell stakes per USB after reflow. Inspect all 24 slots.
